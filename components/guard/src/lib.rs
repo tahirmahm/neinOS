@@ -38,7 +38,11 @@ pub fn authorize(origin: Origin, method: &str) -> Result<(), Denied> {
         | (
             Origin::LocalUser,
             "capability.list" | "app.launch" | "inference.ask" | "workflow.submit"
-            | "workflow.status" | "workflow.cancel" | "workflow.replay",
+            | "workflow.status" | "workflow.cancel" | "workflow.replay" | "agents.start"
+            | "agents.list" | "agents.status" | "agents.cancel" | "agents.approve"
+            | "permissions.revoke" | "memory.refresh" | "memory.semantic" | "files.read"
+            | "intents.save" | "intents.inspect" | "intents.repair" | "plugins.install"
+            | "plugins.list" | "plugins.invoke" | "plugins.remove",
         ) => Ok(()),
         _ => Err(Denied),
     }
@@ -63,6 +67,22 @@ mod tests {
             "workflow.status",
             "workflow.cancel",
             "workflow.replay",
+            "agents.start",
+            "agents.list",
+            "agents.status",
+            "agents.cancel",
+            "agents.approve",
+            "permissions.revoke",
+            "memory.refresh",
+            "memory.semantic",
+            "files.read",
+            "intents.save",
+            "intents.inspect",
+            "intents.repair",
+            "plugins.install",
+            "plugins.list",
+            "plugins.invoke",
+            "plugins.remove",
         ] {
             assert_eq!(authorize(Origin::LocalUser, method), Ok(()));
             assert_eq!(authorize(Origin::Workflow, method), Err(Denied));
