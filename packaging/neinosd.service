@@ -10,7 +10,7 @@ ExecStart=%h/.local/bin/neinosd
 Restart=on-failure
 UMask=0077
 NoNewPrivileges=yes
-RestrictSUIDSGID=yes
+# RestrictSUIDSGID rejects openat2, which the scoped file broker requires.
 LockPersonality=yes
 PrivateTmp=yes
 

@@ -1,0 +1,10 @@
+{
+  "workload": "synthetic_source_extraction",
+  "model": "SmolLM2 pilot",
+  "weights_sha256": "2e8040ceae7815abe0dcb3540b9995eaa1fa0d2ca9e797d0a635ae4433c68c2d",
+  "case": "initial_report",
+  "observed_analysis_a": "\"Produce a supplier report and reconcile the numeric costs.\"",
+  "observed_analysis_b": "\"Produce a supplier report and reconcile the numeric costs.\"",
+  "outcome": "content_validation_failed",
+  "report_published": false
+}

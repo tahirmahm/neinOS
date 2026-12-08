@@ -1,5 +1,8 @@
 //! Method authorization for the neinOS alpha daemon.
 
+mod broker;
+pub use broker::{Approval, Capability, Grant, PermissionBroker, Permit, SubjectKind, WriteEffect};
+
 use std::{error::Error, fmt};
 
 /// Trusted dispatch provenance assigned by the server.
@@ -35,7 +38,13 @@ pub fn authorize(origin: Origin, method: &str) -> Result<(), Denied> {
         | (
             Origin::LocalUser,
             "capability.list" | "app.launch" | "inference.ask" | "workflow.submit"
-            | "workflow.status" | "workflow.cancel" | "workflow.replay",
+            | "workflow.status" | "workflow.cancel" | "workflow.replay" | "agents.start"
+            | "agents.list" | "agents.status" | "agents.cancel" | "agents.approve"
+            | "permissions.revoke" | "memory.refresh" | "memory.semantic" | "files.read"
+            | "intents.save" | "intents.inspect" | "intents.repair" | "intents.prepare"
+            | "intents.approve" | "intents.set_status" | "plugins.install" | "plugins.list"
+            | "plugins.invoke" | "plugins.remove" | "plugins.update" | "plugins.activate"
+            | "plugins.suspend" | "plugins.revoke",
         ) => Ok(()),
         _ => Err(Denied),
     }
@@ -60,6 +69,29 @@ mod tests {
             "workflow.status",
             "workflow.cancel",
             "workflow.replay",
+            "agents.start",
+            "agents.list",
+            "agents.status",
+            "agents.cancel",
+            "agents.approve",
+            "permissions.revoke",
+            "memory.refresh",
+            "memory.semantic",
+            "files.read",
+            "intents.save",
+            "intents.inspect",
+            "intents.repair",
+            "intents.prepare",
+            "intents.approve",
+            "intents.set_status",
+            "plugins.install",
+            "plugins.list",
+            "plugins.invoke",
+            "plugins.remove",
+            "plugins.update",
+            "plugins.activate",
+            "plugins.suspend",
+            "plugins.revoke",
         ] {
             assert_eq!(authorize(Origin::LocalUser, method), Ok(()));
             assert_eq!(authorize(Origin::Workflow, method), Err(Denied));

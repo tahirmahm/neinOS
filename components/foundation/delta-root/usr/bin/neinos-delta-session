@@ -1,0 +1,30 @@
+#!/bin/sh
+set -eu
+export XDG_SESSION_TYPE=wayland
+export XDG_CURRENT_DESKTOP=labwc
+export MOZ_ENABLE_WAYLAND=1
+if [ -z "${DBUS_SESSION_BUS_ADDRESS:-}" ]; then
+    if [ -S "${XDG_RUNTIME_DIR:?}/bus" ]; then
+        export DBUS_SESSION_BUS_ADDRESS="unix:path=$XDG_RUNTIME_DIR/bus"
+    else
+        exec dbus-run-session "$0" "$@"
+    fi
+fi
+xdg-user-dirs-update
+trap 'systemctl --user stop neinos-delta-session.target >/dev/null 2>&1 || :' EXIT
+start_compositor() {
+    if [ -x /usr/bin/neinos-shell ]; then
+        /usr/bin/neinos-shell session
+    else
+        labwc
+    fi
+}
+if start_compositor; then
+    exit 0
+fi
+if [ -n "${WLR_RENDERER:-}" ]; then
+    exit 1
+fi
+printf '%s\n' 'Retrying the desktop with the software compositor renderer.' >&2
+export WLR_RENDERER=pixman
+start_compositor

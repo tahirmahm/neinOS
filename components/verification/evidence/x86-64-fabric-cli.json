@@ -1,0 +1,61 @@
+{
+  "kind": "standalone Fabric catalog lifecycle, no daemon or agent dispatch",
+  "model_calls": 0,
+  "manifest_sha256": "de46368f77579939973ebdbba27c29a708ca86967cd9c2f9a72959328be2f747",
+  "steps": [
+    {
+      "check": "install_manifest",
+      "exit": 0,
+      "stdout": "{\"id\":\"org.neinos.normalize-whitespace\",\"operation\":\"normalize_whitespace\",\"publisher\":\"neinOS\",\"state\":\"inactive\",\"version\":\"1.0.0\"}",
+      "stderr": ""
+    },
+    {
+      "check": "reject_inactive_plugin",
+      "exit": 1,
+      "stdout": "",
+      "stderr": "plugin_inactive: plugin is inactive"
+    },
+    {
+      "check": "activate_plugin",
+      "exit": 0,
+      "stdout": "{\"id\":\"org.neinos.normalize-whitespace\",\"operation\":\"normalize_whitespace\",\"publisher\":\"neinOS\",\"state\":\"active\",\"version\":\"1.0.0\"}",
+      "stderr": ""
+    },
+    {
+      "check": "invoke_active_plugin",
+      "exit": 0,
+      "stdout": "{\"id\":\"org.neinos.normalize-whitespace\",\"output\":{\"kind\":\"text\",\"text\":\"Independent synthetic documents.\"},\"version\":\"1.0.0\"}",
+      "stderr": ""
+    },
+    {
+      "check": "revoke_plugin",
+      "exit": 0,
+      "stdout": "{\"id\":\"org.neinos.normalize-whitespace\",\"operation\":\"normalize_whitespace\",\"publisher\":\"neinOS\",\"state\":\"revoked\",\"version\":\"1.0.0\"}",
+      "stderr": ""
+    },
+    {
+      "check": "reject_revoked_plugin",
+      "exit": 1,
+      "stdout": "",
+      "stderr": "plugin_revoked: plugin trust has been revoked"
+    },
+    {
+      "check": "reject_reactivation",
+      "exit": 1,
+      "stdout": "",
+      "stderr": "plugin_revoked: plugin trust has been revoked"
+    },
+    {
+      "check": "remove_plugin",
+      "exit": 0,
+      "stdout": "{\"removed\":true}",
+      "stderr": ""
+    },
+    {
+      "check": "reject_removed_plugin",
+      "exit": 1,
+      "stdout": "",
+      "stderr": "plugin_not_installed: plugin is not installed"
+    }
+  ]
+}

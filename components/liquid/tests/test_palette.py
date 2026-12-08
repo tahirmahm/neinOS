@@ -95,6 +95,44 @@ class PaletteTest(unittest.TestCase):
                 self.assertFalse(controller.status)
         self.assertEqual(controller.job, "14")
 
+    def test_report_approval_is_bound_to_a_reviewed_run(self):
+        controller = Palette()
+        controller.approveReport()
+        self.assertFalse(self.requests)
+        controller.startReport("Summarize", "../escape.md")
+        self.assertIn("project-relative", controller.status)
+        self.assertFalse(self.requests)
+
+        proposal = "a" * 64
+        draft = {
+            "id": 13, "state": "awaiting_approval", "draft": {
+                "path": "report.md", "text": "The reviewed report.", "proposal": proposal,
+            },
+        }
+        self.handler = lambda _request: draft
+        self.drive(controller, "report-status", "12")
+        self.assertFalse(controller.draftPath)
+        self.drive(controller, "report-status", "13")
+        self.assertEqual(controller.draftPath, "report.md")
+        self.assertEqual(controller.rows[-1]["detail"], "The reviewed report.")
+        controller.clear()
+        controller.approveReport()
+        self.assertEqual(len(self.requests), 2)
+        self.drive(controller, "report-status", "13")
+        self.handler = lambda _request: {"id": 13, "state": "succeeded", "receipt": {"path": "report.md"}}
+        controller.approveReport()
+        wait = QEventLoop()
+        complete = lambda: wait.quit() if not controller.busy else None
+        controller.changed.connect(complete)
+        if controller.busy:
+            QTimer.singleShot(2000, wait.quit)
+            wait.exec()
+        controller.changed.disconnect(complete)
+        self.assertFalse(controller.busy)
+        self.assertEqual(self.requests[-1]["method"], "agents.approve")
+        self.assertEqual(self.requests[-1]["params"], {"id": 13, "proposal": proposal})
+        self.assertEqual(controller.rows[0]["title"], "Report 13 · succeeded")
+
     def test_invalid_queries_and_ids(self):
         for action, value in [("agents", "\n"), ("agents", "x" * 401),
                               ("status", "-1"), ("cancel", str(2**64))]:

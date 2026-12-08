@@ -1,0 +1,81 @@
+* {
+    border: 0;
+    border-radius: 0;
+    min-height: 0;
+    font-family: Inter, "DejaVu Sans", sans-serif;
+    font-size: 13px;
+    box-shadow: none;
+    text-shadow: none;
+}
+
+window#waybar.status {
+    color: #f5f7fa;
+    background: @status_surface;
+    border-bottom: 1px solid rgba(208, 222, 237, 0.19);
+}
+
+#custom-brand {
+    font-size: 15px;
+    font-weight: 700;
+    padding: 0 11px 0 38px;
+    background-image: url("../assets/mark-light.svg");
+    background-size: 19px 16px;
+    background-position: 13px center;
+    background-repeat: no-repeat;
+}
+
+#custom-launch, #custom-control { padding: 0 12px; }
+
+#custom-brand:hover, #custom-launch:hover, #custom-control:hover {
+    background-color: rgba(233, 241, 252, 0.15);
+}
+
+#clock { font-weight: 600; }
+
+window#waybar.dock { background: transparent; color: #101114; }
+
+window#waybar.dock .modules-center {
+    background-color: @dock_surface;
+    border: 1px solid rgba(255, 255, 255, 0.82);
+    border-radius: 21px;
+    padding: 5px;
+}
+
+#custom-files, #custom-browser, #custom-terminal, #custom-intelligence,
+#custom-workspaces, #custom-settings {
+    min-width: 57px;
+    padding: 28px 5px 3px;
+    border-radius: 14px;
+    background-color: @dock_tile;
+    background-repeat: no-repeat;
+    background-size: 21px 21px;
+    background-position: center 5px;
+    margin-right: 3px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+#custom-files { background-image: url("../assets/files.svg"); }
+#custom-browser { background-image: url("../assets/browser.svg"); }
+#custom-terminal { background-image: url("../assets/terminal.svg"); }
+#custom-intelligence { background-image: url("../assets/mark-dark.svg"); }
+#custom-workspaces { background-image: url("../assets/workspaces.svg"); }
+#custom-settings { background-image: url("../assets/settings.svg"); margin-right: 0; }
+
+#custom-files:hover, #custom-browser:hover, #custom-terminal:hover,
+#custom-intelligence:hover, #custom-workspaces:hover, #custom-settings:hover {
+    background-color: @dock_hover;
+}
+
+#taskbar button {
+    background: @dock_tile;
+    color: #101114;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    padding: 0 9px;
+    margin-left: 4px;
+}
+
+#taskbar button.active { border-color: #506070; background: @dock_hover; }
+#taskbar button.minimized { opacity: 0.72; }
+#taskbar button:hover { background: @dock_hover; }

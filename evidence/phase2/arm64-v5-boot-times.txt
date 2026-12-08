@@ -1,0 +1,14 @@
+Fresh child 1
+launch_utc=2026-12-08T18:49:31Z
+first_wallpaper_utc=2026-12-08T18:50:44.401251+00:00
+first_styled_desktop_utc=2026-12-08T18:51:01.157858+00:00
+
+Same-disk reboot
+launch_utc=2026-12-08T18:54:44Z
+first_wallpaper_utc=2026-12-08T18:55:52.058285+00:00
+first_styled_desktop_utc=2026-12-08T18:56:00.514782+00:00
+
+Fresh child 2
+launch_utc=2026-12-08T19:01:10Z
+first_wallpaper_utc=2026-12-08T19:02:27.008760+00:00
+first_styled_desktop_utc=2026-12-08T19:03:02.369059+00:00

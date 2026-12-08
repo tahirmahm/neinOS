@@ -1,0 +1,77 @@
+Tue Dec  8 18:52:35 UTC 2026
+Linux 6.12.121+deb13-arm64 aarch64 GNU/Linux
+/dev/vda1 ext4
+Startup finished in 11.452s (kernel) + 20.150s (userspace) = 31.602s
+graphical.target reached after 20.138s in userspace.
+               total        used        free      shared  buff/cache   available
+Mem:            3911         331        3446          13         285        3579
+Swap:              0           0           0
+ 18:52:36 up 2 min,  2 users,  load average: 1.01, 0.72, 0.30
+640 labwc -C /usr/share/neinos-shell/labwc
+684 waybar -c /usr/share/neinos-shell/waybar/config.json -s /run/user/1000/neinos-shell/style.css
+MainPID=689
+MemoryCurrent=4767744
+Pss:                3896 kB
+--procs-- -----------------------memory---------------------- ---swap-- -----io---- -system-- ----------cpu----------
+   r    b         swpd         free         buff        cache   si   so    bi    bo   in   cs  us  sy  id  wa  st  gu
+   0    0            0      3529968        17672       274936    0    0  1547    93  405    0   9  10  81   0   0   0
+   1    0            0      3529916        17672       275012    0    0     0     0   48   38   0   0 100   0   0   0
+   0    0            0      3529916        17672       275012    0    0     0     0   42   30   0   0 100   0   0   0
+   0    0            0      3529916        17672       275012    0    0     0    16   48   35   0   0 100   0   0   0
+   0    0            0      3530264        17672       275012    0    0     0     0   38   29   0   0 100   0   0   0
+   0    0            0      3530264        17672       275012    0    0     0     0  214  178   1   2  96   0   0   0
+   0    0            0      3530684        17680       275004    0    0     0    12   53   39   0   0 100   0   0   0
+   0    0            0      3534972        17680       275012    0    0     0     0   34   26   0   0 100   0   0   0
+   0    0            0      3534972        17680       275012    0    0     0     0   46   36   0   0 100   0   0   0
+   0    0            0      3534972        17680       275012    0    0     0     0   34   30   0   0 100   0   0   0
+   0    0            0      3534972        17680       275012    0    0     0     0   40   31   0   0 100   0   0   0
+               total        used        free      shared  buff/cache   available
+Mem:            3911         326        3451          13         285        3584
+Swap:              0           0           0
+labwc	0.8.3-1
+libegl-mesa0:arm64	25.0.7-2+deb13u1
+mesa-libgallium:arm64	25.0.7-2+deb13u1
+waybar	0.12.0-1
+../../../bus/pci/drivers/virtio-pci
+Virtual-1 "Red Hat, Inc. QEMU Monitor (Virtual-1)"
+  Make: Red Hat, Inc.
+  Model: QEMU Monitor
+  Serial: (null)
+  Physical size: 320x200 mm
+  Enabled: yes
+  Modes:
+    1280x800 px, 74.994003 Hz (preferred, current)
+    5120x2160 px, 50.000000 Hz
+    4096x2160 px, 50.000000 Hz
+    3840x2160 px, 60.000000 Hz
+    3840x2160 px, 59.939999 Hz
+    3840x2160 px, 50.000000 Hz
+    1920x1440 px, 60.000000 Hz
+    2560x1080 px, 50.000000 Hz
+    1856x1392 px, 59.994999 Hz
+    1792x1344 px, 60.000000 Hz
+    2048x1152 px, 60.000000 Hz
+    1920x1200 px, 59.884998 Hz
+    1920x1080 px, 60.000000 Hz
+    1920x1080 px, 50.000000 Hz
+    1600x1200 px, 60.000000 Hz
+    1680x1050 px, 59.953999 Hz
+    1400x1050 px, 59.978001 Hz
+    1280x1024 px, 60.020000 Hz
+    1440x900 px, 59.887001 Hz
+    1280x960 px, 60.000000 Hz
+    1360x768 px, 60.014999 Hz
+    1280x768 px, 59.869999 Hz
+    1024x768 px, 60.004002 Hz
+    800x600 px, 60.317001 Hz
+    640x480 px, 60.000000 Hz
+    640x480 px, 59.939999 Hz
+  Position: 0,0
+  Transform: normal
+  Scale: 1.000000
+  Adaptive Sync: disabled
+/usr/lib/aarch64-linux-gnu/libEGL.so.1.1.0
+/usr/lib/aarch64-linux-gnu/libEGL_mesa.so.0.0.0
+/usr/lib/aarch64-linux-gnu/libgallium-25.0.7-2+deb13u1.so
+/usr/lib/aarch64-linux-gnu/libpixman-1.so.0.44.0
+neinos@neinos-delta:~$

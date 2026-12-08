@@ -3,11 +3,12 @@
 import argparse
 import json
 import os
+import re
 from pathlib import Path
 import sys
 import uuid
 
-from PySide6.QtCore import QObject, Property, QSettings, QTimer, QUrl, Signal, Slot
+from PySide6.QtCore import QObject, Property, QProcess, QSettings, QTimer, QUrl, Signal, Slot
 from PySide6.QtGui import QGuiApplication, QIcon
 from PySide6.QtNetwork import QLocalSocket
 from PySide6.QtQml import QQmlApplicationEngine
@@ -23,10 +24,17 @@ OPERATIONS = {
     "status": "workflow.status",
     "cancel": "workflow.cancel",
     "replay": "workflow.replay",
+    "report-start": "agents.start",
+    "report-status": "agents.status",
+    "report-list": "agents.list",
+    "report-cancel": "agents.cancel",
+    "report-approve": "agents.approve",
 }
 
 
 def parameters(action, value):
+    if action == "report-list":
+        return {}
     if action == "apps":
         return {"app": value}
     if action == "files":
@@ -49,7 +57,36 @@ def parameters(action, value):
     return {"id": job_id}
 
 
+def report_lines(action, result):
+    records = result.get("runs", []) if action == "report-list" else [result]
+    if not isinstance(records, list):
+        return []
+    rows = []
+    for record in records:
+        if not isinstance(record, dict) or type(record.get("id")) is not int:
+            continue
+        state = str(record.get("state", "")).replace("_", " ")
+        receipt = record.get("receipt")
+        detail = record.get("output") or record.get("detail") or ""
+        if isinstance(receipt, dict):
+            detail = receipt.get("path", detail)
+        rows.append({"title": f"Report {record['id']} · {state}", "detail": str(detail)})
+    draft = result.get("draft")
+    if isinstance(draft, dict) and isinstance(draft.get("text"), str):
+        path = str(draft.get("path", ""))
+        rows.append({"title": f"Proposed file · {path}", "detail": draft["text"]})
+        sources = draft.get("sources")
+        if isinstance(sources, list):
+            paths = [source["path"] for source in sources
+                     if isinstance(source, dict) and isinstance(source.get("path"), str)]
+            if paths:
+                rows.append({"title": "Sources", "detail": "\n".join(paths)})
+    return rows
+
+
 def result_lines(action, result):
+    if action.startswith("report-"):
+        return report_lines(action, result)
     if action == "files" and isinstance(result.get("hits"), list):
         return [
             {"title": hit["path"], "detail": str(hit.get("snippet", ""))}
@@ -78,12 +115,15 @@ class Palette(QObject):
     def __init__(self):
         super().__init__()
         self.settings = QSettings()
-        self._mode = self.settings.value("rendering", "Liquid")
+        default_mode = os.getenv("NEINOS_PALETTE_MATERIAL", "Liquid")
+        self._mode = self.settings.value("rendering", default_mode)
         if self._mode not in ("Liquid", "Frost", "Solid"):
             self._mode = "Liquid"
         self._status = ""
         self._rows = []
         self._job = ""
+        self._report = ""
+        self._draft = None
         self.connection = None
         self.timeout = QTimer(self)
         self.timeout.setSingleShot(True)
@@ -116,20 +156,33 @@ class Palette(QObject):
     def rows(self):
         return self._rows
 
+    @Property(bool, constant=True)
+    def deltaDesktop(self):
+        return os.getenv("XDG_CURRENT_DESKTOP") == "neinOS"
+
+    @Property(str, notify=changed)
+    def report(self):
+        return self._report
+
+    @Property(str, notify=changed)
+    def draftPath(self):
+        return self._draft[2] if self._draft else ""
+
     @Slot()
     def clear(self):
         if not self.busy:
             self._status = ""
             self._rows = []
+            self._draft = None
             self.changed.emit()
 
     @Slot(str, str)
     def submit(self, action, value):
-        if self.busy or action not in OPERATIONS:
+        if self.busy or action not in OPERATIONS or action in ("report-start", "report-approve"):
             return
         self.clear()
         value = value.strip()
-        if not value:
+        if not value and action != "report-list":
             self.finish("Enter a value to continue.")
             return
         if len(value.encode("utf-8")) > 16_384:
@@ -140,6 +193,41 @@ class Palette(QObject):
         except ValueError as exc:
             self.finish(str(exc))
             return
+        if action == "apps" and self.deltaDesktop:
+            if value not in ("files", "browser", "terminal", "editor"):
+                self.finish("Application unavailable.")
+                return
+            launched, _pid = QProcess.startDetached("neinos-shell", ["open", value])
+            self.finish("Launch requested." if launched else "Could not start the desktop launcher.")
+            return
+        self.request(action, params)
+
+    @Slot(str, str)
+    def startReport(self, objective, output):
+        if self.busy:
+            return
+        self.clear()
+        objective, output = objective.strip(), output.strip()
+        if not objective or len(objective.encode("utf-8")) > 1024:
+            self.finish("Enter a report objective up to 1024 bytes.")
+            return
+        parts = output.split("/")
+        if len(output.encode("utf-8")) > 240 or not output.endswith((".md", ".txt")) or any(
+            part in ("", ".", "..") for part in parts
+        ):
+            self.finish("Use a project-relative .md or .txt output path.")
+            return
+        self.request("report-start", {"objective": objective, "output": output})
+
+    @Slot()
+    def approveReport(self):
+        if self.busy or not self._draft:
+            return
+        run_id, proposal, _path = self._draft
+        self.clear()
+        self.request("report-approve", {"id": run_id, "proposal": proposal})
+
+    def request(self, action, params):
         runtime = os.environ.get("XDG_RUNTIME_DIR")
         if not runtime or not os.path.isabs(runtime):
             self.finish("The desktop session has no runtime directory.")
@@ -151,6 +239,7 @@ class Palette(QObject):
             self.finish("The request exceeds the protocol frame limit.")
             return
         self.action = action
+        self.requested_id = params.get("id")
         self.connection = QLocalSocket(self)
         socket = self.connection
         socket.setReadBufferSize(FRAME_LIMIT + 1)
@@ -193,6 +282,8 @@ class Palette(QObject):
                 raise ValueError("Extra data after response frame")
             if isinstance(error, dict) and "result" not in reply:
                 message = error.get("message")
+                if self.action.startswith("report-") and error.get("code") in ("unknown_method", "method_unavailable"):
+                    message = "Project reports are unavailable. Configure a project root and local model."
                 self.finish(message if isinstance(message, str) else "Request failed.")
                 return
             if not isinstance(result, dict) or "error" in reply:
@@ -202,11 +293,31 @@ class Palette(QObject):
             return
         if self.action in ("agents", "replay") and type(result.get("id")) is int:
             self._job = str(result["id"])
+        if self.action.startswith("report-"):
+            self.accept_report(result)
         self._rows = result_lines(self.action, result)
-        if self.action == "files":
-            self.finish("" if self._rows else "No indexed files match this query.")
-        else:
-            self.finish("")
+        empty = {
+            "files": "No indexed files match this query.",
+            "report-list": "No report runs.",
+        }
+        self.finish("" if self._rows else empty.get(self.action, ""))
+
+    def accept_report(self, result):
+        run_id = result.get("id")
+        if type(run_id) is not int or not 1 <= run_id < 2**64:
+            return
+        if self.requested_id is not None and run_id != self.requested_id:
+            return
+        self._report = str(run_id)
+        draft = result.get("draft")
+        if self.action != "report-status" or result.get("state") != "awaiting_approval" or not isinstance(draft, dict):
+            return
+        proposal, path, body = draft.get("proposal"), draft.get("path"), draft.get("text")
+        if (
+            isinstance(proposal, str) and re.fullmatch(r"[a-f0-9]{64}", proposal)
+            and isinstance(path, str) and path and isinstance(body, str) and body
+        ):
+            self._draft = (run_id, proposal, path)
 
     def finish(self, status):
         socket = self.connection

@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "neinOS Fabric document plugin manifest v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "manifest_version", "api_version", "id", "version", "publisher", "provenance",
+    "role", "operation", "requested_capabilities", "budgets", "lifecycle",
+    "dependencies", "filesystem_scopes", "network_scopes", "credentials"
+  ],
+  "properties": {
+    "manifest_version": {"const": 1},
+    "api_version": {"const": 1},
+    "id": {
+      "type": "string",
+      "maxLength": 96,
+      "pattern": "^[a-z](?:[a-z0-9-]*[a-z0-9])?(?:\\.[a-z](?:[a-z0-9-]*[a-z0-9])?){2,}$"
+    },
+    "version": {"type": "string", "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"},
+    "publisher": {"type": "string", "minLength": 1, "maxLength": 96},
+    "provenance": {"type": "string", "minLength": 1, "maxLength": 240},
+    "role": {"const": "document"},
+    "operation": {"enum": ["normalize_whitespace", "word_count"]},
+    "requested_capabilities": {"const": ["caller_text"]},
+    "budgets": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["input_bytes", "output_bytes"],
+      "properties": {
+        "input_bytes": {"type": "integer", "minimum": 1, "maximum": 8192},
+        "output_bytes": {"type": "integer", "minimum": 1, "maximum": 8192}
+      }
+    },
+    "lifecycle": {"const": "manual"},
+    "dependencies": {"const": []},
+    "filesystem_scopes": {"const": []},
+    "network_scopes": {"const": []},
+    "credentials": {"const": []}
+  }
+}

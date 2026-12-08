@@ -1,0 +1,7 @@
+/home/neinos/.config/mozilla/firefox/profiles.ini
+cc359d5be00709d5ce51db55a37ee97d65e0faae84323465d661d16ca442ba58  /home/neinos/.config/mozilla/firefox/profiles.ini
+Started neinos-qa-v5-http.service - [systemd-run] /usr/bin/python3 -m http.server 18743 --bind 127.0.0.1 --directory /home/neinos/DeltaBrowserQA.
+127.0.0.1 - - [08/Dec/2026 19:00:25] "GET / HTTP/1.1" 200 -
+Started neinos-qa-v5-browser-page.service - [systemd-run] /usr/bin/firefox-esr http://127.0.0.1:18743/.
+neinos-qa-v5-browser-page.service: Consumed 1.622s CPU time, 12.1M memory peak.
+856 firefox-esr

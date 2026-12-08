@@ -1,0 +1,64 @@
+{
+  "fixture": "scripted loopback model, no real inference",
+  "os_release": "PRETTY_NAME=\"Debian GNU/Linux 13 (trixie)\"\nNAME=\"Debian GNU/Linux\"\nVERSION_ID=\"13\"\nVERSION=\"13 (trixie)\"\nVERSION_CODENAME=trixie\nDEBIAN_VERSION_FULL=13.7\nID=debian\nHOME_URL=\"https://www.debian.org/\"\nSUPPORT_URL=\"https://www.debian.org/support\"\nBUG_REPORT_URL=\"https://bugs.debian.org/\"\n",
+  "architecture": "x86_64",
+  "kernel": "6.18.64",
+  "binary_sha256": "4f7fd3eece4ee23ceedc98e5a4b9f83adfff47ec818ed1652d6ecd6f464634d2",
+  "fixture_model_calls": 18,
+  "checks": [
+    {
+      "check": "v1_socket_modes_and_capabilities",
+      "status": "pass",
+      "capability_count": 35
+    },
+    {
+      "check": "scope_and_identity_are_server_owned",
+      "status": "pass"
+    },
+    {
+      "check": "workflow_cannot_approve_agent_effects",
+      "status": "pass"
+    },
+    {
+      "check": "plugin_lifecycle_and_invocation_are_brokered",
+      "status": "pass"
+    },
+    {
+      "check": "exact_approval_is_required_and_cannot_replay",
+      "status": "pass",
+      "artifact_sha256": "1d50afa49422d835c5459aaa6d4a02c948aa95e764380b00a9009290fd0ace54"
+    },
+    {
+      "check": "changed_source_blocks_approval",
+      "status": "pass"
+    },
+    {
+      "check": "existing_destination_is_preserved",
+      "status": "pass"
+    },
+    {
+      "check": "revocation_blocks_effect",
+      "status": "pass"
+    },
+    {
+      "check": "in_flight_cancellation_observed",
+      "status": "pass"
+    },
+    {
+      "check": "unknown_proposals_fail_closed",
+      "status": "pass"
+    },
+    {
+      "check": "restart_drops_review_authority",
+      "status": "pass"
+    },
+    {
+      "check": "workflow_survives_restart_and_replays_without_model",
+      "status": "pass"
+    },
+    {
+      "check": "offline_runtime_denies_model_tasks_cleanly",
+      "status": "pass"
+    }
+  ]
+}

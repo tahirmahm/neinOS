@@ -1,0 +1,16 @@
+# Phase II release gates
+
+The v5 ARM64 disk is an internal development artifact. Each verdict below
+uses the current evidence and the alpha acceptance criteria.
+
+| Gate | Verdict | Evidence and remaining checks |
+| --- | --- | --- |
+| 1 Usability | **FAIL** | Three UEFI launches reached the desktop. The packaged terminal, launcher, Control Center and palette responded. Firefox created a writable profile and displayed a local page. The full fresh-user sweep, graphical setup, connected browsing, device checks and UTM stress test remain open. [Firefox run](evidence/phase2/arm64-v5-firefox.txt) · [Guest checklist](components/verification/guest-acceptance.md) |
+| 2 Visual identity | **PASS** | Native v5 framebuffer shows the n/9 mark, branded top panel, mountain wallpaper, floating dock and original pictograms. [ARM64 desktop](evidence/phase2/arm64-v5-desktop.png) |
+| 3 Intelligence | **PASS** | On the exact ARM64 image, the packaged daemon used the pinned Qwen backend over a private model-only relay. It selected two authorised documents, verified their facts and created the reviewed output. The founder's isolated web-research workflow remains open. [ARM64 model test](components/verification/evidence/arm64-v5-model-observations.md) |
+| 4 Extensibility | **FAIL** | The packaged ARM64 runtime installs, discovers, activates, invokes, revokes and removes data-only manifests selecting compiled transforms. General third-party plugin execution, isolation and agent-selected capability invocation remain open. [Guest IPC checks](evidence/phase2/arm64-v5-offline-smoke.txt) |
+| 5 Delta | **PASS** | Persistent Intent revision, changed-source invalidation, selective repair, digest-equivalent recomputation and stale-effect denial were observed through real IPC. A live local model showed reuse and a subsequent rerun. [Live Intent](evidence/phase2/qwen-intent-smoke.txt) · [DeltaBench](components/delta/evidence/) |
+| 6 Security | **FAIL** | Broker tests passed default deny, scope, cancellation, revocation, stale source and destination conflict. The Unix socket trusts same-UID applications. Broader process isolation and third-party plugin containment are unverified. [Security boundary](SECURITY.md) |
+| 7 Performance | **FAIL** | ARM64 TCG timing and exact artifact sizes are recorded. Matched whole-system trials, GUI response distributions and Apple Silicon load testing remain open. [Measurements](PERFORMANCE.md) |
+| 8 Persistence | **PASS** | A clean reboot of the same installed v5 disk changed the boot ID and preserved the 125% Wayland setting, authorised FTS result and saved workflow. The service started automatically and replayed the saved workflow. [Reboot records](evidence/phase2/arm64-v5-persistence.json) |
+| 9 Distribution | **FAIL** | The boot-verified persistent disk has a checked SHA-256, recovery instructions and an authenticated founder download during the Cloud environment's lifetime. GitHub rejected release asset upload with HTTP 401. Durable binary distribution and the UTM trial remain open. [VM guide](components/foundation/DELTA.md) |

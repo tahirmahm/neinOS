@@ -1,4 +1,117 @@
-# Genesis build status
+# Phase II build status
+
+Starting commit `4cce98d9537f4f42e0090288a2a974ca618a8654` from official `main`.
+Genesis is preserved on `genesis-baseline`. Work proceeds on `phase2/integration`.
+The founder's M1/UTM usability failures are open P0s. [Phase II release gates](RELEASE_GATES.md).
+
+## Phase II workstream record
+
+| Workstream | Verified commits | Evidence and current boundary |
+| --- | --- | --- |
+| Foundation | `7fb69db`, `7b27519`, `33f4cd9` | Signed persistent Debian ARM64 pipeline, consistent file modes, pinned SVG loader and offline package closure. |
+| Liquid | `f363e98`, `97251dd`, `9855898`, `cd794a1`, `e6deda4` | Native labwc desktop, real dock/window focus, applications, scaling and Qt report confirmation. Five Qt tests and native x86-64 captures. |
+| Core | `3c8608b` | Nine tests and real Unix socket health, descriptors and bounded event queries. Genesis RPC retained. |
+| Mind and Swarm | `7157aeb` | Five Mind and twelve Swarm tests. Real Qwen planned two scoped reads and a report. Fully unrestricted agents and online research remain out of scope. |
+| Memory | `66b2fb9` | Seven offline tests and real BGE paraphrase search with live deletion/scope revocation. |
+| Hands and Web | `4787c46`, `e7b6a8f` | Eleven tests. Descriptor-bound reads and no-replace publish. Human Firefox profile verified in native x86-64. Agent web disabled. |
+| Guard | `080ac4c` and integration allowlist | Eight tests. Scoped grants, exact expiring one-shot approvals and revocation. Same-UID trusted client remains the boundary. |
+| Fabric | `952a007` | Five tests plus separate CLI and real daemon lifecycle. Data-only document plugins. Executable integration, MCP and GitHub plugin pending. |
+| Delta | `a935a20`, `f65a0ed` | Six standalone tests, real Qwen DeltaBench, persistent Intent RPC, selective repair and stale publication rejection in ARM64 user emulation. |
+| Verification | `34ea5e9`, `e581104`, `232d215` | Thirteen separate-process runtime checks with scripted authorization fixture. Independently checked native x86-64 GUI and real ARM64 Firefox, then diagnosed packaged service and Control Center failures. |
+| Licensing | `0905167` | Four CycloneDX SBOM generator tests and model artifact hashes. MIT retained. Local models are optional and supplied separately by the operator. |
+
+Integration compile and validation run through the locked Cargo graph. Phase II
+IPC smoke verifies event-driven FTS, Intent reuse, fresh artifact verification,
+plugin revoke/remove and durable state. The live Qwen integration exercised both
+document reads before producing the correct source facts and an approved file.
+The report and Firefox GUI captures are genuine native x86-64 compositor output.
+
+The integration review tightened source checks after staging, kept a worker slot
+until cancellation exits the task, and distinguished prepublication failures
+from uncertain effects. Arbitrary external writers remain outside the
+transaction boundary. The standalone SmolLM2 DeltaBench pilot failed content
+verification. The later pinned Qwen benchmark passed seven equivalent output
+comparisons and eight negative conditions. See
+[DeltaBench evidence](components/delta/evidence/).
+
+## Integration and regression checks
+
+- The locked release builds produced x86-64 and static AArch64 runtimes.
+  Both unpacked archives passed the Genesis and Phase II IPC suites. The
+  AArch64 archive ran under QEMU user emulation. The tested daemon hashes
+  are `4f7fd3eece4ee23ceedc98e5a4b9f83adfff47ec818ed1652d6ecd6f464634d2`
+  and `f4a35ef1b96d0a2512258cecd5019b3662be2163bbde5d050b1ef42517c1aa5b`
+  respectively.
+- There were 63 passing Rust component tests, one separately executed opt-in
+  BGE test, five Qt tests, four SBOM tests, 13 independent IPC fixture checks
+  and nine standalone Fabric lifecycle checks. Labels describe separate suites
+  that sometimes exercise the same capability. See [running evidence](evidence/phase2/)
+  and [independent checks](components/verification/evidence/).
+- V1 reached the console. The installed session wrappers and service unit
+  inherited an overly restrictive build umask. V2 repaired the modes and
+  reached the native desktop, but exposed duplicate vendor bars, an unsupported
+  CSS color form, missing SVG support and an indexing failure in the installed
+  service. V3 used GTK-compatible Frost colors and disabled the vendor bar.
+  V4 included Debian's signed SVG loader and the bundled PNG Control Center
+  icon.
+- In V4 the verified guest kernel returned a descriptor for `openat2` and
+  systemd returned `ENOSYS` with `RestrictSUIDSGID=yes`. The service fix in
+  `0e39443` permits the scoped broker's required syscall while keeping the
+  existing no-privilege-gain rule, private temporary directory and umask.
+  See [native ARM64 diagnosis](evidence/phase2/arm64-v4-seccomp.png).
+- The integrated Qwen Intent test initially rejected a model identity with
+  an invalid separator. `f9f1fac` supplied the canonical identity. A cost edit
+  reused the previous model result and recalculated the total. Changing the
+  color source invoked the local model again and produced an approved file
+  with a verified digest. See [live trace](evidence/phase2/qwen-intent-smoke.txt).
+- The draft DELTA GitHub release was created. GitHub's upload endpoint
+  rejected the asset with HTTP 401. The source branch, build instructions
+  and pinned package inputs remain available on the official repository.
+- The sealed v5 ARM64 disk is 956,760,064 bytes. It passed `qemu-img check`
+  and cold UEFI boot to the branded native desktop. SHA-256
+  `da1b1757ea0ac4b63e4ab7ae1bc890c260fef26f919548d6e8da528a1625c05e`.
+  [Guest screenshot](evidence/phase2/arm64-v5-desktop.png) · [Measurements](PERFORMANCE.md)
+- The v5 image database identified 769 installed Debian packages. The
+  six-column `dpkg-query` TSV extracted from the sealed ext4 filesystem
+  has SHA-256
+  `1b86f97f98e5adf8f18bca0776eecf43840b9eed99edf63153794c8ffe261ade`.
+  The CycloneDX report inventories those packages and the locked Rust graph.
+  The signed build cache matched the allowlist of all 446 inputs. Independent
+  review tightened subsequent seed generation in `4e7e2e7` and tested that
+  unlisted packages and bad checksums cannot reach the local APT index.
+- The exact x86-64 release binary passed all thirteen scripted-provider IPC
+  checks on replay, cancellation, scope and brokered plugin execution.
+  [Exact release results](evidence/phase2/native-release-ipc.json)
+- The installed v5 service retained its no-privilege-gain safeguards and
+  indexed the private fixture through the normal socket. A clean reboot of
+  the same writable QA child retained the 125% GUI setting and authorised
+  lookup. The saved workflow was recovered and replayed successfully with a
+  new ID. [Before and after records](evidence/phase2/arm64-v5-persistence.json)
+- The unprivileged ARM64 guest's packaged Phase II smoke passed FTS updates,
+  selective Intent repair, stale-effect denial, verified create-new, plugin
+  lifecycle and restart. The first run rejected group-writable synthetic
+  sources created by the interactive umask. The retry used `umask 077` and
+  kept the ordinary scope policy. [Guest smoke](evidence/phase2/arm64-v5-offline-smoke.txt)
+- The v5 native Qt palette displayed the actual authorised fixture via the
+  installed daemon. Normal Firefox ESR created a fresh writable profile and
+  rendered a local HTTP 200 page. Offline launch also opened a separate
+  Mozilla privacy-policy tab. [Palette](evidence/phase2/arm64-v5-palette-search.png)
+  · [Browser](evidence/phase2/arm64-v5-firefox.png)
+- Three normal UEFI launches reached the exact v5 desktop using two fresh
+  writable children and a reboot of the first child. The second fresh
+  child brought up the real application launcher.
+  [Frame timings](evidence/phase2/arm64-v5-boot-times.txt)
+  · [Launcher](evidence/phase2/arm64-v5-fresh-launcher.png)
+- The fourth QA boot used a separate exact-v5 writable child and a restricted
+  connection to the pinned Qwen server on the x86-64 host. The unprivileged
+  packaged ARM64 daemon selected two authorised reads, proposed the correct
+  facts and published a digest-verified file under one-time approval. Stale
+  source, concurrent destination and revoked approval checks passed. The
+  receipt survived restart. The first run rejected group-writable QA fixtures.
+  The private-permission retry passed in 18.400 s of guest wall time.
+  [ARM64 model smoke](components/verification/evidence/arm64-v5-model-observations.md)
+
+# Genesis build status archive
 
 The final ARM64 ISO passed a cold UEFI boot, packaged daemon startup, native
 Konsole launch and the guest IPC, scoped retrieval and persisted workflow

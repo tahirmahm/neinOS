@@ -1,6 +1,6 @@
 [package]
-name = "neinos-genesis"
-version = "0.1.0"
+name = "neinos-runtime"
+version = "0.2.0"
 edition = "2024"
 publish = false
 
@@ -14,11 +14,16 @@ path = "../components/core/src/bin/neinosctl.rs"
 
 [dependencies]
 neinos-core = { path = "../components/core" }
+neinos-delta = { path = "../components/delta" }
+neinos-fabric = { path = "../components/fabric" }
 neinos-guard = { path = "../components/guard" }
 neinos-hands = { path = "../components/hands" }
 neinos-memory = { path = "../components/memory" }
 neinos-mind = { path = "../components/mind" }
 neinos-swarm = { path = "../components/swarm" }
+libc = "0.2"
+ring = "0.17"
+rusqlite = { version = "0.32", features = ["bundled"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
-tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "sync"] }

@@ -73,9 +73,9 @@ def write_notices(output, packages, membership, lock_hash):
     missing = []
     with output.open("w", encoding="utf-8", newline="\n") as report:
         print(
-            "neinOS Genesis daemon third-party notices\n"
+            "neinOS runtime third-party notices\n"
             "Generated from locked Cargo metadata. This combines runtime and build dependencies.\n"
-            "Toolchain runtimes, Fedora and Qt/PySide have separate notices.",
+            "Toolchain runtimes and distribution dependencies have separate notices.",
             file=report,
         )
         print(f"Cargo.lock SHA-256: {lock_hash}\n", file=report)

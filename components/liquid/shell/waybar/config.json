@@ -1,0 +1,36 @@
+[
+  {
+    "name": "status", "layer": "top", "position": "top", "height": 34,
+    "reload_style_on_change": true,
+    "modules-left": ["custom/brand", "custom/launch"],
+    "modules-center": ["clock"],
+    "modules-right": ["custom/control"],
+    "custom/brand": {"format": "neinOS", "tooltip": false, "on-click": "neinos-shell launcher"},
+    "custom/launch": {"format": "Applications", "tooltip": false, "on-click": "neinos-shell launcher"},
+    "clock": {"format": "{:%a %d %b  %H:%M}", "tooltip-format": "{:%A, %d %B %Y}"},
+    "custom/control": {"format": "Controls", "tooltip": false, "on-click": "neinos-shell settings"}
+  },
+  {
+    "name": "dock", "layer": "top", "position": "bottom", "height": 62,
+    "margin-bottom": 14, "reload_style_on_change": true,
+    "modules-center": [
+      "custom/files", "custom/browser", "custom/terminal", "custom/intelligence",
+      "custom/workspaces", "custom/settings", "wlr/taskbar"
+    ],
+    "custom/files": {"format": "Files", "tooltip": false, "on-click": "neinos-shell activate files"},
+    "custom/browser": {"format": "Browser", "tooltip": false, "on-click": "neinos-shell activate browser"},
+    "custom/terminal": {"format": "Terminal", "tooltip": false, "on-click": "neinos-shell activate terminal"},
+    "custom/intelligence": {
+      "format": "Intelligence", "tooltip": false, "on-click": "neinos-shell activate palette"
+    },
+    "custom/workspaces": {
+      "format": "Workspaces", "tooltip": false, "on-click": "neinos-shell open workspaces"
+    },
+    "custom/settings": {"format": "Settings", "tooltip": false, "on-click": "neinos-shell settings"},
+    "wlr/taskbar": {
+      "format": "{icon}", "icon-size": 21, "icon-theme": ["neinos-symbols", "Adwaita"],
+      "all-outputs": false, "markup": false,
+      "tooltip-format": "{title}", "on-click": "activate", "on-click-right": "minimize"
+    }
+  }
+]
