@@ -18,6 +18,7 @@ temporary=$(mktemp --tmpdir="$(dirname -- "$output")" .neinos-iso.XXXXXXXX)
 trap 'rm -rf -- "$work"; rm -f -- "$temporary"' EXIT
 xorriso -osirrox on -indev "$base" -extract /boot/grub2/grub.cfg "$work/original.cfg"
 sed -e 's/set default="1"/set default="0"/' \
+    -e 's/rd.live.image/rd.live.image rd.live.overlay.overlayfs=1/g' \
     -e 's/Start Fedora-KDE-Desktop-Live/Start neinOS Genesis/g' \
     -e 's/start Fedora-KDE-Desktop-Live/start neinOS Genesis/g' \
     "$work/original.cfg" > "$work/grub.cfg"
@@ -31,7 +32,8 @@ find "$work/stage" -type d -exec chmod 0755 -- {} +
 find "$work/stage" -exec touch -h -d "@$epoch" -- {} +
 touch -d "@$epoch" "$work/grub.cfg"
 xorriso -indev "$base" -outdev "$temporary" \
-    -boot_image any replay -volume_date all_file_dates "$date_stamp" \
+    -boot_image any replay -boot_image any gpt_disk_guid=volume_date_uuid \
+    -volume_date all_file_dates "$date_stamp" \
     -volume_date uuid "$date_stamp" -uid 0 -gid 0 \
     -map "$work/grub.cfg" /boot/grub2/grub.cfg \
     -map "$work/stage" /updates -commit -end

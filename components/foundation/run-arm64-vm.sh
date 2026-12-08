@@ -27,11 +27,12 @@ fi
 # Fedora ARM64 live media is a hybrid image. Expose it as a block device
 # so the guest can rediscover its live filesystem after the UEFI handoff.
 exec "$qemu" \
-    -machine virt,accel=tcg -cpu cortex-a72 -smp 4 -m 4096 \
+    -machine virt,gic-version=3 -accel tcg,tb-size=512 -cpu max -smp 4 -m 4096 \
     -bios "$firmware" -nodefaults -no-reboot \
     -device virtio-gpu-pci -device qemu-xhci -device usb-kbd -device usb-tablet \
     -drive "if=none,id=live,format=raw,readonly=on,file=$iso" \
     -device virtio-blk-pci,drive=live,bootindex=0 \
     -display none -nic none \
     -qmp "unix:$run/qmp.sock,server=on,wait=off" \
-    -serial "file:$run/serial.log"
+    -chardev "socket,id=serial,path=$run/tty.sock,server=on,wait=off,logfile=$run/serial.log" \
+    -serial chardev:serial
