@@ -98,3 +98,18 @@ p95 was 111.4 µs. Fedora comparison and desktop idle measurements are pending.
 - GitHub rejected release asset upload with HTTP 401. The release remains a
   draft. Checked artifacts are available through this task's private Cloud
   download endpoint.
+
+## Cold-boot regressions and fixes
+
+- Revised image `a543a7b73e9c8a0ff63cb9a75e9bf0b9d9d6548041b748d2196ef49b5c4fe28b`
+  cold-booted into Fedora and its packaged daemon responded. Plasma registered
+  and executed the global `Meta+Shift+Space` shortcut in the real ARM64 guest.
+- Starting with `graphical-session.target` alone still raced Plasma's display
+  export. The next Hands commit, `76e68ed`, adds a launch-time fallback that
+  accepts one same-UID Wayland socket in the private runtime directory and
+  rejects ambiguity, symlinks and unsafe permissions.
+- Both release binaries rebuilt. The updated Hands suite passed five tests.
+  Integrated formatting and strict Clippy passed. ARM64 user-mode and x86-64
+  release smoke passed, and the final x86-64 release daemon returned real text
+  through the local inference model. Both runtime archives were repacked and
+  their checksums verified.
