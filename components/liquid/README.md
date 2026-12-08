@@ -69,3 +69,71 @@ rendered Qt windows.
 QT_QPA_PLATFORM=offscreen QT_QUICK_BACKEND=software python tests/live_palette.py \
     --daemon ../../integration/target/debug/neinosd --capture-directory /tmp/neinos-palette-smoke
 ```
+
+# DELTA desktop session
+
+DELTA's desktop uses labwc for window management, swaybg for wallpaper, and one
+Waybar process for the status bar and both dock sections. Pinned apps run
+conventional commands directly. The second dock section is populated by the
+compositor's foreign-toplevel protocol. Click a running window to focus it or
+right-click to toggle minimisation. There is no daemon wait or periodic IPC
+check in the normal desktop path. The native GTK Control Center starts on
+demand and checks Core only when opened.
+
+Stage from the repository root:
+
+```sh
+DESTDIR=/path/to/package-root PREFIX=/usr components/liquid/install.sh
+```
+
+On Debian 13, install `labwc waybar swaybg fuzzel thunar foot mousepad firefox-esr
+python3-gi gir1.2-gtk-3.0 wlr-randr`. Add `wireplumber` for audio controls and
+`mako-notifier` for desktop notifications. Use an Inter font package or font
+installation if available. The Qt intelligence palette needs PySide6 Essentials.
+Wayland-native conventional apps do not depend on Qt or Core.
+
+Start `neinos-shell session` inside the desktop login. Use `dbus-run-session`
+only when the login has no session bus. The package supplies labwc configuration
+under `/usr/share/neinos-shell/labwc`. A full override directory at
+`$XDG_CONFIG_HOME/neinos-shell/labwc` is used when it contains an `rc.xml`.
+
+| Key | Action |
+| --- | --- |
+| Super + Space | Search installed applications |
+| Super + Shift + Space | Intelligence palette |
+| Super + Period | Control Center |
+| Super + E | Files |
+| Super + Return | Terminal |
+| Alt + Tab | Switch windows across workspaces |
+| Super + W | Workspace menu |
+| Super + 1, 2, 3 | Switch workspace |
+| Super + Shift + 1, 2, 3 | Move the active window to a workspace |
+| Super + Left or Right | Snap a window |
+| Super + Up | Toggle maximisation |
+
+The workspace menu also appears on the desktop context menu. The dock
+Workspaces shortcut opens the keyboard guide because this labwc version
+does not publish workspace identities to the layer-shell client.
+
+The Control Center applies per-output scale through Wayland output management
+and saves the accepted choice. It offers scales that leave at least 600×450
+logical pixels. Auto material selects Solid for an explicitly software-rendered
+session and Frost otherwise. Liquid and Frost use actual translucent surfaces,
+with stronger opacity for Frost. Labwc does not provide backdrop blur or optical
+refraction in this configuration. Window geometry and title bars are managed
+by labwc where clients support server-side decoration.
+
+## Native compositor smoke test
+
+Run within a disposable Linux test environment with the stage installed and
+`dbus-run-session grim wlrctl wlr-randr` available. The following test starts a
+new pixman labwc compositor with its own XDG directories. It captures the actual
+Wayland outputs and verifies the app windows using the foreign-toplevel protocol.
+
+```sh
+components/liquid/tests/headless_shell.sh /tmp/neinos-shell-smoke
+```
+
+The test covers the desktop layers, Thunar, Foot, Mousepad, the Control Center
+and the application launcher with Core stopped. Test VM graphics, keyboard
+input, the browser profile and audio separately on the release candidate.

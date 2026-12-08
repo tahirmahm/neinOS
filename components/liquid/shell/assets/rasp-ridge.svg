@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1200" viewBox="0 0 1920 1200">
+  <title>Rasp Ridge, neinOS DELTA wallpaper</title>
+  <defs>
+    <linearGradient id="sky" x2=".18" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#131a27"/><stop offset=".55" stop-color="#516070"/><stop offset="1" stop-color="#a1a5a9"/>
+    </linearGradient>
+    <linearGradient id="face" x2="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#667281"/><stop offset="1" stop-color="#14202c"/>
+    </linearGradient>
+    <linearGradient id="shadow" x2=".15" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#3b4858"/><stop offset="1" stop-color="#161b26"/>
+    </linearGradient>
+    <linearGradient id="ice" x2="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#e4e9ec"/><stop offset="1" stop-color="#7c8a9b"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h1920v1200H0z"/>
+  <path fill="#d2d7dd" opacity=".53" d="M1437 326a79 79 0 1 1-158 0 79 79 0 1 1 158 0"/>
+  <path fill="#546275" d="m0 829 208-141 101-26 185-105 138 88 122-19 149-86 141 87 160 31 208-145 103-13 121-92 255 221 29 24v547H0z"/>
+  <path fill="#6e7c8c" d="m1173 698 239-185 103-13 121-92 180 154-109-43-74 7-101 70-89-5-111 52z"/>
+  <path fill="#46546a" d="m0 782 99-43 133-99 153-27 90-83 146 125 153 89 70 30 88 77H0z"/>
+  <path fill="url(#face)" d="m0 1078 194-91 140-101 133-32 157-139 111-53 133-157 73-25 144-184 98 141 75 28 130 154 86 82 110 67 93 117 243 133v182H0z"/>
+  <path fill="url(#shadow)" d="m1085 296 98 141 75 28 130 154 86 82 110 67 93 117 243 133v182H1016l-37-216 115-77 115-108-102-80 20-142-42-75 24-90z"/>
+  <path fill="url(#ice)" d="m869 505 72-25 144-184 26 74-45 48-38 68-76 41-8 43-128 67-70 57 42-76z"/>
+  <path fill="#c6ced8" opacity=".79" d="m1085 296 98 141 75 28 87 103-101-67-58-5-32-37-51-17 8-72z"/>
+  <path fill="#a2afbf" opacity=".70" d="m935 620 110-126-21 75-37 60-173 104 48-55zM630 715l105-53-30 47-153 135-98 17 89-58zm823-3 131 56 93 117-102-73-73-31z"/>
+  <path fill="#354354" d="m0 1031 176-73 63-53 95-19-40 45-136 53-75 59zm386-10 146-89 99-27 100-89-48 24-77 12-132 75zm1001-194 65 35 75 45 183 62 210 96v135h-518l-165-97-101-106 101-76z"/>
+  <path fill="#1e2834" d="m0 1144 182-90 175-34 154-66 132 22 173 92 116 11 171 64 131 57H0z"/>
+  <path fill="#161f2b" d="m1920 1039-184-48-82 14-181 73-195 1-145 73-82 48h869z"/>
+  <path fill="#d6e0e8" opacity=".13" d="m0 956 231-60 150 8 179-28 157-4 144 7-205 34-205 42-206-6-245 36zm1346-136 131-11 110 34 145 38 188-6v26l-195 9-172-49z"/>
+</svg>
