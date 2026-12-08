@@ -13,7 +13,11 @@ destination=$4
 script_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
 export LC_ALL=C
 
-for bin in neinosd neinosctl; do
+programs=(neinosd)
+if [[ -f "$bins/neinosctl" ]]; then
+    programs+=(neinosctl)
+fi
+for bin in "${programs[@]}"; do
     machine=$(readelf -h "$bins/$bin" | awk -F ': *' '/^[[:space:]]*Machine:/ {print $2}')
     if [[ "$machine" != AArch64 ]]; then
         printf 'Expected an AArch64 ELF at %s\n' "$bins/$bin" >&2
@@ -24,7 +28,7 @@ grep -qx 'ExecStart=%h/.local/bin/neinosd' "$unit"
 
 mkdir -m 755 -- "$destination"
 stage=$(realpath -e -- "$destination")
-for bin in neinosd neinosctl; do
+for bin in "${programs[@]}"; do
     install -Dm755 "$bins/$bin" "$stage/usr/bin/$bin"
 done
 units="$stage/usr/lib/systemd/user"

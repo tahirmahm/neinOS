@@ -12,7 +12,7 @@ Genesis payload is a separate operation.
 Install Bash, coreutils, binutils, Python 3 with pip, curl, xorriso and
 isomd5sum. On Debian, virtualization additionally requires qemu-system-arm and
 qemu-efi-aarch64. The coordinator's cross-build supplies Linux AArch64
-`neinosd` and `neinosctl` executables.
+`neinosd` executable. Staging also includes `neinosctl` if supplied.
 
 Run these commands from the repository root with the correct binaries and unit
 paths. The output directories given to the staging and VM scripts must be new.
