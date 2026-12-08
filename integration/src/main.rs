@@ -125,19 +125,18 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     let scheduler = Arc::new(Scheduler::open(data.join("tasks.db"), 2, move |step| {
         let dispatcher = deterministic.clone();
         async move {
-            let (method, params) = match step {
-                Step::Ping(_) => ("system.ping", json!({})),
-                Step::Search(input) => (
-                    "memory.search",
-                    json!({"query": input.query, "limit": input.limit}),
-                ),
-            };
+            let method = step.method();
             authorize(Origin::Workflow, method)
                 .map_err(|_| "workflow step is not authorized".to_owned())?;
-            dispatcher
-                .dispatch(method, params)
+            let result = dispatcher
+                .dispatch(method, step.params())
                 .await
-                .map_err(|_| "workflow step rejected".to_owned())
+                .map_err(|_| "workflow step rejected".to_owned())?;
+            if method == "memory.search" {
+                let hits = result["hits"].as_array().map_or(0, Vec::len);
+                return Ok(json!({ "hit_count": hits }));
+            }
+            Ok(result)
         }
     })?);
     registry.register::<Ask, _, _>("inference.ask", move |input| {

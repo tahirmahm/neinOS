@@ -29,3 +29,5 @@ The replay dispatcher accepts system.ping and memory.search steps.
 `workflow.replay` ({id}) enqueues a copy of the stored workflow and returns its
 new {id}. Application launch is direct-only and accepts fixed `files` and
 `terminal` IDs. The browser ID is unavailable until profile isolation is verified.
+Persisted memory.search workflow logs store the hit count. Use direct
+memory.search to retrieve snippets under the current scope.
