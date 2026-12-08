@@ -22,3 +22,9 @@ palette and a Konsole window opened by `neinosctl app.launch` after restarting
 the first candidate daemon with Plasma's display environment. The two
 `arm64-guest-smoke.txt` PASS lines came from the actual guest daemon over its
 private IPC socket. A subsequent image binds startup to the graphical session.
+
+`arm64-guest-shortcut.png` shows the palette opened by a QMP
+`Meta+Shift+Space` keypress in the second ARM64 guest. The accompanying
+`arm64-launch-and-shortcut.txt` records both the shortcut and a separate
+controlled launch test of the patched AArch64 daemon with its display
+environment deliberately unset.
