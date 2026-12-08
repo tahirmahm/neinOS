@@ -1,0 +1,3 @@
+#!/bin/sh
+set -eu
+systemctl --user --no-block start neinos-delta-session.target
