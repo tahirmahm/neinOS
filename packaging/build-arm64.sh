@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+root=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
+command -v zig >/dev/null
+command -v cargo >/dev/null
+wrappers=$(mktemp -d)
+trap 'rm -rf -- "$wrappers"' EXIT
+cat > "$wrappers/cc" <<'WRAPPER'
+#!/usr/bin/env sh
+exec zig cc -target aarch64-linux-musl "$@"
+WRAPPER
+cat > "$wrappers/ar" <<'WRAPPER'
+#!/usr/bin/env sh
+exec zig ar "$@"
+WRAPPER
+chmod +x "$wrappers/cc" "$wrappers/ar"
+export CARGO_TARGET_AARCH64_UNKNOWN_LINUX_MUSL_LINKER="$wrappers/cc"
+export CC_aarch64_unknown_linux_musl="$wrappers/cc"
+export AR_aarch64_unknown_linux_musl="$wrappers/ar"
+cargo build --manifest-path "$root/integration/Cargo.toml" --locked --release \
+    --target aarch64-unknown-linux-musl --target-dir "$root/integration/target"
