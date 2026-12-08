@@ -31,6 +31,8 @@ link. It syncs the bytes before publication and syncs the destination directory
 afterward. A `Conflict` means the path existed. A `CommitUncertain` means the
 path was created and the final directory sync failed. Inspect that path before
 retrying. Linux procfs must be available for descriptor identity resolution.
+Use `validate_text_path` to apply the same relative path syntax and depth rules
+before scheduling an operation. The operation still checks the resolved path.
 
 The integration owns project policy, source-version revalidation, permission
 revocation, and exact-content approval. Directory and file metadata are checked
@@ -38,10 +40,12 @@ during operations. The trusted project owner can still rename or alter its
 directories and files. Isolate other processes from the project root and from
 the daemon UID where they are untrusted. In particular, a same-UID process can
 rename a nested directory after the last identity check, and Linux provides no
-cross-file atomic read-and-publish transaction. The caller should keep the
-source-version recheck and publication adjacent and treat concurrent changes as
-a conflict. The open root stays tied to the original directory inode if its
-configured path is renamed or replaced.
+cross-file atomic read-and-publish transaction. Use `create_text_checked` to run a
+short, trusted source-version or policy check after the bytes are synced and
+the parent is revalidated. A rejected check drops the anonymous inode without
+creating a destination entry. An external writer can still alter a source or
+parent between the last check and publication. The open root stays tied to the
+original directory inode if its configured path is renamed or replaced.
 
 ```sh
 cargo fmt --check

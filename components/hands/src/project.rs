@@ -132,7 +132,7 @@ impl ProjectRoot {
 
     /// Capture one stable UTF-8 document and its content version.
     pub fn read_text(&self, path: &str) -> Result<Snapshot, ProjectError> {
-        validate_path(path)?;
+        validate_text_path(path)?;
         self.parent(path)?;
         let object = self.resolve(path, OFlags::PATH)?;
         let before = fstat(&object)?;
@@ -173,7 +173,20 @@ impl ProjectRoot {
     /// Publish an artifact without overwriting an existing destination.
     /// The target's directory must already exist and support Linux O_TMPFILE.
     pub fn create_text(&self, path: &str, text: &str) -> Result<Receipt, ProjectError> {
-        validate_path(path)?;
+        self.create_text_checked(path, text, || Ok(()))
+    }
+
+    /// Check caller-owned publication conditions after syncing the anonymous
+    /// output and revalidating its parent, immediately before linking the file.
+    /// A rejected check leaves no output name. Source validation and directory
+    /// ancestry are not atomic with the link against uncoordinated writers.
+    pub fn create_text_checked(
+        &self,
+        path: &str,
+        text: &str,
+        before_publish: impl FnOnce() -> Result<(), ProjectError>,
+    ) -> Result<Receipt, ProjectError> {
+        validate_text_path(path)?;
         if text.len() > MAX_TEXT_BYTES {
             return Err(ProjectError::Limit);
         }
@@ -195,6 +208,8 @@ impl ProjectRoot {
         if !same_object(&fstat(&parent)?, &fstat(&current_parent)?) {
             return Err(ProjectError::Changed);
         }
+
+        before_publish()?;
 
         // linkat on an O_TMPFILE is the atomic create-new operation. The
         // procfs descriptor form works for an ordinary unprivileged user.
@@ -277,7 +292,7 @@ impl ProjectRoot {
             } else {
                 format!("{directory}/{name}")
             };
-            if validate_path(&relative).is_err() {
+            if validate_text_path(&relative).is_err() {
                 continue;
             }
             let object = match self.resolve(&relative, OFlags::PATH) {
@@ -334,7 +349,9 @@ struct ListBudget {
     documents: Vec<String>,
 }
 
-fn validate_path(path: &str) -> Result<(), ProjectError> {
+/// Validate relative path syntax and depth. Filesystem resolution and policy
+/// checks still take place during the requested operation.
+pub fn validate_text_path(path: &str) -> Result<(), ProjectError> {
     if path.len() > MAX_PATH_BYTES
         || path.contains('\\')
         || path.chars().any(char::is_control)
@@ -469,6 +486,25 @@ mod tests {
             Err(ProjectError::Conflict)
         ));
         assert_eq!(root.read_text("reports/result.md").unwrap().text, "tęxt\n");
+    }
+
+    #[test]
+    fn prepublication_rejection_leaves_no_directory_entry() {
+        let fixture = Fixture::new();
+        let root = fixture.root();
+        validate_text_path("result.txt").unwrap();
+        let result = root.create_text_checked("result.txt", "draft", || {
+            assert!(fs::read_dir(&fixture.0).unwrap().next().is_none());
+            Err(ProjectError::Changed)
+        });
+        assert!(matches!(result, Err(ProjectError::Changed)));
+        assert!(fs::read_dir(&fixture.0).unwrap().next().is_none());
+
+        let receipt = root
+            .create_text_checked("result.txt", "approved", || Ok(()))
+            .unwrap();
+        assert_eq!(receipt.path, "result.txt");
+        assert_eq!(root.read_text("result.txt").unwrap().text, "approved");
     }
 
     #[test]
