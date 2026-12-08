@@ -1,0 +1,37 @@
+{
+  "kind": "native Wayland renderer in host headless labwc",
+  "architecture": "x86_64",
+  "renderer": "wlroots pixman",
+  "images": {
+    "desktop": {
+      "width": 1280,
+      "height": 720,
+      "sha256": "b52325887fd3cec31ecf8e829e6351c5e72a78bce300868859d3dfe219e6dcea"
+    },
+    "launcher": {
+      "width": 1280,
+      "height": 720,
+      "sha256": "8d557e064605d94668db995168904e2e397f9048131589e34818ee407ffff3b3"
+    },
+    "settings": {
+      "width": 1280,
+      "height": 720,
+      "sha256": "7e97b73abdf62c2fe64526e6f2087311f70cb2fb822448621aa96610050fe4d3"
+    },
+    "files": {
+      "width": 1280,
+      "height": 720,
+      "sha256": "d0091e6d9545558e54809336f7e1406a08ac72d40be3cf6a9bbb33692f13a15b"
+    },
+    "terminal": {
+      "width": 1280,
+      "height": 720,
+      "sha256": "629d87374bb73ffe496f871f60d2e05360f6582bc0438a6cfb3f93e95dd42cc1"
+    },
+    "editor": {
+      "width": 1280,
+      "height": 720,
+      "sha256": "6c395a9ade92640213135665a1e243fdfaf775211eec83be8238f9f05ec5a056"
+    }
+  }
+}
