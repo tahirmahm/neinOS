@@ -1,0 +1,15 @@
+#!/bin/sh
+set -eu
+printf '\033c'
+printf '%s\n' 'neinOS local account setup' \
+    'The desktop is available on tty1 (Ctrl+Alt+F1).' \
+    'Enter SETUP to choose a password for the local neinos account and enable local sudo.'
+read -r action
+if [ "$action" != SETUP ]; then
+    exit 0
+fi
+passwd neinos
+usermod -aG sudo neinos
+install -d -m 755 /var/lib/neinos
+touch /var/lib/neinos/account-configured
+printf '%s\n' 'Local password configured. Return to the desktop with Ctrl+Alt+F1.'
