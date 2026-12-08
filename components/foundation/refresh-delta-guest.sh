@@ -6,6 +6,10 @@ seed=/run/neinos-refresh
     cd "$seed"
     sha256sum --check SHA256SUMS
 )
+package="$seed/wlrctl_0.2.2-2_arm64.deb"
+if [ -f "$package" ]; then
+    dpkg -i "$package"
+fi
 tar --extract --file "$seed/runtime.tar" --directory / --no-same-owner
 test -x /usr/bin/neinosd
 test -x /usr/bin/neinos-shell
