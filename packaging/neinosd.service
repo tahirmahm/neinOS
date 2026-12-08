@@ -1,5 +1,7 @@
 [Unit]
 Description=neinOS user service
+After=graphical-session-pre.target
+PartOf=graphical-session.target
 
 [Service]
 Type=simple
@@ -13,4 +15,4 @@ LockPersonality=yes
 PrivateTmp=yes
 
 [Install]
-WantedBy=default.target
+WantedBy=graphical-session.target

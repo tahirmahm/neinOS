@@ -43,14 +43,15 @@ DESTDIR="$tree" PREFIX=/ "$root/components/liquid/install.sh"
 cat > "$tree/INSTALL.txt" <<'TEXT'
 This archive is a Linux user-space runtime, for use on Fedora KDE.
 It needs Python 3 and PySide6 (Qt Quick and SVG) for the palette.
-Extract the archive into a temporary directory, enter the extracted directory
-and install the files for your user:
+In a running KDE session, extract the archive into a temporary directory, enter
+the extracted directory and install the files for your user:
 
   mkdir -p ~/.local "${XDG_CONFIG_HOME:-$HOME/.config}/systemd/user"
   cp -a bin share ~/.local/
   cp systemd/neinosd.service "${XDG_CONFIG_HOME:-$HOME/.config}/systemd/user/"
   systemctl --user daemon-reload
-  systemctl --user enable --now neinosd.service
+  systemctl --user enable neinosd.service
+  systemctl --user restart neinosd.service
   ~/.local/bin/neinosctl system.ping '{}'
   ~/.local/bin/neinos-liquid
 

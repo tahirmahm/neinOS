@@ -15,7 +15,8 @@ cargo build --manifest-path integration/Cargo.toml --locked
 python3 integration/smoke.py integration/target/debug/neinosd
 ```
 
-Install the user daemon with `packaging/install-user.sh --enable`. To authorize
+Install the user daemon with `packaging/install-user.sh --enable`. It starts with
+the KDE graphical session. To authorize
 file indexing, create `~/.config/neinos/service.env` and set
 `NEINOS_INDEX_ROOTS` to an explicit colon-separated list of absolute paths.
 Restart the user service to apply changes and rebuild the index. Leave the

@@ -13,5 +13,8 @@ install -Dm644 "$root/packaging/neinosd.service" "$units/neinosd.service"
 PREFIX="$prefix" "$root/components/liquid/install.sh"
 if [[ ${1:-} == --enable ]]; then
     systemctl --user daemon-reload
-    systemctl --user enable --now neinosd.service
+    systemctl --user enable neinosd.service
+    if systemctl --user is-active --quiet graphical-session.target; then
+        systemctl --user restart neinosd.service
+    fi
 fi
