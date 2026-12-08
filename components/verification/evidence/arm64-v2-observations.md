@@ -1,10 +1,10 @@
 # ARM64 installed candidate v2 observations
 
-Candidate `neinos-delta-arm64-v2.qcow2` was 947257344 bytes and its recorded
+Candidate `neinos-delta-arm64-v2.qcow2` was 947,257,344 bytes and its recorded
 SHA-256 was
 `9d9fb1b9c559856d262c366f1446ab9a04a8dc6d97cc0e211f1cdd01a83c76ab`.
 The guest ran from a writable QA child of that sealed disk, using AArch64
-QEMU TCG, Cortex max CPU model, four vCPUs, 4 GiB RAM, VirtIO GPU, 1280×800
+QEMU TCG, the `max` CPU model, four vCPUs, 4 GiB RAM, VirtIO GPU, 1280×800
 framebuffer, EDK2, and no NIC. The parent disk remained unchanged. Later
 candidates use different checksums and require their own verification.
 
