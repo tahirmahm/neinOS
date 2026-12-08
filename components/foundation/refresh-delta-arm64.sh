@@ -61,17 +61,15 @@ if uuid.UUID(bytes_le=root[:16]) != uuid.UUID("b921b045-1df0-41c3-af44-4c6f280d3
 print(struct.unpack_from("<Q", root, 32)[0])
 PY
 )
-dd if="$build/platform.raw" of="$build/platform-root.raw" bs=1M iflag=skip_bytes \
-    skip="$((root_lba * 512))" conv=sparse status=none
-rm -- "$build/platform.raw"
-kernel=$(debugfs -R 'ls -p /boot' "$build/platform-root.raw" 2>/dev/null |
+filesystem="$build/platform.raw?offset=$((root_lba * 512))"
+kernel=$(debugfs -R 'ls -p /boot' "$filesystem" 2>/dev/null |
     awk -F / '$6 ~ /^vmlinuz-.*-arm64$/ && $6 !~ /-cloud-arm64$/ {print $6}' |
     sort -V | tail -1)
 [[ "$kernel" =~ ^vmlinuz-[a-zA-Z0-9.+~-]+-arm64$ ]]
-debugfs -R "dump /boot/$kernel $build/linux" "$build/platform-root.raw"
-debugfs -R "dump /boot/initrd.img-${kernel#vmlinuz-} $build/initrd" "$build/platform-root.raw"
+debugfs -R "dump /boot/$kernel $build/linux" "$filesystem"
+debugfs -R "dump /boot/initrd.img-${kernel#vmlinuz-} $build/initrd" "$filesystem"
 [[ -s "$build/linux" && -s "$build/initrd" ]]
-rm -- "$build/platform-root.raw"
+rm -- "$build/platform.raw"
 qemu-img create -f qcow2 -F qcow2 -b "$platform" "$build/refresh.qcow2"
 
 NEINOS_DELTA_REFRESH_KERNEL="$build/linux" NEINOS_DELTA_REFRESH_INITRD="$build/initrd" \
