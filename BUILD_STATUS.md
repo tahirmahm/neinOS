@@ -8,8 +8,8 @@ The founder's M1/UTM usability failures are open P0s. [Phase II release gates](R
 
 | Workstream | Verified commits | Evidence and current boundary |
 | --- | --- | --- |
-| Foundation | `7fb69db` and follow-ups | Signed persistent Debian ARM64 build pipeline and offline package closure. Packaged cold-boot checks tracked separately. |
-| Liquid | `f363e98`, `97251dd`, `9855898` | Native labwc desktop, actual dock/window focus, applications, scaling and Qt report confirmation. Five Qt tests and native x86-64 captures. |
+| Foundation | `7fb69db`, `7b27519`, `33f4cd9` | Signed persistent Debian ARM64 pipeline, consistent file modes, pinned SVG loader and offline package closure. |
+| Liquid | `f363e98`, `97251dd`, `9855898`, `cd794a1`, `e6deda4` | Native labwc desktop, real dock/window focus, applications, scaling and Qt report confirmation. Five Qt tests and native x86-64 captures. |
 | Core | `3c8608b` | Nine tests and real Unix socket health, descriptors and bounded event queries. Genesis RPC retained. |
 | Mind and Swarm | `7157aeb` | Five Mind and twelve Swarm tests. Real Qwen planned two scoped reads and a report. Fully unrestricted agents and online research remain out of scope. |
 | Memory | `66b2fb9` | Seven offline tests and real BGE paraphrase search with live deletion/scope revocation. |
@@ -17,8 +17,8 @@ The founder's M1/UTM usability failures are open P0s. [Phase II release gates](R
 | Guard | `080ac4c` and integration allowlist | Eight tests. Scoped grants, exact expiring one-shot approvals and revocation. Same-UID trusted client remains the boundary. |
 | Fabric | `952a007` | Five tests plus separate CLI and real daemon lifecycle. Data-only document plugins. Executable integration, MCP and GitHub plugin pending. |
 | Delta | `a935a20`, `f65a0ed` | Six standalone tests, real Qwen DeltaBench, persistent Intent RPC, selective repair and stale publication rejection in ARM64 user emulation. |
-| Verification | `34ea5e9`, `e581104` | Thirteen separate-process runtime checks with scripted authorization fixture and genuine native GUI interaction independently recorded. Guest checks pending. |
-| Licensing | `0905167` | Four SBOM tests and model artifact hashes. MIT retained. Image inventory requires final guest packages. |
+| Verification | `34ea5e9`, `e581104`, `232d215` | Thirteen separate-process runtime checks with scripted authorization fixture. Independently checked native x86-64 GUI and real ARM64 Firefox, then diagnosed packaged service and Control Center failures. |
+| Licensing | `0905167` | Four CycloneDX SBOM generator tests and model artifact hashes. MIT retained. Local models are optional and supplied separately by the operator. |
 
 Integration compile and validation run through the locked Cargo graph. Phase II
 IPC smoke verifies event-driven FTS, Intent reuse, fresh artifact verification,
@@ -34,7 +34,41 @@ verification. The later pinned Qwen benchmark passed seven equivalent output
 comparisons and eight negative conditions. See
 [DeltaBench evidence](components/delta/evidence/).
 
-# Genesis build status
+## Integration and regression checks
+
+- The locked release builds produced x86-64 and static AArch64 runtimes.
+  Both unpacked archives passed the Genesis and Phase II IPC suites. The
+  AArch64 archive ran under QEMU user emulation. The tested daemon hashes
+  are `4f7fd3eece4ee23ceedc98e5a4b9f83adfff47ec818ed1652d6ecd6f464634d2`
+  and `f4a35ef1b96d0a2512258cecd5019b3662be2163bbde5d050b1ef42517c1aa5b`
+  respectively.
+- There were 63 passing Rust component tests, one separately executed opt-in
+  BGE test, five Qt tests, four SBOM tests, 13 independent IPC fixture checks
+  and nine standalone Fabric lifecycle checks. Labels describe separate suites
+  that sometimes exercise the same capability. See [running evidence](evidence/phase2/)
+  and [independent checks](components/verification/evidence/).
+- V1 reached the console. The installed session wrappers and service unit
+  inherited an overly restrictive build umask. V2 repaired the modes and
+  reached the native desktop, but exposed duplicate vendor bars, an unsupported
+  CSS color form, missing SVG support and an indexing failure in the installed
+  service. V3 used GTK-compatible Frost colors and disabled the vendor bar.
+  V4 included Debian's signed SVG loader and the bundled PNG Control Center
+  icon.
+- In V4 the verified guest kernel returned a descriptor for `openat2` and
+  systemd returned `ENOSYS` with `RestrictSUIDSGID=yes`. The service fix in
+  `0e39443` permits the scoped broker's required syscall while keeping the
+  existing no-privilege-gain rule, private temporary directory and umask.
+  See [native ARM64 diagnosis](evidence/phase2/arm64-v4-seccomp.png).
+- The integrated Qwen Intent test initially rejected a model identity with
+  an invalid separator. `f9f1fac` supplied the canonical identity. A cost edit
+  reused the previous model result and recalculated the total. Changing the
+  color source invoked the local model again and produced an approved file
+  with a verified digest. See [live trace](evidence/phase2/qwen-intent-smoke.txt).
+- The draft DELTA GitHub release was created. GitHub's upload endpoint
+  rejected the asset with HTTP 401. The source branch, build instructions
+  and pinned package inputs remain available on the official repository.
+
+# Genesis build status archive
 
 The final ARM64 ISO passed a cold UEFI boot, packaged daemon startup, native
 Konsole launch and the guest IPC, scoped retrieval and persisted workflow

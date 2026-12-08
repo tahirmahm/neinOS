@@ -6,6 +6,15 @@ interaction scripts and individual framebuffer hashes are in
 `components/verification/`. This host evidence is separate from the packaged
 ARM64 guest proof.
 
+- [Native editor save](native-editor-saved.png) shows the content that the
+  verifier read back from disk.
+- [ARM64 v2 Firefox](arm64-v2-firefox.png) shows successful loopback browsing
+  from the packaged browser. A separate tab shows a startup connection error.
+  See the [independent v2 observations](../../components/verification/evidence/arm64-v2-observations.md).
+- [ARM64 v4 service diagnosis](arm64-v4-seccomp.png) shows the packaged native
+  dock and the `openat2` result from the unprivileged graphical session and
+  the restricted transient service. `-1 38` is `ENOSYS`.
+
 The report captures show the actual Qt interface and a local Qwen-driven task.
 The standalone CLI smoke used the same broker and freshly created synthetic
 project files with this configuration:
@@ -16,6 +25,11 @@ project files with this configuration:
 - Model SHA-256 `74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db`.
 - Embeddings use the separately configured BGE-small fixture in
   [Memory verification](../../components/memory/README.md).
+
+[The live Intent smoke](qwen-intent-smoke.txt) records both model reuse and
+one subsequent invalidation. The approved output joins a model-generated
+color observation with a deterministic total. The model also added an
+unsolicited statement about the cost information it received.
 
 [DeltaBench raw and failure data](../../components/delta/evidence/) are stored
 separately from desktop performance measurements.

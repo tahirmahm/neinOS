@@ -1,0 +1,3 @@
+PASS cost change reused the prior model decision and recalculated the total
+PASS changed source triggered new reasoning and verified artifact creation
+LIVE reviewed artifact: The approved button color is blue, and the total cost is not specified. Total cost: 13
