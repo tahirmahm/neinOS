@@ -58,3 +58,14 @@ XDG_CONFIG_HOME="$(mktemp -d)" QT_QPA_PLATFORM=offscreen QT_QUICK_BACKEND=softwa
 
 Offscreen capture verifies the palette itself. Guest compositor appearance and
 global-shortcut activation require testing in a running Plasma session.
+
+Use the following from this component directory to exercise the Files and Agents
+tabs through actual clicks and keyboard input against a built integration daemon.
+The smoke test launches a disposable daemon with an authorized sample document.
+It asserts successful retrieval, workflow execution and replay, and captures the
+rendered Qt windows.
+
+```sh
+QT_QPA_PLATFORM=offscreen QT_QUICK_BACKEND=software python tests/live_palette.py \
+    --daemon ../../integration/target/debug/neinosd --capture-directory /tmp/neinos-palette-smoke
+```
