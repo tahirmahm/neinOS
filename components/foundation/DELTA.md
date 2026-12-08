@@ -36,7 +36,8 @@ disk=build/debian-13-genericcloud-arm64-20261208-2686.qcow2
 "$f/fetch-delta-base.sh" build
 "$f/prepare-delta-debs.sh" "$disk" build/delta-debs
 "$f/build-delta-arm64.sh" "$disk" build/delta-debs /path/to/stage build/neinos-delta-arm64.qcow2 build/provision
-"$f/run-delta-arm64-vm.sh" build/neinos-delta-arm64.qcow2 build/delta-cold
+qemu-img create -f qcow2 -F qcow2 -b "$(realpath build/neinos-delta-arm64.qcow2)" build/delta-cold.qcow2
+"$f/run-delta-arm64-vm.sh" build/delta-cold.qcow2 build/delta-cold
 ```
 
 The cache scripts extract the donor package status from the digest-pinned
@@ -82,8 +83,10 @@ or recovery kernel arguments are installed in the output.
 ```sh
 f=components/foundation
 "$f/refresh-delta-arm64.sh" build/neinos-delta-base.qcow2 /path/to/complete-stage build/neinos-delta-arm64.qcow2 build/refresh
-"$f/run-delta-arm64-vm.sh" build/neinos-delta-arm64.qcow2 build/final-cold
+qemu-img create -f qcow2 -F qcow2 -b "$(realpath build/neinos-delta-arm64.qcow2)" build/final-cold.qcow2
+"$f/run-delta-arm64-vm.sh" build/final-cold.qcow2 build/final-cold
 ```
 
-Cold verification runs the packaged disk directly through EFI and GRUB without
-the seed. The source platform is kept read-only through QEMU's backing chain.
+Cold verification boots a fresh writable child through EFI and GRUB without
+the seed. QEMU opens the release disk read-only as the child's backing file.
+The release checksum stays valid while test settings persist in the child.
