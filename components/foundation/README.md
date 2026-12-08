@@ -44,9 +44,10 @@ components/foundation/qmp.py build/arm64-guest/qmp.sock capture build/arm64-gues
 
 The packaged ISO starts from the first GRUB entry automatically. For a comparable
 Fedora baseline, select the first GRUB entry on the unmodified ISO (its default
-entry includes a media scan). Use the same QEMU version, four emulated Cortex-A72
+entry includes a media scan). Use the same QEMU version, four emulated QEMU max-model ARM
 vCPUs, 4 GiB RAM and the same sampling procedure for both images. QEMU serial
 logs are written to the run directory and the guest has no network device.
+The private `tty.sock` also exposes the serial console when the guest enables it.
 For other firmware layouts, set `NEINOS_ARM64_FIRMWARE` to an AArch64 EDK2 ROM.
 
 At the guest desktop, start neinOS Palette from the application menu. In Konsole,
