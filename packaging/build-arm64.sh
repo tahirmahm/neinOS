@@ -7,8 +7,14 @@ command -v cargo >/dev/null
 wrappers=$(mktemp -d)
 trap 'rm -rf -- "$wrappers"' EXIT
 cat > "$wrappers/cc" <<'WRAPPER'
-#!/usr/bin/env sh
-exec zig cc -target aarch64-linux-musl "$@"
+#!/usr/bin/env bash
+arguments=()
+for argument in "$@"; do
+    if [[ $argument != --target=aarch64-unknown-linux-musl ]]; then
+        arguments+=("$argument")
+    fi
+done
+exec zig cc -target aarch64-linux-musl "${arguments[@]}"
 WRAPPER
 cat > "$wrappers/ar" <<'WRAPPER'
 #!/usr/bin/env sh

@@ -22,3 +22,6 @@ Restart the user service to apply changes and rebuild the index. Leave the
 variable unset for an empty index. See the Mind component for inference setup.
 
 [Architecture and release gates](ARCHITECTURE.md) · [IPC protocol](contracts/protocol.md)
+
+Original source code and documentation use the MIT license. Built images and
+dependency bundles also include upstream components with their own licenses.

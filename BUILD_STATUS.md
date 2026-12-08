@@ -25,3 +25,21 @@ measurements or guest verification have run as of this baseline.
 - Host is Debian x86-64 with no `/dev/kvm`. Foundation is preparing software-emulated ARM64 verification.
 - Installer shell syntax and smoke harness Python compilation passed.
   Component integration, VM evidence and baseline metrics are pending.
+
+## Specialist verification received
+
+| Agent | Commit | Verification | Remaining |
+| --- | --- | --- | --- |
+| Liquid | `bef7457`, `81dafbf` | Four native Qt/offscreen socket tests, launcher screen capture, desktop entry validation | Real-daemon GUI integration and KDE shortcut |
+| Core | `cc123f9` | Five real-socket tests, strict Clippy, release build and host CLI smoke | Integrated guest verification |
+| Mind | `2e6d5c4` | Four tests, strict Clippy, direct llama.cpp + SmolLM2 live CPU inference | Integrated local inference and live cloud verification |
+| Swarm | `7a4eaca` | Six tests, strict Clippy | Integrated persistence and replay smoke |
+| Memory | `6565077` | Three tests, strict Clippy, scope revocation, symlink, hard-link and traversal coverage | Guest indexing |
+| Hands | `6bbf79d` | Four tests, strict Clippy | Launch fixed KDE binaries in guest, browser disabled |
+| Guard | `271b201`, `5ba4efb` | Two authorization matrix tests, strict Clippy | Integration; same-user IPC establishes UID only |
+| Foundation | Active | Fedora KDE ARM64 media reached guest systemd under QEMU TCG | Customized image, KDE session and application workflow |
+
+All eight specialist assignments have been dispatched. A verifier and a benchmark
+specialist have also started. The standalone host Core benchmark used 1,000
+measured Unix-socket ping round trips after 50 warm-ups. Median was 48.4 µs and
+p95 was 111.4 µs. Fedora comparison and desktop idle measurements are pending.
