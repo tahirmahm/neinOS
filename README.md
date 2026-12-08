@@ -1,44 +1,65 @@
-# neinOS 0.1 Genesis
+# neinOS 0.2 Delta
 
-neinOS is an AI-native desktop built on Fedora KDE. The Genesis development
-branch integrates a native palette with a per-user daemon for search, workflows
-and optional inference. Check [build status](BUILD_STATUS.md) for verified features
-and outstanding release gates.
+Delta is an internal development build of a local-first Linux desktop. It combines
+a minimal Debian Wayland session with an optional Rust user runtime. Ordinary
+applications and the shell run independently of Core and model providers.
 
-## Build and exercise the daemon
+- [Build status and verified evidence](BUILD_STATUS.md)
+- [ARM64 image build, UTM trial and guest recovery](components/foundation/DELTA.md)
+- [Local RPC v1 and Phase II contracts](contracts/phase2.md)
+- [Release gates](RELEASE_GATES.md) and [known limitations](KNOWN_LIMITATIONS.md)
+- [Standalone Delta engine and benchmark](components/delta/README.md)
+- [Fabric offline plugin and SDK](components/fabric/README.md)
+- [Security and reporting](SECURITY.md) and [license notices](licenses/README.md)
 
-On Linux, install stable Rust, a C compiler and Python 3. From an integrated
-checkout run:
+The preserved [Genesis baseline](https://github.com/tahirmahm/neinOS/tree/genesis-baseline)
+records the earlier Fedora KDE image and its verification limits.
+
+## Build the standalone runtime
+
+On Linux with Rust, a C compiler and Python 3:
 
 ```sh
-cargo build --manifest-path integration/Cargo.toml --locked
-python3 integration/smoke.py integration/target/debug/neinosd
+cargo build --manifest-path integration/Cargo.toml --locked --release
+python3 integration/smoke.py integration/target/release/neinosd
+python3 integration/phase2_smoke.py \
+  --plugin components/fabric/examples/normalize-whitespace.json \
+  integration/target/release/neinosd
 ```
 
-Install the user daemon with `packaging/install-user.sh --enable`. It starts with
-the KDE graphical session. To authorize
-file indexing, create `~/.config/neinos/service.env` and set
-`NEINOS_INDEX_ROOTS` to an explicit colon-separated list of absolute paths.
-Restart the user service to apply changes and rebuild the index. Leave the
-variable unset for an empty index. See the Mind component for inference setup.
+The packaged ARM64 builder uses the standard Debian kernel and native labwc plus
+Waybar desktop. To stage the release runtime for it, install Zig 0.15.2 and the
+Rust `aarch64-unknown-linux-musl` target, then run:
 
-[Architecture and release gates](ARCHITECTURE.md) · [IPC protocol](contracts/protocol.md)
+```sh
+packaging/build-arm64.sh
+NEINOS_STAGE_TESTS=1 packaging/stage-delta-runtime.sh \
+  integration/target/aarch64-unknown-linux-musl/release build/delta-stage
+```
 
-Original source code and documentation use the MIT license. Built images and
-dependency bundles also include upstream components with their own licenses.
+## Enable optional project execution
 
-The user installer also stages the Qt palette. Install PySide6 (including Qt
-Quick and SVG support) before launching `~/.local/bin/neinos-liquid`. On KDE,
-use the installed application entry for the palette.
+Use a private project folder. Treat the runtime and a configured local provider
+as trusted parts of the same user's session.
 
-## Build ARM64 live media
+```sh
+mkdir -m 700 "$HOME/neinos-project"
+mkdir -p "$HOME/.config/neinos"
+```
 
-Install Zig 0.15.2 and add the Rust `aarch64-unknown-linux-musl` target with
-`rustup target add aarch64-unknown-linux-musl`. Run
-`packaging/build-arm64.sh`, then use binaries from
-`integration/target/aarch64-unknown-linux-musl/release` in the
-[Foundation build](components/foundation/README.md).
+Set `NEINOS_PROJECT_ROOT` and `NEINOS_INDEX_ROOTS` in
+`~/.config/neinos/service.env` to the absolute project path. For report
+generation start your own OpenAI-compatible local server at
+`127.0.0.1:11434`, set `NEINOS_INFERENCE_MODE=local` and set `NEINOS_MODEL`
+to its model alias. Run `systemctl --user restart neinosd` to load the
+configuration. The palette's Reports tab submits an objective and shows the
+exact destination and proposed text for approval before creating a new file.
+No model weights are part of the default desktop.
 
-`packaging/package-runtime.sh` creates an architecture-checked runtime archive
-and SHA-256 file from already-built binaries. The runtime archive installs on an
-existing Linux desktop. The live ISO boots a disposable ARM64 system.
+For model-dependent Delta nodes, additionally set `NEINOS_MODEL_REVISION` to
+the trusted lowercase SHA-256 of the fixed model file. Coordinate model changes
+with a daemon restart and a version update. Deterministic Intents need no model.
+
+For optional semantic search, set `NEINOS_EMBED_ADDRESS` to a numeric loopback
+endpoint such as `127.0.0.1:11435` and `NEINOS_EMBED_MODEL` to the alias of a
+local embedding server. Ordinary FTS search requires no provider.
