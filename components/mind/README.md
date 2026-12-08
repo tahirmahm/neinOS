@@ -56,3 +56,23 @@ From a separate terminal:
 NEINOS_INFERENCE_MODE=local NEINOS_MODEL=smollm2 cargo run --locked \
   --example ask -- 'Answer with only one word. What is the capital of France?'
 ```
+
+## Structured local requests
+
+An embedded broker can call `Router::ask_local_json` for JSON-object mode
+or `Router::ask_local_schema` for an OpenAI-compatible response schema. Use
+`is_local()` to check availability before collecting private context. The
+structured APIs send inputs only to the configured IPv4 loopback endpoint,
+even if the ordinary text router is configured for cloud. Structured calls use
+bounded non-streaming generation, temperature zero, and no provider tools.
+
+llama.cpp and Ollama can each be configured to expose their OpenAI-compatible
+chat API on this endpoint. Format support varies by provider. An incompatible,
+unavailable, malformed or oversized response produces an error. Models are
+installed separately. The user must control the loopback server and its
+configuration. Cancelling by dropping the request future stops the client
+request. The server controls whether it promptly stops generation.
+
+The schema describes proposals. The caller must parse and authorize every
+action independently. Mind has no document broker, tool credentials or write
+access.

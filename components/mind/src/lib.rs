@@ -4,6 +4,7 @@ use std::{env, error, fmt, time::Duration};
 
 use reqwest::{redirect::Policy, Client, Url};
 use serde::{Deserialize, Serialize};
+use serde_json::Value;
 
 const LOCAL_ENDPOINT: &str = "http://127.0.0.1:11434/v1/chat/completions";
 const MAX_PROMPT_BYTES: usize = 16 * 1024;
@@ -69,6 +70,10 @@ struct Request<'a> {
     messages: [Message<'a>; 1],
     stream: bool,
     max_tokens: u16,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    response_format: Option<Value>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    temperature: Option<f32>,
 }
 
 #[derive(Deserialize)]
@@ -157,8 +162,61 @@ impl Router {
         self.provider.is_some()
     }
 
+    /// Structured document requests are supported only by an explicitly local router.
+    pub fn is_local(&self) -> bool {
+        self.provider
+            .as_ref()
+            .is_some_and(|provider| provider.endpoint.scheme() == "http")
+    }
+
     /// Returns model text. Dispatch deterministic capabilities directly through Core.
     pub async fn ask(&self, prompt: &str) -> Result<String, Error> {
+        self.complete(prompt, None).await
+    }
+
+    /// Requests a JSON object from the configured loopback provider.
+    ///
+    /// The caller validates its own schema before using the returned object.
+    /// Dropping this future closes the in-flight response; provider-side cancellation
+    /// and resource release depend on the provider.
+    pub async fn ask_local_json(&self, prompt: &str) -> Result<Value, Error> {
+        self.ask_local_json_with_format(prompt, serde_json::json!({"type": "json_object"}))
+            .await
+    }
+
+    /// Requests a grammar-constrained JSON object using caller-owned schema metadata.
+    pub async fn ask_local_schema(&self, prompt: &str, schema: Value) -> Result<Value, Error> {
+        self.ask_local_json_with_format(
+            prompt,
+            serde_json::json!({
+                "type": "json_schema",
+                "json_schema": {"name": "neinos_document_action", "schema": schema}
+            }),
+        )
+        .await
+    }
+
+    async fn ask_local_json_with_format(
+        &self,
+        prompt: &str,
+        response_format: Value,
+    ) -> Result<Value, Error> {
+        if !self.is_local() {
+            return Err(Error::Disabled);
+        }
+        let text = self.complete(prompt, Some(response_format)).await?;
+        let document: Value = serde_json::from_str(&text).map_err(|_| Error::InvalidResponse)?;
+        if !document.is_object() {
+            return Err(Error::InvalidResponse);
+        }
+        Ok(document)
+    }
+
+    async fn complete(
+        &self,
+        prompt: &str,
+        response_format: Option<Value>,
+    ) -> Result<String, Error> {
         let provider = self.provider.as_ref().ok_or(Error::Disabled)?;
         if prompt.len() > MAX_PROMPT_BYTES || prompt.trim().is_empty() {
             return Err(Error::InvalidPrompt);
@@ -172,6 +230,8 @@ impl Router {
             }],
             stream: false,
             max_tokens: 512,
+            temperature: response_format.as_ref().map(|_| 0.0),
+            response_format,
         };
         let mut outbound = provider
             .client
@@ -329,6 +389,47 @@ mod tests {
                 "max_tokens":512
             })
         );
+    }
+
+    #[tokio::test]
+    async fn structured_requests_require_local_provider_and_preserve_json() {
+        let cloud = Router::cloud(
+            "https://example.test/v1/chat/completions",
+            "model".into(),
+            "token".into(),
+        )
+        .unwrap();
+        assert_eq!(
+            cloud.ask_local_json("private data").await,
+            Err(Error::Disabled)
+        );
+
+        let answer = serde_json::json!({"action":"read","id":0});
+        let body = serde_json::to_vec(
+            &serde_json::json!({"choices":[{"message":{"content":answer.to_string()}}]}),
+        )
+        .unwrap();
+        let (router, server) = fixture("200 OK", body).await;
+        assert_eq!(router.ask_local_json("input").await.unwrap(), answer);
+        let request = server.await.unwrap();
+        assert_eq!(
+            request["response_format"],
+            serde_json::json!({"type":"json_object"})
+        );
+        assert_eq!(request["temperature"], 0.0);
+        assert!(request.get("tools").is_none());
+
+        let body =
+            serde_json::to_vec(&serde_json::json!({"choices":[{"message":{"content":"[]"}}]}))
+                .unwrap();
+        let (router, server) = fixture("200 OK", body).await;
+        let schema = serde_json::json!({"type":"object","properties":{}});
+        assert_eq!(
+            router.ask_local_schema("input", schema.clone()).await,
+            Err(Error::InvalidResponse)
+        );
+        let request = server.await.unwrap();
+        assert_eq!(request["response_format"]["json_schema"]["schema"], schema);
     }
 
     #[tokio::test]
