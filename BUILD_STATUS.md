@@ -1,3 +1,9 @@
+# Phase II build status
+
+Starting commit `4cce98d9537f4f42e0090288a2a974ca618a8654` from official `main`.
+Genesis is preserved on `genesis-baseline`. Work proceeds on `phase2/integration`.
+The founder's M1/UTM usability failures are open P0s. [Phase II release gates](RELEASE_GATES.md).
+
 # Genesis build status
 
 The final ARM64 ISO passed a cold UEFI boot, packaged daemon startup, native

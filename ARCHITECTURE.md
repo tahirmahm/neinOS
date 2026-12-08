@@ -1,4 +1,9 @@
-# neinOS 0.1 Genesis
+# neinOS architecture
+
+Phase II seams and ownership are in [DELTA contracts](contracts/phase2.md).
+The active desktop decision is tracked in [the foundation evaluation](docs/adr/0001-desktop-evaluation.md).
+
+## Preserved Genesis baseline
 
 Fedora KDE and KWin Wayland provide an offline desktop. A native Qt Quick palette
 calls a Rust user service. systemd owns service lifecycle. Platform dependencies,

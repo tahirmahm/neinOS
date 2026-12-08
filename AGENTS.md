@@ -1,7 +1,7 @@
-# neinOS Genesis
+# neinOS engineering
 
 Agent 00 owns repository-wide files, contracts, integration and release.
-Specialists own only their matching directory under components/. Use the assigned
+Specialists own only the directories assigned in contracts/phase2.md. Use the assigned
 worktree and commit only files in that directory. Report the commit and exact test
 commands to Agent 00. Agent 00 handles pushes, PRs and integration.
 
