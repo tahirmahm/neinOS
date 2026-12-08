@@ -15,6 +15,7 @@ systemctl --root=/ mask ssh.service ssh.socket unattended-upgrades.service
 install -d -m 755 /usr/share/doc/neinos
 dpkg-query -W -f '${binary:Package}\t${Version}\t${source:Package}\t${source:Version}\n' \
     > /usr/share/doc/neinos/BASE-PACKAGES.tsv
-printf 'DELTA_RUNTIME_STAGE_PASS\n'
 sync
+mount -o remount,ro /
+printf 'DELTA_RUNTIME_STAGE_PASS\n'
 poweroff -f
