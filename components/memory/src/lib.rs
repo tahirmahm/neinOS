@@ -1,5 +1,12 @@
 //! Linux scoped file indexing and SQLite full-text retrieval.
 
+mod semantic;
+mod watch;
+
+pub use semantic::{SemanticHit, SemanticProvider};
+
+use watch::WatchSet;
+
 use rusqlite::{params, Connection};
 use serde::Serialize;
 use std::collections::{BTreeMap, VecDeque};
@@ -28,6 +35,8 @@ pub enum Error {
     Io(#[from] io::Error),
     #[error("index database error: {0}")]
     Database(#[from] rusqlite::Error),
+    #[error("local embedding request failed: {0}")]
+    Embedding(&'static str),
 }
 
 #[derive(Debug, Serialize)]
@@ -48,29 +57,15 @@ pub struct IndexReport {
 pub struct Memory {
     database: Connection,
     roots: Vec<PathBuf>,
+    watches: Option<WatchSet>,
+    needs_refresh: bool,
 }
 
 impl Memory {
     /// Open an index database in the application's private state directory.
     /// Each configured root must be an absolute UTF-8 path without symlinks.
     pub fn open(database: impl AsRef<Path>, roots: &[PathBuf]) -> Result<Self, Error> {
-        if roots.len() > MAX_ROOTS {
-            return Err(Error::Invalid("too many index roots"));
-        }
-
-        let mut normalized = Vec::new();
-        for path in roots {
-            let path: PathBuf = path.components().collect();
-            if !path.is_absolute()
-                || path.to_str().is_none()
-                || path.components().any(|part| part == Component::ParentDir)
-            {
-                return Err(Error::Invalid("expected an absolute UTF-8 index root"));
-            }
-            if !normalized.contains(&path) {
-                normalized.push(path);
-            }
-        }
+        let normalized = normalize_roots(roots)?;
 
         let database = Connection::open(database)?;
         database.execute_batch(
@@ -93,11 +88,64 @@ impl Memory {
         Ok(Self {
             database,
             roots: normalized,
+            watches: None,
+            needs_refresh: true,
         })
+    }
+
+    /// Atomically replace the authorized roots and purge content outside them.
+    /// Drop any pending events for the previous scope. This instance stays in
+    /// control of all queries before and after the change.
+    pub fn replace_roots(&mut self, roots: &[PathBuf]) -> Result<(), Error> {
+        let normalized = normalize_roots(roots)?;
+        let transaction = self.database.transaction()?;
+        transaction.execute("DELETE FROM scope", [])?;
+        for root in &normalized {
+            transaction.execute("INSERT INTO scope(root) VALUES (?1)", [root.to_str()])?;
+        }
+        transaction.execute(
+            "DELETE FROM docs WHERE root NOT IN (SELECT root FROM scope)",
+            [],
+        )?;
+        transaction.commit()?;
+        self.roots = normalized;
+        self.watches = None;
+        self.needs_refresh = true;
+        Ok(())
+    }
+
+    /// Reconcile after filesystem events. An idle call does one nonblocking
+    /// queue check and does not walk the filesystem. Call from a blocking worker
+    /// before queries. Explicitly call [Self::refresh] for manual reconciliation
+    /// when a configured root was missing or watches cannot cover the scope.
+    pub fn refresh_if_dirty(&mut self) -> Result<Option<IndexReport>, Error> {
+        let dirty = self.needs_refresh
+            || self
+                .watches
+                .as_mut()
+                .is_some_and(|watches| match watches.drain() {
+                    Ok(dirty) => dirty,
+                    Err(_) => {
+                        watches.incomplete();
+                        true
+                    }
+                });
+        if dirty {
+            return self.refresh().map(Some);
+        }
+        Ok(None)
+    }
+
+    /// Whether all discovered directories have active watch coverage.
+    pub fn watch_healthy(&self) -> bool {
+        !self.needs_refresh
+            && (self.roots.is_empty() || self.watches.as_ref().is_some_and(WatchSet::healthy))
     }
 
     /// Update the index transactionally and discard entries absent from the scan.
     pub fn refresh(&mut self) -> Result<IndexReport, Error> {
+        self.needs_refresh = true;
+        let mut watches = WatchSet::new().ok();
         let transaction = self.database.transaction()?;
         transaction.execute("DELETE FROM seen", [])?;
         let mut report = IndexReport::default();
@@ -124,16 +172,28 @@ impl Memory {
         'roots: for root in &self.roots {
             let root_name = root.to_str().expect("validated index root");
             let Ok(root) = open_root(root) else {
+                if let Some(watches) = &mut watches {
+                    watches.incomplete();
+                }
                 report.skipped += 1;
                 continue;
             };
             let mut directories = VecDeque::from([(PathBuf::new(), 0)]);
             while let Some((directory, depth)) = directories.pop_front() {
                 let Ok(directory_fd) = open_beneath(&root, &directory) else {
+                    if let Some(watches) = &mut watches {
+                        watches.incomplete();
+                    }
                     report.skipped += 1;
                     continue;
                 };
+                if let Some(watches) = &mut watches {
+                    watches.add(&directory_fd);
+                }
                 let Ok(children) = fs::read_dir(proc_path(&directory_fd)) else {
+                    if let Some(watches) = &mut watches {
+                        watches.incomplete();
+                    }
                     report.skipped += 1;
                     continue;
                 };
@@ -220,6 +280,13 @@ impl Memory {
             [],
         )?;
         transaction.commit()?;
+        if report.truncated {
+            if let Some(watches) = &mut watches {
+                watches.incomplete();
+            }
+        }
+        self.watches = watches;
+        self.needs_refresh = false;
         Ok(report)
     }
 
@@ -285,6 +352,27 @@ impl Memory {
         }
         Ok(hits)
     }
+}
+
+fn normalize_roots(roots: &[PathBuf]) -> Result<Vec<PathBuf>, Error> {
+    if roots.len() > MAX_ROOTS {
+        return Err(Error::Invalid("too many index roots"));
+    }
+
+    let mut normalized = Vec::new();
+    for path in roots {
+        let path: PathBuf = path.components().collect();
+        if !path.is_absolute()
+            || path.to_str().is_none()
+            || path.components().any(|part| part == Component::ParentDir)
+        {
+            return Err(Error::Invalid("expected an absolute UTF-8 index root"));
+        }
+        if !normalized.contains(&path) {
+            normalized.push(path);
+        }
+    }
+    Ok(normalized)
 }
 
 fn indexable(path: &Path, metadata: &Metadata) -> bool {
