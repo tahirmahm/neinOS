@@ -32,6 +32,11 @@ ARM64 guest proof.
 - [ARM64 v5 launch timings](arm64-v5-boot-times.txt) cover two clean children
   and the persistence reboot. [Third-launch Applications menu](arm64-v5-fresh-launcher.png)
   shows genuine selectable app entries from the packaged desktop.
+- [ARM64 v5 real model smoke](../../components/verification/evidence/arm64-v5-model-observations.md) ran the installed
+  executable as an unprivileged isolated daemon in a separate writable
+  child of the sealed disk. An explicit model-only QEMU forwarding rule
+  reached the pinned x86-64 Qwen server on loopback. The guest had no default
+  network route. The standard image contains no provider or model weights.
 - [Release IPC results](native-release-ipc.json) are from the distributed
   x86-64 binary with the independent verifier's scripted model fixture.
 

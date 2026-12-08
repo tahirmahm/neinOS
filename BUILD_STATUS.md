@@ -102,6 +102,14 @@ comparisons and eight negative conditions. See
   child brought up the real application launcher.
   [Frame timings](evidence/phase2/arm64-v5-boot-times.txt)
   · [Launcher](evidence/phase2/arm64-v5-fresh-launcher.png)
+- The fourth QA boot used a separate exact-v5 writable child and a restricted
+  connection to the pinned Qwen server on the x86-64 host. The unprivileged
+  packaged ARM64 daemon selected two authorised reads, proposed the correct
+  facts and published a digest-verified file under one-time approval. Stale
+  source, concurrent destination and revoked approval checks passed. The
+  receipt survived restart. The first run rejected group-writable QA fixtures.
+  The private-permission retry passed in 18.400 s of guest wall time.
+  [ARM64 model smoke](components/verification/evidence/arm64-v5-model-observations.md)
 
 # Genesis build status archive
 

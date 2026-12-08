@@ -36,6 +36,10 @@ Review the exact output text and destination before approval. Pure Fabric
 plugins and deterministic Intents can run offline. See [runtime setup](README.md)
 and [DeltaBench](components/delta/README.md).
 
+A packaged ARM64 test used a pinned Qwen server on the QA host through a
+private relay. It selected two scoped reads and produced an approved report
+with the expected facts. [ARM64 report verification](components/verification/evidence/arm64-v5-model-observations.md)
+
 The [mandatory release gates](RELEASE_GATES.md) record the current verdicts.
 See [known limitations](KNOWN_LIMITATIONS.md) for the UTM, security, desktop
 configuration and distribution boundaries.
