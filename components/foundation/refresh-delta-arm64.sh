@@ -15,12 +15,14 @@ mkdir -m 700 -- "$4"
 build=$(realpath -e -- "$4")
 umask 022
 mkdir -p "$build/seed" "$build/layer"
+cp -a -- "$root/delta-root/." "$build/layer/"
 for layer in usr etc; do
     if [[ -d "$stage/$layer" ]]; then
         cp -a -- "$stage/$layer" "$build/layer/"
     fi
 done
-find "$build/layer" -type d -exec chmod a+rx -- {} +
+# Normalize read/search access for the installed system files even under a private host umask.
+find "$build/layer" \( -type d -o -type f \) -exec chmod a+rX -- {} +
 tar --sort=name --numeric-owner --owner=0 --group=0 -cf "$build/seed/runtime.tar" -C "$build/layer" .
 (
     cd -- "$build/seed"

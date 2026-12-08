@@ -14,7 +14,7 @@ package closure for the proposed labwc session. A same-resource performance
 comparison with a purpose-built minimal Fedora image remains pending.
 
 The desktop is native Wayland. greetd opens one local, unprivileged user
-session on first boot and the normal greeter handles later logins. Its
+session at each boot and the normal greeter handles login after logout. Its
 `neinos` account starts with a locked password, and the image contains no
 credentials. The root filesystem and `/home/neinos` persist on the disk.
 You can set a local password and enable local sudo from the VM console on
