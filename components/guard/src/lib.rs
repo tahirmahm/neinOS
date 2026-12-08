@@ -35,7 +35,7 @@ pub fn authorize(origin: Origin, method: &str) -> Result<(), Denied> {
         | (
             Origin::LocalUser,
             "capability.list" | "app.launch" | "inference.ask" | "workflow.submit"
-            | "workflow.status" | "workflow.cancel",
+            | "workflow.status" | "workflow.cancel" | "workflow.replay",
         ) => Ok(()),
         _ => Err(Denied),
     }
@@ -59,6 +59,7 @@ mod tests {
             "workflow.submit",
             "workflow.status",
             "workflow.cancel",
+            "workflow.replay",
         ] {
             assert_eq!(authorize(Origin::LocalUser, method), Ok(()));
             assert_eq!(authorize(Origin::Workflow, method), Err(Denied));
