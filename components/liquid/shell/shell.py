@@ -239,7 +239,7 @@ def control_center():
             return
         window = Gtk.ApplicationWindow(application=application, title="Control Center")
         window.set_default_size(488, 365)
-        window.set_icon_from_file(str(DATA / "assets/mark-dark.svg"))
+        window.set_icon_from_file(str(DATA / "assets/mark-28.png"))
         provider = Gtk.CssProvider()
         provider.load_from_path(str(DATA / "controls.css"))
         Gtk.StyleContext.add_provider_for_screen(
