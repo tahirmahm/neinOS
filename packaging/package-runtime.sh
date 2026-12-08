@@ -20,7 +20,7 @@ mkdir -p "$output"
 stage=$(mktemp -d)
 trap 'rm -rf -- "$stage"' EXIT
 
-name="neinos-0.1-genesis-linux-$architecture-runtime"
+name="neinos-0.2-delta-linux-$architecture-runtime"
 tree="$stage/$name"
 mkdir -p "$tree"
 for program in neinosd neinosctl; do
@@ -31,7 +31,7 @@ for program in neinosd neinosctl; do
         } END { exit !matches }'
     install -Dm755 "$binaries/$program" "$tree/bin/$program"
 done
-cp "$root/LICENSE" "$root/README.md" "$tree/"
+cp "$root/LICENSE" "$root/README.md" "$root/RELEASE_NOTES.md" "$tree/"
 install -Dm644 "$root/licenses/DAEMON-NOTICES.txt" "$tree/licenses/DAEMON-NOTICES.txt"
 install -Dm644 "$root/licenses/README.md" "$tree/licenses/README.md"
 rust_docs="$(rustc --print sysroot)/share/doc/rust"
@@ -41,10 +41,11 @@ rustc -vV > "$tree/licenses/rust/toolchain.txt"
 install -Dm644 "$root/packaging/neinosd.service" "$tree/systemd/neinosd.service"
 DESTDIR="$tree" PREFIX=/ "$root/components/liquid/install.sh"
 cat > "$tree/INSTALL.txt" <<'TEXT'
-This archive is a Linux user-space runtime, for use on Fedora KDE.
-It needs Python 3 and PySide6 (Qt Quick and SVG) for the palette.
-In a running KDE session, extract the archive into a temporary directory, enter
-the extracted directory and install the files for your user:
+This archive is a Linux user-space runtime development build. The palette needs
+Python 3 and PySide6 (Qt Quick and SVG). Desktop shell assets require the
+labwc/Waybar tools documented separately. The archive is not an OS installer.
+In an existing graphical session, enter the extracted directory and install
+the files for your user:
 
   mkdir -p ~/.local "${XDG_CONFIG_HOME:-$HOME/.config}/systemd/user"
   cp -a bin share ~/.local/
@@ -56,8 +57,8 @@ the extracted directory and install the files for your user:
   ~/.local/bin/neinos-liquid
 
 Keep bin and share together under ~/.local so the launcher can find its assets.
-Inference and file indexing default to disabled. See the source repository and
-component documentation to configure them.
+Inference and file indexing default to disabled. See README.md and the
+source repository to configure an explicit project root and local provider.
 TEXT
 (
     cd "$stage"

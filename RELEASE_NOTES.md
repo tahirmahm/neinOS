@@ -1,30 +1,27 @@
-# neinOS 0.1 Genesis candidate
+# neinOS 0.2 Delta development build
 
-Genesis layers the neinOS native Qt palette and Rust user service on Fedora
-KDE 44. The palette launches Dolphin and Konsole, searches explicitly indexed
-documents and submits or replays typed local workflows. Inference is optional.
-See [build status](BUILD_STATUS.md) for audited test results and [Foundation
-build instructions](components/foundation/README.md) for the offline ARM64 live
-image. Use the runtime bundle or source installer on an existing KDE system.
+The preserved [Genesis tag](https://github.com/tahirmahm/neinOS/tree/genesis-baseline)
+records the previous release. DELTA uses a persistent ARM64 Debian disk with
+labwc, Waybar, the native Qt palette, an ordinary Firefox ESR profile and
+a signed package closure. The independent runtimes target Linux ARM64 and
+x86-64. The x86-64 archive is a userspace package.
 
-## Known limitations
+## Verify and boot
 
-- The ARM64 live image uses an ephemeral overlay. Persistent installation of
-  the neinOS user-space runtime uses the separate installer on an existing
-  Linux system. The x86-64 deliverable is a Linux runtime bundle.
-- The daemon reindexes configured roots on startup. Search uses SQLite FTS5
-  lexical matching. Embeddings and background indexing are outside this build.
-- The scheduler accepts explicit ping and scoped-search workflows. The workflow
-  broker denies application launches and inference in saved tasks.
-- The daemon's IPC boundary authenticates the local user UID. It cannot attest
-  that a request came from a person at the keyboard. Model output has no
-  capability authority.
-- Browser control stays disabled pending verified profile isolation. The image
-  includes no model weights or inference server. Local CPU inference was tested
-  separately on Linux, and live cloud provider validation remains pending.
-- The desktop uses Fedora's Plasma workspace and the packaged native palette.
-  Translucent palette modes use Qt composition and do not require a compositor
-  blur effect.
-- Third-party notices and redistribution details accompany the build. See
-  [licenses](licenses/README.md) and
-  [Foundation notices](components/foundation/THIRD_PARTY.md).
+Use the exact artifact checksums alongside the downloads. Import a writable copy
+of the ARM64 qcow2 into an ARM64 UEFI VM with 4 GiB RAM, 4 vCPUs, a VirtIO system
+disk and VirtIO GPU display. Source instructions and a guest-only recovery path
+are in [Foundation](components/foundation/DELTA.md). Do not use the test disk as
+a host device or bootloader target.
+
+## Workflows
+
+The shell works with the daemon stopped. The Reports tab can propose an output
+from an explicitly authorised local project when a local model is configured.
+Review the exact output text and destination before approval. Pure Fabric
+plugins and deterministic Intents can run offline. See [runtime setup](README.md)
+and [DeltaBench](components/delta/README.md).
+
+The build is internal while [mandatory release gates](RELEASE_GATES.md) remain
+open. See [known limitations](KNOWN_LIMITATIONS.md) for the UTM, security,
+desktop configuration and distribution boundaries.
