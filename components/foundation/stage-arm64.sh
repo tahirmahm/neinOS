@@ -26,6 +26,7 @@ for bin in "${programs[@]}"; do
     fi
 done
 grep -qx 'ExecStart=%h/.local/bin/neinosd' "$unit"
+grep -qx 'WantedBy=graphical-session.target' "$unit"
 
 mkdir -m 755 -- "$destination"
 stage=$(realpath -e -- "$destination")
@@ -33,10 +34,10 @@ for bin in "${programs[@]}"; do
     install -Dm755 "$bins/$bin" "$stage/usr/bin/$bin"
 done
 units="$stage/usr/lib/systemd/user"
-mkdir -p "$units/default.target.wants"
+mkdir -p "$units/graphical-session.target.wants"
 sed 's@^ExecStart=%h/.local/bin/neinosd$@ExecStart=/usr/bin/neinosd@' "$unit" > "$units/neinosd.service"
 chmod 644 "$units/neinosd.service"
-ln -s ../neinosd.service "$units/default.target.wants/neinosd.service"
+ln -s ../neinosd.service "$units/graphical-session.target.wants/neinosd.service"
 
 DESTDIR="$stage" PREFIX=/usr "$liquid/install.sh"
 python3 -m pip install --platform manylinux_2_39_aarch64 --implementation cp \
