@@ -55,6 +55,9 @@ rm -rf /var/lib/cloud/instances /var/lib/cloud/seed
 apt-get clean
 rm -rf /var/lib/apt/lists/*
 truncate -s 0 /etc/machine-id
+install -d -m 755 /usr/share/doc/neinos
+dpkg-query -W -f '${binary:Package}\t${Version}\t${source:Package}\t${source:Version}\n' \
+    > /usr/share/doc/neinos/BASE-PACKAGES.tsv
 sync
 printf 'DELTA_PROVISION_PASS kernel=%s image=%s\n' "$(uname -m)" "$(df -h / | tail -1)"
 poweroff

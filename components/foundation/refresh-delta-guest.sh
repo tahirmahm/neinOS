@@ -12,6 +12,9 @@ test -x /usr/bin/neinos-shell
 # Keep inherited cloud-base services off, even when the owner later enables networking.
 systemctl --root=/ disable ssh.service ssh.socket unattended-upgrades.service 2>/dev/null || :
 systemctl --root=/ mask ssh.service ssh.socket unattended-upgrades.service
+install -d -m 755 /usr/share/doc/neinos
+dpkg-query -W -f '${binary:Package}\t${Version}\t${source:Package}\t${source:Version}\n' \
+    > /usr/share/doc/neinos/BASE-PACKAGES.tsv
 printf 'DELTA_RUNTIME_STAGE_PASS\n'
 sync
 poweroff -f
