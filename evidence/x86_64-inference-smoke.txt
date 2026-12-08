@@ -1,0 +1,3 @@
+PASS live local inference transport 'The capital of France is Paris.'
+PASS socket permissions, ping, registry, denial, FTS5, workflow execution
+PASS workflow status survives daemon restart and can be replayed

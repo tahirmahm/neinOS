@@ -1,0 +1,27 @@
+neinOS Genesis ARM64 cold guest verification
+
+3e5fff77a9473741872c8d51e265d554f6760d529d26d84bda5f0ee7b4c9bd1c  neinos-0.1-genesis.arm64-launch.iso
+QEMU 10.0.13, ARM64 TCG, 4 virtual CPUs, 4096 MiB, guest networking device disabled.
+Native UEFI GRUB boot with Fedora root label and OverlayFS.
+
+The media check is complete, the result is: PASS.
+neinos-0.1-genesis.arm64-launch.iso: OK
+aarch64
+Enforcing
+BOOT_IMAGE=(hd0)/boot/aarch64/loader/linux quiet rhgb root=live:CDLABEL=Fedora-KDE-Live-44 rd.live.image rd.live.overlay.overlayfs=1
+overlay
+PartOf=graphical-session.target
+WantedBy=graphical-session.target
+ActiveEnterTimestamp=Tue 2026-12-08 16:58:53 UTC
+MainPID=4945
+186e3875eab099860f6aae7dcdc50dad67d7239d4e32c1e5b8df4793f8a91cdf  /usr/bin/neinosd
+{"id":"neinosctl","result":{"status":"ok"},"v":1}
+DISPLAY=:0
+WAYLAND_DISPLAY=wayland-0
+wayland-0
+{"id":"neinosctl","result":{"app":"terminal","status":"started"},"v":1}
+
+No DISPLAY or WAYLAND_DISPLAY entries were printed when reading the untouched daemon process environment. The two display variables above are from the Plasma user manager. The daemon was started by its packaged unit, without restart or an environment update.
+
+PASS socket permissions, ping, registry, denial, FTS5, workflow execution
+PASS workflow status survives daemon restart and can be replayed

@@ -1,0 +1,39 @@
+{
+  "binary_sha256": "9c15c92a3d6d2285bd00dff04ebc9520533f8f7305e57c36dfe70ac9f7b4fa2b",
+  "fresh_daemon_ready": {
+    "count": 5,
+    "median_ms": 61.12288,
+    "p95_ms": 87.635021
+  },
+  "idle": {
+    "daemon_memory": {
+      "pss_kib": 4211,
+      "rss_kib": 5076
+    },
+    "daemon_single_core_cpu_pct": 0.0,
+    "elapsed_seconds": 10.000349132999986,
+    "system_busy_pct": 80.16495674914505,
+    "system_memory_used_kib": {
+      "end": 5322036,
+      "start": 5114916
+    }
+  },
+  "ipc_ping": {
+    "count": 1000,
+    "median_ms": 0.112854,
+    "p95_ms": 2.831009
+  },
+  "kernel": "6.18.64",
+  "machine": "x86_64",
+  "mode": "daemon",
+  "online_cpus": 5,
+  "os": "Debian GNU/Linux 13 (trixie)",
+  "settle_seconds": 5,
+  "startup_and_task_poll_ms": 2.0,
+  "synthetic_documents": 32,
+  "workflow_submit_to_observed_success": {
+    "count": 20,
+    "median_ms": 24.688459,
+    "p95_ms": 58.778551
+  }
+}

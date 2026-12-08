@@ -1,0 +1,22 @@
+neinOS Genesis ARM64 verification before the final optical cold-boot run
+
+Guest screenshot from graphical-target image (no native-launch patch):
+a543a7b73e9c8a0ff63cb9a75e9bf0b9d9d6548041b748d2196ef49b5c4fe28b  neinos-0.1-genesis.arm64-graphical.iso
+(objectpath '/component/org_neinos_Palette_desktop',)
+([([301989920, 0, 0, 0],)],)
+5344 /usr/bin/python3 -s /usr/share/neinos-palette/palette.py
+Dec 08 16:48:37 localhost-live systemd[4283]: Started app-org.neinos.Palette@d71021e0a9244af2ab09ec6436b8bc8b.service - neinOS Command Palette.
+The QMP input was meta_l + shift + spc. Screenshot: shortcut-verified.png.
+
+Patched runtime verification on the same guest via read-only USB staging:
+Patched binary SHA-256: 186e3875eab099860f6aae7dcdc50dad67d7239d4e32c1e5b8df4793f8a91cdf
+neinosd: OK
+{"id":"neinosctl","result":{"status":"ok"},"v":1}
+DISPLAY_VARIABLES_UNSET
+{"id":"neinosctl","result":{"app":"terminal","status":"started"},"v":1}
+The patched runtime was invoked with DISPLAY and WAYLAND_DISPLAY explicitly unset.
+
+Final optical image, with the same patched daemon:
+3e5fff77a9473741872c8d51e265d554f6760d529d26d84bda5f0ee7b4c9bd1c  neinos-0.1-genesis.arm64-launch.iso
+The media check is complete, the result is: PASS.
+neinos-0.1-genesis.arm64-launch.iso: OK
