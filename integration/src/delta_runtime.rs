@@ -308,7 +308,7 @@ fn model_identity(router: &Router) -> Option<String> {
     {
         return None;
     }
-    Some(format!("local:{name}:{revision}"))
+    Some(format!("local/{revision}/{}", sha256(name.as_bytes())))
 }
 
 pub fn register(
