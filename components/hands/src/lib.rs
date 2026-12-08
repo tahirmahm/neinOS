@@ -1,5 +1,7 @@
 //! Native, interactive app launches with an explicit allowlist.
 
+pub mod project;
+
 use serde::{Deserialize, Serialize};
 use std::ffi::OsString;
 use std::fmt;
@@ -39,15 +41,28 @@ pub enum AppId {
     Files,
     Browser,
     Terminal,
+    Editor,
 }
 
 impl AppId {
-    fn executable(self) -> Result<&'static str, LaunchError> {
+    fn executable(self, human_browser: bool) -> Result<&'static str, LaunchError> {
         match self {
-            Self::Files => Ok("/usr/bin/dolphin"),
+            Self::Files => Ok(prefer_app("/usr/bin/thunar", "/usr/bin/dolphin")),
+            Self::Terminal => Ok(prefer_app("/usr/bin/foot", "/usr/bin/konsole")),
+            Self::Editor => Ok("/usr/bin/mousepad"),
+            Self::Browser if human_browser && Path::new("/usr/bin/firefox-esr").is_file() => {
+                Ok("/usr/bin/firefox-esr")
+            }
             Self::Browser => Err(LaunchError::Disabled),
-            Self::Terminal => Ok("/usr/bin/konsole"),
         }
+    }
+}
+
+fn prefer_app(preferred: &'static str, fallback: &'static str) -> &'static str {
+    if Path::new(preferred).is_file() {
+        preferred
+    } else {
+        fallback
     }
 }
 
@@ -62,7 +77,7 @@ pub enum LaunchError {
 impl fmt::Display for LaunchError {
     fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
-            Self::Disabled => formatter.write_str("isolated browser launch is disabled"),
+            Self::Disabled => formatter.write_str("browser launch is unavailable"),
             Self::GraphicalSessionUnavailable => {
                 formatter.write_str("no graphical session is available")
             }
@@ -153,6 +168,9 @@ fn app_command(executable: &'static str, wayland_fallback: Option<OsString>) -> 
         command
             .env("WAYLAND_DISPLAY", display)
             .env("QT_QPA_PLATFORM", "wayland");
+        if executable == "/usr/bin/firefox-esr" {
+            command.env("MOZ_ENABLE_WAYLAND", "1");
+        }
     }
     command
 }
@@ -162,7 +180,18 @@ fn app_command(executable: &'static str, wayland_fallback: Option<OsString>) -> 
 /// Call only after authorizing a direct interactive user request. A successful
 /// result confirms the executable was spawned. It does not confirm UI readiness.
 pub fn launch(app: AppId) -> Result<(), LaunchError> {
-    let executable = app.executable()?;
+    launch_fixed(app, false)
+}
+
+/// Start a fixed app including the ordinary Firefox ESR user browser.
+/// Use only for a trusted, direct local desktop action. This browser has no
+/// agent API and uses Firefox's normal user profile.
+pub fn launch_human(app: AppId) -> Result<(), LaunchError> {
+    launch_fixed(app, true)
+}
+
+fn launch_fixed(app: AppId, human_browser: bool) -> Result<(), LaunchError> {
+    let executable = app.executable(human_browser)?;
     let explicit_display = ["WAYLAND_DISPLAY", "DISPLAY"]
         .iter()
         .any(|name| std::env::var_os(name).is_some_and(|value| !value.is_empty()));
@@ -225,10 +254,17 @@ mod tests {
     #[test]
     fn launch_program_and_environment_are_fixed() {
         for (app, program) in [
-            (AppId::Files, "/usr/bin/dolphin"),
-            (AppId::Terminal, "/usr/bin/konsole"),
+            (
+                AppId::Files,
+                prefer_app("/usr/bin/thunar", "/usr/bin/dolphin"),
+            ),
+            (
+                AppId::Terminal,
+                prefer_app("/usr/bin/foot", "/usr/bin/konsole"),
+            ),
+            (AppId::Editor, "/usr/bin/mousepad"),
         ] {
-            let command = app_command(app.executable().unwrap(), None);
+            let command = app_command(app.executable(false).unwrap(), None);
             assert_eq!(command.get_program(), OsStr::new(program));
             assert_eq!(command.get_args().count(), 0);
             assert!(command.get_envs().all(|(name, _)| {
@@ -239,7 +275,7 @@ mod tests {
 
     #[test]
     fn fallback_requires_one_owned_wayland_socket() {
-        use std::os::unix::fs::{DirBuilderExt, PermissionsExt, symlink};
+        use std::os::unix::fs::{symlink, DirBuilderExt, PermissionsExt};
         use std::os::unix::net::UnixListener;
         use std::time::{SystemTime, UNIX_EPOCH};
 
