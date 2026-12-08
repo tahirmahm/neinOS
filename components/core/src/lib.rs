@@ -1,5 +1,14 @@
 //! Version 1 of the neinOS local RPC endpoint.
 
+mod discovery;
+mod events;
+
+pub use discovery::CapabilityDescriptor;
+pub use events::{Event, EventLog, EventOutcome, EventPage};
+
+use discovery::{builtin_descriptor, is_audited, DescribeParams, BUILT_INS};
+use events::EventQuery;
+
 use serde::{de::DeserializeOwned, Deserialize, Serialize};
 use serde_json::{json, Value};
 use std::collections::BTreeMap;
@@ -49,7 +58,27 @@ type Handler = Arc<dyn Fn(Value) -> HandlerFuture + Send + Sync>;
 /// their own operations using policy owned by the daemon.
 #[derive(Clone)]
 pub struct Registry {
-    handlers: BTreeMap<String, Handler>,
+    handlers: BTreeMap<String, Registered>,
+    aliases: BTreeMap<String, String>,
+    events: EventLog,
+}
+
+#[derive(Clone)]
+struct Registered {
+    handler: Handler,
+    descriptor: Option<Arc<CapabilityDescriptor>>,
+}
+
+struct DispatchAudit<'a> {
+    events: &'a EventLog,
+    method: &'a str,
+    outcome: EventOutcome,
+}
+
+impl Drop for DispatchAudit<'_> {
+    fn drop(&mut self) {
+        self.events.record(self.method, Some(self.outcome));
+    }
 }
 
 #[derive(Deserialize)]
@@ -66,10 +95,12 @@ impl Registry {
     pub fn new() -> Self {
         Self {
             handlers: BTreeMap::new(),
+            aliases: BTreeMap::new(),
+            events: EventLog::default(),
         }
     }
 
-    /// Returns an error if the method name is invalid, reserved or taken.
+    /// Legacy registration preserves dispatch but supplies no schema metadata.
     /// Use `#[serde(deny_unknown_fields)]` on each parameter type.
     pub fn register<P, H, F>(&mut self, method: &str, handler: H) -> Result<(), &'static str>
     where
@@ -77,46 +108,182 @@ impl Registry {
         H: Fn(P) -> F + Send + Sync + 'static,
         F: Future<Output = Result<Value, RpcError>> + Send + 'static,
     {
-        if !valid_method(method) {
-            return Err("invalid method name");
-        }
-        if matches!(method, "system.ping" | "capability.list") || self.handlers.contains_key(method)
-        {
-            return Err("method is already registered");
-        }
+        self.insert(method, None, handler)
+    }
+
+    /// Register a typed handler and its canonical discoverable descriptor.
+    pub fn register_described<P, H, F>(
+        &mut self,
+        descriptor: CapabilityDescriptor,
+        handler: H,
+    ) -> Result<(), &'static str>
+    where
+        P: DeserializeOwned,
+        H: Fn(P) -> F + Send + Sync + 'static,
+        F: Future<Output = Result<Value, RpcError>> + Send + 'static,
+    {
+        descriptor.validate()?;
+        let method = descriptor.id.clone();
+        self.insert(&method, Some(descriptor), handler)
+    }
+
+    fn insert<P, H, F>(
+        &mut self,
+        method: &str,
+        descriptor: Option<CapabilityDescriptor>,
+        handler: H,
+    ) -> Result<(), &'static str>
+    where
+        P: DeserializeOwned,
+        H: Fn(P) -> F + Send + Sync + 'static,
+        F: Future<Output = Result<Value, RpcError>> + Send + 'static,
+    {
+        self.check_unused(method)?;
         self.handlers.insert(
             method.to_owned(),
-            Arc::new(move |params| match serde_json::from_value::<P>(params) {
-                Ok(params) => Box::pin(handler(params)),
-                Err(_) => Box::pin(async { Err(invalid_params()) }),
-            }),
+            Registered {
+                handler: Arc::new(move |params| match serde_json::from_value::<P>(params) {
+                    Ok(params) => Box::pin(handler(params)),
+                    Err(_) => Box::pin(async { Err(invalid_params()) }),
+                }),
+                descriptor: descriptor.map(Arc::new),
+            },
         );
         Ok(())
     }
 
-    /// Dispatches a validated capability request. The handler is responsible
+    fn check_unused(&self, method: &str) -> Result<(), &'static str> {
+        if !valid_method(method) {
+            return Err("invalid method name");
+        }
+        if BUILT_INS.contains(&method)
+            || self.handlers.contains_key(method)
+            || self.aliases.contains_key(method)
+        {
+            return Err("method is already registered");
+        }
+        Ok(())
+    }
+
+    /// An alias has the canonical method's implementation and permissions.
+    pub fn register_alias(&mut self, alias: &str, canonical: &str) -> Result<(), &'static str> {
+        self.check_unused(alias)?;
+        if !BUILT_INS.contains(&canonical) && !self.handlers.contains_key(canonical) {
+            return Err("alias target is not a canonical registered method");
+        }
+        self.aliases.insert(alias.to_owned(), canonical.to_owned());
+        Ok(())
+    }
+
+    /// Obtain the shared event log for trusted in-process event producers.
+    pub fn events(&self) -> EventLog {
+        self.events.clone()
+    }
+
+    fn canonical<'a>(&'a self, method: &'a str) -> &'a str {
+        self.aliases.get(method).map_or(method, String::as_str)
+    }
+
+    fn methods(&self) -> Vec<&str> {
+        let mut methods = BUILT_INS.to_vec();
+        methods.extend(self.handlers.keys().map(String::as_str));
+        methods.extend(self.aliases.keys().map(String::as_str));
+        methods.sort_unstable();
+        methods
+    }
+
+    fn describe(&self, method: &str) -> Result<Value, RpcError> {
+        if !valid_method(method) {
+            return Err(invalid_params());
+        }
+        let method = self.canonical(method);
+        let mut description = if let Some(registered) = self.handlers.get(method) {
+            let descriptor = registered.descriptor.as_deref().ok_or_else(|| {
+                RpcError::new("schema_unavailable", "This registered method has no schema")
+            })?;
+            json!(descriptor)
+        } else {
+            json!(builtin_descriptor(method).ok_or_else(RpcError::unknown_method)?)
+        };
+        let aliases: Vec<&str> = self
+            .aliases
+            .iter()
+            .filter_map(|(alias, canonical)| (canonical == method).then_some(alias.as_str()))
+            .collect();
+        description["aliases"] = json!(aliases);
+        description["audit"] = json!(if is_audited(method) {
+            "dispatch_metadata"
+        } else {
+            "none"
+        });
+        Ok(description)
+    }
+
+    /// Dispatch a validated capability request. The handler is responsible
     /// for checking permissions on every dispatch, including workflow replay.
     pub async fn dispatch(&self, method: &str, params: Value) -> Result<Value, RpcError> {
         if !params.is_object() {
             return Err(invalid_params());
         }
+        let method = self.canonical(method);
+        let handler = self.handlers.get(method);
+        if handler.is_none() && !BUILT_INS.contains(&method) {
+            return Err(RpcError::unknown_method());
+        }
+        let mut audit = is_audited(method).then(|| DispatchAudit {
+            events: &self.events,
+            method,
+            outcome: EventOutcome::Interrupted,
+        });
+        let result = if let Some(registered) = handler {
+            (registered.handler)(params).await
+        } else {
+            self.dispatch_builtin(method, params).await
+        };
+        if let Some(audit) = &mut audit {
+            audit.outcome = if result.is_ok() {
+                EventOutcome::Succeeded
+            } else {
+                EventOutcome::Rejected
+            };
+        }
+        result
+    }
+
+    async fn dispatch_builtin(&self, method: &str, params: Value) -> Result<Value, RpcError> {
         match method {
-            "system.ping" | "capability.list" => {
+            "system.ping" | "capability.list" | "system.health" => {
                 serde_json::from_value::<EmptyParams>(params).map_err(|_| invalid_params())?;
-                if method == "system.ping" {
-                    return Ok(json!({"status":"ok"}));
+                match method {
+                    "system.ping" => Ok(json!({"status": "ok"})),
+                    "capability.list" => Ok(json!({"methods": self.methods()})),
+                    _ => {
+                        let (recorded, retained) = self.events.counts();
+                        Ok(json!({
+                            "status": "ok",
+                            "protocol_version": 1,
+                            "capabilities": BUILT_INS.len() + self.handlers.len(),
+                            "events_recorded": recorded,
+                            "events_retained": retained,
+                        }))
+                    }
                 }
-                let mut methods = vec!["system.ping", "capability.list"];
-                methods.extend(self.handlers.keys().map(String::as_str));
-                methods.sort_unstable();
-                Ok(json!({"methods": methods}))
             }
-            _ => {
-                self.handlers
-                    .get(method)
-                    .ok_or_else(RpcError::unknown_method)?(params)
-                .await
+            "capability.describe" => {
+                let args: DescribeParams =
+                    serde_json::from_value(params).map_err(|_| invalid_params())?;
+                self.describe(&args.method)
             }
+            "events.query" => {
+                let args: EventQuery =
+                    serde_json::from_value(params).map_err(|_| invalid_params())?;
+                let page = self
+                    .events
+                    .query(args.after, args.limit, args.wait_ms)
+                    .await?;
+                Ok(json!(page))
+            }
+            _ => Err(RpcError::unknown_method()),
         }
     }
 }
