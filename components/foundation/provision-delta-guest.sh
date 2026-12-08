@@ -54,6 +54,7 @@ touch /etc/cloud/cloud-init.disabled
 rm -rf /var/lib/cloud/instances /var/lib/cloud/seed
 apt-get clean
 rm -rf /var/lib/apt/lists/*
+rm -f /etc/ssh/ssh_host_*_key /etc/ssh/ssh_host_*_key.pub /var/lib/systemd/random-seed
 truncate -s 0 /etc/machine-id
 install -d -m 755 /usr/share/doc/neinos
 dpkg-query -W -f '${binary:Package}\t${Version}\t${source:Package}\t${source:Version}\n' \
