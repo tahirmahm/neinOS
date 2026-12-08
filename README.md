@@ -29,3 +29,15 @@ dependency bundles also include upstream components with their own licenses.
 The user installer also stages the Qt palette. Install PySide6 (including Qt
 Quick and SVG support) before launching `~/.local/bin/neinos-liquid`. On KDE,
 use the installed application entry for the palette.
+
+## Build ARM64 live media
+
+Install Zig 0.15.2 and add the Rust `aarch64-unknown-linux-musl` target with
+`rustup target add aarch64-unknown-linux-musl`. Run
+`packaging/build-arm64.sh`, then use binaries from
+`integration/target/aarch64-unknown-linux-musl/release` in the
+[Foundation build](components/foundation/README.md).
+
+`packaging/package-runtime.sh` creates an architecture-checked runtime archive
+and SHA-256 file from already-built binaries. The runtime archive installs on an
+existing Linux desktop. The live ISO boots a disposable ARM64 system.

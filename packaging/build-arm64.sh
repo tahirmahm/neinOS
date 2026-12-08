@@ -21,7 +21,9 @@ cat > "$wrappers/ar" <<'WRAPPER'
 exec zig ar "$@"
 WRAPPER
 chmod +x "$wrappers/cc" "$wrappers/ar"
-export CARGO_TARGET_AARCH64_UNKNOWN_LINUX_MUSL_LINKER="$wrappers/cc"
+host=$(rustc -vV | sed -n 's/^host: //p')
+export CARGO_TARGET_AARCH64_UNKNOWN_LINUX_MUSL_LINKER
+CARGO_TARGET_AARCH64_UNKNOWN_LINUX_MUSL_LINKER="$(rustc --print sysroot)/lib/rustlib/$host/bin/rust-lld"
 export CC_aarch64_unknown_linux_musl="$wrappers/cc"
 export AR_aarch64_unknown_linux_musl="$wrappers/ar"
 cargo build --manifest-path "$root/integration/Cargo.toml" --locked --release \

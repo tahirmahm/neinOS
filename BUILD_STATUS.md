@@ -43,3 +43,26 @@ All eight specialist assignments have been dispatched. A verifier and a benchmar
 specialist have also started. The standalone host Core benchmark used 1,000
 measured Unix-socket ping round trips after 50 warm-ups. Median was 48.4 µs and
 p95 was 111.4 µs. Fedora comparison and desktop idle measurements are pending.
+
+## Integrated host verification
+
+- Independently reran 24 Rust component tests, formatting and strict Clippy
+  across Core, Mind, Memory, Swarm, Hands and Guard. All passed.
+- Integrated debug compilation and strict Clippy passed. Offline smoke passed
+  scoped FTS5, default deny, file snippet minimization in workflow logs, stored
+  task status after process restart and replay.
+- Live local inference over real IPC passed with llama.cpp and SmolLM2 on x86-64.
+  A geography prompt returned “The capital of France is Paris.” An earlier
+  arithmetic prompt returned an incorrect answer. The integration test checks
+  provider transport and real model text.
+- Liquid `542d8a6` passed native Qt interactions against the real daemon,
+  including scoped retrieval, workflow execution and replay. Captures are
+  under `evidence/`. The offscreen test used Qt software rendering.
+- Foundation pipeline through `7cd41d5` staged and booted a fixture to systemd.
+  The ARM64 production daemon cross-build and the real desktop boot are separate
+  release checks.
+- License work `faad6d0` generated notices for 118 locked runtime/build packages.
+  Original code is MIT. Fedora and PySide redistribution terms are documented.
+- Benchmark harness `3748735` ran against the integrated debug daemon on Debian.
+  This host was under build load. A matched Fedora guest comparison remains pending.
+- Official subsystem PRs #1 through #7 are open. Integration PR #8 is draft.
