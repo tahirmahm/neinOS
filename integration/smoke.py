@@ -37,7 +37,7 @@ def wait_for_daemon(path, process):
     raise TimeoutError("daemon did not respond")
 
 
-def run(binary):
+def run(command):
     with tempfile.TemporaryDirectory() as scratch:
         root = pathlib.Path(scratch)
         data = root / "data"
@@ -47,7 +47,7 @@ def run(binary):
         environment = dict(os.environ, XDG_RUNTIME_DIR=scratch,
                            XDG_DATA_HOME=str(data), NEINOS_INDEX_ROOTS=str(library))
         path = root / "neinos/core.sock"
-        with subprocess.Popen([binary], env=environment) as process:
+        with subprocess.Popen(command, env=environment) as process:
             try:
                 wait_for_daemon(path, process)
                 assert path.stat().st_mode & 0o777 == 0o600
@@ -85,7 +85,7 @@ def run(binary):
                 print("PASS socket permissions, ping, registry, denial, FTS5, workflow execution")
             finally:
                 process.terminate()
-        with subprocess.Popen([binary], env=environment) as process:
+        with subprocess.Popen(command, env=environment) as process:
             try:
                 wait_for_daemon(path, process)
                 restored = request(path, "workflow.status", {"id": task_id})["result"]
@@ -98,4 +98,6 @@ def run(binary):
 
 
 if __name__ == "__main__":
-    run(os.path.abspath(sys.argv[1]))
+    if len(sys.argv) < 2:
+        sys.exit("Usage: smoke.py EXECUTABLE [ARG ...]")
+    run(sys.argv[1:])
