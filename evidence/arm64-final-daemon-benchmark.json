@@ -1,0 +1,39 @@
+{
+  "binary_sha256": "186e3875eab099860f6aae7dcdc50dad67d7239d4e32c1e5b8df4793f8a91cdf",
+  "fresh_daemon_ready": {
+    "count": 5,
+    "median_ms": 858.637726,
+    "p95_ms": 3202.300312
+  },
+  "idle": {
+    "daemon_memory": {
+      "pss_kib": 3152,
+      "rss_kib": 3220
+    },
+    "daemon_single_core_cpu_pct": 0.0,
+    "elapsed_seconds": 10.000651128000072,
+    "system_busy_pct": 99.3573264781491,
+    "system_memory_used_kib": {
+      "end": 2233496,
+      "start": 2206072
+    }
+  },
+  "ipc_ping": {
+    "count": 1000,
+    "median_ms": 9.8504775,
+    "p95_ms": 101.808266
+  },
+  "kernel": "6.19.10-300.fc44.aarch64",
+  "machine": "aarch64",
+  "mode": "daemon",
+  "online_cpus": 4,
+  "os": "Fedora Linux 44 (KDE Plasma Desktop Edition)",
+  "settle_seconds": 5,
+  "startup_and_task_poll_ms": 2.0,
+  "synthetic_documents": 32,
+  "workflow_submit_to_observed_success": {
+    "count": 20,
+    "median_ms": 344.2714325,
+    "p95_ms": 1124.867186
+  }
+}

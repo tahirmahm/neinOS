@@ -33,3 +33,7 @@ environment deliberately unset.
 image. Konsole came from `app.launch` against the untouched packaged daemon.
 The palette came from the guest's `Meta+Shift+Space` shortcut. The framebuffer
 was captured during Plasma startup.
+
+`arm64-final-daemon-benchmark.json` measures the packaged release daemon from
+the final Fedora ARM64 guest. The synthetic workload passed under heavy guest
+load. The JSON reports the busy percentage and daemon memory separately.

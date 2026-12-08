@@ -1,0 +1,48 @@
+
+
+[liveuser@localhost-live ~]$ printf '\nARM64_KDE_IDLE_%s\n' START
+
+ARM64_KDE_IDLE_START
+[liveuser@localhost-live ~]$ date -u
+Tue Dec  8 05:13:54 PM UTC 2026
+[liveuser@localhost-live ~]$ uname -a
+Linux localhost-live 6.19.10-300.fc44.aarch64 #1 SMP PREEMPT_DYNAMIC Wed Mar 25 17:45:07 UTC 2026 aarch64 GNU/Linux
+[liveuser@localhost-live ~]$ cat /proc/cmdline
+BOOT_IMAGE=(hd0)/boot/aarch64/loader/linux quiet rhgb root=live:CDLABEL=Fedora-KDE-Live-44 rd.live.image rd.live.overlay.overlayfs=1 console=tty0 console=ttyAMA0,115200n8
+[liveuser@localhost-live ~]$ findmnt -no FSTYPE /
+overlay
+[liveuser@localhost-live ~]$ pgrep -a -x plasmashell
+2537 /usr/bin/plasmashell --no-respawn
+[liveuser@localhost-live ~]$ uptime
+ 17:14:02 up 6 min,  2 users,  load average: 9.93, 6.07, 2.74
+[liveuser@localhost-live ~]$ free -k
+               total        used        free      shared  buff/cache   available
+Mem:         3979844     1669980       68996       64024     2458120     2309864
+Swap:        3979260         256     3979004
+[liveuser@localhost-live ~]$ vmstat -w 1 11
+--procs-- -----------------------memory---------------------- ---swap-- -----io---- -system-- ----------cpu----------
+   r    b         swpd         free         buff        cache   si   so    bi    bo   in   cs  us  sy  id  wa  st  gu
+   7    0          256        64992         4072      2453448    0    0  3491     0 3008    2  18  47  34   1   0   0
+  13    0          256        74920         3660      2416416    0    0  5432     0 4253  738  43  52   5   0   0   0
+  10    0          256        76128         3660      2423596    0    0  2048     0 3578  524  15  85   0   0   0   0
+   6    0          256        71792         3660      2409208    0    0  2048     0 3864 1515  34  66   0   0   0   0
+   5    0          256       127472         3660      2408964    0    0  2496     0 3642  693  40  58   2   0   0   0
+   5    0          256       127348         3660      2409340    0    0   180     0 3961 1217  60  40   0   0   0   0
+   6    0          256       118360         3660      2409556    0    0     0     0 4086 1228  64  36   1   0   0   0
+   7    0          256       100492         3668      2412804    0    0    16     0 4077 1347  56  42   2   0   0   0
+   7    0          256        79072         3668      2419132    0    0  1328     0 3591  634  17  67  16   0   0   0
+   6    0          252        68404         3676      2418120    4    0  2088     0 3852 1472  26  66   8   0   0   0
+   8    0          252        78636         3620      2374520    0    0  3992     0 4004  397  22  77   1   0   0   0
+[liveuser@localhost-live ~]$ free -k
+               total        used        free      shared  buff/cache   available
+Mem:         3979844     1755008       66264       64372     2376968     2224836
+Swap:        3979260         252     3979008
+[liveuser@localhost-live ~]$ timeout 30s systemd-analyze time
+Startup finished in 8.567s (kernel) + 49.916s (initrd) + 2min 39.884s (userspace) = 3min 38.367s
+graphical.target reached after 2min 39.875s in userspace.
+[liveuser@localhost-live ~]$ printf '\nARM64_KDE_IDLE_%s\n' COMPLETE
+
+ARM64_KDE_IDLE_COMPLETE
+[liveuser@localhost-live ~]$ printf '\nGENESIS_SERIAL_CHECK_%s\n' COMPLETE
+
+GENESIS_SERIAL_CHECK_COMPLETE

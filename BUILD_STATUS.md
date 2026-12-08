@@ -132,9 +132,27 @@ p95 was 111.4 µs. Fedora comparison and desktop idle measurements are pending.
   authorized FTS5, workflow execution, persisted status and replay.
 - The first stock Fedora benchmark attempt booted to a text login, but
   concurrent VM memory pressure forced it to stop before an idle measurement.
-  A sequential retry is pending. See the host benchmark for the measured
-  runtime timings with their load qualification.
+  A sequential retry reached a running Plasma shell and produced the loaded
+  stock measurements documented below.
 
 The final optical image also passed the real global shortcut test. The captured
 framebuffer shows the native palette alongside the Konsole window spawned by
 the cold daemon. See `evidence/arm64-final-desktop.png`.
+
+## Final ARM64 daemon measurements
+
+The exact release daemon ran the committed benchmark in the Fedora ARM64
+guest. Median fresh startup was 858.64 ms (5 runs), median Unix socket ping was
+9.850 ms (1,000 round trips) and median persisted ping-and-search workflow
+completion was 344.27 ms (20 runs). Daemon memory was 3,152 KiB PSS. The guest
+was 99.36% busy in the daemon idle sampling window, so these are loaded TCG
+measurements. The single observed kernel, initrd and systemd boot time was
+6m 4.115s, excluding UEFI and readiness of the Plasma desktop.
+
+## Stock Fedora comparison
+
+A stock-only retry gathered a comparable configuration sample with the
+original Fedora ISO. Reported systemd boot totals were 218.367 s for stock
+and 364.115 s for Genesis under TCG. CPU remained heavily loaded in both
+guest sampling windows, so there is no verified steady-idle result.
+See [benchmark comparison and raw data](evidence/ARM64-BENCHMARKS.md).
