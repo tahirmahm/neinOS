@@ -235,6 +235,7 @@ ApplicationWindow {
                 model: win.commands
                 delegate: Tab {
                     required property var modelData
+                    objectName: "tab-" + modelData.key
                     command: modelData.key
                     text: modelData.name
                 }
@@ -278,6 +279,7 @@ ApplicationWindow {
 
             Input {
                 id: prompt
+                objectName: "prompt"
                 Accessible.name: placeholderText
                 Layout.fillWidth: true
                 placeholderText: win.section === "files" ? "Search indexed files" : "Ask the configured model"
@@ -286,6 +288,7 @@ ApplicationWindow {
             }
 
             CommandButton {
+                objectName: "send-prompt"
                 text: win.section === "files" ? "Search" : "Send"
                 enabled: !controller.busy && prompt.text.trim().length > 0
                 onClicked: controller.submit(win.section, prompt.text)
@@ -306,6 +309,7 @@ ApplicationWindow {
 
                 TextArea {
                     id: workflow
+                    objectName: "workflow-input"
                     Accessible.name: placeholderText
                     placeholderText: "One indexed-file query per workflow step"
                     placeholderTextColor: quiet
@@ -323,6 +327,7 @@ ApplicationWindow {
             }
 
             CommandButton {
+                objectName: "run-workflow"
                 text: "Run workflow"
                 enabled: !controller.busy && workflow.text.trim().length > 0
                 onClicked: controller.submit("agents", workflow.text)
@@ -339,12 +344,14 @@ ApplicationWindow {
             }
 
             CommandButton {
+                objectName: "check-status"
                 text: "Check status"
                 enabled: !controller.busy && job.text.trim().length > 0
                 onClicked: controller.submit("status", job.text)
             }
 
             CommandButton {
+                objectName: "replay"
                 text: "Replay"
                 enabled: !controller.busy && job.text.trim().length > 0
                 onClicked: controller.submit("replay", job.text)
