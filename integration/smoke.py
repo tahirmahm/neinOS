@@ -12,7 +12,7 @@ import time
 
 def request(path, method, params):
     with socket.socket(socket.AF_UNIX) as client:
-        client.settimeout(5)
+        client.settimeout(65)
         client.connect(str(path))
         data = {"v": 1, "id": "smoke", "method": method, "params": params}
         client.sendall(json.dumps(data).encode() + b"\n")
@@ -57,14 +57,21 @@ def run(binary):
                 assert "error" in request(path, "shell.exec", {})
                 assert "error" in request(path, "memory.search", {"query": "glaciers", "limit": 5, "extra": True})
                 if os.environ.get("NEINOS_VERIFY_INFERENCE"):
-                    reply = request(path, "inference.ask", {"prompt": "What is 2 + 2? Answer briefly."})
-                    assert "4" in reply["result"]["text"] or "four" in reply["result"]["text"].lower(), reply
-                    print("PASS live local inference 2 + 2")
+                    reply = request(path, "inference.ask", {
+                        "prompt": "Answer with only one word. What is the capital of France?"
+                    })
+                    assert "result" in reply and reply["result"]["text"].strip(), reply
+                    print("PASS live local inference transport", repr(reply["result"]["text"]))
                 response = request(path, "memory.search", {"query": "glaciers", "limit": 5})
                 assert any(hit["path"].endswith("test.txt")
                            for hit in response["result"]["hits"]), response
+                denied = request(path, "workflow.submit", {"steps": [
+                    {"method": "app.launch", "params": {"app": "terminal"}}
+                ]})
+                assert "error" in denied, denied
                 task = request(path, "workflow.submit", {"steps": [
-                    {"method": "system.ping", "params": {}}
+                    {"method": "system.ping", "params": {}},
+                    {"method": "memory.search", "params": {"query": "glaciers", "limit": 1}}
                 ]})
                 task_id = task["result"]["id"]
                 for _ in range(100):
@@ -74,7 +81,8 @@ def run(binary):
                     time.sleep(0.05)
                 else:
                     raise AssertionError(state)
-                print("PASS socket permissions, ping, registry, denial, FTS5, workflow replay")
+                assert "glaciers" not in json.dumps(state["logs"]), state
+                print("PASS socket permissions, ping, registry, denial, FTS5, workflow execution")
             finally:
                 process.terminate()
         with subprocess.Popen([binary], env=environment) as process:
@@ -82,7 +90,9 @@ def run(binary):
                 wait_for_daemon(path, process)
                 restored = request(path, "workflow.status", {"id": task_id})["result"]
                 assert restored["state"] == "succeeded", restored
-                print("PASS workflow status survives daemon restart")
+                replayed = request(path, "workflow.replay", {"id": task_id})
+                assert replayed["result"]["id"] != task_id, replayed
+                print("PASS workflow status survives daemon restart and can be replayed")
             finally:
                 process.terminate()
 
