@@ -83,9 +83,10 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     let roots: Vec<PathBuf> = env::var_os("NEINOS_INDEX_ROOTS")
         .map(|value| env::split_paths(&value).collect())
         .unwrap_or_default();
+    let database = data.join("memory.db");
     let memory = Arc::new(Mutex::new(
         tokio::task::spawn_blocking(move || {
-            let memory = Memory::open(data.join("memory.db"), &roots)?;
+            let memory = Memory::open(database, &roots)?;
             memory.refresh()?;
             Ok::<_, neinos_memory::Error>(memory)
         })
@@ -103,6 +104,23 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
                 .map_err(|_| RpcError::new("search_failed", "search failed"))
         }
     })?;
+    let deterministic = registry.clone();
+    let scheduler = Arc::new(Scheduler::open(data.join("tasks.db"), 2, move |step| {
+        let dispatcher = deterministic.clone();
+        async move {
+            let (method, params) = match step {
+                Step::Ping(_) => ("system.ping", json!({})),
+                Step::Search(input) => (
+                    "memory.search",
+                    json!({"query": input.query, "limit": input.limit}),
+                ),
+            };
+            dispatcher
+                .dispatch(method, params)
+                .await
+                .map_err(|_| "workflow step rejected".to_owned())
+        }
+    })?);
     registry.register::<Ask, _, _>("inference.ask", move |input| {
         let router = Arc::clone(&router);
         async move {
@@ -114,28 +132,6 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         }
     })?;
 
-    let scheduler = Arc::new(Scheduler::open(
-        private_data_dir()?.join("tasks.db"),
-        2,
-        move |step| {
-            let memory = Arc::clone(&memory);
-            async move {
-                match step {
-                    Step::Ping(_) => Ok(json!({ "status": "ok" })),
-                    Step::Search(input) => {
-                        search(
-                            memory,
-                            Search {
-                                query: input.query,
-                                limit: input.limit,
-                            },
-                        )
-                        .await
-                    }
-                }
-            }
-        },
-    )?);
     let submitter = Arc::clone(&scheduler);
     registry.register::<Submit, _, _>("workflow.submit", move |input| {
         let scheduler = Arc::clone(&submitter);
