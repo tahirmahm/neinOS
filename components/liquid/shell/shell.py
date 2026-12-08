@@ -18,6 +18,13 @@ APPS = {
     "editor": ["mousepad"],
     "palette": ["neinos-liquid"],
 }
+APP_IDS = {
+    "files": ("thunar", "org.xfce.Thunar"),
+    "browser": ("firefox-esr", "firefox", "org.mozilla.firefox"),
+    "terminal": ("foot",),
+    "editor": ("mousepad", "org.xfce.mousepad"),
+    "palette": ("org.neinos.Palette",),
+}
 MATERIALS = {
     "Auto": None,
     "Liquid": ("#151d2adf", "#e7edf5dc", "#ffffff91", "#fffffff2"),
@@ -175,6 +182,16 @@ def service_health():
     except (OSError, ValueError):
         pass
     return "Unavailable"
+
+
+def focus_application(app):
+    if not shutil.which("wlrctl"):
+        return False
+    try:
+        run_command(["wlrctl", "toplevel", "focus", *[f"app_id:{name}" for name in APP_IDS[app]]])
+        return True
+    except (OSError, subprocess.SubprocessError):
+        return False
 
 
 def start_program(command):
@@ -358,6 +375,8 @@ def main():
         sub.add_parser(command)
     open_app = sub.add_parser("open")
     open_app.add_argument("app", choices=[*APPS, "workspaces"])
+    activate_app = sub.add_parser("activate")
+    activate_app.add_argument("app", choices=APPS)
     args = parser.parse_args()
     try:
         if args.action == "session":
@@ -370,6 +389,8 @@ def main():
             return control_center()
         elif args.app == "workspaces":
             run_workspace_guide()
+        elif args.action == "activate" and focus_application(args.app):
+            return 0
         else:
             if args.app == "palette":
                 if not shutil.which(APPS["palette"][0]):

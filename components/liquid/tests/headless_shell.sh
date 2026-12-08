@@ -38,6 +38,7 @@ both_bars() {
 }
 await test -S "$XDG_RUNTIME_DIR/$WAYLAND_DISPLAY"
 await both_bars
+wlr-randr --output HEADLESS-1 --custom-mode 1280x800
 sleep .3
 grim "$capture_dir/desktop.png"
 test ! -S "$XDG_RUNTIME_DIR/neinos/core.sock"
@@ -49,6 +50,10 @@ neinos-shell open files > "$capture_dir/files.log" 2>&1 &
 await assert_window thunar
 neinos-shell open editor > "$capture_dir/editor.log" 2>&1 &
 await assert_window mousepad
+neinos-shell activate terminal
+await wlrctl toplevel find app_id:foot state:active
+[ "$(wlrctl toplevel list | grep -c '^foot:')" -eq 1 ]
+printf '%s\n' 'PASS  Dock activation focused the existing Foot window without duplication'
 sleep .3
 wlrctl toplevel list > "$capture_dir/toplevels.txt"
 grim "$capture_dir/native-apps.png"
@@ -68,3 +73,17 @@ kill -0 "$launcher"
 grim "$capture_dir/launcher.png"
 kill "$launcher"
 printf '%s\n' 'PASS  Native application launcher opened'
+
+wlr-randr --output HEADLESS-1 --custom-mode 1440x900 --scale 1
+sleep .4
+wlr-randr --json > "$capture_dir/outputs-1440x900.json"
+grim "$capture_dir/desktop-1440x900.png"
+wlr-randr --output HEADLESS-1 --scale 1.25
+sleep .4
+wlr-randr --json > "$capture_dir/outputs-fractional.json"
+grim "$capture_dir/desktop-fractional.png"
+wlr-randr --output HEADLESS-1 --custom-mode 2560x1600 --scale 2
+sleep .4
+wlr-randr --json > "$capture_dir/outputs-hidpi.json"
+grim "$capture_dir/desktop-hidpi.png"
+printf '%s\n' 'PASS  Native layer surfaces captured at 1440×900 at 100% and 125%, and 2560×1600 at 200%'

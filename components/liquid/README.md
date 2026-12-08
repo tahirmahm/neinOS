@@ -74,8 +74,8 @@ QT_QPA_PLATFORM=offscreen QT_QUICK_BACKEND=software python tests/live_palette.py
 
 DELTA's desktop uses labwc for window management, swaybg for wallpaper, and one
 Waybar process for the status bar and both dock sections. Pinned apps run
-conventional commands directly. The second dock section is populated by the
-compositor's foreign-toplevel protocol. Click a running window to focus it or
+conventional commands directly or focus an existing window via `wlrctl`.
+The second dock section is populated by the compositor's foreign-toplevel protocol. Click a running window to focus it or
 right-click to toggle minimisation. There is no daemon wait or periodic IPC
 check in the normal desktop path. The native GTK Control Center starts on
 demand and checks Core only when opened.
@@ -87,7 +87,7 @@ DESTDIR=/path/to/package-root PREFIX=/usr components/liquid/install.sh
 ```
 
 On Debian 13, install `labwc waybar swaybg fuzzel thunar foot mousepad firefox-esr
-python3-gi gir1.2-gtk-3.0 wlr-randr`. Add `wireplumber` for audio controls and
+python3-gi gir1.2-gtk-3.0 wlr-randr wlrctl`. Add `wireplumber` for audio controls and
 `mako-notifier` for desktop notifications. Use an Inter font package or font
 installation if available. The Qt intelligence palette needs PySide6 Essentials.
 Wayland-native conventional apps do not depend on Qt or Core.
