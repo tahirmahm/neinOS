@@ -28,17 +28,20 @@ tar --sort=name --numeric-owner --owner=0 --group=0 -cf "$build/seed/runtime.tar
     cd -- "$build/seed"
     sha256sum runtime.tar > SHA256SUMS
 )
-# Optionally bring the pinned wlrctl package to a pre-wlrctl platform.
-package=wlrctl_0.2.2-2_arm64.deb
-if [[ -f "$stage/packages/$package" ]]; then
-    digest=0e225506d855c1315e514dacd0d1a8550146fe4a3163976eba7aec4e54413075
-    install -m 644 "$stage/packages/$package" "$build/seed/$package"
-    (
-        cd -- "$build/seed"
-        printf '%s  %s\n' "$digest" "$package" | sha256sum --check
-        printf '%s  %s\n' "$digest" "$package" >> SHA256SUMS
-    )
-fi
+# Optional trusted archives for a platform composed before these packages were added.
+add_compat_package() {
+    local package=$1 digest=$2
+    if [[ -f "$stage/packages/$package" ]]; then
+        install -m 644 "$stage/packages/$package" "$build/seed/$package"
+        (
+            cd -- "$build/seed"
+            printf '%s  %s\n' "$digest" "$package" | sha256sum --check
+            printf '%s  %s\n' "$digest" "$package" >> SHA256SUMS
+        )
+    fi
+}
+add_compat_package wlrctl_0.2.2-2_arm64.deb 0e225506d855c1315e514dacd0d1a8550146fe4a3163976eba7aec4e54413075
+add_compat_package librsvg2-common_2.60.0+dfsg-1+deb13u1_arm64.deb c7a7da91316697e7f526a136d0a33ec9affdb648ebc8fa91d6f8d398f59a77dc
 cp -- "$root/refresh-delta-guest.sh" "$build/seed/install.sh"
 xorriso -as mkisofs -quiet -V NEINOSBUILD -J -R -o "$build/seed.iso" "$build/seed"
 
