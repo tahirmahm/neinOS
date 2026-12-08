@@ -299,15 +299,15 @@ impl AgentService {
             .optional()
             .map_err(state_error)?
             .ok_or_else(not_found)?;
-        if let Some(run) = state.active.get(&id) {
-            if let Some(draft) = &run.draft {
-                item["draft"] = json!({
-                    "path": run.output,
-                    "text": draft.report.text,
-                    "sources": draft.report.sources,
-                    "proposal": lower_hex(&draft.seal),
-                });
-            }
+        if let Some(run) = state.active.get(&id)
+            && let Some(draft) = &run.draft
+        {
+            item["draft"] = json!({
+                "path": run.output,
+                "text": draft.report.text,
+                "sources": draft.report.sources,
+                "proposal": lower_hex(&draft.seal),
+            });
         }
         Ok(item)
     }

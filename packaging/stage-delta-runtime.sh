@@ -24,9 +24,13 @@ chmod 0644 "$unit"
 install -Dm644 "$root/LICENSE" "$stage/usr/share/doc/neinos/LICENSE"
 install -Dm644 "$root/licenses/README.md" "$stage/usr/share/doc/neinos/LICENSES.md"
 install -Dm644 "$root/licenses/DAEMON-NOTICES.txt" "$stage/usr/share/doc/neinos/DAEMON-NOTICES.txt"
+rust_docs=$(rustc --print sysroot)/share/doc/rust
+install -Dm644 "$rust_docs/COPYRIGHT-library.html" "$stage/usr/share/doc/neinos/rust/COPYRIGHT-library.html"
+cp -R "$rust_docs/licenses" "$stage/usr/share/doc/neinos/rust/"
 if [[ ${NEINOS_STAGE_TESTS:-0} == 1 ]]; then
     qa="$stage/usr/share/neinos/qa"
     install -Dm644 "$root/integration/smoke.py" "$qa/smoke.py"
     install -Dm644 "$root/integration/phase2_smoke.py" "$qa/phase2_smoke.py"
+    install -Dm644 "$root/benchmarks/genesis.py" "$qa/benchmark.py"
     install -Dm644 "$root/components/fabric/examples/normalize-whitespace.json" "$qa/normalize-whitespace.json"
 fi

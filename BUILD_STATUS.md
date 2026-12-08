@@ -4,6 +4,36 @@ Starting commit `4cce98d9537f4f42e0090288a2a974ca618a8654` from official `main`.
 Genesis is preserved on `genesis-baseline`. Work proceeds on `phase2/integration`.
 The founder's M1/UTM usability failures are open P0s. [Phase II release gates](RELEASE_GATES.md).
 
+## Phase II workstream record
+
+| Workstream | Verified commits | Evidence and current boundary |
+| --- | --- | --- |
+| Foundation | `7fb69db` and follow-ups | Signed persistent Debian ARM64 build pipeline and offline package closure. Packaged cold-boot checks tracked separately. |
+| Liquid | `f363e98`, `97251dd`, `9855898` | Native labwc desktop, actual dock/window focus, applications, scaling and Qt report confirmation. Five Qt tests and native x86-64 captures. |
+| Core | `3c8608b` | Nine tests and real Unix socket health, descriptors and bounded event queries. Genesis RPC retained. |
+| Mind and Swarm | `7157aeb` | Five Mind and twelve Swarm tests. Real Qwen planned two scoped reads and a report. Fully unrestricted agents and online research remain out of scope. |
+| Memory | `66b2fb9` | Seven offline tests and real BGE paraphrase search with live deletion/scope revocation. |
+| Hands and Web | `4787c46`, `e7b6a8f` | Eleven tests. Descriptor-bound reads and no-replace publish. Human Firefox profile verified in native x86-64. Agent web disabled. |
+| Guard | `080ac4c` and integration allowlist | Eight tests. Scoped grants, exact expiring one-shot approvals and revocation. Same-UID trusted client remains the boundary. |
+| Fabric | `952a007` | Five tests plus separate CLI and real daemon lifecycle. Data-only document plugins. Executable integration, MCP and GitHub plugin pending. |
+| Delta | `a935a20`, `f65a0ed` | Six standalone tests, real Qwen DeltaBench, persistent Intent RPC, selective repair and stale publication rejection in ARM64 user emulation. |
+| Verification | `34ea5e9`, `e581104` | Thirteen separate-process runtime checks with scripted authorization fixture and genuine native GUI interaction independently recorded. Guest checks pending. |
+| Licensing | `0905167` | Four SBOM tests and model artifact hashes. MIT retained. Image inventory requires final guest packages. |
+
+Integration compile and validation run through the locked Cargo graph. Phase II
+IPC smoke verifies event-driven FTS, Intent reuse, fresh artifact verification,
+plugin revoke/remove and durable state. The live Qwen integration exercised both
+document reads before producing the correct source facts and an approved file.
+The report and Firefox GUI captures are genuine native x86-64 compositor output.
+
+The integration review tightened source checks after staging, kept a worker slot
+until cancellation exits the task, and distinguished prepublication failures
+from uncertain effects. Arbitrary external writers remain outside the
+transaction boundary. The standalone SmolLM2 DeltaBench pilot failed content
+verification. The later pinned Qwen benchmark passed seven equivalent output
+comparisons and eight negative conditions. See
+[DeltaBench evidence](components/delta/evidence/).
+
 # Genesis build status
 
 The final ARM64 ISO passed a cold UEFI boot, packaged daemon startup, native
