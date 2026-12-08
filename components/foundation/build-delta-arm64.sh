@@ -50,6 +50,8 @@ cat > "$seed/user-data" <<'CLOUD'
 #cloud-config
 users: []
 ssh_pwauth: false
+ssh_deletekeys: true
+ssh_genkeytypes: []
 disable_root: true
 runcmd:
   - [mkdir, -p, /run/neinos-seed]
