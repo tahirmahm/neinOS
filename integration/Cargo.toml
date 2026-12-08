@@ -8,6 +8,10 @@ publish = false
 name = "neinosd"
 path = "src/main.rs"
 
+[[bin]]
+name = "neinosctl"
+path = "../components/core/src/bin/neinosctl.rs"
+
 [dependencies]
 neinos-core = { path = "../components/core" }
 neinos-guard = { path = "../components/guard" }
