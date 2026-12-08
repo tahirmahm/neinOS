@@ -1,5 +1,11 @@
 # Genesis build status
 
+The final ARM64 ISO passed a cold UEFI boot, packaged daemon startup, native
+Konsole launch and the guest IPC, scoped retrieval and persisted workflow
+smoke. Its SHA-256 and exact guest transcript are in `evidence/`. The x86-64
+artifact is an independently tested runtime bundle. Browser automation and
+public release publication remain open.
+
 Official repository cloned. Remote had zero refs. Shared protocol v1 and nine
 release acceptance gates established. No implementation tests, performance
 measurements or guest verification have run as of this baseline.
@@ -113,3 +119,18 @@ p95 was 111.4 µs. Fedora comparison and desktop idle measurements are pending.
   release smoke passed, and the final x86-64 release daemon returned real text
   through the local inference model. Both runtime archives were repacked and
   their checksums verified.
+
+## Final ARM64 optical verification
+
+- The final ISO `3e5fff77a9473741872c8d51e265d554f6760d529d26d84bda5f0ee7b4c9bd1c`
+  passed its embedded media check and cold-booted under QEMU 10.0.13 TCG using
+  ARM64 UEFI, four vCPUs, 4 GiB RAM and no network device.
+- The packaged systemd user unit started the daemon with SELinux enforcing
+  and no inherited display variables. After the unique Wayland socket
+  appeared, the unchanged daemon launched Konsole through its typed IPC.
+- The deployed binary independently passed permissions, registry, denial,
+  authorized FTS5, workflow execution, persisted status and replay.
+- The first stock Fedora benchmark attempt booted to a text login, but
+  concurrent VM memory pressure forced it to stop before an idle measurement.
+  A sequential retry is pending. See the host benchmark for the measured
+  runtime timings with their load qualification.
