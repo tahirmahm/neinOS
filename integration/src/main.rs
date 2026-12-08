@@ -86,7 +86,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     let database = data.join("memory.db");
     let memory = Arc::new(Mutex::new(
         tokio::task::spawn_blocking(move || {
-            let memory = Memory::open(database, &roots)?;
+            let mut memory = Memory::open(database, &roots)?;
             memory.refresh()?;
             Ok::<_, neinos_memory::Error>(memory)
         })
