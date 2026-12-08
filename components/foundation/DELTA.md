@@ -58,11 +58,12 @@ while staging Liquid and leaving the runtime out of the platform test.
 
 ## Boot and recovery
 
-For a UTM trial on Apple Silicon, import a writable copy of the qcow2 into an
-ARM64 UEFI Linux VM with a VirtIO system disk and VirtIO GPU display. Use
-four vCPUs and 4 GiB RAM for parity with cloud verification. The QEMU runner
-uses software emulation. UTM hardware virtualization performance requires
-a separate test on an Apple Silicon host.
+For a UTM trial on Apple Silicon, use UTM's QEMU backend with ARM64 hardware
+virtualization enabled. Attach a clean writable copy of the qcow2 as the
+VirtIO system disk, enable UEFI, and choose a VirtIO GPU display. Leave the
+boot media empty and use four vCPUs and 4 GiB RAM for parity with cloud
+verification. The cloud QEMU runner uses software emulation. UTM hardware
+virtualization performance requires a separate test on an Apple Silicon host.
 
 Keep an unmodified copy of the qcow2 before updates or trials. Restore that
 copy to roll back the guest disk, including the user profile. GRUB retains

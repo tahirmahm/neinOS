@@ -35,3 +35,4 @@ qml6-module-qtquick-layouts
 qml6-module-qtquick-window
 qml6-module-qtqml-workerscript
 wlrctl
+librsvg2-common
