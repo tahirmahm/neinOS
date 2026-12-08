@@ -1,0 +1,20 @@
+{
+  "manifest_version": 1,
+  "api_version": 1,
+  "id": "org.neinos.normalize-whitespace",
+  "version": "1.0.0",
+  "publisher": "neinOS",
+  "provenance": "neinOS source tree, components/fabric/examples/normalize-whitespace.json",
+  "role": "document",
+  "operation": "normalize_whitespace",
+  "requested_capabilities": ["caller_text"],
+  "budgets": {
+    "input_bytes": 8192,
+    "output_bytes": 8192
+  },
+  "lifecycle": "manual",
+  "dependencies": [],
+  "filesystem_scopes": [],
+  "network_scopes": [],
+  "credentials": []
+}
