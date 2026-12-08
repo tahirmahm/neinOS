@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=neinOS Command Palette
+Comment=Launch applications, search files and run workflows
+Icon=org.neinos.Palette
+Exec=neinos-liquid
+Categories=Utility;
+Terminal=false
+X-KDE-Shortcuts=Meta+Shift+Space
