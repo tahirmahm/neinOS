@@ -138,3 +138,13 @@ p95 was 111.4 µs. Fedora comparison and desktop idle measurements are pending.
 The final optical image also passed the real global shortcut test. The captured
 framebuffer shows the native palette alongside the Konsole window spawned by
 the cold daemon. See `evidence/arm64-final-desktop.png`.
+
+## Final ARM64 daemon measurements
+
+The exact release daemon ran the committed benchmark in the Fedora ARM64
+guest. Median fresh startup was 858.64 ms (5 runs), median Unix socket ping was
+9.850 ms (1,000 round trips) and median persisted ping-and-search workflow
+completion was 344.27 ms (20 runs). Daemon memory was 3,152 KiB PSS. The guest
+was 99.36% busy in the daemon idle sampling window, so these are loaded TCG
+measurements. The single observed kernel, initrd and systemd boot time was
+6m 4.115s, excluding UEFI and readiness of the Plasma desktop.
