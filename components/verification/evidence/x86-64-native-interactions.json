@@ -1,0 +1,57 @@
+{
+  "kind": "native Wayland renderer in host headless labwc",
+  "architecture": "x86_64",
+  "renderer": "wlroots pixman",
+  "images": {
+    "desktop": {
+      "width": 1280,
+      "height": 720,
+      "sha256": "2b7a8156c657f0a59c8dd420bd27beea7cc992db25ddc95c76b20d379ab2cd5a"
+    },
+    "launcher": {
+      "width": 1280,
+      "height": 720,
+      "sha256": "d98cb279afa22e91fff8c4d2b11924e80fbfdd53456c7f13617c1db1451855f7"
+    },
+    "settings": {
+      "width": 1280,
+      "height": 720,
+      "sha256": "30bf5fe1342bee393da26fd351dd6b334899fe7c7de3faa5d365b4fa0c983ad7"
+    },
+    "files": {
+      "width": 1280,
+      "height": 720,
+      "sha256": "d50cc7aed023af23fa7a2261805328218c49d3dc1e43f9311151d4183bc1962f"
+    },
+    "terminal": {
+      "width": 1280,
+      "height": 720,
+      "sha256": "dd1721c4a827fad27b0cea9c80004d66318c370579c9c6801c12266b6a17933e"
+    },
+    "editor": {
+      "width": 1280,
+      "height": 720,
+      "sha256": "6022082a16e7372a269e4ddff2ed63a47e6388f18e658c44fc4d5464131033d4"
+    },
+    "launcher-shortcut": {
+      "width": 1280,
+      "height": 720,
+      "sha256": "d98cb279afa22e91fff8c4d2b11924e80fbfdd53456c7f13617c1db1451855f7"
+    },
+    "editor-saved": {
+      "width": 1280,
+      "height": 720,
+      "sha256": "84441061ac86480c812d2e37b56edad3755034cc2242803430d8588a57220176"
+    },
+    "firefox-page": {
+      "width": 1280,
+      "height": 720,
+      "sha256": "c0824a7b36031fa636cad34e19c3dfcd23b644f67b61d08e45a4b6e346b19db7"
+    },
+    "firefox-reopen": {
+      "width": 1280,
+      "height": 720,
+      "sha256": "4373643f800d518faa36e9ea42a47d08b550586f7d6e34749a3a8dd6667663f8"
+    }
+  }
+}

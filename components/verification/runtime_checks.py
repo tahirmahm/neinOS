@@ -280,7 +280,34 @@ def verify_cancel_and_rejection(path, project, provider, checks):
     checks.pass_check("unknown_proposals_fail_closed")
 
 
-def run(binary, output):
+def verify_plugin(path, manifest_path, checks):
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    plugin = "org.neinos.qa.independent-normalizer"
+    manifest.update(id=plugin, publisher="Synthetic QA", provenance="Local verification fixture")
+    installed = succeeds(path, "plugins.install", manifest=manifest)
+    if installed["id"] != plugin or installed["state"] != "inactive":
+        raise RuntimeError("fresh plugin did not start inactive")
+    call = {"id": plugin, "text": "  A   synthetic \n statement. "}
+    denies(path, "plugins.invoke", code="plugin_inactive", **call)
+    denies(path, "plugins.activate", code="invalid_params", id=plugin, origin="plugin")
+    succeeds(path, "plugins.activate", id=plugin)
+    denied_workflow = {"method": "plugins.invoke", "params": call}
+    denies(path, "workflow.submit", steps=[denied_workflow])
+    transformed = succeeds(path, "plugins.invoke", **call)["output"]
+    if transformed != {"kind": "text", "text": "A synthetic statement."}:
+        raise RuntimeError("plugin IPC did not return the expected transform")
+    succeeds(path, "plugins.revoke", id=plugin)
+    denies(path, "plugins.invoke", code="plugin_revoked", **call)
+    denies(path, "plugins.activate", code="plugin_revoked", id=plugin)
+    succeeds(path, "plugins.remove", id=plugin)
+    denies(path, "plugins.invoke", code="plugin_not_installed", **call)
+    listed = succeeds(path, "plugins.list")["plugins"]
+    if any(entry["id"] == plugin for entry in listed):
+        raise RuntimeError("plugin remained discoverable after removal")
+    checks.pass_check("plugin_lifecycle_and_invocation_are_brokered")
+
+
+def run(binary, output, plugin_manifest):
     output.mkdir(parents=True, exist_ok=True)
     verification = Verification()
     with tempfile.TemporaryDirectory(prefix="neinos-delta-verify-") as directory, fixture() as provider:
@@ -304,6 +331,8 @@ def run(binary, output):
         log = output / "daemon.log"
         with daemon(binary, env, path, log):
             preflight(path, verification, project)
+            if plugin_manifest is not None:
+                verify_plugin(path, plugin_manifest, verification)
             verify_effects(path, project, verification)
             verify_cancel_and_rejection(path, project, provider, verification)
             original = succeeds(path, "workflow.submit", steps=[{
@@ -354,5 +383,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("binary", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--plugin-manifest", type=Path,
+                        help="also check brokered plugin IPC using a normalizer manifest")
     arguments = parser.parse_args()
-    run(arguments.binary.resolve(strict=True), arguments.output.resolve())
+    run(arguments.binary.resolve(strict=True), arguments.output.resolve(), arguments.plugin_manifest)

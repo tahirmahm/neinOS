@@ -20,6 +20,11 @@ export XDG_DATA_HOME="$HOME/.local/share"
 export XDG_CACHE_HOME="$HOME/.cache"
 export XDG_DATA_DIRS="$sandbox/install/usr/share:$programs/share:/usr/local/share:/usr/share"
 export PATH="$sandbox/install/usr/bin:$programs/bin:/usr/bin:/bin"
+if [[ -n ${NEINOS_QA_INTERACTION_TOOLS:-} ]]; then
+    export PATH="$NEINOS_QA_INTERACTION_TOOLS:$PATH"
+    NEINOS_QA_DRIVER=$(realpath -e -- "$(dirname -- "$0")/native_interactions.sh")
+    export NEINOS_QA_DRIVER
+fi
 library_dir="$programs/lib/$(uname -m)-linux-gnu"
 export LD_LIBRARY_PATH="$library_dir${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
 export WLR_XWAYLAND="$programs/bin/Xwayland"
@@ -27,10 +32,11 @@ export WLR_BACKENDS=headless WLR_RENDERER=pixman WLR_LIBINPUT_NO_DEVICES=1 WLR_H
 export GDK_BACKEND=wayland XDG_SESSION_TYPE=wayland XDG_CURRENT_DESKTOP=neinOS
 unset DISPLAY WAYLAND_DISPLAY DBUS_SESSION_BUS_ADDRESS
 mkdir -m 700 -- "$HOME" "$XDG_RUNTIME_DIR"
+cd "$HOME"
 export NEINOS_VERIFICATION_OUTPUT="$evidence"
 
 # No API backend or fixtures are installed in the native shell session.
-timeout --kill-after=5 70 dbus-run-session -- bash -euo pipefail -c '
+timeout --kill-after=5 120 dbus-run-session -- bash -euo pipefail -c '
 output=$NEINOS_VERIFICATION_OUTPUT
 compositor=
 client=
@@ -83,6 +89,9 @@ for item in launcher settings files terminal editor; do
     wait "$client" || true
     client=
 done
+if [[ -n ${NEINOS_QA_DRIVER:-} ]]; then
+    "$NEINOS_QA_DRIVER" "$output"
+fi
 '
 python3 - "$evidence" <<'PY'
 import hashlib
@@ -94,7 +103,11 @@ import sys
 result = {"kind": "native Wayland renderer in host headless labwc", "architecture": os.uname().machine,
           "renderer": "wlroots pixman", "images": {}}
 root = Path(sys.argv[1])
-for name in ("desktop", "launcher", "settings", "files", "terminal", "editor"):
+static_names = ["desktop", "launcher", "settings", "files", "terminal", "editor"]
+names = list(static_names)
+if (root / "editor-readback.txt").is_file():
+    names += ["launcher-shortcut", "editor-saved", "firefox-page", "firefox-reopen"]
+for name in names:
     data = (root / f"{name}.png").read_bytes()
     if data[:8] != b"\x89PNG\r\n\x1a\n" or len(data) < 1024:
         raise RuntimeError(f"invalid capture: {name}")
@@ -102,8 +115,8 @@ for name in ("desktop", "launcher", "settings", "files", "terminal", "editor"):
     result["images"][name] = {
         "width": width, "height": height, "sha256": hashlib.sha256(data).hexdigest(),
     }
-digests = {image["sha256"] for image in result["images"].values()}
-if len(digests) != len(result["images"]):
+digests = {result["images"][name]["sha256"] for name in static_names}
+if len(digests) != len(static_names):
     raise RuntimeError("two named native captures show identical framebuffer bytes")
 (root / "native-shell.json").write_text(json.dumps(result, indent=2) + "\n")
 print(json.dumps(result, indent=2))

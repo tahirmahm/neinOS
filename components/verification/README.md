@@ -100,7 +100,7 @@ in, and observe the actual desktop setting. Run the same command with
 `after`. The probe requires a new boot ID, rejects temporary root filesystem
 types, compares the settings digest, checks search and verifies old and
 replayed workflows. It does not configure system access for the tests or copy
-files into the guest. Record two further cold boots and use the visual
+files into the guest. Record at least three cold boots in total and use the visual
 checklist for usability, online behavior and performance.
 
 ## Claims
@@ -109,3 +109,39 @@ Use [guest acceptance checks](guest-acceptance.md) for image-level evidence.
 Results from x86-64 native, software-emulated ARM64 QEMU, and hardware-assisted
 Apple Silicon/UTM are distinct. A repository unit test or host framebuffer
 capture cannot stand in for all three.
+
+## Supplemental host interaction and brokered plugin checks
+
+Set `NEINOS_QA_INTERACTION_TOOLS` to an additional host-native bin directory
+containing ordinary Firefox ESR, wtype and wlrctl. Run the native desktop
+harness inside a new loopback-only network namespace and keep the original
+UID in a nested user namespace. The interaction layout assumes 1280×720 and
+the default GTK theme. Keep real browser profiles outside this test.
+
+```sh
+export NEINOS_QA_INTERACTION_TOOLS=/path/to/host/bin
+export qa_uid=$(id -u) qa_gid=$(id -g)
+unshare -Urn sh -ec '
+ip link set lo up
+exec unshare --user --map-user="$qa_uid" --map-group="$qa_gid" \
+  components/verification/native_shell_check.sh components/liquid /usr build/interaction-evidence
+'
+```
+
+[Recorded host interactions](evidence/x86-64-native-interactions.json) open
+the launcher via its real keyboard shortcut, find Mousepad, type into it and
+save through the Wayland GUI. The script confirms edited file bytes. Firefox
+153 ESR starts from the ordinary launcher in that same fresh home. A local
+page is passed to the running browser and returns HTTP 200. After SIGTERM
+and relaunch, the default profile descriptor matches and the original
+captures visibly show the test page and the normal new tab surface. This
+test leaves clean browser exit, restored pages, online browsing, browser
+isolation for agents and installed ARM64 checks open.
+
+Pass `--plugin-manifest components/fabric/examples/normalize-whitespace.json`
+to the separate-client runtime harness when using a daemon with Fabric.
+[Recorded brokered lifecycle](evidence/x86-64-runtime-plugin-fixture.json)
+observed inactive denial, rejection of a supplied plugin origin, explicit
+activation and real output, workflow denial, revocation and removal over
+the private v1 socket. This covers trusted-client invocation, not agents
+selecting and invoking plugins.
