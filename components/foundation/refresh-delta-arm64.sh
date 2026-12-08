@@ -21,7 +21,8 @@ for layer in usr etc; do
         cp -a -- "$stage/$layer" "$build/layer/"
     fi
 done
-find "$build/layer" -type d -exec chmod a+rx -- {} +
+# Normalize read/search access for the installed system files even under a private host umask.
+find "$build/layer" \( -type d -o -type f \) -exec chmod a+rX -- {} +
 tar --sort=name --numeric-owner --owner=0 --group=0 -cf "$build/seed/runtime.tar" -C "$build/layer" .
 (
     cd -- "$build/seed"

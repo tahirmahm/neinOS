@@ -39,7 +39,8 @@ done
 if [[ ${NEINOS_DELTA_BASE_ONLY:-0} != 1 ]]; then
     [[ -x "$build/root/usr/bin/neinos-shell" && -x "$build/root/usr/bin/neinosd" ]]
 fi
-find "$build/root" -type d -exec chmod a+rx -- {} +
+# Normalize read/search access for the installed system files even under a private host umask.
+find "$build/root" \( -type d -o -type f \) -exec chmod a+rX -- {} +
 tar --sort=name --numeric-owner --owner=0 --group=0 -cf "$seed/delta-stage.tar" -C "$build/root" .
 cp -- "$root/provision-delta-guest.sh" "$root/delta-packages.txt" "$seed/"
 cat > "$seed/meta-data" <<'META'
