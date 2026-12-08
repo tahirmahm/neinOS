@@ -12,6 +12,7 @@ unit=$(realpath -e -- "$3")
 destination=$4
 script_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
 export LC_ALL=C
+umask 022
 
 programs=(neinosd)
 if [[ -f "$bins/neinosctl" ]]; then

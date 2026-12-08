@@ -27,6 +27,7 @@ sed -e 's/set default="1"/set default="0"/' \
 epoch=${SOURCE_DATE_EPOCH:-1777046400}
 date_stamp=$(date --utc --date="@$epoch" +%Y%m%d%H%M%S00)
 cp -a -- "$stage" "$work/stage"
+find "$work/stage" -type d -exec chmod 0755 -- {} +
 find "$work/stage" -exec touch -h -d "@$epoch" -- {} +
 touch -d "@$epoch" "$work/grub.cfg"
 xorriso -indev "$base" -outdev "$temporary" \
