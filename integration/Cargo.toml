@@ -10,6 +10,8 @@ path = "src/main.rs"
 
 [dependencies]
 neinos-core = { path = "../components/core" }
+neinos-guard = { path = "../components/guard" }
+neinos-hands = { path = "../components/hands" }
 neinos-memory = { path = "../components/memory" }
 neinos-mind = { path = "../components/mind" }
 neinos-swarm = { path = "../components/swarm" }

@@ -26,3 +26,6 @@ Workflow IDs are unsigned 64-bit integers. Submission returns {id}. Status and
 cancellation return {id,state,logs}. States are queued, running, cancelling,
 cancelled, succeeded and failed. Logs contain {step,outcome,result?}.
 The replay dispatcher accepts system.ping and memory.search steps.
+`workflow.replay` ({id}) enqueues a copy of the stored workflow and returns its
+new {id}. Application launch is direct-only and accepts fixed `files` and
+`terminal` IDs. The browser ID is unavailable until profile isolation is verified.
