@@ -23,6 +23,12 @@ descriptor-bound atomic create-new publish. The operation cannot overwrite an
 existing destination. This is not an atomic transaction with independent
 processes that edit sources or rename directories after the final check.
 
+The packaged user unit keeps `NoNewPrivileges`, `PrivateTmp`, `LockPersonality`
+and a private umask. The systemd `RestrictSUIDSGID` filter denies `openat2`, which
+is required by the descriptor-relative broker. The broker fails closed when
+that syscall is unavailable. The daemon runs as the unprivileged user and
+creates artifacts with owner-only permissions through the typed broker.
+
 The engine persists intent revisions, dependency identities and pending or
 completed effect records. An uncertain effect requires inspection and never
 replays automatically. The base runtime does not make signed attestations of
