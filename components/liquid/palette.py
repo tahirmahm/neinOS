@@ -22,6 +22,7 @@ OPERATIONS = {
     "agents": "workflow.submit",
     "status": "workflow.status",
     "cancel": "workflow.cancel",
+    "replay": "workflow.replay",
 }
 
 
@@ -58,7 +59,7 @@ def result_lines(action, result):
         return [{"title": "", "detail": result["text"]}]
     if action == "apps":
         return [{"title": "Launch requested", "detail": ""}]
-    if "id" in result and action in ("agents", "status", "cancel"):
+    if "id" in result and action in ("agents", "status", "replay", "cancel"):
         task_id = result["id"]
         state = result.get("state", "submitted")
         logs = result.get("logs", [])
@@ -199,7 +200,7 @@ class Palette(QObject):
         except (ValueError, RecursionError):
             self.finish("The system service returned an invalid reply.")
             return
-        if self.action == "agents" and type(result.get("id")) is int:
+        if self.action in ("agents", "replay") and type(result.get("id")) is int:
             self._job = str(result["id"])
         self._rows = result_lines(self.action, result)
         if self.action == "files":

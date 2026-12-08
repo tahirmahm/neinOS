@@ -80,6 +80,7 @@ class PaletteTest(unittest.TestCase):
             ]}, {"id": 13}, "Task 13 · submitted"),
             ("status", "13", "workflow.status", {"id": 13}, {"id": 13, "state": "running"}, "Task 13 · running"),
             ("cancel", "13", "workflow.cancel", {"id": 13}, {"id": 13, "state": "cancelled"}, "Task 13 · cancelled"),
+            ("replay", "13", "workflow.replay", {"id": 13}, {"id": 14}, "Task 14 · submitted"),
         ]
         for action, value, method, params, response, title in cases:
             with self.subTest(action=action):
@@ -92,7 +93,7 @@ class PaletteTest(unittest.TestCase):
                 self.assertEqual(request["params"], params)
                 self.assertEqual(controller.rows[0]["title"], title)
                 self.assertFalse(controller.status)
-        self.assertEqual(controller.job, "13")
+        self.assertEqual(controller.job, "14")
 
     def test_invalid_queries_and_ids(self):
         for action, value in [("agents", "\n"), ("agents", "x" * 401),

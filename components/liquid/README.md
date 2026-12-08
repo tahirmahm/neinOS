@@ -2,8 +2,8 @@
 
 Liquid is a native Qt 6 Quick application for the neinOS command palette. It launches
 registered applications, searches indexed text, sends an explicit inference request,
-and submits deterministic multi-query workflows. Enter a task ID to check its status
-or cancel it. The palette does not embed a web engine. Service replies are rendered as
+and submits deterministic multi-query workflows. Enter a task ID to check its status,
+replay its saved steps or cancel it. The palette does not embed a web engine. Service replies are rendered as
 plain text and the application only connects to the session's neinOS Unix socket.
 
 ## Install on Fedora KDE

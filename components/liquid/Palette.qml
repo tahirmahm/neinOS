@@ -258,7 +258,6 @@ ApplicationWindow {
                 Layout.fillWidth: true
                 model: [
                     { name: "File Manager", app: "files" },
-                    { name: "Browser", app: "browser" },
                     { name: "Terminal", app: "terminal" }
                 ]
                 textRole: "name"
@@ -296,14 +295,14 @@ ApplicationWindow {
         GridLayout {
             visible: win.section === "agents"
             Layout.fillWidth: true
-            columns: 3
+            columns: 4
             rowSpacing: 8
             columnSpacing: 8
 
             ScrollView {
                 Layout.fillWidth: true
                 Layout.preferredHeight: 62
-                Layout.columnSpan: 2
+                Layout.columnSpan: 3
 
                 TextArea {
                     id: workflow
@@ -343,6 +342,12 @@ ApplicationWindow {
                 text: "Check status"
                 enabled: !controller.busy && job.text.trim().length > 0
                 onClicked: controller.submit("status", job.text)
+            }
+
+            CommandButton {
+                text: "Replay"
+                enabled: !controller.busy && job.text.trim().length > 0
+                onClicked: controller.submit("replay", job.text)
             }
 
             CommandButton {
