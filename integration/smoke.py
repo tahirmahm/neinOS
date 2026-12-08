@@ -54,7 +54,7 @@ def run(binary):
                 task_id = task["result"]["id"]
                 for _ in range(100):
                     state = request(path, "workflow.status", {"id": task_id})["result"]
-                    if state["state"] == "completed":
+                    if state["state"] == "succeeded":
                         break
                     time.sleep(0.05)
                 else:

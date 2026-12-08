@@ -21,3 +21,8 @@ workflow.cancel ({id}). Unsupported methods return method_unavailable.
 memory.search returns {hits:[{path,snippet}]}; inference.ask returns {text}.
 No approval tokens are accepted from an untrusted request. Keep consequential
 operations disabled without independent verified authorization.
+
+Workflow IDs are unsigned 64-bit integers. Submission returns {id}. Status and
+cancellation return {id,state,logs}. States are queued, running, cancelling,
+cancelled, succeeded and failed. Logs contain {step,outcome,result?}.
+The replay dispatcher accepts system.ping and memory.search steps.
