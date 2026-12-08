@@ -34,6 +34,10 @@ done
 cp "$root/LICENSE" "$root/README.md" "$tree/"
 install -Dm644 "$root/licenses/DAEMON-NOTICES.txt" "$tree/licenses/DAEMON-NOTICES.txt"
 install -Dm644 "$root/licenses/README.md" "$tree/licenses/README.md"
+rust_docs="$(rustc --print sysroot)/share/doc/rust"
+install -Dm644 "$rust_docs/COPYRIGHT-library.html" "$tree/licenses/rust/COPYRIGHT-library.html"
+cp -R "$rust_docs/licenses" "$tree/licenses/rust/"
+rustc -vV > "$tree/licenses/rust/toolchain.txt"
 install -Dm644 "$root/packaging/neinosd.service" "$tree/systemd/neinosd.service"
 DESTDIR="$tree" PREFIX=/ "$root/components/liquid/install.sh"
 cat > "$tree/INSTALL.txt" <<'TEXT'
