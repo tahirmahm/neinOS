@@ -43,7 +43,8 @@ def main():
     with connect(options.socket) as connection:
         observe(connection, b"\n# ", 180)
         command = (
-            "mount -t proc proc /proc && mount -t sysfs sysfs /sys "
+            "(test -r /proc/1/stat || mount -t proc proc /proc) "
+            "&& (test -d /sys/devices || mount -t sysfs sysfs /sys) "
             "&& mount -o remount,rw / && mkdir -p /run/neinos-refresh "
             "&& modprobe iso9660 && mount -o ro,nosuid,nodev /dev/vdb /run/neinos-refresh "
             "&& /bin/sh /run/neinos-refresh/install.sh"
