@@ -1,5 +1,7 @@
 //! Persistent execution of validated, read-only neinOS workflows.
 
+pub mod document;
+
 use std::{
     fs::{File, OpenOptions},
     future::Future,
