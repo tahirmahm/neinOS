@@ -20,17 +20,20 @@ was configured.
 Separate measurements distinguish the first wallpaper, first styled shell
 and actual application interaction.
 
-On the first v5 cold boot, the wallpaper was observed by about 73 s and the
-styled panel and dock by about 90 s from launch, using two-second QMP polls.
-Genesis measured systemd readiness. Its desktop-readiness time, steady idle
-and app input latency are unavailable for a matched baseline.
+Using two-second QMP polls over three normal UEFI launches, the wallpaper
+was observed after about 68–77 s and the styled panel and dock after about
+77–112 s. Two launches used fresh overlays and one restarted the same disk
+at 125% scale. These are first observed frame times. The separate launcher
+interaction established usability after the shell was visible. Genesis
+measured systemd readiness. Its desktop-readiness time, steady idle and
+app input latency are unavailable for a matched baseline.
 
 | Metric | Genesis live ISO | DELTA persistent v5 |
 | --- | ---: | ---: |
 | Download bytes | 3,366,912,000 | 956,760,064 |
 | System manager boot summary | 364.115 s, kernel/initrd/systemd | 31.602 s, kernel/userspace |
-| Wallpaper visible after launch | Unmeasured | ≤ 74 s, one v5 observation |
-| Styled panel and dock visible after launch | Unmeasured | ≤ 91 s, one v5 observation |
+| Wallpaper first observed after launch | Unmeasured | 68.1–77.0 s over three launches |
+| Styled panel and dock first observed | Unmeasured | 76.5–112.4 s over three launches |
 | Guest RAM used, idle sample | Unmeasured | 326–331 MiB of 3,911 MiB visible |
 | Daemon PSS at idle | No matched guest measurement | 3,896 KiB |
 
@@ -39,7 +42,8 @@ one-second `vmstat` intervals showed 96–100% idle guest CPU. Startup and
 guest systemd time are measured on different clocks. The measurements cover
 a single emulated configuration. Matched application latency, steady idle
 and workload comparisons and the founder's M1/UTM performance remain
-unverified. [Raw v5 idle observation](evidence/phase2/arm64-v5-idle.txt)
+unverified. [Raw frame timings](evidence/phase2/arm64-v5-boot-times.txt)
+· [Idle observation](evidence/phase2/arm64-v5-idle.txt)
 
 ## Model workload
 

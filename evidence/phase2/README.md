@@ -29,6 +29,9 @@ ARM64 guest proof.
 - [ARM64 v5 Firefox](arm64-v5-firefox.png) shows the offline page in the
   normal, newly created profile. The [browser result](arm64-v5-firefox.txt)
   records the profile descriptor and HTTP 200 response.
+- [ARM64 v5 launch timings](arm64-v5-boot-times.txt) cover two clean children
+  and the persistence reboot. [Third-launch Applications menu](arm64-v5-fresh-launcher.png)
+  shows genuine selectable app entries from the packaged desktop.
 - [Release IPC results](native-release-ipc.json) are from the distributed
   x86-64 binary with the independent verifier's scripted model fixture.
 

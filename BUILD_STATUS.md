@@ -97,6 +97,11 @@ comparisons and eight negative conditions. See
   rendered a local HTTP 200 page. Offline launch also opened a separate
   Mozilla privacy-policy tab. [Palette](evidence/phase2/arm64-v5-palette-search.png)
   · [Browser](evidence/phase2/arm64-v5-firefox.png)
+- Three normal UEFI launches reached the exact v5 desktop using two fresh
+  writable children and a reboot of the first child. The second fresh
+  child brought up the real application launcher.
+  [Frame timings](evidence/phase2/arm64-v5-boot-times.txt)
+  · [Launcher](evidence/phase2/arm64-v5-fresh-launcher.png)
 
 # Genesis build status archive
 
