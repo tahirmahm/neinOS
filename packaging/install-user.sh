@@ -10,6 +10,7 @@ cargo build --manifest-path "$root/integration/Cargo.toml" --locked --release \
 install -Dm755 "$root/integration/target/release/neinosd" "$prefix/bin/neinosd"
 install -Dm755 "$root/integration/target/release/neinosctl" "$prefix/bin/neinosctl"
 install -Dm644 "$root/packaging/neinosd.service" "$units/neinosd.service"
+PREFIX="$prefix" "$root/components/liquid/install.sh"
 if [[ ${1:-} == --enable ]]; then
     systemctl --user daemon-reload
     systemctl --user enable --now neinosd.service

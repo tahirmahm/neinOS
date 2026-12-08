@@ -25,3 +25,7 @@ variable unset for an empty index. See the Mind component for inference setup.
 
 Original source code and documentation use the MIT license. Built images and
 dependency bundles also include upstream components with their own licenses.
+
+The user installer also stages the Qt palette. Install PySide6 (including Qt
+Quick and SVG support) before launching `~/.local/bin/neinos-liquid`. On KDE,
+use the installed application entry for the palette.
