@@ -1,0 +1,14 @@
+Interactive fixture umask=0002
+700 1000 directory
+/dev/vda1 ext4
+Loopback model: qwen2.5
+PASS real tool selection, two approved reads, draft review, one-shot publish, digest check
+LIVE reported facts: Approved release button color: green. Deployment begins at 09:30 UTC.
+PASS source edit invalidates draft
+PASS create-new preserves a concurrent human output
+PASS revoked draft cannot publish
+PASS execution receipt survives daemon restart
+real	0m18.400s
+user	0m1.454s
+sys	0m1.185s
+MODEL_RETRY_EXIT=0
