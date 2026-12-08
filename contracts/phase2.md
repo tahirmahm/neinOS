@@ -54,3 +54,41 @@ with `CARGO_HOME=/workspace/work/neinos-toolchain/cargo`,
 `RUSTUP_HOME=/workspace/work/neinos-toolchain/rustup` and
 `$CARGO_HOME/bin` on PATH. Shared Rust dependencies should prefer existing
 locked versions. No host storage, boot or account modifications.
+
+## Local project API
+
+With a private project root configured, `files.read {path}` returns a bounded
+text snapshot and version. `agents.start {objective,output}` starts a task and
+returns `{id,state}`. The user chooses an output relative to the project root.
+The model sees only the approved project catalog and the bounded contents it
+selects. `agents.list {}` and `agents.status {id}` report actual progress.
+Review `draft.text` and `draft.path` before sending `agents.approve {id,proposal}`;
+the proposal binds the exact bytes, output and observed source versions.
+`agents.cancel {id}` and `permissions.revoke {id}` revoke the in-memory grant.
+
+Persisted agent metadata and receipts omit source contents, prompts and draft
+text. Restart interrupts unfinished tasks and discards draft authority. If a
+process ends while publishing, the stored state remains uncertain and no effect
+is retried automatically. Creation refuses to overwrite a file even if another
+writer creates it while the task is running. Source versions are checked just
+before publication. This check is not an atomic multi-file transaction with
+arbitrary writers outside the runtime.
+
+## Persistent Intents and plugins
+
+`intents.save {intent}` validates a scoped DAG for `configured-project`.
+`intents.repair {id,full?}` reports versioned observations and reasons for reuse
+or recomputation. `intents.inspect {id}` returns the definition and recent
+history. `intents.set_status {id,revision,status}` checks the saved revision.
+`intents.prepare {id,node,output}` returns a live, revalidated artifact preview.
+`intents.approve {id,proposal}` consumes the matching server-side preview.
+Expiry, revision changes, revoked status, source changes and existing
+destinations are checked independently at publication.
+
+Fabric inherits no ambient authority. The trusted local client installs a
+versioned data-only `plugins.install {manifest}`, activates it separately with
+`plugins.activate {id}`, and passes text explicitly to `plugins.invoke {id,text}`.
+`plugins.revoke {id}` blocks later invocation. A revoked manifest can only be
+trusted again through removal and a fresh installation. Updates suspend the
+plugin until the user activates it. Manifest declarations cannot request
+process execution, system credentials, network or filesystem access.
