@@ -15,3 +15,10 @@ Its timings describe that run. Use the matched Fedora procedure in
 The AArch64 runtime smoke used QEMU user-mode emulation on Debian. It ran the
 actual statically linked release ELF and passed the same IPC and SQLite checks.
 Full Fedora ARM64 VM verification is tracked separately in BUILD_STATUS.md.
+
+The ARM64 guest screenshot was captured from QEMU's framebuffer after the
+candidate booted into an offline Fedora KDE session. It shows the packaged
+palette and a Konsole window opened by `neinosctl app.launch` after restarting
+the first candidate daemon with Plasma's display environment. The two
+`arm64-guest-smoke.txt` PASS lines came from the actual guest daemon over its
+private IPC socket. A subsequent image binds startup to the graphical session.

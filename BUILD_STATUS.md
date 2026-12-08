@@ -82,3 +82,19 @@ p95 was 111.4 µs. Fedora comparison and desktop idle measurements are pending.
 - Stock Fedora and the Foundation fixture reached the ARM64 kernel and systemd.
   The live root initially waited on `dev-mapper-live-rw` in dracut. Foundation
   is investigating under full-system emulation. [Foundation PR #9](https://github.com/tahirmahm/neinOS/pull/9)
+
+## ARM64 guest integration
+
+- Candidate ISO `bcbc33bc7b0b97da320e43f6f700d6409f7243da9fc0c3fa2e078bb61722d742`
+  passed its media check and booted via UEFI into offline Fedora KDE 44.
+- Native Plasma Wayland, SELinux enforcing and the packaged user daemon were
+  observed in the guest. The full IPC, FTS5, workflow and persisted replay
+  smoke passed. See `evidence/arm64-guest-smoke.txt`.
+- First boot started the daemon before Plasma exported its display environment.
+  Konsole launch worked following a restart after Plasma was ready. The actual
+  guest framebuffer shows the packaged palette and Konsole.
+- The user unit and image staging now bind the daemon to the Plasma graphical
+  session. The revised image is undergoing a cold boot to verify the fix.
+- GitHub rejected release asset upload with HTTP 401. The release remains a
+  draft. Checked artifacts are available through this task's private Cloud
+  download endpoint.

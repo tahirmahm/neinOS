@@ -1,0 +1,11 @@
+aarch64
+Enforcing
+active
+{"id":"neinosctl","result":{"status":"ok"},"v":1}
+PASS socket permissions, ping, registry, denial, FTS5, workflow execution
+PASS workflow status survives daemon restart and can be replayed
+DISPLAY=:0
+WAYLAND_DISPLAY=wayland-0
+{"id":"neinosctl","result":{"app":"terminal","status":"started"},"v":1}
+active
+active
