@@ -17,11 +17,11 @@
       "custom/files", "custom/browser", "custom/terminal", "custom/intelligence",
       "custom/workspaces", "custom/settings", "wlr/taskbar"
     ],
-    "custom/files": {"format": "Files", "tooltip": false, "on-click": "neinos-shell open files"},
-    "custom/browser": {"format": "Browser", "tooltip": false, "on-click": "neinos-shell open browser"},
-    "custom/terminal": {"format": "Terminal", "tooltip": false, "on-click": "neinos-shell open terminal"},
+    "custom/files": {"format": "Files", "tooltip": false, "on-click": "neinos-shell activate files"},
+    "custom/browser": {"format": "Browser", "tooltip": false, "on-click": "neinos-shell activate browser"},
+    "custom/terminal": {"format": "Terminal", "tooltip": false, "on-click": "neinos-shell activate terminal"},
     "custom/intelligence": {
-      "format": "Intelligence", "tooltip": false, "on-click": "neinos-shell open palette"
+      "format": "Intelligence", "tooltip": false, "on-click": "neinos-shell activate palette"
     },
     "custom/workspaces": {
       "format": "Workspaces", "tooltip": false, "on-click": "neinos-shell open workspaces"
