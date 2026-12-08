@@ -66,3 +66,19 @@ p95 was 111.4 µs. Fedora comparison and desktop idle measurements are pending.
 - Benchmark harness `3748735` ran against the integrated debug daemon on Debian.
   This host was under build load. A matched Fedora guest comparison remains pending.
 - Official subsystem PRs #1 through #7 are open. Integration PR #8 is draft.
+
+## Release candidate artifacts
+
+- AArch64 static and x86-64 glibc release daemon and CLI builds succeeded.
+- Both runtime archives contain the native palette, daemon, CLI, user service,
+  install instructions and license notices. Both archives passed SHA-256 checks
+  and tar content inspection. See `evidence/RUNTIME-SHA256SUMS`.
+- The x86-64 release daemon passed the full offline smoke. The AArch64 release
+  ELF passed the same smoke under QEMU user emulation. This exercises the
+  daemon and client protocol against the host kernel.
+- The x86-64 release daemon host benchmark measured 4,211 KiB PSS and no idle
+  CPU ticks in 10 seconds, with a 0.113 ms median IPC ping and 24.7 ms median
+  workflow observation time. Host CPU was around 80% busy during the run.
+- Stock Fedora and the Foundation fixture reached the ARM64 kernel and systemd.
+  The live root initially waited on `dev-mapper-live-rw` in dracut. Foundation
+  is investigating under full-system emulation. [Foundation PR #9](https://github.com/tahirmahm/neinOS/pull/9)
