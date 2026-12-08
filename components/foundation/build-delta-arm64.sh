@@ -14,19 +14,60 @@ output=$(realpath -m -- "$4")
 [[ ! -e "$output" && -d "$stage" ]]
 digest=0a988a8c6374247b5abc5e960978ad9490e4132b1b8d2668f8b05db09f03bf7316c8df4d93125ac19f99085fd80e096f964a94e638d1738d999620b39e499e58
 printf '%s  %s\n' "$digest" "$base" | sha512sum --check
-(cd -- "$packages" && sha256sum --check SHA256SUMS)
 mkdir -m 700 -- "$5"
 build=$(realpath -e -- "$5")
 seed="$build/seed"
 umask 022
 mkdir -p "$seed/debs" "$build/root"
-for deb in "$packages/"*.deb; do
-    cp --reflink=auto -- "$deb" "$seed/debs/"
-done
-cp -- "$packages/SHA256SUMS" "$seed/debs/"
-chmod 644 "$seed/debs/"*.deb "$seed/debs/SHA256SUMS"
+# SHA256SUMS defines the seed package allowlist. Check the staged copies,
+# so a cache pathname or contents changed during copying cannot reach APT
+# unless the bytes in the seed still match the listed digest.
+python3 - "$packages" "$seed/debs" <<'PYTHON'
+import os
+from pathlib import Path
+import re
+import shutil
+import stat
+import sys
+
+
+def open_regular(directory, name):
+    flags = os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK
+    stream = os.fdopen(os.open(name, flags, dir_fd=directory), "rb")
+    if not stat.S_ISREG(os.fstat(stream.fileno()).st_mode):
+        stream.close()
+        raise ValueError(f"Expected a regular cache file: {name}")
+    return stream
+
+
+cache = os.open(sys.argv[1], os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+stage = Path(sys.argv[2])
+record = re.compile(rb"[0-9a-f]{64}  ([A-Za-z0-9][A-Za-z0-9+_.~-]{0,250}[.]deb)\n")
+try:
+    entries = {}
+    with open_regular(cache, "SHA256SUMS") as manifest:
+        for index, line in enumerate(manifest, 1):
+            match = record.fullmatch(line)
+            if not match:
+                raise ValueError(f"Invalid package checksum record at line {index}")
+            name = match[1].decode("ascii")
+            if name in entries:
+                raise ValueError(f"Duplicate package in checksum manifest: {name}")
+            entries[name] = line
+    if not entries:
+        raise ValueError("Package checksum manifest is empty")
+
+    with (stage / "SHA256SUMS").open("xb") as manifest:
+        for name, line in entries.items():
+            with open_regular(cache, name) as source, (stage / name).open("xb") as target:
+                shutil.copyfileobj(source, target)
+            manifest.write(line)
+finally:
+    os.close(cache)
+PYTHON
 (
     cd -- "$seed/debs"
+    sha256sum --check --strict SHA256SUMS
     dpkg-scanpackages --multiversion . /dev/null > Packages
 )
 cp -a -- "$root/delta-root/." "$build/root/"
