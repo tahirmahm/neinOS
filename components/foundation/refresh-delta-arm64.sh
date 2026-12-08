@@ -15,6 +15,7 @@ mkdir -m 700 -- "$4"
 build=$(realpath -e -- "$4")
 umask 022
 mkdir -p "$build/seed" "$build/layer"
+cp -a -- "$root/delta-root/." "$build/layer/"
 for layer in usr etc; do
     if [[ -d "$stage/$layer" ]]; then
         cp -a -- "$stage/$layer" "$build/layer/"
