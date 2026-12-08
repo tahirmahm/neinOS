@@ -1,0 +1,18 @@
+[package]
+name = "neinos-genesis"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[[bin]]
+name = "neinosd"
+path = "src/main.rs"
+
+[dependencies]
+neinos-core = { path = "../components/core" }
+neinos-memory = { path = "../components/memory" }
+neinos-mind = { path = "../components/mind" }
+neinos-swarm = { path = "../components/swarm" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
