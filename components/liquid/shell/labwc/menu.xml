@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<openbox_menu>
+  <menu id="root-menu" label="neinOS">
+    <item label="Search applications"><action name="Execute" command="neinos-shell launcher"/></item>
+    <item label="Open files"><action name="Execute" command="neinos-shell open files"/></item>
+    <item label="Open terminal"><action name="Execute" command="neinos-shell open terminal"/></item>
+    <menu id="workspaces-menu" label="Workspaces">
+      <item label="Workspace 1"><action name="GoToDesktop" to="1"/></item>
+      <item label="Workspace 2"><action name="GoToDesktop" to="2"/></item>
+      <item label="Workspace 3"><action name="GoToDesktop" to="3"/></item>
+    </menu>
+    <separator/>
+    <item label="Control Center"><action name="Execute" command="neinos-shell settings"/></item>
+  </menu>
+</openbox_menu>

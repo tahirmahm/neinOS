@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=neinOS Control Center
+Comment=Adjust appearance, display scale and audio
+Icon=org.neinos.Palette
+Exec=neinos-shell settings
+Categories=Settings;
+Terminal=false

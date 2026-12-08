@@ -1,0 +1,41 @@
+<?xml version="1.0"?>
+<labwc_config>
+  <core><decoration>server</decoration><gap>7</gap></core>
+  <placement><policy>center</policy></placement>
+  <theme>
+    <cornerRadius>11</cornerRadius>
+    <dropShadows>yes</dropShadows>
+    <titlebar><layout>iconify:max,close</layout></titlebar>
+    <font place="ActiveWindow"><name>Inter</name><size>12</size><weight>bold</weight></font>
+    <font place="InactiveWindow"><name>Inter</name><size>12</size></font>
+    <font place="MenuItem"><name>Inter</name><size>12</size></font>
+    <font place="OnScreenDisplay"><name>Inter</name><size>13</size></font>
+  </theme>
+  <desktops>
+    <names><name>Workspace 1</name><name>Workspace 2</name><name>Workspace 3</name></names>
+    <popupTime>850</popupTime>
+  </desktops>
+  <windowSwitcher show="yes" preview="no" outlines="yes" allWorkspaces="yes"/>
+  <keyboard>
+    <default/>
+    <keybind key="W-space"><action name="Execute" command="neinos-shell launcher"/></keybind>
+    <keybind key="W-S-space"><action name="Execute" command="neinos-shell open palette"/></keybind>
+    <keybind key="W-period"><action name="Execute" command="neinos-shell settings"/></keybind>
+    <keybind key="W-e"><action name="Execute" command="neinos-shell open files"/></keybind>
+    <keybind key="W-Return"><action name="Execute" command="neinos-shell open terminal"/></keybind>
+    <keybind key="W-1"><action name="GoToDesktop" to="1"/></keybind>
+    <keybind key="W-2"><action name="GoToDesktop" to="2"/></keybind>
+    <keybind key="W-3"><action name="GoToDesktop" to="3"/></keybind>
+    <keybind key="W-S-1"><action name="SendToDesktop" to="1" follow="yes"/></keybind>
+    <keybind key="W-S-2"><action name="SendToDesktop" to="2" follow="yes"/></keybind>
+    <keybind key="W-S-3"><action name="SendToDesktop" to="3" follow="yes"/></keybind>
+    <keybind key="W-w"><action name="ShowMenu" menu="workspaces-menu"/></keybind>
+    <keybind key="W-Left"><action name="SnapToEdge" direction="left"/></keybind>
+    <keybind key="W-Right"><action name="SnapToEdge" direction="right"/></keybind>
+    <keybind key="W-Up"><action name="ToggleMaximize"/></keybind>
+  </keyboard>
+  <mouse><default/></mouse>
+  <libinput>
+    <device category="touchpad"><naturalScroll>yes</naturalScroll><tap>yes</tap></device>
+  </libinput>
+</labwc_config>
