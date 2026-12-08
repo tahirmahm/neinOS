@@ -27,8 +27,8 @@ APP_IDS = {
 }
 MATERIALS = {
     "Auto": None,
-    "Liquid": ("#151d2adf", "#e7edf5dc", "#ffffff91", "#fffffff2"),
-    "Frost": ("#19202bf6", "#edf1f7f0", "#ffffffbf", "#ffffffff"),
+    "Liquid": ("rgba(21, 29, 42, .875)", "rgba(231, 237, 245, .863)", "rgba(255, 255, 255, .569)", "rgba(255, 255, 255, .949)"),
+    "Frost": ("rgba(25, 32, 43, .965)", "rgba(237, 241, 247, .941)", "rgba(255, 255, 255, .749)", "#ffffff"),
     "Solid": ("#1c2431", "#ebeff4", "#fcfcfd", "#dce6f0"),
 }
 SCALES = ("1", "1.25", "1.5", "1.75", "2")
