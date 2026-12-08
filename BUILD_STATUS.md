@@ -134,3 +134,7 @@ p95 was 111.4 µs. Fedora comparison and desktop idle measurements are pending.
   concurrent VM memory pressure forced it to stop before an idle measurement.
   A sequential retry is pending. See the host benchmark for the measured
   runtime timings with their load qualification.
+
+The final optical image also passed the real global shortcut test. The captured
+framebuffer shows the native palette alongside the Konsole window spawned by
+the cold daemon. See `evidence/arm64-final-desktop.png`.

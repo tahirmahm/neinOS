@@ -28,3 +28,8 @@ private IPC socket. A subsequent image binds startup to the graphical session.
 `arm64-launch-and-shortcut.txt` records both the shortcut and a separate
 controlled launch test of the patched AArch64 daemon with its display
 environment deliberately unset.
+
+`arm64-final-desktop.png` is the framebuffer from the final checksummed optical
+image. Konsole came from `app.launch` against the untouched packaged daemon.
+The palette came from the guest's `Meta+Shift+Space` shortcut. The framebuffer
+was captured during Plasma startup.
