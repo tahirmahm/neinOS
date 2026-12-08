@@ -5,14 +5,14 @@ use std::os::unix::fs::{DirBuilderExt, MetadataExt, PermissionsExt};
 use std::path::{Path, PathBuf};
 use std::sync::{Arc, Mutex};
 
-use neinos_core::{Registry, RpcError, serve, socket_path};
-use neinos_guard::{Origin, authorize};
-use neinos_hands::{AppId, launch};
+use neinos_core::{serve, socket_path, Registry, RpcError};
+use neinos_guard::{authorize, Origin};
+use neinos_hands::{launch, AppId};
 use neinos_memory::Memory;
 use neinos_mind::Router;
 use neinos_swarm::{Scheduler, Step};
 use serde::Deserialize;
-use serde_json::{Value, json};
+use serde_json::{json, Value};
 
 type SharedMemory = Arc<Mutex<Memory>>;
 
