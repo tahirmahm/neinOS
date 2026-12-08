@@ -14,12 +14,15 @@ ApplicationWindow {
         { key: "apps", name: "Applications" },
         { key: "files", name: "Files" },
         { key: "ask", name: "Ask" },
-        { key: "agents", name: "Agents" }
+        { key: "agents", name: "Workflows" },
+        { key: "reports", name: "Reports" }
     ]
 
     width: 640
-    height: win.hasResults ? 410 : section === "agents" ? 280 : 214
-    minimumWidth: 490
+    height: Math.min(Math.max(320, Screen.desktopAvailableHeight - 68),
+        section === "reports" ? (win.hasResults ? 505 : 360) :
+        win.hasResults ? 410 : section === "agents" ? 280 : 214)
+    minimumWidth: 560
     minimumHeight: 214
     flags: Qt.Dialog | Qt.FramelessWindowHint
     visible: true
@@ -29,6 +32,7 @@ ApplicationWindow {
 
     Shortcut {
         sequence: "Escape"
+        enabled: !confirmReport.visible
         onActivated: win.close()
     }
 
@@ -104,6 +108,8 @@ ApplicationWindow {
             controller.clear()
             if (command === "agents")
                 workflow.forceActiveFocus()
+            else if (command === "reports")
+                objective.forceActiveFocus()
             else if (command === "apps")
                 apps.forceActiveFocus()
             else
@@ -257,7 +263,12 @@ ApplicationWindow {
                 id: apps
                 Accessible.name: "Application to launch"
                 Layout.fillWidth: true
-                model: [
+                model: controller.deltaDesktop ? [
+                    { name: "File Manager", app: "files" },
+                    { name: "Browser", app: "browser" },
+                    { name: "Terminal", app: "terminal" },
+                    { name: "Text Editor", app: "editor" }
+                ] : [
                     { name: "File Manager", app: "files" },
                     { name: "Terminal", app: "terminal" }
                 ]
@@ -365,6 +376,97 @@ ApplicationWindow {
             }
         }
 
+        ColumnLayout {
+            visible: win.section === "reports"
+            Layout.fillWidth: true
+            spacing: 8
+
+            ScrollView {
+                Layout.fillWidth: true
+                Layout.preferredHeight: 65
+
+                TextArea {
+                    id: objective
+                    objectName: "report-objective"
+                    Accessible.name: placeholderText
+                    placeholderText: "Report objective for the configured project"
+                    placeholderTextColor: quiet
+                    color: ink
+                    padding: 10
+                    font.pixelSize: 14
+                    wrapMode: TextEdit.Wrap
+                    background: Rectangle {
+                        color: "#b3ffffff"
+                        radius: 10
+                        border.width: 1
+                        border.color: objective.activeFocus ? "#526985" : line
+                    }
+                }
+            }
+
+            RowLayout {
+                Layout.fillWidth: true
+                Input {
+                    id: outputPath
+                    objectName: "report-path"
+                    Accessible.name: placeholderText
+                    Layout.fillWidth: true
+                    placeholderText: "New project file (example: summary.md)"
+                    maximumLength: 240
+                }
+
+                CommandButton {
+                    objectName: "report-start"
+                    text: "Draft report"
+                    enabled: !controller.busy && objective.text.trim().length > 0 && outputPath.text.trim().length > 0
+                    onClicked: controller.startReport(objective.text, outputPath.text)
+                }
+            }
+
+            RowLayout {
+                Layout.fillWidth: true
+                Input {
+                    id: reportId
+                    objectName: "report-id"
+                    Layout.fillWidth: true
+                    Accessible.name: "Report ID"
+                    placeholderText: "Report ID"
+                    text: controller.report
+                    maximumLength: 20
+                    onTextEdited: controller.clear()
+                    onAccepted: controller.submit("report-status", text)
+                }
+
+                CommandButton {
+                    objectName: "report-status"
+                    text: "Refresh"
+                    enabled: !controller.busy && reportId.text.trim().length > 0
+                    onClicked: controller.submit("report-status", reportId.text)
+                }
+
+                CommandButton {
+                    text: "Recent"
+                    enabled: !controller.busy
+                    onClicked: controller.submit("report-list", "")
+                }
+
+                CommandButton {
+                    text: "Cancel run"
+                    enabled: !controller.busy && reportId.text.trim().length > 0
+                    onClicked: controller.submit("report-cancel", reportId.text)
+                }
+
+                CommandButton {
+                    objectName: "report-approve"
+                    text: "Review approval"
+                    attention: true
+                    visible: controller.draftPath.length > 0
+                    enabled: visible && !controller.busy
+                    onClicked: confirmReport.open()
+                }
+            }
+        }
+
         Label {
             visible: controller.status.length > 0
             Layout.fillWidth: true
@@ -435,4 +537,62 @@ ApplicationWindow {
             Layout.fillHeight: true
         }
     }
+    Dialog {
+        id: confirmReport
+        objectName: "report-confirmation"
+        anchors.centerIn: parent
+        width: Math.min(430, win.width - 44)
+        title: "Approve new file"
+        modal: true
+        padding: 16
+        onOpened: cancelApproval.forceActiveFocus()
+        onAccepted: controller.approveReport()
+
+        background: Rectangle {
+            radius: 17
+            color: "#f5f7fa"
+            border.width: 1
+            border.color: "#748397"
+        }
+
+        header: Label {
+            text: confirmReport.title
+            color: ink
+            font.pixelSize: 17
+            font.weight: Font.DemiBold
+            padding: 16
+        }
+
+        contentItem: Label {
+            text: "Create " + controller.draftPath + " in the configured project using the draft shown in the palette?"
+            color: ink
+            font.pixelSize: 14
+            textFormat: Text.PlainText
+            wrapMode: Text.Wrap
+        }
+
+        footer: RowLayout {
+            spacing: 9
+
+            Item { Layout.fillWidth: true }
+
+            CommandButton {
+                id: cancelApproval
+                objectName: "cancel-approval"
+                text: "Back"
+                Layout.bottomMargin: 15
+                onClicked: confirmReport.reject()
+            }
+
+            CommandButton {
+                objectName: "confirm-create-report"
+                text: "Create file"
+                attention: true
+                Layout.bottomMargin: 15
+                Layout.rightMargin: 15
+                onClicked: confirmReport.accept()
+            }
+        }
+    }
+
 }

@@ -137,3 +137,26 @@ components/liquid/tests/headless_shell.sh /tmp/neinos-shell-smoke
 The test covers the desktop layers, Thunar, Foot, Mousepad, the Control Center
 and the application launcher with Core stopped. Test VM graphics, keyboard
 input, the browser profile and audio separately on the release candidate.
+
+## Scoped reports and approval
+
+The **Reports** tab starts a run in the daemon's configured project. Enter the
+objective and a new relative destination ending in `.md` or `.txt`. Refresh the
+run to display its draft and source paths. Review the plain-text draft, then use
+**Review approval** and **Create file** to request creation. The client sends the
+proposal for that exact displayed run. Core checks authorization, current source
+versions and an unoccupied destination before committing. A cancelled review
+keeps the draft available for another review. The tab reports unavailable status
+if the project or local model is missing.
+
+To verify using the actual native palette, start an OpenAI-compatible local
+inference server on `127.0.0.1:11434` and use an integrated DELTA daemon. The
+verification starts its own service in a private temporary project and uses
+synthetic source documents. It checks that rejection leaves no file and that
+the approved file exactly matches the displayed draft.
+
+```sh
+QT_QPA_PLATFORM=offscreen QT_QUICK_BACKEND=software python tests/live_reports.py \
+    --daemon ../../integration/target/debug/neinosd --model qwen2.5 \
+    --capture-directory /tmp/neinos-report-smoke
+```

@@ -370,9 +370,14 @@ def main():
             return control_center()
         elif args.app == "workspaces":
             run_workspace_guide()
-        elif args.app == "palette" and not shutil.which(APPS["palette"][0]):
-            dialog_message("Intelligence palette unavailable", "Install the neinOS Qt palette package to enable it.")
         else:
+            if args.app == "palette":
+                if not shutil.which(APPS["palette"][0]):
+                    dialog_message("Intelligence palette unavailable", "Install the neinOS Qt palette package to enable it.")
+                    return 1
+                os.environ["NEINOS_PALETTE_MATERIAL"] = material(load_settings())
+                if os.getenv("WLR_RENDERER") == "pixman":
+                    os.environ.setdefault("QT_QUICK_BACKEND", "software")
             start_program(APPS[args.app])
     except (OSError, ImportError) as error:
         print(f"neinos-shell: {error}", file=sys.stderr)
