@@ -6,6 +6,20 @@ labwc, Waybar, the native Qt palette, an ordinary Firefox ESR profile and
 a signed package closure. The independent runtimes target Linux ARM64 and
 x86-64. The x86-64 archive is a userspace package.
 
+## ARM64 artifact
+
+The v5 QCOW2 is 956,760,064 bytes and contains an 8 GiB virtual disk. Its
+SHA-256 is `da1b1757ea0ac4b63e4ab7ae1bc890c260fef26f919548d6e8da528a1625c05e`.
+It reached the branded labwc desktop from a cold UEFI boot in QEMU TCG on
+x86-64. A clean reboot of a writable copy retained the 125% scale, scoped
+memory and a saved workflow. See the [guest capture](evidence/phase2/arm64-v5-desktop.png)
+and [persistence check](evidence/phase2/arm64-v5-persistence.json).
+
+The deliverables also include userspace archives, a standalone Delta SDK,
+source, an installed-package inventory, a CycloneDX SBOM and checksums.
+[Toolchain source and supplemental notices](licenses/toolchain/) accompany
+the image separately.
+
 ## Verify and boot
 
 Use the exact artifact checksums alongside the downloads. Import a writable copy
@@ -22,6 +36,6 @@ Review the exact output text and destination before approval. Pure Fabric
 plugins and deterministic Intents can run offline. See [runtime setup](README.md)
 and [DeltaBench](components/delta/README.md).
 
-The build is internal while [mandatory release gates](RELEASE_GATES.md) remain
-open. See [known limitations](KNOWN_LIMITATIONS.md) for the UTM, security,
-desktop configuration and distribution boundaries.
+The [mandatory release gates](RELEASE_GATES.md) record the current verdicts.
+See [known limitations](KNOWN_LIMITATIONS.md) for the UTM, security, desktop
+configuration and distribution boundaries.

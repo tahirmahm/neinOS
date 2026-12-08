@@ -1,16 +1,16 @@
 # Phase II release gates
 
-A development artifact stays internal while any mandatory gate is open.
-Record the exact artifact and evidence for each decision.
+The v5 ARM64 disk is an internal development artifact. Each verdict below
+uses the current evidence and the alpha acceptance criteria.
 
-| Gate | Required evidence | Status |
+| Gate | Verdict | Evidence and remaining checks |
 | --- | --- | --- |
-| 1 Usability | Repeated fresh boots and actual GUI, ordinary applications, readable scaling, offline and connected workflows | Open |
-| 2 Visual identity | Captures from the packaged native shell, branding and real controls | Open |
-| 3 Intelligence | Real model selects and executes multiple scoped capability steps with an observed output | Open |
-| 4 Extensibility | Independent plugin installation, invocation, denial/revocation and removal | Open |
-| 5 Delta | Stored Intent, version change, selective repair and conflict evidence | Open |
-| 6 Security | Adversarial integration cases across identity, scope, approvals, revocation and failures | Open |
-| 7 Performance | Honest whole-system comparisons through usable desktop readiness and settled idle | Open |
-| 8 Persistence | Installed guest reboot retains settings, memory and workflows | Open |
-| 9 Distribution | Verified ARM64 artifact, checksums and durable authorized retrieval plus UTM test | Open |
+| 1 Usability | **FAIL** | The packaged ARM64 desktop, terminal, Control Center and palette responded. Firefox created a writable profile and displayed a local page. The full fresh-user sweep, graphical setup, connected browsing, device checks and UTM stress test remain open. [Firefox run](evidence/phase2/arm64-v5-firefox.txt) · [Guest checklist](components/verification/guest-acceptance.md) |
+| 2 Visual identity | **PASS** | Native v5 framebuffer shows the n/9 mark, branded top panel, mountain wallpaper, floating dock and original pictograms. [ARM64 desktop](evidence/phase2/arm64-v5-desktop.png) |
+| 3 Intelligence | **FAIL** | A real local Qwen model performed scoped multi-step document reads and proposed a report. The user-approved output was created and verified in x86-64 integration. Live model execution on the packaged ARM64 VM and isolated, sourced web research remain open. [Verified local task](evidence/phase2/qwen-release-smoke.txt) |
+| 4 Extensibility | **FAIL** | The packaged ARM64 runtime installs, discovers, activates, invokes, revokes and removes data-only manifests selecting compiled transforms. General third-party plugin execution, isolation and agent-selected capability invocation remain open. [Guest IPC checks](evidence/phase2/arm64-v5-offline-smoke.txt) |
+| 5 Delta | **PASS** | Persistent Intent revision, changed-source invalidation, selective repair, digest-equivalent recomputation and stale-effect denial were observed through real IPC. A live local model showed reuse and a subsequent rerun. [Live Intent](evidence/phase2/qwen-intent-smoke.txt) · [DeltaBench](components/delta/evidence/) |
+| 6 Security | **FAIL** | Broker tests passed default deny, scope, cancellation, revocation, stale source and destination conflict. The Unix socket trusts same-UID applications. Broader process isolation and third-party plugin containment are unverified. [Security boundary](SECURITY.md) |
+| 7 Performance | **FAIL** | ARM64 TCG timing and exact artifact sizes are recorded. Matched whole-system trials, GUI response distributions and Apple Silicon load testing remain open. [Measurements](PERFORMANCE.md) |
+| 8 Persistence | **PASS** | A clean reboot of the same installed v5 disk changed the boot ID and preserved the 125% Wayland setting, authorised FTS result and saved workflow. The service started automatically and replayed the saved workflow. [Reboot records](evidence/phase2/arm64-v5-persistence.json) |
+| 9 Distribution | **FAIL** | The boot-verified persistent disk has a checked SHA-256, recovery instructions and an authenticated founder download during the Cloud environment's lifetime. GitHub rejected release asset upload with HTTP 401. Durable binary distribution and the UTM trial remain open. [VM guide](components/foundation/DELTA.md) |

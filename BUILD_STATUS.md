@@ -67,6 +67,36 @@ comparisons and eight negative conditions. See
 - The draft DELTA GitHub release was created. GitHub's upload endpoint
   rejected the asset with HTTP 401. The source branch, build instructions
   and pinned package inputs remain available on the official repository.
+- The sealed v5 ARM64 disk is 956,760,064 bytes. It passed `qemu-img check`
+  and cold UEFI boot to the branded native desktop. SHA-256
+  `da1b1757ea0ac4b63e4ab7ae1bc890c260fef26f919548d6e8da528a1625c05e`.
+  [Guest screenshot](evidence/phase2/arm64-v5-desktop.png) · [Measurements](PERFORMANCE.md)
+- The v5 image database identified 769 installed Debian packages. The
+  six-column `dpkg-query` TSV extracted from the sealed ext4 filesystem
+  has SHA-256
+  `1b86f97f98e5adf8f18bca0776eecf43840b9eed99edf63153794c8ffe261ade`.
+  The CycloneDX report inventories those packages and the locked Rust graph.
+  The signed build cache matched the allowlist of all 446 inputs. Independent
+  review tightened subsequent seed generation in `4e7e2e7` and tested that
+  unlisted packages and bad checksums cannot reach the local APT index.
+- The exact x86-64 release binary passed all thirteen scripted-provider IPC
+  checks on replay, cancellation, scope and brokered plugin execution.
+  [Exact release results](evidence/phase2/native-release-ipc.json)
+- The installed v5 service retained its no-privilege-gain safeguards and
+  indexed the private fixture through the normal socket. A clean reboot of
+  the same writable QA child retained the 125% GUI setting and authorised
+  lookup. The saved workflow was recovered and replayed successfully with a
+  new ID. [Before and after records](evidence/phase2/arm64-v5-persistence.json)
+- The unprivileged ARM64 guest's packaged Phase II smoke passed FTS updates,
+  selective Intent repair, stale-effect denial, verified create-new, plugin
+  lifecycle and restart. The first run rejected group-writable synthetic
+  sources created by the interactive umask. The retry used `umask 077` and
+  kept the ordinary scope policy. [Guest smoke](evidence/phase2/arm64-v5-offline-smoke.txt)
+- The v5 native Qt palette displayed the actual authorised fixture via the
+  installed daemon. Normal Firefox ESR created a fresh writable profile and
+  rendered a local HTTP 200 page. Offline launch also opened a separate
+  Mozilla privacy-policy tab. [Palette](evidence/phase2/arm64-v5-palette-search.png)
+  · [Browser](evidence/phase2/arm64-v5-firefox.png)
 
 # Genesis build status archive
 

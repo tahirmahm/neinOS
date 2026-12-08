@@ -1,0 +1,36 @@
+{
+  "before": {
+    "phase": "before",
+    "boot_id": "a0bbc961-f293-4980-8cfc-1e1a0db46345",
+    "root": {
+      "source": "/dev/vda1",
+      "fstype": "ext4"
+    },
+    "architecture": "aarch64",
+    "kernel": "6.12.121+deb13-arm64",
+    "systemd_session": "tty",
+    "settings_sha256": "d4603b488de30364f0a3a097308cf342a314457f7be5ab97361a1517d61da137",
+    "memory_hit": "deltafixture.txt",
+    "fixture_term": "deltafixture37",
+    "workflow_id": 1,
+    "active_display_scale": "1.250000"
+  },
+  "after": {
+    "phase": "after",
+    "boot_id": "0fad87ef-17cc-42a1-97c5-61b565a17d74",
+    "root": {
+      "source": "/dev/vda1",
+      "fstype": "ext4"
+    },
+    "architecture": "aarch64",
+    "kernel": "6.12.121+deb13-arm64",
+    "systemd_session": "tty",
+    "settings_sha256": "d4603b488de30364f0a3a097308cf342a314457f7be5ab97361a1517d61da137",
+    "memory_hit": "deltafixture.txt",
+    "fixture_term": "deltafixture37",
+    "previous_boot_id": "a0bbc961-f293-4980-8cfc-1e1a0db46345",
+    "restored_workflow": 1,
+    "replayed_workflow": 2,
+    "active_display_scale": "1.250000"
+  }
+}

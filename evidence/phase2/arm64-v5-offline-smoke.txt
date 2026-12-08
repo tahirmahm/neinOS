@@ -1,0 +1,4 @@
+PASS event-driven FTS creation and deletion
+PASS scoped Intent repair, reuse, full-equivalent digest, stale denial, verified create-new receipt
+PASS explicit plugin install, invoke, revoke and removal
+PASS Intent history, receipt and revocation across a daemon restart

@@ -48,7 +48,9 @@ mkdir -p "$HOME/.config/neinos"
 ```
 
 Set `NEINOS_PROJECT_ROOT` and `NEINOS_INDEX_ROOTS` in
-`~/.config/neinos/service.env` to the absolute project path. For report
+`~/.config/neinos/service.env` to the absolute project path. Use regular
+files owned by your account. The report broker requires a mode-0700 project
+root and rejects group-writable or world-writable sources. For report
 generation start your own OpenAI-compatible local server at
 `127.0.0.1:11434`, set `NEINOS_INFERENCE_MODE=local` and set `NEINOS_MODEL`
 to its model alias. Run `systemctl --user restart neinosd` to load the

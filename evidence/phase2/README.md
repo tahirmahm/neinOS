@@ -14,6 +14,23 @@ ARM64 guest proof.
 - [ARM64 v4 service diagnosis](arm64-v4-seccomp.png) shows the packaged native
   dock and the `openat2` result from the unprivileged graphical session and
   the restricted transient service. `-1 38` is `ENOSYS`.
+- [ARM64 v5 desktop](arm64-v5-desktop.png) shows the first styled shell on
+  the exact v5 artifact after a cold UEFI boot.
+- [ARM64 v5 idle output](arm64-v5-idle.txt) records the package versions,
+  guest systemd time, memory, `vmstat`, daemon PSS and display of that boot.
+- [ARM64 v5 scale setting](arm64-v5-scale-setting.png) shows an actual
+  Control Center setting change. The [settled settings capture after reboot](arm64-v5-scale-restored.png)
+  and [before and after probe](arm64-v5-persistence.json) record its
+  persistence alongside authorised memory and workflow replay.
+- [ARM64 v5 offline IPC smoke](arm64-v5-offline-smoke.txt) ran the installed
+  binary inside the guest, using a private scratch scope and `umask 077`.
+- [ARM64 v5 native palette search](arm64-v5-palette-search.png) shows the
+  synthetic file returned by the normal installed user service after reboot.
+- [ARM64 v5 Firefox](arm64-v5-firefox.png) shows the offline page in the
+  normal, newly created profile. The [browser result](arm64-v5-firefox.txt)
+  records the profile descriptor and HTTP 200 response.
+- [Release IPC results](native-release-ipc.json) are from the distributed
+  x86-64 binary with the independent verifier's scripted model fixture.
 
 The report captures show the actual Qt interface and a local Qwen-driven task.
 The standalone CLI smoke used the same broker and freshly created synthetic
