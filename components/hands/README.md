@@ -19,3 +19,7 @@ cargo clippy --locked --all-targets -- -D warnings
 
 Dolphin and Konsole require a Fedora KDE graphical session for visual
 verification.
+
+When the user service starts before the compositor imports its display
+environment, the launcher can select a single same-owner Wayland socket from
+the private runtime directory. With no unique socket, launch fails closed.

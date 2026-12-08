@@ -1,8 +1,12 @@
 //! Native, interactive app launches with an explicit allowlist.
 
 use serde::{Deserialize, Serialize};
+use std::ffi::OsString;
 use std::fmt;
+use std::fs;
 use std::io;
+use std::os::unix::fs::{FileTypeExt, MetadataExt};
+use std::path::Path;
 use std::process::{Command, Stdio};
 use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::mpsc;
@@ -103,7 +107,35 @@ impl Drop for LaunchSlot {
     }
 }
 
-fn app_command(executable: &'static str) -> Command {
+fn wayland_socket(runtime: &Path, uid: u32) -> Option<OsString> {
+    if !runtime.is_absolute() {
+        return None;
+    }
+    let directory = fs::symlink_metadata(runtime).ok()?;
+    if !directory.is_dir() || directory.uid() != uid || directory.mode() & 0o077 != 0 {
+        return None;
+    }
+
+    let mut display = None;
+    for entry in fs::read_dir(runtime).ok()? {
+        let entry = entry.ok()?;
+        let name = entry.file_name();
+        let Some(number) = name.to_str().and_then(|name| name.strip_prefix("wayland-")) else {
+            continue;
+        };
+        if number.is_empty() || !number.bytes().all(|byte| byte.is_ascii_digit()) {
+            continue;
+        }
+        let socket = fs::symlink_metadata(entry.path()).ok()?;
+        if !socket.file_type().is_socket() || socket.uid() != uid || display.is_some() {
+            return None;
+        }
+        display = Some(name);
+    }
+    display
+}
+
+fn app_command(executable: &'static str, wayland_fallback: Option<OsString>) -> Command {
     let mut command = Command::new(executable);
     command
         .env_clear()
@@ -117,6 +149,11 @@ fn app_command(executable: &'static str) -> Command {
             command.env(name, value);
         }
     }
+    if let Some(display) = wayland_fallback {
+        command
+            .env("WAYLAND_DISPLAY", display)
+            .env("QT_QPA_PLATFORM", "wayland");
+    }
     command
 }
 
@@ -126,12 +163,20 @@ fn app_command(executable: &'static str) -> Command {
 /// result confirms the executable was spawned. It does not confirm UI readiness.
 pub fn launch(app: AppId) -> Result<(), LaunchError> {
     let executable = app.executable()?;
-    if !["WAYLAND_DISPLAY", "DISPLAY"]
+    let explicit_display = ["WAYLAND_DISPLAY", "DISPLAY"]
         .iter()
-        .any(|name| std::env::var_os(name).is_some_and(|value| !value.is_empty()))
-    {
-        return Err(LaunchError::GraphicalSessionUnavailable);
-    }
+        .any(|name| std::env::var_os(name).is_some_and(|value| !value.is_empty()));
+    let wayland_fallback = if explicit_display {
+        None
+    } else {
+        let runtime =
+            std::env::var_os("XDG_RUNTIME_DIR").ok_or(LaunchError::GraphicalSessionUnavailable)?;
+        let uid = fs::metadata("/proc/self").map_err(LaunchError::Io)?.uid();
+        Some(
+            wayland_socket(Path::new(&runtime), uid)
+                .ok_or(LaunchError::GraphicalSessionUnavailable)?,
+        )
+    };
 
     let slot = LaunchSlot::acquire()?;
     let (started, result) = mpsc::sync_channel(1);
@@ -139,7 +184,7 @@ pub fn launch(app: AppId) -> Result<(), LaunchError> {
         .name(String::from("neinos-app-reaper"))
         .spawn(move || {
             let _slot = slot;
-            match app_command(executable).spawn() {
+            match app_command(executable, wayland_fallback).spawn() {
                 Ok(mut child) => {
                     let _ = started.send(Ok(()));
                     let _ = child.wait();
@@ -183,13 +228,62 @@ mod tests {
             (AppId::Files, "/usr/bin/dolphin"),
             (AppId::Terminal, "/usr/bin/konsole"),
         ] {
-            let command = app_command(app.executable().unwrap());
+            let command = app_command(app.executable().unwrap(), None);
             assert_eq!(command.get_program(), OsStr::new(program));
             assert_eq!(command.get_args().count(), 0);
             assert!(command.get_envs().all(|(name, _)| {
                 name == "PATH" || SESSION_ENV.iter().any(|allowed| name == *allowed)
             }));
         }
+    }
+
+    #[test]
+    fn fallback_requires_one_owned_wayland_socket() {
+        use std::os::unix::fs::{DirBuilderExt, PermissionsExt, symlink};
+        use std::os::unix::net::UnixListener;
+        use std::time::{SystemTime, UNIX_EPOCH};
+
+        let nonce = SystemTime::now()
+            .duration_since(UNIX_EPOCH)
+            .unwrap()
+            .as_nanos();
+        let runtime = std::env::temp_dir().join(format!("hands-{}-{nonce}", std::process::id()));
+        fs::DirBuilder::new().mode(0o700).create(&runtime).unwrap();
+        struct Cleanup(std::path::PathBuf);
+        impl Drop for Cleanup {
+            fn drop(&mut self) {
+                let _ = fs::remove_dir_all(&self.0);
+            }
+        }
+        let _cleanup = Cleanup(runtime.clone());
+        let uid = fs::metadata(&runtime).unwrap().uid();
+        assert_eq!(wayland_socket(&runtime, uid), None);
+        let _invalid_name = UnixListener::bind(runtime.join("wayland-other")).unwrap();
+        assert_eq!(wayland_socket(&runtime, uid), None);
+        let _socket = UnixListener::bind(runtime.join("wayland-0")).unwrap();
+        let display = wayland_socket(&runtime, uid).expect("one private Wayland socket");
+        assert_eq!(display, "wayland-0");
+        assert_eq!(wayland_socket(&runtime, uid.wrapping_add(1)), None);
+        fs::set_permissions(&runtime, fs::Permissions::from_mode(0o750)).unwrap();
+        assert_eq!(wayland_socket(&runtime, uid), None);
+        fs::set_permissions(&runtime, fs::Permissions::from_mode(0o700)).unwrap();
+
+        symlink("wayland-0", runtime.join("wayland-1")).unwrap();
+        assert_eq!(wayland_socket(&runtime, uid), None);
+        fs::remove_file(runtime.join("wayland-1")).unwrap();
+        let _ambiguous = UnixListener::bind(runtime.join("wayland-1")).unwrap();
+        assert_eq!(wayland_socket(&runtime, uid), None);
+
+        let command = app_command("/usr/bin/dolphin", Some(display));
+        let environment: std::collections::BTreeMap<_, _> = command.get_envs().collect();
+        assert_eq!(
+            environment[OsStr::new("WAYLAND_DISPLAY")],
+            Some(OsStr::new("wayland-0"))
+        );
+        assert_eq!(
+            environment[OsStr::new("QT_QPA_PLATFORM")],
+            Some(OsStr::new("wayland"))
+        );
     }
 
     #[test]
