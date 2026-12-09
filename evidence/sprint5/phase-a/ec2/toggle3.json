@@ -1,0 +1,237 @@
+[
+  {
+    "activated": false,
+    "app-id": "wallpaper",
+    "base-geometry": {
+      "height": 800,
+      "width": 1280,
+      "x": 0,
+      "y": 0
+    },
+    "bbox": {
+      "height": 800,
+      "width": 1280,
+      "x": 0,
+      "y": 0
+    },
+    "focusable": true,
+    "fullscreen": false,
+    "geometry": {
+      "height": 800,
+      "width": 1280,
+      "x": 0,
+      "y": 0
+    },
+    "id": 3,
+    "last-focus-timestamp": 0,
+    "layer": "background",
+    "mapped": true,
+    "max-size": {
+      "height": 0,
+      "width": 0
+    },
+    "min-size": {
+      "height": 0,
+      "width": 0
+    },
+    "minimized": false,
+    "output-id": 1,
+    "output-name": "Virtual-1",
+    "parent": -1,
+    "pid": 1567,
+    "role": "desktop-environment",
+    "sticky": false,
+    "tiled-edges": 0,
+    "title": "layer-shell",
+    "type": "background",
+    "wset-index": 18446744073709551615
+  },
+  {
+    "activated": false,
+    "app-id": "neinos-dock",
+    "base-geometry": {
+      "height": 92,
+      "width": 550,
+      "x": 365,
+      "y": 696
+    },
+    "bbox": {
+      "height": 92,
+      "width": 550,
+      "x": 365,
+      "y": 696
+    },
+    "focusable": true,
+    "fullscreen": false,
+    "geometry": {
+      "height": 92,
+      "width": 550,
+      "x": 365,
+      "y": 696
+    },
+    "id": 4,
+    "last-focus-timestamp": 583561744194,
+    "layer": "top",
+    "mapped": true,
+    "max-size": {
+      "height": 0,
+      "width": 0
+    },
+    "min-size": {
+      "height": 0,
+      "width": 0
+    },
+    "minimized": false,
+    "output-id": 1,
+    "output-name": "Virtual-1",
+    "parent": -1,
+    "pid": 1540,
+    "role": "desktop-environment",
+    "sticky": false,
+    "tiled-edges": 0,
+    "title": "layer-shell",
+    "type": "panel",
+    "wset-index": 18446744073709551615
+  },
+  {
+    "activated": false,
+    "app-id": "neinos-panel",
+    "base-geometry": {
+      "height": 33,
+      "width": 1280,
+      "x": 0,
+      "y": 0
+    },
+    "bbox": {
+      "height": 33,
+      "width": 1280,
+      "x": 0,
+      "y": 0
+    },
+    "focusable": true,
+    "fullscreen": false,
+    "geometry": {
+      "height": 33,
+      "width": 1280,
+      "x": 0,
+      "y": 0
+    },
+    "id": 5,
+    "last-focus-timestamp": 582953279843,
+    "layer": "top",
+    "mapped": true,
+    "max-size": {
+      "height": 0,
+      "width": 0
+    },
+    "min-size": {
+      "height": 0,
+      "width": 0
+    },
+    "minimized": false,
+    "output-id": 1,
+    "output-name": "Virtual-1",
+    "parent": -1,
+    "pid": 1540,
+    "role": "desktop-environment",
+    "sticky": false,
+    "tiled-edges": 0,
+    "title": "layer-shell",
+    "type": "panel",
+    "wset-index": 18446744073709551615
+  },
+  {
+    "activated": true,
+    "app-id": "thunar",
+    "base-geometry": {
+      "height": 631,
+      "width": 1278,
+      "x": 1,
+      "y": 64
+    },
+    "bbox": {
+      "height": 663,
+      "width": 1280,
+      "x": 0,
+      "y": 33
+    },
+    "focusable": true,
+    "fullscreen": false,
+    "geometry": {
+      "height": 663,
+      "width": 1280,
+      "x": 0,
+      "y": 33
+    },
+    "id": 6,
+    "last-focus-timestamp": 634389059761,
+    "layer": "workspace",
+    "mapped": true,
+    "max-size": {
+      "height": 0,
+      "width": 0
+    },
+    "min-size": {
+      "height": 126,
+      "width": 163
+    },
+    "minimized": false,
+    "output-id": 1,
+    "output-name": "Virtual-1",
+    "parent": -1,
+    "pid": 1550,
+    "role": "toplevel",
+    "sticky": false,
+    "tiled-edges": 15,
+    "title": "neinos - Thunar",
+    "type": "toplevel",
+    "wset-index": 1
+  },
+  {
+    "activated": false,
+    "app-id": "",
+    "base-geometry": {
+      "height": 54,
+      "width": 193,
+      "x": -4,
+      "y": 32
+    },
+    "bbox": {
+      "height": 54,
+      "width": 193,
+      "x": -4,
+      "y": 32
+    },
+    "focusable": false,
+    "fullscreen": false,
+    "geometry": {
+      "height": 54,
+      "width": 193,
+      "x": -4,
+      "y": 32
+    },
+    "id": 8,
+    "last-focus-timestamp": 0,
+    "layer": "top",
+    "mapped": true,
+    "max-size": {
+      "height": 0,
+      "width": 0
+    },
+    "min-size": {
+      "height": 0,
+      "width": 0
+    },
+    "minimized": false,
+    "output-id": 1,
+    "output-name": "Virtual-1",
+    "parent": -1,
+    "pid": 1540,
+    "role": "unmanaged",
+    "sticky": false,
+    "tiled-edges": 0,
+    "title": "",
+    "type": "unmanaged",
+    "wset-index": 18446744073709551615
+  }
+]

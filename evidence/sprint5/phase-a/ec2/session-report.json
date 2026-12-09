@@ -1,0 +1,38 @@
+{
+  "outputs": "[\n  {\n    \"name\": \"Virtual-1\",\n    \"description\": \"Red Hat, Inc. QEMU Monitor (Virtual-1)\",\n    \"make\": \"Red Hat, Inc.\",\n    \"model\": \"QEMU Monitor\",\n    \"serial\": null,\n    \"physical_size\": {\n      \"width\": 320,\n      \"height\": 200\n    },\n    \"enabled\": true,\n    \"modes\": [\n      {\n        \"width\": 1280,\n        \"height\": 800,\n        \"refresh\": 74.994003,\n        \"preferred\": true,\n        \"current\": true\n      },\n      {\n        \"width\": 5120,\n        \"height\": 2160,\n        \"refresh\": 50.000000,\n        \"preferred\": false,\n        \"current\": false\n      },\n      {\n        \"width\": 4096,\n        \"height\": 2160,\n        \"refresh\": 50.000000,\n        \"preferred\": false,\n        \"current\": false\n      },\n      {\n        \"width\": 3840,\n        \"height\": 2160,\n        \"refresh\": 60.000000,\n        \"preferred\": false,\n        \"current\": false\n      },\n      {\n        \"width\": 3840,\n        \"height\": 2160,\n        \"refresh\": 59.939999,\n        \"preferred\": false,\n        \"current\": false\n      },\n      {\n        \"width\": 3840,\n        \"height\": 2160,\n        \"refresh\": 50.000000,\n        \"preferred\": false,\n        \"current\": false\n      },\n      {\n        \"width\": 1920,\n        \"height\": 1440,\n        \"refresh\": 60.000000,\n        \"preferred\": false,\n        \"current\": false\n      },\n      {\n        \"width\": 2560,\n        \"height\": 1080,\n        \"refresh\": 50.000000,\n        \"preferred\": false,\n        \"current\": false\n      },\n      {\n        \"width\": 1856,\n        \"height\": 1392,\n        \"refresh\": 59.994999,\n        \"preferred\": false,\n        \"current\": false\n      },\n      {\n        \"width\": 1792,\n        \"height\": 1344,\n        \"refresh\": 60.000000,\n        \"preferred\": false,\n        \"current\": false\n      },\n      {\n        \"width\": 2048,\n        \"height\": 1152,\n        \"refresh\": 60.000000,\n        \"preferred\": false,\n        \"current\": false\n      },\n      {\n        \"width\": 1920,\n        \"height\": 1200,\n        \"refresh\": 59.884998,\n        \"preferred\": false,\n        \"current\": false\n      },\n      {\n        \"width\": 1920,\n        \"height\": 1080,\n        \"refresh\": 60.000000,\n        \"preferred\": false,\n        \"current\": false\n      },\n      {\n        \"width\": 1920,\n        \"height\": 1080,\n        \"refresh\": 50.000000,\n        \"preferred\": false,\n        \"current\": false\n      },\n      {\n        \"width\": 1600,\n        \"height\": 1200,\n        \"refresh\": 60.000000,\n        \"preferred\": false,\n        \"current\": false\n      },\n      {\n        \"width\": 1680,\n        \"height\": 1050,\n        \"refresh\": 59.953999,\n        \"preferred\": false,\n        \"current\": false\n      },\n      {\n        \"width\": 1400,\n        \"height\": 1050,\n        \"refresh\": 59.978001,\n        \"preferred\": false,\n        \"current\": false\n      },\n      {\n        \"width\": 1280,\n        \"height\": 1024,\n        \"refresh\": 60.020000,\n        \"preferred\": false,\n        \"current\": false\n      },\n      {\n        \"width\": 1440,\n        \"height\": 900,\n        \"refresh\": 59.887001,\n        \"preferred\": false,\n        \"current\": false\n      },\n      {\n        \"width\": 1280,\n        \"height\": 960,\n        \"refresh\": 60.000000,\n        \"preferred\": false,\n        \"current\": false\n      },\n      {\n        \"width\": 1360,\n        \"height\": 768,\n        \"refresh\": 60.014999,\n        \"preferred\": false,\n        \"current\": false\n      },\n      {\n        \"width\": 1280,\n        \"height\": 768,\n        \"refresh\": 59.869999,\n        \"preferred\": false,\n        \"current\": false\n      },\n      {\n        \"width\": 1024,\n        \"height\": 768,\n        \"refresh\": 60.004002,\n        \"preferred\": false,\n        \"current\": false\n      },\n      {\n        \"width\": 800,\n        \"height\": 600,\n        \"refresh\": 60.317001,\n        \"preferred\": false,\n        \"current\": false\n      },\n      {\n        \"width\": 640,\n        \"height\": 480,\n        \"refresh\": 60.000000,\n        \"preferred\": false,\n        \"current\": false\n      },\n      {\n        \"width\": 640,\n        \"height\": 480,\n        \"refresh\": 59.939999,\n        \"preferred\": false,\n        \"current\": false\n      }\n    ],\n    \"position\": {\n      \"x\": 0,\n      \"y\": 0\n    },\n    \"transform\": \"normal\",\n    \"scale\": 1.000000,\n    \"adaptive_sync\": false\n  }\n]",
+  "qt_logical_and_dpr": "[('Virtual-1', 1280, 800, 1.0)]",
+  "gtk_logical_and_integer_scale": "[(1280, 800, 1)]",
+  "scaling_environment": {
+    "QT_SCALE_FACTOR": null,
+    "QT_SCREEN_SCALE_FACTORS": null,
+    "GDK_SCALE": null,
+    "GDK_DPI_SCALE": null,
+    "WLR_RENDERER": null,
+    "LIBGL_ALWAYS_SOFTWARE": null,
+    "XDG_SESSION_TYPE": "wayland"
+  },
+  "render_nodes": [
+    "renderD128"
+  ],
+  "egl_render_node": "{\"vendor\": \"Mesa\", \"renderer\": \"virgl (LLVMPIPE (LLVM 19.1.7, 256 bits))\", \"gles_version\": \"OpenGL ES 3.2 Mesa 25.0.7-2+deb13u1\", \"render_node\": \"/dev/dri/renderD128\", \"egl_vendor\": \"Mesa Project\", \"egl_version\": \"1.5\"}",
+  "cpu_one_core_percent_and_rss_kib": [
+    [
+      "wayfire",
+      2.8,
+      106052
+    ],
+    [
+      "Xwayland",
+      0.0,
+      83132
+    ]
+  ],
+  "memory": [
+    "MemAvailable:    3663176 kB",
+    "SwapFree:              0 kB"
+  ],
+  "failed_user_services": {
+    "error": "Failed to connect to user scope bus via local transport: No such file or directory",
+    "status": 1
+  }
+}

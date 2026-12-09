@@ -2,7 +2,7 @@
 
 Use the existing Complete EC2 VM and retain its current working disk. Shut the VM down before making a copy or UTM snapshot. This update changes the installed desktop files and preserves the existing model, Objectives and user documents.
 
-1. On the Mac, download the **Phase A update ISO** and its SHA-256 file from the tagged download directory. Use `shasum -a 256 -c SHA256SUMS` in the same folder to check the ISO.
+1. On the Mac, download the [Phase A update ISO](https://raw.githubusercontent.com/tahirmahm/neinOS/kern-phase-a-review/downloads/phase-a/kern-phase-a.iso) and [SHA-256 file](https://raw.githubusercontent.com/tahirmahm/neinOS/kern-phase-a-review/downloads/phase-a/SHA256SUMS). Use `shasum -a 256 -c SHA256SUMS` in the same folder to check the ISO.
 2. In UTM, attach the ISO as a removable CD/DVD **after** the existing EC2 VirtIO system disk. Boot from the existing system disk. A network connection is unnecessary.
 3. In the guest, open the update disc in Files. Open a terminal in the folder containing `phase-a.sh`, then run the following command as the signed-in desktop user. It requests sudo for the system files. If the guest account has never been enrolled for sudo, follow the existing [local account enrollment procedure](../kern/utm-internal-candidate.md#4-local-console-and-recovery) first.
 

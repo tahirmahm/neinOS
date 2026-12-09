@@ -1,0 +1,102 @@
+{
+  "current4": {
+    "id": 6,
+    "title": "neinos - Thunar",
+    "geometry": {
+      "height": 663,
+      "width": 640,
+      "x": 0,
+      "y": 33
+    },
+    "base-geometry": {
+      "height": 631,
+      "width": 638,
+      "x": 1,
+      "y": 64
+    },
+    "fullscreen": false,
+    "tiled-edges": 7,
+    "min4": null,
+    "mapped": true
+  },
+  "right4": {
+    "id": 6,
+    "title": "neinos - Thunar",
+    "geometry": {
+      "height": 663,
+      "width": 640,
+      "x": 640,
+      "y": 33
+    },
+    "base-geometry": {
+      "height": 631,
+      "width": 638,
+      "x": 641,
+      "y": 64
+    },
+    "fullscreen": false,
+    "tiled-edges": 11,
+    "min4": null,
+    "mapped": true
+  },
+  "restore4": {
+    "id": 6,
+    "title": "neinos - Thunar",
+    "geometry": {
+      "height": 663,
+      "width": 642,
+      "x": 239,
+      "y": 33
+    },
+    "base-geometry": {
+      "height": 631,
+      "width": 640,
+      "x": 240,
+      "y": 64
+    },
+    "fullscreen": false,
+    "tiled-edges": 0,
+    "min4": null,
+    "mapped": true
+  },
+  "max4": {
+    "id": 6,
+    "title": "neinos - Thunar",
+    "geometry": {
+      "height": 663,
+      "width": 1280,
+      "x": 0,
+      "y": 33
+    },
+    "base-geometry": {
+      "height": 631,
+      "width": 1278,
+      "x": 1,
+      "y": 64
+    },
+    "fullscreen": false,
+    "tiled-edges": 15,
+    "min4": null,
+    "mapped": true
+  },
+  "min4": {
+    "id": 6,
+    "title": "neinos - Thunar",
+    "geometry": {
+      "height": 663,
+      "width": 1280,
+      "x": 0,
+      "y": 33
+    },
+    "base-geometry": {
+      "height": 631,
+      "width": 1278,
+      "x": 1,
+      "y": 64
+    },
+    "fullscreen": false,
+    "tiled-edges": 15,
+    "min4": null,
+    "mapped": true
+  }
+}
