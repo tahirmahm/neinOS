@@ -269,10 +269,35 @@ def network():
     except ServiceError:
         return unavailable
     active = next((line.split(":", 2)[2] for line in devices if re.match(r"(?:ethernet|wifi):connected:", line)), "")
-    return {"available": True, "connected": summary[0] == "connected", "scope": summary[1],
+    state = {"connected": "Connected", "connected (local only)": "Connected locally",
+             "connected (site only)": "Connected to local network", "connecting": "Connecting",
+             "disconnecting": "Disconnecting", "asleep": "Networking off"}.get(summary[0], "Disconnected")
+    return {"available": True, "stateLabel": state, "scope": summary[1],
             "name": active.replace(r"\:", ":").replace(r"\\", "\\"),
             "wifiAvailable": any(line.startswith("wifi:") and ":unmanaged:" not in line for line in devices),
             "wifiEnabled": summary[2] == "enabled"}
+
+
+def notifications():
+    roots = (os.environ.get("XDG_DATA_DIRS") or "/usr/local/share:/usr/share").split(":")
+    for location in roots:
+        path = Path(location) / "neinos-shell" / "mako.ini"
+        try:
+            contents = path.read_text(encoding="utf-8")
+            if re.search(r"(?m)^\[mode=do-not-disturb\]\s*\ninvisible=1\s*$", contents):
+                modes = command("makoctl", "mode").split()
+                return {"available": True, "quiet": "do-not-disturb" in modes}
+        except (OSError, ServiceError):
+            continue
+    return {"available": False}
+
+
+def can_power_off():
+    try:
+        return command("busctl", "--system", "call", "org.freedesktop.login1", "/org/freedesktop/login1",
+                       "org.freedesktop.login1.Manager", "CanPowerOff").strip() == 's "yes"'
+    except ServiceError:
+        return False
 
 
 def application_links():
