@@ -1,6 +1,6 @@
 # KERN architecture and verification boundaries
 
-KERN turns an explicitly requested computation into a persistent, inspectable Objective. Searchlight is one client. Each Objective owns its request, typed input and result ports, executable program, current bindings, revision and provenance. The native workspace is a view of that record. Opening it or changing an input requires only the deterministic runtime. The bounded instruction set currently targets interactive forms and calculations. The Sprint III broker remains responsible for authorized files, workflows, Live Projects and external effects.
+KERN turns an explicitly requested computation into a persistent, inspectable Objective. Searchlight is one client. Each Objective owns its request, typed input and result ports, executable program, current bindings, revision and provenance. The native workspace is a view of that record. Opening it or changing an input requires only the deterministic runtime. The bounded instruction set supports scalar forms and finite numeric collections, including editable rows and signed charts. The Sprint III broker remains responsible for authorized files, workflows, Live Projects and external effects.
 
 ## Compilation and execution
 
@@ -8,7 +8,7 @@ KERN turns an explicitly requested computation into a persistent, inspectable Ob
 2. llama.cpp constrains candidate syntax. Trusted validation checks types, operator arity, reference scope, acyclicity and bounds. A syntactically valid but irrelevant calculation is still a compiler failure in accuracy testing. Bounded repair can use a validation error. Failed synthesis leaves the Objective library intact.
 3. The Objective store assigns identity and revision and commits validated code, inputs and evaluated outputs together. Two clients editing the same revision cannot silently replace each other's changes. Composition creates a new, independently editable snapshot and records its contributing Objective revisions.
 4. VEKTOR uses the typed dependency graph to determine evaluation order and the descendants affected by an edit. Saved outputs may be reused only when their bound snapshot and interpreter version are valid. A stale revision must be reopened. Deterministic work is isolated from model execution.
-5. The native host renders a numeric editor, text editor or checkbox for each typed field and presents the computed outputs. Only the installed component registry resolves UI and execution bindings. The model supplies data. It cannot register native code, QML, shell commands or capabilities.
+5. The native host renders a numeric editor, text editor, checkbox or bounded list editor for each typed field and presents the computed outputs. Only the installed component registry resolves UI and execution bindings. The model supplies data. It cannot register native code, QML, shell commands or capabilities.
 
 The implementation and tests determine the available subset of this specification. Port names and module ownership are in the [integration contract](../../contracts/sprint4.md).
 

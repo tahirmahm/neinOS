@@ -1,3 +1,4 @@
+from contextlib import closing
 from concurrent.futures import ThreadPoolExecutor
 import json
 import os
@@ -150,7 +151,7 @@ print(json.dumps([r,listing,edited]))
 
     def test_corrupt_snapshot_rejected_before_reuse(self):
         saved = self.store.create("Run the rehearsal desk", stage_program())
-        with sqlite3.connect(self.path) as db:
+        with closing(sqlite3.connect(self.path)) as db, db:
             db.execute("UPDATE objective SET record=?", (b"{}",))
         with patch.object(sandbox, "run", side_effect=AssertionError("unexpected work")):
             with self.assertRaisesRegex(ValueError, "checksum"):
