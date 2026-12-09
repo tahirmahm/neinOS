@@ -86,6 +86,20 @@ class Preferences:
             return current
 
 
+CONTROL_MODULES = ("connections", "brightness", "sound", "actions")
+
+
+def control_layout(prefs):
+    saved = prefs.get("controlCentre", {})
+    saved = saved if isinstance(saved, dict) else {}
+    order = saved.get("order")
+    order = [item for item in order if isinstance(item, str) and item in CONTROL_MODULES] if isinstance(order, list) else []
+    hidden = saved.get("hidden")
+    return {"order": list(dict.fromkeys(order + list(CONTROL_MODULES))),
+            "hidden": [item for item in CONTROL_MODULES if isinstance(hidden, list) and item in hidden],
+            "pinned": saved.get("pinned") is True, "wide": saved.get("wide") is True}
+
+
 def fallback_materials():
     reason = "The available compositor path uses opaque surfaces."
     return {
@@ -103,7 +117,7 @@ def materials():
     try:
         result = json.loads(command("neinos-materials"))
         profiles = result["profiles"]
-        if (result.get("selected") in ("Solid", "Frost", "Liquid") and
+        if (result.get("selected") in ("Solid", "Translucent", "Frost", "Liquid") and
                 all(type(profiles[name]["available"]) is bool and
                     isinstance(profiles[name]["reason"], str)
                     for name in ("Auto", "Solid", "Frost", "Liquid"))):
@@ -282,6 +296,32 @@ def network():
             "wifiEnabled": summary[2] == "enabled"}
 
 
+def bluetooth():
+    if shutil.which("bluetoothctl"):
+        try:
+            details = command("bluetoothctl", "show")
+            power = re.search(r"^\s*Powered: (yes|no)\s*$", details, re.MULTILINE)
+            if power:
+                return {"available": True, "enabled": power[1] == "yes"}
+        except ServiceError:
+            pass
+    return {"available": False}
+
+
+def backlight(root=Path("/sys/class/backlight")):
+    # VirtIO displays generally do not expose physical panel brightness.
+    for device in sorted(root.glob("*")):
+        try:
+            maximum = int((device / "max_brightness").read_text())
+            current = int((device / "brightness").read_text())
+            if maximum > 0 and 0 <= current <= maximum and shutil.which("busctl"):
+                return {"available": True, "device": device.name, "max": maximum,
+                        "value": round(100 * current / maximum)}
+        except (OSError, ValueError):
+            continue
+    return {"available": False}
+
+
 def notifications():
     roots = (os.environ.get("XDG_DATA_DIRS") or "/usr/local/share:/usr/share").split(":")
     for location in roots:
@@ -305,7 +345,8 @@ def can_power_off():
 
 
 def application_links():
-    return {"models": bool(shutil.which("neinos-intelligence")),
+    return {"searchlight": bool(shutil.which("neinos-searchlight")),
+            "models": bool(shutil.which("neinos-intelligence")),
             "plugins": bool(shutil.which("neinos-plugins")),
             "networkEditor": bool(shutil.which("nm-connection-editor"))}
 

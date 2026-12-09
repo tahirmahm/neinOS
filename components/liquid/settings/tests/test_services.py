@@ -19,6 +19,27 @@ class ServiceTests(unittest.TestCase):
         self.addCleanup(env.stop)
         self.store = services.Preferences()
 
+    def test_control_modules_recover_order_from_old_or_malformed_preferences(self):
+        expected = list(services.CONTROL_MODULES)
+        self.assertEqual(services.control_layout({"controlCentre": None})["order"], expected)
+        prefs = {"controlCentre": {"order": ["sound", "sound", 9, "future"], "hidden": ["brightness", "future"],
+                                   "wide": True, "pinned": "no"}}
+        layout = services.control_layout(prefs)
+        self.assertEqual(layout["order"], ["sound", "connections", "brightness", "actions"])
+        self.assertEqual(layout["hidden"], ["brightness"])
+        self.assertTrue(layout["wide"])
+        self.assertFalse(layout["pinned"])
+
+    def test_backlight_reads_real_scale_and_handles_virtual_display(self):
+        self.assertEqual(services.backlight(self.root), {"available": False})
+        device = self.root / "panel0"
+        device.mkdir()
+        (device / "brightness").write_text("26")
+        (device / "max_brightness").write_text("52")
+        with patch("services.shutil.which", return_value="/usr/bin/busctl"):
+            self.assertEqual(services.backlight(self.root),
+                             {"available": True, "device": "panel0", "max": 52, "value": 50})
+
     def test_preferences_preserve_other_components_and_private_permissions(self):
         self.store.update(lambda data: data.update(dock={"order": ["files"]}, outputs={"DP-1": "1.25"}))
         self.store.update(lambda data: data.update(scheme="dark", reducedMotion=True))

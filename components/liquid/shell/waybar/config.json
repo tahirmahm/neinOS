@@ -15,7 +15,7 @@
     "custom/files": {"format": " ", "tooltip-format": "Files", "on-click": "neinos-shell activate files"},
     "custom/browser": {"format": " ", "tooltip-format": "Browser", "on-click": "neinos-shell activate browser"},
     "custom/terminal": {"format": " ", "tooltip-format": "Terminal", "on-click": "neinos-shell activate terminal"},
-    "custom/intelligence": {"format": " ", "tooltip-format": "Intelligence", "on-click": "neinos-shell activate palette"},
+    "custom/intelligence": {"format": " ", "tooltip-format": "Searchlight", "on-click": "neinos-shell activate searchlight"},
     "custom/settings": {"format": " ", "tooltip-format": "Settings", "on-click": "neinos-shell activate settings"}
   }
 ]

@@ -31,15 +31,18 @@ def _repair_program(program, graph, dirty, boundary):
     }
 
 
-def execute(program, values, revision, previous=None):
+def execute(program, values, revision, previous=None, *, dispatch=None, lookup=None, field_versions=None):
     """Return one complete new snapshot, or raise without altering its predecessor."""
     import sandbox
 
     graph = Graph(program)
     values = graph.inputs(values)
+    versions = {} if field_versions is None else field_versions
+    if type(versions) is not dict or not versions.keys() <= graph.fields.keys():
+        raise ValueError("source version refers to an unknown input field")
     cold = previous is None or previous["evaluator"] != EVALUATOR
     changed = [name for name in values
-               if cold or encode(values[name]) != encode(previous["values"][name])]
+               if cold or name in versions or encode(values[name]) != encode(previous["values"][name])]
     affected = set(changed)
     dirty = []
     reused = []
@@ -51,17 +54,22 @@ def execute(program, values, revision, previous=None):
             reused.append(name)
 
     results = {name: previous["results"][name] for name in reused}
-    if dirty:
-        if len(dirty) == len(graph.outputs):
-            partial = sandbox.run(program, values)
+    shared = lookup(graph, values, dirty) if lookup and dirty else {}
+    for name, (value, _, _) in shared.items():
+        results[name] = value
+    work = [name for name in dirty if name not in shared]
+    if work:
+        run = dispatch or sandbox.run
+        if len(work) == len(graph.outputs):
+            partial = run(program, values)
             graph.check_results(partial)
         else:
-            dirty_set = set(dirty)
-            boundary = sorted({arg for name in dirty for arg in graph.outputs[name]["args"]
-                               if arg not in dirty_set})
+            work_set = set(work)
+            boundary = sorted({arg for name in work for arg in graph.outputs[name]["args"]
+                               if arg not in work_set})
             inputs = {**results, **values}
-            subset = _repair_program(program, graph, dirty_set, boundary)
-            partial = sandbox.run(subset, {name: inputs[name] for name in boundary})
+            subset = _repair_program(program, graph, work_set, boundary)
+            partial = run(subset, {name: inputs[name] for name in boundary})
             Graph(subset).check_results(partial)
         results.update(partial)
     graph.check_results(results)
@@ -74,9 +82,12 @@ def execute(program, values, revision, previous=None):
             stamps[name] = previous["provenance"]["nodes"][name]
             continue
         value_hash = digest(values[name])
+        validity = [EVALUATOR, graph.fields[name], value_hash]
+        if name in versions:
+            validity.append(versions[name])
         stamps[name] = {
             "dependencies": [], "evaluated_revision": revision, "value_sha256": value_hash,
-            "validity_sha256": digest([EVALUATOR, graph.fields[name], value_hash]),
+            "validity_sha256": digest(validity),
         }
     for name in graph.order:
         if name not in affected:
@@ -89,5 +100,8 @@ def execute(program, values, revision, previous=None):
             "dependencies": rule["args"], "evaluated_revision": revision, "value_sha256": value_hash,
             "validity_sha256": digest([EVALUATOR, rule, parents, value_hash]),
         }
-    trace = {"changed_fields": changed, "recomputed": dirty, "reused": reused}
+    trace = {"changed_fields": changed, "recomputed": work, "reused": reused,
+             "shared": {name: {"producer": source, "revision": generation}
+                        for name, (_, source, generation) in shared.items()},
+             "dispatches": int(bool(work))}
     return results, stamps, trace

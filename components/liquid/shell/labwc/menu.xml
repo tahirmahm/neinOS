@@ -1,6 +1,8 @@
 <?xml version="1.0"?>
 <openbox_menu>
   <menu id="root-menu" label="neinOS">
+    <item label="Searchlight"><action name="Execute" command="neinos-shell activate searchlight"/></item>
+    <item label="Intelligence"><action name="Execute" command="neinos-shell activate palette"/></item>
     <item label="Search applications"><action name="Execute" command="neinos-shell launcher"/></item>
     <item label="Open files"><action name="Execute" command="neinos-shell open files"/></item>
     <item label="Open terminal"><action name="Execute" command="neinos-shell open terminal"/></item>

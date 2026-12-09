@@ -1,0 +1,262 @@
+"""Generate one candidate SIS program using pinned local weights and constrained sampling."""
+
+from contextlib import contextmanager
+import http.client
+import json
+import os
+import re
+from pathlib import Path
+import socket
+import subprocess
+import sys
+import tempfile
+import threading
+import time
+
+from engine import validate
+from formula import lower
+from models import HERE, ModelError, ModelManager, lock
+
+GRAMMAR = (HERE / "models/sis-v1.gbnf").read_text()
+SYSTEM = """Compile the user's request into an interactive worksheet. Use each specified value as an editable field with id in_name, the user's label, kind (number/text/boolean), and default. Keep quoted labels and titles exactly. Results have an id out_name, label and formula string. In formulas refer to input ids verbatim. Use parentheses and +, -, *, /, ==, min(a,b), max(a,b), concat(text,text) or select(condition,yes,no). A formula may reference a previously declared result. Put all stages of a calculation in a single formula when one result is requested. Return null if a worksheet cannot do what was requested.
+Example for "hours for two shifts of 6 days at 4 hours a day": {"version":1,"title":"Work schedule","fields":[{"id":"in_days","label":"Days","kind":"number","default":6},{"id":"in_hours","label":"Hours per day","kind":"number","default":4}],"outputs":[{"id":"out_hours","label":"Both shifts","formula":"2 * in_days * in_hours"}]}"""
+MAX_PROMPT_BYTES = 1024
+MAX_REPLY_BYTES = 65536
+MAX_TOKENS = 768
+TOTAL_SECONDS = 360
+START_SECONDS = 90
+
+
+class SynthesisError(RuntimeError):
+    """Displayable synthesis failure. No Objective has been stored."""
+
+
+class UnixConnection(http.client.HTTPConnection):
+    def __init__(self, path, timeout):
+        super().__init__("localhost", timeout=timeout)
+        self.path = str(path)
+
+    def connect(self):
+        self.sock = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+        self.sock.settimeout(self.timeout)
+        self.sock.connect(self.path)
+
+
+def request(path, route, timeout, body=None):
+    connection = UnixConnection(path, timeout)
+    try:
+        if body is None:
+            connection.request("GET", route)
+        else:
+            connection.request("POST", route, json.dumps(body).encode(), {"Content-Type": "application/json"})
+        response = connection.getresponse()
+        data = response.read(MAX_REPLY_BYTES + 1)
+        if response.status != 200:
+            raise SynthesisError(f"The local model returned HTTP {response.status}. Try a shorter request.")
+        if len(data) > MAX_REPLY_BYTES:
+            raise SynthesisError("The local model response exceeded its limit.")
+        return json.loads(data)
+    finally:
+        connection.close()
+
+
+def admission(model):
+    memory = {line.split(":")[0]: int(line.split()[1]) * 1024
+              for line in Path("/proc/meminfo").read_text().splitlines() if line.startswith(("MemTotal:", "MemAvailable:"))}
+    if not model["automatic"] and memory["MemTotal"] < 6 * 1024 ** 3:
+        raise ModelError("The 4B model needs a larger machine with at least 6 GiB of RAM. Select a smaller model.")
+    if memory["MemAvailable"] < model["bytes"] + 640 * 1024 ** 2:
+        raise ModelError("There is too little available memory to synthesize. Close other models or select a smaller one.")
+
+
+def rss_kib(child):
+    try:
+        info = Path(f"/proc/{child.pid}/status").read_text().splitlines()
+        return int(next(line for line in info if line.startswith("VmHWM:")).split()[1])
+    except (OSError, StopIteration, ValueError):
+        return None
+
+
+@contextmanager
+def session(manager, model_fd, metrics, deadline, cancelled=None, diagnostics=False):
+    if not manager.runtime.is_file() or not os.access(manager.runtime, os.X_OK):
+        raise ModelError("The KERN local inference runtime is missing. Install the packaged llama.cpp runtime.")
+    # Short Linux socket paths, a fresh mode-0700 directory and no inherited provider/tool settings.
+    with tempfile.TemporaryDirectory(prefix="kern-model-", dir="/tmp") as directory:
+        path = Path(directory) / "inference.sock"
+        threads = str(min(3, len(os.sched_getaffinity(0))))
+        metrics["threads"] = int(threads)
+        flags = ["--host", str(path), "--model", f"/proc/self/fd/{model_fd}",
+                 "--alias", "kern", "--offline", "--threads", threads, "--threads-batch", threads,
+                 "--poll", "0", "--poll-batch", "0",
+                 "--parallel", "1", "--ctx-size", "2048", "--batch-size", "128", "--ubatch-size", "64",
+                 "--n-gpu-layers", "0", "--cache-ram", "0", "--ctx-checkpoints", "0",
+                 "--no-repack", "--no-warmup", "--no-cache-prompt", "--reasoning", "off",
+                 "--no-webui", "--no-webui-mcp-proxy", "--no-slots", "--threads-http", "2"]
+        if diagnostics:
+            flags += ["--verbosity", "4"]
+        child = subprocess.Popen([sys.executable, "-I", str(HERE / "model_runner.py"),
+                                  str(os.getpid()), str(manager.runtime), *flags],
+                                 pass_fds=(model_fd,), cwd=manager.runtime.parent,
+                                 env={"PATH": "/usr/bin:/bin", "HOME": directory, "LANG": "C.UTF-8"},
+                                 stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+                                 stderr=subprocess.PIPE if diagnostics else subprocess.DEVNULL)
+
+        def read_allocations():
+            # Keep numerical buffer sizes only. Prompts and provider logs are never persisted.
+            pattern = re.compile(rb"(model|output|KV|RS|compute) buffer size =\s+([0-9.]+) MiB")
+            buffers = metrics["buffers_mib"] = {}
+            with child.stderr:
+                for line in child.stderr:
+                    match = pattern.search(line)
+                    if match:
+                        buffers[match[1].decode()] = float(match[2])
+
+        log_reader = None
+        if diagnostics:
+            log_reader = threading.Thread(target=read_allocations, daemon=True)
+            log_reader.start()
+
+        # A stuck response or a peer sending one byte per read must still meet the wall-clock budget.
+        finished = threading.Event()
+        stopped = threading.Event()
+
+        def watch():
+            while not finished.wait(0.25):
+                try:
+                    interrupted = (cancelled and cancelled()) or manager.selected() != metrics["model_id"]
+                except (OSError, ModelError):
+                    interrupted = True
+                if interrupted:
+                    stopped.set()
+                    child.kill()
+                    return
+                if time.monotonic() >= deadline:
+                    child.kill()
+                    return
+
+        watcher = threading.Thread(target=watch, daemon=True)
+        watcher.start()
+        start = time.monotonic()
+        try:
+            while time.monotonic() < min(start + START_SECONDS, deadline):
+                if child.poll() is not None:
+                    raise SynthesisError("The local model could not start. Check available memory and the packaged runtime.")
+                try:
+                    if request(path, "/health", 1).get("status") == "ok":
+                        break
+                except (OSError, http.client.HTTPException, SynthesisError, ValueError):
+                    pass
+                time.sleep(0.1)
+            else:
+                raise SynthesisError("The local model took too long to start. Try a smaller model.")
+            metrics["start_seconds"] = round(time.monotonic() - start, 3)
+            yield path
+        finally:
+            metrics["peak_model_rss_kib"] = rss_kib(child)
+            finished.set()
+            watcher.join()
+            child.terminate()
+            try:
+                child.wait(timeout=2)
+            except subprocess.TimeoutExpired:
+                child.kill()
+                child.wait()
+            if log_reader:
+                log_reader.join()
+            metrics["child_reaped"] = child.returncode is not None
+            if stopped.is_set():
+                raise SynthesisError("Model synthesis cancelled.")
+
+
+def completion(path, messages, deadline, attempt, grammar, check, measurement=None):
+    body = {"model": "kern", "messages": messages, "grammar": grammar,
+            "chat_template_kwargs": {"enable_thinking": False}, "temperature": 0.0 if attempt == 1 else 0.2,
+            "seed": 41 + attempt, "max_tokens": MAX_TOKENS, "stream": False}
+    remaining = deadline - time.monotonic()
+    if remaining <= 0:
+        raise SynthesisError("Synthesis timed out. Try a smaller model or a shorter request.")
+    result = request(path, "/v1/chat/completions", remaining, body)
+    choice = result["choices"][0]
+    if measurement is not None:
+        measurement["tokens"] = result.get("usage", {})
+    if choice["finish_reason"] != "stop":
+        raise ValueError("the candidate exceeded the output token limit")
+    candidate = json.loads(choice["message"]["content"])
+    if measurement is not None:
+        measurement["candidate"] = candidate
+    if candidate is None:
+        raise SynthesisError("This request is outside the worksheet instruction set. Describe editable inputs and a calculation.")
+    return check(candidate)
+
+
+def _generate(prompt, system, grammar, check, manager, metrics, cancelled):
+    if (type(prompt) is not str or not prompt.strip() or len(prompt) > MAX_PROMPT_BYTES
+            or len(prompt.encode("utf-8", "surrogatepass")) > MAX_PROMPT_BYTES
+            or any(0xd800 <= ord(char) <= 0xdfff for char in prompt)):
+        raise SynthesisError(f"Enter a worksheet request of 1–{MAX_PROMPT_BYTES} UTF-8 bytes.")
+    manager = manager or ModelManager()
+    stats = {} if metrics is None else metrics
+    start = time.monotonic()
+    deadline = start + TOTAL_SECONDS
+    messages = [{"role": "system", "content": system}, {"role": "user", "content": prompt}]
+    try:
+        with lock(manager.config / "synthesis.lock", "Another Objective is being generated. Wait for it to finish."):
+            with manager.verified() as (model, stream):
+                stats.update(model_id=model["id"], model_sha256=model["sha256"],
+                             verify_seconds=round(time.monotonic() - start, 3))
+                admission(model)
+                if cancelled and cancelled():
+                    raise SynthesisError("Model synthesis cancelled.")
+                with session(manager, stream.fileno(), stats, deadline, cancelled, metrics is not None) as path:
+                    calls = stats["calls"] = []
+                    for attempt in (1, 2):
+                        stats["attempts"] = attempt
+                        measurement = {"attempt": attempt}
+                        calls.append(measurement)
+                        began = time.monotonic()
+                        try:
+                            return completion(path, messages, deadline, attempt, grammar, check,
+                                              measurement if metrics is not None else None)
+                        except (ValueError, KeyError, TypeError, IndexError, RecursionError) as exc:
+                            measurement["validation_error"] = str(exc)[:160]
+                            if attempt == 2:
+                                raise SynthesisError("The local model produced two invalid candidates. Simplify the calculation or select a larger model.") from exc
+                            # Only the validator's short error crosses back; never execute or trust model-proposed actions.
+                            detail = str(exc)[:160]
+                            messages.append({"role": "user", "content": f"Regenerate the whole worksheet. Fix this validation problem: {detail}"})
+                        finally:
+                            measurement["seconds"] = round(time.monotonic() - began, 3)
+    except (ModelError, OSError, http.client.HTTPException) as exc:
+        if isinstance(exc, ModelError):
+            raise SynthesisError(str(exc)) from exc
+        raise SynthesisError("The local model connection ended or timed out. Check memory or select a smaller model.") from exc
+    finally:
+        stats["total_seconds"] = round(time.monotonic() - start, 3)
+
+
+def synthesize(prompt, *, manager=None, metrics=None, cancelled=None):
+    """Return a validated SIS candidate. No persisted state is modified by generation."""
+    return _generate(prompt, SYSTEM, GRAMMAR, lower, manager, metrics, cancelled)
+
+
+def synthesize_patch(prompt, base_program, *, manager=None, metrics=None, cancelled=None):
+    """Propose only new fields and outputs, preserving all bindings in the validated base."""
+    validate(base_program)
+    # Send the semantic port descriptions, excluding saved user values and text defaults.
+    ports = [{k: field[k] for k in ("id", "label", "kind")} for field in base_program["fields"]]
+    ports += [{k: output[k] for k in ("id", "label", "op", "args")} for output in base_program["outputs"]]
+    context = json.dumps(ports, ensure_ascii=False, separators=(",", ":"))
+    if len(context.encode()) > 2600:
+        raise SynthesisError("This worksheet's port list exceeds the local model context available for extensions.")
+    system = """Extend the existing worksheet. Return an object with only NEW fields and NEW outputs. The fields list can be empty. Reuse existing port ids verbatim inside your formula. Never redefine existing ports. Preserve requested starting values and labels. Return null if this cannot be expressed.
+New fields have id in_name, label, kind (number/text/boolean), and default. Each new output has id out_name, label and a formula string. Write nested calculations using +, -, *, /, ==, min(a,b), max(a,b), concat(text,text), select(condition,yes,no), parentheses and numeric constants. Existing ports (descriptive data): """ + context
+    # Validated port names can safely be enumerated as grammar literals.
+    existing_ids = " | ".join(json.dumps(port["id"]) for port in ports)
+    grammar = GRAMMAR.replace("root ::= program", "root ::= patch").replace(
+        "ref ::= ", f"ref ::= {existing_ids} | ", 1)
+
+    def check(patch):
+        return lower(patch, base_program)
+
+    return _generate(prompt, system, grammar, check, manager, metrics, cancelled)
