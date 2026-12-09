@@ -1,0 +1,160 @@
+{
+  "sealed_sha256": "1843d0b3053ec6123adc6cbdea3fc81dd06f3bc9376d2205767695b119bc701e",
+  "actions": [
+    {
+      "seconds": 260.64,
+      "action": "Observed setup"
+    },
+    {
+      "seconds": 260.94,
+      "action": "Clicked Open desktop"
+    },
+    {
+      "seconds": 280.73,
+      "action": "Observed desktop"
+    },
+    {
+      "seconds": 280.73,
+      "action": "Opened Searchlight with Super+Space"
+    },
+    {
+      "seconds": 313.77,
+      "action": "Observed searchlight"
+    },
+    {
+      "seconds": 322.24,
+      "action": "Observed keyboard"
+    },
+    {
+      "seconds": 330.08,
+      "action": "Observed cleared"
+    },
+    {
+      "seconds": 337.55,
+      "action": "Observed pasted"
+    }
+  ],
+  "scope": "QEMU TCG, ARM64 guest, software VirtIO display. Host keyboard and USB tablet input only.",
+  "qemu_arguments": [
+    "qemu-system-aarch64",
+    "-machine",
+    "virt,gic-version=3",
+    "-accel",
+    "tcg,tb-size=512",
+    "-cpu",
+    "max",
+    "-smp",
+    "4",
+    "-m",
+    "4096",
+    "-bios",
+    "/usr/share/qemu-efi-aarch64/QEMU_EFI.fd",
+    "-nodefaults",
+    "-no-reboot",
+    "-device",
+    "virtio-gpu-pci",
+    "-display",
+    "none",
+    "-device",
+    "qemu-xhci",
+    "-device",
+    "usb-kbd",
+    "-device",
+    "usb-tablet",
+    "-drive",
+    "if=none,id=system,format=qcow2,file=/home/runner/work/_temp/phase-a/child.qcow2",
+    "-device",
+    "virtio-blk-pci,drive=system,bootindex=0",
+    "-nic",
+    "none",
+    "-qmp",
+    "unix:/home/runner/work/_temp/phase-a/boot/qmp.sock,server=on,wait=off",
+    "-chardev",
+    "socket,id=serial,path=/home/runner/work/_temp/phase-a/boot/tty.sock,server=on,wait=off,logfile=/home/runner/work/_temp/phase-a/boot/serial.log",
+    "-serial",
+    "chardev:serial"
+  ],
+  "block_devices": [
+    {
+      "io-status": "ok",
+      "device": "system",
+      "locked": false,
+      "removable": false,
+      "inserted": {
+        "iops_rd": 0,
+        "detect_zeroes": "off",
+        "image": {
+          "backing-image": {
+            "virtual-size": 17179869184,
+            "filename": "/home/runner/work/_temp/phase-a/neinos-0.5-phase-a-complete-arm64.qcow2",
+            "cluster-size": 65536,
+            "format": "qcow2",
+            "actual-size": 2233831424,
+            "format-specific": {
+              "type": "qcow2",
+              "data": {
+                "compat": "1.1",
+                "compression-type": "zlib",
+                "lazy-refcounts": false,
+                "refcount-bits": 16,
+                "corrupt": false,
+                "extended-l2": false
+              }
+            },
+            "dirty-flag": false
+          },
+          "backing-filename-format": "qcow2",
+          "virtual-size": 17179869184,
+          "filename": "/home/runner/work/_temp/phase-a/child.qcow2",
+          "cluster-size": 65536,
+          "format": "qcow2",
+          "actual-size": 200704,
+          "format-specific": {
+            "type": "qcow2",
+            "data": {
+              "compat": "1.1",
+              "compression-type": "zlib",
+              "lazy-refcounts": false,
+              "refcount-bits": 16,
+              "corrupt": false,
+              "extended-l2": false
+            }
+          },
+          "full-backing-filename": "/home/runner/work/_temp/phase-a/neinos-0.5-phase-a-complete-arm64.qcow2",
+          "backing-filename": "/home/runner/work/_temp/phase-a/neinos-0.5-phase-a-complete-arm64.qcow2",
+          "dirty-flag": false
+        },
+        "iops_wr": 0,
+        "ro": false,
+        "node-name": "#block116",
+        "backing_file_depth": 1,
+        "drv": "qcow2",
+        "iops": 0,
+        "bps_wr": 0,
+        "write_threshold": 0,
+        "backing_file": "/home/runner/work/_temp/phase-a/neinos-0.5-phase-a-complete-arm64.qcow2",
+        "encrypted": false,
+        "bps": 0,
+        "bps_rd": 0,
+        "cache": {
+          "no-flush": false,
+          "direct": false,
+          "writeback": true
+        },
+        "file": "/home/runner/work/_temp/phase-a/child.qcow2"
+      },
+      "qdev": "/machine/peripheral-anon/device[4]/virtio-backend",
+      "type": "unknown"
+    }
+  ],
+  "network": "",
+  "keyboard": "six USB key presses produced cobalt",
+  "clipboard": "guest copy, clear and paste passed",
+  "frame_size": [
+    1280,
+    800
+  ],
+  "graphical_gate": "passed",
+  "shutdown": "guest powerdown",
+  "sealed_sha256_after": "1843d0b3053ec6123adc6cbdea3fc81dd06f3bc9376d2205767695b119bc701e"
+}

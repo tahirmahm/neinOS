@@ -1,0 +1,19 @@
+{
+  "release": {
+    "name": "neinOS KERN",
+    "edition": "complete",
+    "source_commit": "957a189f2b1e60f70b5fa90a8569c97f2322ec46",
+    "model_id": "qwen3.5-2b",
+    "synthesis_profile": "adaptive",
+    "base_sha256": "9eb294570c575ae66871d14a368c50917808766b00bacd2638025706323fb6b9"
+  },
+  "verified_files": 61,
+  "model_sha256": "aaf42c8b7c3cab2bf3d69c355048d4a0ee9973d48f16c731c0520ee914699223",
+  "available_guest_programs": {
+    "wl-copy": true,
+    "wl-paste": true,
+    "spice-vdagent": false,
+    "spice-vdagentd": false
+  },
+  "installed_spice_paths": []
+}
