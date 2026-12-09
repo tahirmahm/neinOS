@@ -1,0 +1,22 @@
+{
+  "prompt": "Create a ferry seat worksheet. Capacity starts at 82 seats and Booked starts at 19 seats. Keep both editable. Show Free seats by subtracting Booked from Capacity.",
+  "points": [
+    [
+      82,
+      19,
+      63
+    ],
+    [
+      90,
+      19,
+      71
+    ],
+    [
+      90,
+      36,
+      54
+    ]
+  ],
+  "origin": "Fresh case registered before EC2 seal and first inference for a second UEFI guest generation",
+  "sha256": "06094cb67a03ec3e938cb63e3a3914811c7604ddc17b07aea9c997240c0ae0e8"
+}
