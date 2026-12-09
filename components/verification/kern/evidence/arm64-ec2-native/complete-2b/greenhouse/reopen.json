@@ -1,0 +1,51 @@
+{
+  "variant": "complete-2b",
+  "case": "greenhouse",
+  "phase": "reopen",
+  "passed": true,
+  "oracle": [
+    {
+      "expected": 104,
+      "rendered": 104.0,
+      "stored": 104.0
+    },
+    {
+      "expected": 72,
+      "rendered": 72.0,
+      "stored": 72.0
+    }
+  ],
+  "architecture": "aarch64",
+  "kernel": "7.0.0-1020-azure",
+  "uid": 1000,
+  "network_interfaces": [
+    "lo"
+  ],
+  "ipv4_routes": 0,
+  "internet_families_blocked": {
+    "AF_INET": true,
+    "AF_INET6": true
+  },
+  "root_read_only": true,
+  "cpu_affinity": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "effective_capabilities": 0,
+  "no_new_privileges": 1,
+  "runner_credentials_present": false,
+  "cpu_quota": 400000,
+  "cpu_period": 100000,
+  "memory_limit_bytes": 4294967296,
+  "swap_limit_bytes": 0,
+  "process_id": 56,
+  "boot_id": "0bb2d074-09f2-4a0f-8191-4e22d34a5746",
+  "qt": "6.8.2",
+  "graphics": "Qt Quick software, offscreen",
+  "objective": "5bd3fceafab644c885452bf4747c86ee",
+  "revision": 2,
+  "model_at_exit": "disabled",
+  "memory_peak_bytes": 245374976
+}

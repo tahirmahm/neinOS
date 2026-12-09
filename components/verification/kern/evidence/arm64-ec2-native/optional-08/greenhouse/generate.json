@@ -1,0 +1,95 @@
+{
+  "variant": "optional-08",
+  "case": "greenhouse",
+  "phase": "generate",
+  "passed": true,
+  "oracle": [
+    {
+      "expected": 91,
+      "rendered": 91.0,
+      "stored": 91
+    },
+    {
+      "expected": 104,
+      "rendered": 104.0,
+      "stored": 104.0
+    }
+  ],
+  "architecture": "aarch64",
+  "kernel": "7.0.0-1020-azure",
+  "uid": 1000,
+  "network_interfaces": [
+    "lo"
+  ],
+  "ipv4_routes": 0,
+  "internet_families_blocked": {
+    "AF_INET": true,
+    "AF_INET6": true
+  },
+  "root_read_only": true,
+  "cpu_affinity": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "effective_capabilities": 0,
+  "no_new_privileges": 1,
+  "runner_credentials_present": false,
+  "cpu_quota": 400000,
+  "cpu_period": 100000,
+  "memory_limit_bytes": 4294967296,
+  "swap_limit_bytes": 0,
+  "process_id": 28,
+  "boot_id": "0bb2d074-09f2-4a0f-8191-4e22d34a5746",
+  "qt": "6.8.2",
+  "graphics": "Qt Quick software, offscreen",
+  "model_import_and_selection_seconds": 2.132,
+  "model_at_entry": "qwen3.5-0.8b",
+  "model": {
+    "id": "qwen3.5-0.8b",
+    "sha256": "bd258782e35f7f458f8aced1adc053e6e92e89bc735ba3be89d38a06121dc517",
+    "bytes": 532517120,
+    "installed": true,
+    "bundled": false
+  },
+  "request_sha256": "8517c2bbd04bb6f1196818f13e3154817b54af347423e2ec8904f126c0c28fd4",
+  "memory_before_generation_bytes": 596221952,
+  "native_status": [
+    {
+      "phase": "Preparing synthesis\u2026",
+      "details": "0:00 elapsed"
+    },
+    {
+      "phase": "Verifying model integrity\u2026",
+      "details": "0:00 elapsed"
+    },
+    {
+      "phase": "Loading the local model\u2026",
+      "details": "0:00 elapsed"
+    },
+    {
+      "phase": "Waiting for the local model\u2026",
+      "details": "0:01 elapsed  \u00b7  Attempt 1 of 2"
+    },
+    {
+      "phase": "Processing the prompt\u2026",
+      "details": "0:01 elapsed  \u00b7  Attempt 1 of 2  \u00b7  64 prefill tokens"
+    },
+    {
+      "phase": "Generating the response\u2026",
+      "details": "0:04 elapsed  \u00b7  Attempt 1 of 2  \u00b7  273 prefill tokens  \u00b7  1 tokens emitted"
+    },
+    {
+      "phase": "Checking the response\u2026",
+      "details": "0:07 elapsed  \u00b7  Attempt 1 of 2  \u00b7  273 prefill tokens  \u00b7  113 tokens emitted"
+    }
+  ],
+  "generation_wall_seconds": 8.117,
+  "objective": "617789e972a64dc8a9d6ae7f3e5788f8",
+  "revision": 1,
+  "second_input": "in_seeds",
+  "result": "out_total",
+  "model_at_exit": "disabled",
+  "memory_peak_bytes": 793280512
+}

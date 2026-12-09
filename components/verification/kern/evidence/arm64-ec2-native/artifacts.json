@@ -1,0 +1,22 @@
+{
+  "workflow_commit": "ab95b69ab077de204862e6188f71034d4f7de34d",
+  "case_registration_commit": "32e7d5fb06f3a849811a298a8d235cd1f564fbb2",
+  "official_run_id": 48275084529,
+  "official_job_id": 148202630195,
+  "download_tag_commit": "6a0c8a64a578acb1b639783c25f23b819d1a60ed",
+  "download_script_sha256": "103d373c760a9dcb33c827f2295ca62f98d97d4c4411bfeeaf1baeea9e6f3916",
+  "image_bytes": 2239758336,
+  "qcow2_sha256": "aca19c8e9f292f942658536cfbf57bb3c433b8c8fe70417d503623bd217eea59",
+  "artifacts": {
+    "complete-2b": {
+      "id": 16268971746,
+      "archive_bytes": 555815,
+      "sha256": "cb1da2bbd647cc01a341e51ab18e28046ca49a03153cb369456f5f4b688b3cd4"
+    },
+    "optional-08": {
+      "id": 16270460633,
+      "archive_bytes": 646524,
+      "sha256": "ad7e8c8ddfb7e25b10c7bb7ab0c1f265923fd7deb11d0cfd6c96e8c19d94722b"
+    }
+  }
+}
