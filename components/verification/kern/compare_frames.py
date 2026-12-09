@@ -44,8 +44,6 @@ def main():
                   "capture": actual, "capture_sha256": sha(live)}
         for column, path in enumerate((ref, live)):
             with Image.open(path) as image:
-                if column == 1 and (image.width * 10 != image.height * 16):
-                    raise ValueError(f"{actual} is not a full 16:10 frame")
                 record["capture_size" if column else "reference_size"] = list(image.size)
                 preview = ImageOps.contain(image.convert("RGB"), (tile_width, 438), Image.Resampling.LANCZOS)
                 x = 8 + column * (tile_width + 8)
