@@ -15,4 +15,6 @@ Install this directory under `/usr/share/neinos-sprint3/intelligence/` and use t
 
 The on-demand server only binds IPv4 loopback, uses one inference slot and three CPU threads, and leaves global inference off by default. The release image carries the runner and integrity metadata. The user installs the approximately 469 MiB model separately.
 
+Before launch, the unit verifies the model from its private model directory. The server runs from the installed runtime directory with the inherited `GGML_BACKEND_PATH` override cleared.
+
 This setup handles local providers. Trust follows the existing logged-in user IPC boundary. The runtime keeps exact file publication private to the configured project and requires explicit approval after the draft. Cloud endpoint setup, recurring schedules and broader agent effects remain outside this UI.
