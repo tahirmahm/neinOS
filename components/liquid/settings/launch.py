@@ -38,6 +38,7 @@ def run_ui(mode, section):
         powerChanged = Signal()
         materialsChanged = Signal()
         previewChanged = Signal()
+        scalePreviewFinished = Signal(bool)
         noticeChanged = Signal()
         jobDone = Signal(str, object, object)
 
@@ -264,6 +265,8 @@ def run_ui(mode, section):
                     self._preview = dict(state, remaining=max(0, math.ceil(state["expires"] - time.monotonic())))
                     self.previewChanged.emit()
                     self.preview_timer.start()
+                if not state:
+                    self.scalePreviewFinished.emit(False)
                 self._refresh_displays()
 
             watchdog = [sys.executable, str(Path(__file__).resolve()), "--display-watchdog"]
@@ -287,6 +290,7 @@ def run_ui(mode, section):
                 self._preview = {}
                 self.preview_timer.stop()
                 self.previewChanged.emit()
+                self.scalePreviewFinished.emit(bool(kept))
                 if error:
                     self._announce(error, "error")
                 else:

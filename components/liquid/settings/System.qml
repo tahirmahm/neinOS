@@ -10,11 +10,15 @@ ApplicationWindow {
     property int step: 0
     property string query: ""
     property bool hadControlFocus: false
+    property bool restoreAfterScalePreview: false
     property real setupLaunchOffsetX: 0
     property real setupLaunchOffsetY: 0
     readonly property bool compact: mode === "control"
     readonly property bool welcome: mode === "setup"
     readonly property bool narrow: width < 820
+    // Let the compositor size a maximized Settings window at the new scale.
+    readonly property bool usePreferredSize: compact || welcome || (!restoreAfterScalePreview
+                                             && visibility !== Window.Maximized && visibility !== Window.FullScreen)
     readonly property var categories: [
         { key: "appearance", label: "Appearance", icon: "appearance", words: "theme light dark material motion", shown: true },
         { key: "display", label: "Displays", icon: "display", words: "resolution scale zoom monitor", shown: settings.screens.length > 0 },
@@ -29,11 +33,19 @@ ApplicationWindow {
     })
     readonly property var category: categories.find(function(item) { return item.key === page }) || categories[0]
 
-    width: Math.min(compact ? 378 : welcome ? Math.min(680, Math.max(420, Screen.width - setupLaunchOffsetX - 18)) : 960,
-                    Math.max(328, Screen.width * 0.80))
-    height: Math.min(compact ? 109 + controlBody.implicitHeight + (controlNotice.visible ? controlNotice.implicitHeight + 12 : 0)
-                     : welcome ? Math.min(360, Math.max(220, Screen.height - setupLaunchOffsetY - 86)) : 635,
-                     Math.max(welcome ? 220 : 300, Screen.height * (welcome ? 0.50 : 0.74)))
+    Binding on width {
+        when: window.usePreferredSize
+        restoreMode: Binding.RestoreNone
+        value: Math.min(window.compact ? 378 : window.welcome ? Math.min(680, Math.max(420, window.Screen.width - window.setupLaunchOffsetX - 18)) : 960,
+                        Math.max(328, window.Screen.width * 0.80))
+    }
+    Binding on height {
+        when: window.usePreferredSize
+        restoreMode: Binding.RestoreNone
+        value: Math.min(window.compact ? 109 + controlBody.implicitHeight + (controlNotice.visible ? controlNotice.implicitHeight + 12 : 0)
+                        : window.welcome ? Math.min(360, Math.max(220, window.Screen.height - window.setupLaunchOffsetY - 86)) : 635,
+                        Math.max(window.welcome ? 220 : 300, window.Screen.height * (window.welcome ? 0.50 : 0.74)))
+    }
     minimumWidth: compact ? 318 : welcome ? 420 : 590
     minimumHeight: compact ? 220 : welcome ? 220 : 360
     flags: compact ? Qt.Window | Qt.FramelessWindowHint : Qt.Window
@@ -61,6 +73,15 @@ ApplicationWindow {
             page = matches[0].key
     }
 
+    function previewDisplayScale(output, target, previous) {
+        // A floating Wayland window can retain its old position as the work area shrinks.
+        if (!window.welcome && !window.compact && target > previous && window.visibility === Window.Windowed) {
+            window.restoreAfterScalePreview = true
+            window.showMaximized()
+        }
+        settings.previewScale(output, target)
+    }
+
     Component.onCompleted: {
         // A live output change resizes, but does not reposition, a Wayland window.
         // Retain room for the original centred placement and the dock reserve.
@@ -85,6 +106,11 @@ ApplicationWindow {
                 confirmScale.open()
             if (!settings.preview.token && confirmScale.opened)
                 confirmScale.close()
+        }
+        function onScalePreviewFinished(kept) {
+            if (window.restoreAfterScalePreview && !kept && window.visible && window.visibility === Window.Maximized)
+                window.showNormal()
+            window.restoreAfterScalePreview = false
         }
     }
     onClosing: if (settings.preview.token) settings.finishScale(false)
@@ -269,7 +295,7 @@ ApplicationWindow {
                         valueRole: "value"
                         currentIndex: model.findIndex(function(option) { return option.value === displayRow.modelData.scale })
                         enabled: !settings.preview.token
-                        onActivated: settings.previewScale(displayRow.modelData.name, currentValue)
+                        onActivated: window.previewDisplayScale(displayRow.modelData.name, currentValue, displayRow.modelData.scale)
                     }
                 }
             }
