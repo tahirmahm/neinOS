@@ -14,6 +14,12 @@ ColumnLayout {
         Layout.fillWidth: true
         Copy { Layout.fillWidth: true; text: "Objectives"; font.pixelSize: 24; font.weight: Font.DemiBold }
         KButton {
+            objectName: "missionRoute"
+            text: "Mission Control"
+            enabled: !kern.working
+            onClicked: kern.go("mission")
+        }
+        KButton {
             objectName: "compositionToggle"
             text: view.selecting ? "Cancel" : "Combine"
             visible: kern.objects.length > 1

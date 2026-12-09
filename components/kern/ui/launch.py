@@ -8,6 +8,7 @@ import sys
 import threading
 
 from local_search import LocalSearch
+from mission_monitor import MissionMonitor
 from surface_material import SurfaceMaterial
 
 from PySide6.QtCore import QObject, Property, QTimer, QUrl, Signal, Slot
@@ -57,6 +58,9 @@ class Searchlight(QObject):
 
     def __init__(self):
         super().__init__()
+        self._mission = MissionMonitor(self)
+        self._mission.openObjective.connect(self.open)
+        self.pageChanged.connect(lambda: self._mission.watch(self._page))
         self._search = LocalSearch(self)
         self._search.navigate.connect(self.go)
         self._search.openObjective.connect(self.open)
@@ -76,6 +80,10 @@ class Searchlight(QObject):
         self._cancel = threading.Event()
         self.finished.connect(self._finish)
         self.downloadProgress.connect(self._download_progress)
+
+    @Property(QObject, constant=True)
+    def mission(self):
+        return self._mission
 
     @Property(QObject, constant=True)
     def search(self):
@@ -197,7 +205,7 @@ class Searchlight(QObject):
 
     @Slot(str)
     def go(self, page):
-        if self._busy or page not in {"command", "create", "objects", "models"}:
+        if self._busy or page not in {"command", "create", "objects", "models", "mission"}:
             return
         self._show(page)
         if page == "objects":
@@ -393,7 +401,7 @@ def load(app, initial="command"):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("view", nargs="?", choices=("command", "objects", "models"), default="command")
+    parser.add_argument("view", nargs="?", choices=("command", "objects", "models", "mission"), default="command")
     args = parser.parse_args()
     os.environ.setdefault("QT_QUICK_CONTROLS_STYLE", "Basic")
     app = QGuiApplication([sys.argv[0]])

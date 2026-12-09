@@ -11,6 +11,13 @@ ColumnLayout {
     readonly property bool draft: !!view.record.preview
     property bool editing: false
     property bool maintaining: false
+    Component.onCompleted: {
+        if (view.record.id && kern.mission.target === view.record.id) {
+            view.inspecting = true
+            view.maintaining = true
+            Qt.callLater(() => { if (kern.page === "workspace") kern.maintain("status", {}) })
+        }
+    }
     readonly property bool dirty: Object.keys(edits).length > 0
     readonly property bool valid: Object.keys(invalid).length === 0
     readonly property bool compact: width < 555
