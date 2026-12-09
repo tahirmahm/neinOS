@@ -357,6 +357,11 @@ def run_ui(mode, section):
         def completeSetup(self):
             return self._persist(lambda data: data.update(setupComplete=True))
 
+        @Slot()
+        def cancelScalePreparation(self):
+            self._announce("Settings could not finish resizing. Open Displays again to retry.", "error")
+            self.scalePreviewFinished.emit(False)
+
         @Slot(str, float)
         def previewScale(self, output, target):
             if self._preview:
