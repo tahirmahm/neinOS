@@ -311,17 +311,11 @@ class Intelligence(QObject):
             return
 
         def open_application():
-            if app == "settings":
-                subprocess.Popen(["neinos-system"], stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
-                                 stderr=subprocess.DEVNULL, start_new_session=True)
-                return
-            command = ["neinos-shell", "open", app]
-            result = subprocess.run(command, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
-                                    stderr=subprocess.DEVNULL, timeout=5, check=False)
-            if result.returncode:
-                raise SetupError("The application could not open.")
+            command = ["neinos-system"] if app == "settings" else ["neinos-shell", "open", app]
+            subprocess.Popen(command, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+                             stderr=subprocess.DEVNULL, start_new_session=True)
 
-        self.invoke("command", open_application, lambda _: self.say("Application opened.", "success"))
+        self.invoke("command", open_application, lambda _: self.say("Application launch requested."))
 
     @Slot(str)
     def search(self, text):
