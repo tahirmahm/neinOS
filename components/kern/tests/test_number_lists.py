@@ -31,6 +31,18 @@ class ListTests(unittest.TestCase):
         self.path = Path(temp.name) / "library.db"
         self.store = Store(self.path)
 
+    def test_plain_collection_noun_with_bounded_numeric_json(self):
+        for prompt in ('Edit a list called "Changes" beginning at [2,-4,1.5].',
+                       'Use an array of measurements [9e-2, 4].', 'Update the series [].'):
+            with self.subTest(prompt=prompt):
+                self.assertTrue(synthesis._want_lists(prompt, None))
+                self.assertFalse(synthesis._want_lists(prompt, False))
+        for prompt in ('Show weather with [3,5].', 'Edit a list of names ["red","blue"].',
+                       'Edit the series [true,0].', 'Display a nested array [[2,3]].',
+                       'Update this array [NaN].', 'Sort the array [' + ','.join(['1']*33) + '].'):
+            with self.subTest(prompt=prompt):
+                self.assertFalse(synthesis._want_lists(prompt, None))
+
     def test_isolated_program_and_scalar_arithmetic_bounds(self):
         p = lower(source())
         expected = {"out_scaled": [-4, 0, 7.0, 12], "out_keep": [7.0, 12], "out_avg": 9.5,
