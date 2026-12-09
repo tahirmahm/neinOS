@@ -1,9 +1,9 @@
 <?xml version="1.0"?>
 <labwc_config>
-  <core><decoration>server</decoration><gap>7</gap></core>
+  <core><decoration>server</decoration><gap>6</gap></core>
   <placement><policy>center</policy></placement>
   <theme>
-    <cornerRadius>11</cornerRadius>
+    <cornerRadius>18</cornerRadius>
     <dropShadows>yes</dropShadows>
     <titlebar><layout>iconify:max,close</layout></titlebar>
     <font place="ActiveWindow"><name>Inter</name><size>12</size><weight>bold</weight></font>
@@ -18,9 +18,10 @@
   <windowSwitcher show="yes" preview="no" outlines="yes" allWorkspaces="yes"/>
   <keyboard>
     <default/>
-    <keybind key="W-space"><action name="Execute" command="neinos-shell launcher"/></keybind>
-    <keybind key="W-S-space"><action name="Execute" command="neinos-shell open palette"/></keybind>
-    <keybind key="W-period"><action name="Execute" command="neinos-shell settings"/></keybind>
+    <keybind key="W-space"><action name="Execute" command="neinos-shell activate palette"/></keybind>
+    <keybind key="W-a"><action name="Execute" command="neinos-shell launcher"/></keybind>
+    <keybind key="W-Tab"><action name="ShowMenu" menu="client-list-combined-menu"/></keybind>
+    <keybind key="W-period"><action name="Execute" command="neinos-shell control"/></keybind>
     <keybind key="W-e"><action name="Execute" command="neinos-shell open files"/></keybind>
     <keybind key="W-Return"><action name="Execute" command="neinos-shell open terminal"/></keybind>
     <keybind key="W-1"><action name="GoToDesktop" to="1"/></keybind>
@@ -34,6 +35,12 @@
     <keybind key="W-Right"><action name="SnapToEdge" direction="right"/></keybind>
     <keybind key="W-Up"><action name="ToggleMaximize"/></keybind>
   </keyboard>
+  <windowRules>
+    <windowRule identifier="org.neinos.ControlCentre" matchOnce="yes">
+      <action name="MoveToEdge" direction="right"/>
+      <action name="MoveToEdge" direction="up"/>
+    </windowRule>
+  </windowRules>
   <mouse><default/></mouse>
   <libinput>
     <device category="touchpad"><naturalScroll>yes</naturalScroll><tap>yes</tap></device>
