@@ -1,0 +1,9 @@
+2026-12-09T09:29:49.8256806Z curl -q --fail --location --retry 4 --retry-all-errors --output download-ec1.sh https://raw.githubusercontent.com/tahirmahm/neinOS/kern-ec1-download/downloads/EC1/download-ec1.sh
+2026-12-09T09:29:49.8259126Z env -i HOME="$PWD/empty-home" PATH=/usr/bin:/bin sh download-ec1.sh
+2026-12-09T09:29:49.8259845Z test "$(stat -c '%s' neinos-0.4-kern-complete-arm64-ec1.qcow2)" = 2231762944
+2026-12-09T09:29:49.8260465Z sha256sum neinos-0.4-kern-complete-arm64-ec1.qcow2
+2026-12-09T09:30:19.6608631Z EC1-download-parts/neinos-0.4-kern-complete-arm64-ec1.qcow2.part-0000.partial: OK
+2026-12-09T09:30:24.0411215Z EC1-download-parts/neinos-0.4-kern-complete-arm64-ec1.qcow2.part-0001.partial: OK
+2026-12-09T09:30:45.1245605Z ./neinos-0.4-kern-complete-arm64-ec1.qcow2.vQs74azW: OK
+2026-12-09T09:30:45.1282419Z Ready: neinos-0.4-kern-complete-arm64-ec1.qcow2
+2026-12-09T09:30:46.3651054Z f4e230d9105e2a14e74b5537d1bfbd41ed5142099230245e2e51dedbc8e5f221  neinos-0.4-kern-complete-arm64-ec1.qcow2
