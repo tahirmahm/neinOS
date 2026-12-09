@@ -6,3 +6,4 @@ ControlRow 1.0 ControlRow.qml
 StatusLine 1.0 StatusLine.qml
 ContinuousSurface 1.0 ContinuousSurface.qml
 MaterialPreview 1.0 MaterialPreview.qml
+TrafficLights 1.0 TrafficLights.qml

@@ -488,7 +488,12 @@ def run_ui(mode, section):
 
     controller = Controller()
     app.aboutToQuit.connect(controller.stop)
+    shell_source = Path(__file__).resolve().parent / "../shell"
+    sys.path.insert(0, str(shell_source if shell_source.is_dir() else Path("/usr/share/neinos-shell")))
+    from window_grid import WindowGrid
     engine = QQmlApplicationEngine()
+    engine.window_grid = WindowGrid(engine)
+    engine.rootContext().setContextProperty("windowGrid", engine.window_grid)
     engine.rootContext().setContextProperty("settings", controller)
     engine.load(QUrl.fromLocalFile(str(Path(__file__).with_name("System.qml"))))
     if not engine.rootObjects():

@@ -738,41 +738,13 @@ ApplicationWindow {
         id: titlebar
         visible: !window.compact && !window.welcome
         anchors.left: parent.left; anchors.right: parent.right; anchors.top: parent.top
-        height: 40
+        height: 30
         MouseArea {
             anchors.fill: parent
             onPressed: window.startSystemMove()
             onDoubleClicked: window.visibility === Window.Maximized ? window.showNormal() : window.showMaximized()
         }
-        Row {
-            anchors.left: parent.left; anchors.leftMargin: 10; anchors.verticalCenter: parent.verticalCenter; spacing: 2
-            Repeater {
-                model: [{ label: "Close", glyph: "×" }, { label: "Minimize", glyph: "−" }, { label: "Maximize", glyph: "+" }]
-                delegate: AbstractButton {
-                    id: caption
-                    required property var modelData
-                    width: 23; height: 30; hoverEnabled: true; focusPolicy: Qt.StrongFocus
-                    Accessible.name: modelData.label
-                    ToolTip.visible: hovered; ToolTip.text: modelData.label; ToolTip.delay: 450
-                    onClicked: {
-                        if (modelData.label === "Close") window.close()
-                        else if (modelData.label === "Minimize") window.showMinimized()
-                        else if (window.visibility === Window.Maximized) window.showNormal()
-                        else window.showMaximized()
-                    }
-                    background: Item {
-                        Rectangle {
-                            anchors.centerIn: parent; width: 13; height: 13; radius: 7
-                            color: caption.hovered || caption.visualFocus ? Liquid.Tokens.text : Liquid.Tokens.secondary
-                            Label {
-                                anchors.centerIn: parent; text: caption.modelData.glyph; color: Liquid.Tokens.surface
-                                font.pixelSize: 11; visible: caption.hovered || caption.visualFocus
-                            }
-                        }
-                    }
-                }
-            }
-        }
+        Liquid.TrafficLights { target: window; anchors.left: parent.left; anchors.leftMargin: 7; anchors.verticalCenter: parent.verticalCenter }
         DisplayText {
             anchors.centerIn: parent; text: window.title; font.pixelSize: 14; font.weight: Font.DemiBold
         }
@@ -787,7 +759,7 @@ ApplicationWindow {
         spacing: 0
         Rectangle {
             Layout.fillHeight: true
-            Layout.preferredWidth: narrow ? 184 : 208
+            Layout.preferredWidth: narrow ? 180 : 192
             bottomLeftRadius: window.frameRadius
             color: Liquid.Tokens.hover
             ColumnLayout {
@@ -837,7 +809,7 @@ ApplicationWindow {
                                 id: entry
                                 required property var modelData
                                 Layout.fillWidth: true
-                                Layout.preferredHeight: 42
+                                Layout.preferredHeight: 32
                                 highlighted: window.page === modelData.key
                                 text: modelData.label
                                 Accessible.name: text

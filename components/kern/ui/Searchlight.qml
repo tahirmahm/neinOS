@@ -11,7 +11,7 @@ ApplicationWindow {
     title: kern.page === "workspace" && kern.record.program ? kern.record.program.title + " — KERN" : "Searchlight"
     font.family: Optical.fontFamily
     property bool expanded: ["workspace", "objects", "models", "mission"].includes(kern.page)
-    readonly property real commandWidth: Math.min(850, Math.max(560, Math.round(Screen.width * 0.535)))
+    readonly property real commandWidth: Math.min(680, Math.max(600, Math.round(Screen.width * 0.50)))
     readonly property real density: Math.max(0.86, Math.min(1.25, width / 680))
     width: Math.min(expanded ? Math.max(720, commandWidth) : commandWidth, Math.max(260, Screen.desktopAvailableWidth - 24))
     height: Math.min(expanded ? 540 : (kern.page === "command" && !kern.error ? 376 * density : 440),
@@ -57,9 +57,10 @@ ApplicationWindow {
             spacing: 12 * win.density
             RowLayout {
                 Layout.fillWidth: true
-                Layout.preferredHeight: 34
+                Layout.preferredHeight: 30
                 Layout.maximumHeight: 34 * win.density
                 spacing: 10
+                TrafficLights { target: win }
                 Image {
                     source: Optical.icon("mark")
                     Layout.preferredWidth: 33 * win.density; Layout.preferredHeight: 29 * win.density

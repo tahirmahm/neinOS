@@ -460,7 +460,12 @@ class Searchlight(QObject):
 
 
 def load(app, initial="command"):
+    shell_source = Path(__file__).resolve().parent / "../../liquid/shell"
+    sys.path.insert(0, str(shell_source if shell_source.is_dir() else Path("/usr/share/neinos-shell")))
+    from window_grid import WindowGrid
     engine = QQmlApplicationEngine()
+    engine.window_grid = WindowGrid(engine)
+    engine.rootContext().setContextProperty("windowGrid", engine.window_grid)
     bridge = Searchlight()
     bridge.setParent(engine)
     bridge.surface_material = SurfaceMaterial(bridge)

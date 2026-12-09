@@ -23,12 +23,12 @@ QtObject {
 
     readonly property string fontFamily: Qt.fontFamilies().includes("Inter") ? "Inter" : "sans-serif"
     readonly property string monoFamily: Qt.fontFamilies().includes("IBM Plex Mono") ? "IBM Plex Mono" : "monospace"
-    readonly property int bodySize: 15
+    readonly property int bodySize: 13
     readonly property int secondarySize: 12
     readonly property int headingSize: 18
-    readonly property int titleSize: 27
+    readonly property int titleSize: 21
     readonly property int spacing: 4
-    readonly property int controlHeight: 44
+    readonly property int controlHeight: 30
     readonly property int panelRadius: 16
     readonly property int windowRadius: 24
     readonly property int dockRadius: 24
