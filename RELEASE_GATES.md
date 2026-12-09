@@ -4,15 +4,15 @@ These product gates replace the Delta judgments. The founder's rejection reopens
 
 | Gate | Required Sprint III evidence | Status |
 | --- | --- | --- |
-| 1 Visual coherence | Native desktop, dock, Control Centre, Settings and Intelligence share the design system. Founder visual review is recorded separately. | Open |
-| 2 Genuine materials | Actual implemented modes and honest capability disclosure on the packaged compositor. | Open |
-| 3 Everyday usability | Native GUI controls and ordinary applications through the scoped user journeys. | Open |
-| 4 Standalone intelligence | Graphical model configuration and real authorized agent execution on the image. | Open |
-| 5 Workflows | GUI create, run, cancel, save and replay with actual state. | Open |
-| 6 Delta | Verified selective repair through a useful persistent Intent. | Open |
-| 7 Security | Authorization, approval, cancellation, revocation and conflict tests, with trust limitations documented. | Open |
-| 8 Performance and persistence | Representative workload response, idle resource use and restart evidence. | Open |
-| 9 Distribution | Verified GitHub download, exact checksum and usable UTM guide. | Open |
+| 1 Visual coherence | Independent packaged review found repaired icons, dark title bars and setup geometry at 125%. The dark import breadcrumb failed contrast in candidate 1. The revision 2 fix passed host Wayland trials. [Packaged captures](evidence/sprint3/candidate-1/) | Partial |
+| 2 Genuine materials | Solid is implemented in the installed labwc compositor. Frost and Liquid render their own image in the native gallery. Desktop backdrop blur and refraction are pending. [Renderer evidence](docs/adr/0003-upstream-shell-materials.md) | Fail |
+| 3 Everyday usability | Graphical setup, display scale, Control Centre, Files and saving documents worked in the packaged guest. Application dispatch from Command failed on candidate 1. The revision 2 fix passed a native host window survival check. [Guest evidence](evidence/sprint3/candidate-1/) | Partial |
+| 4 Standalone intelligence | Graphical import and startup succeeded with no network. Both model-driven agent runs timed out in candidate 1. Revision 2 requires a fresh packaged run through actual approval and output. [Agent failure](evidence/sprint3/candidate-1/agent-deadline.png) | Fail on candidate 1 |
+| 5 Workflows | The packaged GUI saved, ran and replayed an offline search workflow and opened its real match. Cancellation and report workflows require separate packaged verification. [Replay result](evidence/sprint3/candidate-1/workflow-replay.png) | Partial |
+| 6 Delta | The native host UI exercised changed-source repair and stale-approval denial. An independent packaged GUI journey is pending. [Workflow and Delta status](BUILD_STATUS.md) | Partial |
+| 7 Security | Separate-process broker checks passed authorization, approval, cancellation, revocation and conflict handling. Same-UID callers share the local trust boundary. [Security](SECURITY.md) · [Revision 2 fixture](evidence/sprint3/guard-fixture-candidate-2.json) | Fail for isolation |
+| 8 Performance and persistence | Host pointer latency and emulated preflight rates are recorded. Representative hardware load and the complete persistence sweep remain pending. [Measurements](PERFORMANCE.md) | Partial |
+| 9 Distribution | GitHub authenticated download matched the exact sealed candidate 1 and passed disk checks. [Delivery verification](evidence/sprint3/delivery.md) · [UTM setup](components/foundation/SPRINT_III.md) | Pass for candidate 1 |
 | 10 Founder acceptance | Actual M1 MacBook Air UTM trial by the founder. | Pending founder test |
 
 ## Archived Delta results

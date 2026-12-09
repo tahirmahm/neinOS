@@ -28,6 +28,13 @@ Baseline `d9f7fc826f72dc718e68a090ceb28d305988fac8` on `sprint3/integration`. Th
 - The locked Rust rerun had 63 passing tests, zero failures and one optional embedding test ignored. The Python rerun passed 25 tests across model setup, Settings, report readiness, material probes and software inventory. [Exact-source checks](evidence/sprint3/exact-source-checks.md)
 - The official delivery workflow verified the complete LFS object and attached both draft assets. A fresh, authenticated full download matched the exact length and SHA-256 and passed `qemu-img check`. GitHub users with repository push access can retrieve the draft. [Delivery verification](evidence/sprint3/delivery.md)
 
+## Independent installed-image feedback and revision 2
+
+- The first candidate completed graphical setup at 125%, installed the verified model from read-only media offline, opened Control Centre and ran and replayed a saved file-search workflow. The reviewer also saved both source documents in Mousepad and retrieved one using Intelligence with inference disabled. [Candidate 1 evidence](evidence/sprint3/candidate-1/)
+- The original 25-second turn budget ended a real guest-local report before approval. The ARM64 screen and separate status query confirmed the timeout. The updated document runner and HTTP client preserve bounded execution, cancellation, scoped reads and review while accommodating slower CPU inference. `79bb6b6` adds slow-turn and aggregate-deadline tests. [Exact failed run](evidence/sprint3/candidate-1/agent-deadline.png) · [Independent security regression](evidence/sprint3/guard-fixture-candidate-2.json)
+- The first candidate also exposed low breadcrumb contrast at 125% dark and a command launcher that timed out a live GUI app. `5cd34cb`, `1d18b25` and `b3a2072` fix those defects. Native host trials kept a terminal window open beyond the former timeout and exercised both picker themes. `2b7e23c` preserves actionable timeout guidance for reports launched from Workflows.
+- The rebuilt static ARM64 daemon has SHA-256 `2ce14ca8419467b2af6a9349c6d3c092b5cf633fa6a7fb30f5c38be899bee725`. Revision 2 staging is from `2b7e23c31c6355dd1029aae001ed639847adc4d8`. Separate packaged acceptance is required for the fixes.
+
 # Phase II build status
 
 Starting commit `4cce98d9537f4f42e0090288a2a974ca618a8654` from official `main`.
