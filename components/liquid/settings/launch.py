@@ -132,7 +132,7 @@ def run_ui(mode, section):
             previous = self._prefs.get("appearance")
             self._load_preferences()
             if previous != self._prefs.get("appearance"):
-                self._refresh_materials()
+                self._appearance_changed()
 
         def _supply(self, key, work, field, event):
             def ready(result, error):
@@ -144,6 +144,13 @@ def run_ui(mode, section):
 
         def _refresh_materials(self):
             self._supply("materials", materials, "_materials", self.materialsChanged)
+
+        def _appearance_changed(self):
+            self._refresh_materials()
+            if os.getenv("NEINOS_COMPOSITOR") == "wayfire":
+                # Applying an optical profile can asynchronously load a compositor plugin.
+                QTimer.singleShot(800, self._refresh_materials)
+                QTimer.singleShot(2600, self._refresh_materials)
 
         def _refresh_displays(self):
             self._supply("displays", display_outputs, "_screens", self.screensChanged)
@@ -334,7 +341,7 @@ def run_ui(mode, section):
         def selectMaterial(self, name):
             profile = self._materials["profiles"].get(name, {})
             if profile.get("available") and self._persist(lambda data: data.update(appearance=name)):
-                self._refresh_materials()
+                self._appearance_changed()
 
         @Slot(bool)
         def setReducedMotion(self, value):
@@ -344,7 +351,7 @@ def run_ui(mode, section):
         def resetAppearance(self):
             if self._persist(lambda data: data.update(appearance="Auto", scheme="system", reducedMotion=False),
                              "Default appearance restored."):
-                self._refresh_materials()
+                self._appearance_changed()
 
         @Slot(result=bool)
         def completeSetup(self):
