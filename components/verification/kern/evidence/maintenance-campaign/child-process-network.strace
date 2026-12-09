@@ -1,0 +1,35 @@
+61214 execve("/usr/bin/python3", ["/usr/bin/python3", "-B", "/workspace/work/kern-verification/components/verification/kern/maintenance_campaign.py", "session", "/workspace/work/qa-sprint4/campaign4"], 0x7ffd23262220 /* 75 vars */) = 0
+61215 execve("/usr/bin/python3", ["/usr/bin/python3", "-I", "-B", "-S", "/usr/share/neinos-kern/_kern_worker.py"], 0x7f43e6360f80 /* 0 vars */) = 0
+61214 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=61215, si_uid=1000, si_status=0, si_utime=2 /* 0.02 s */, si_stime=0} ---
+61216 execve("/usr/bin/python3", ["/usr/bin/python3", "-I", "-B", "-S", "/usr/share/neinos-kern/_kern_worker.py"], 0x7f43e6360f80 /* 0 vars */) = 0
+61214 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=61216, si_uid=1000, si_status=0, si_utime=1 /* 0.01 s */, si_stime=1 /* 0.01 s */} ---
+61217 execve("/usr/bin/python3", ["/usr/bin/python3", "-B", "/workspace/work/kern-verification/components/verification/kern/maintenance_campaign.py", "authorize", "/workspace/work/qa-sprint4/campaign4"], 0x7ffe5d8c9018 /* 75 vars */) = 0
+61214 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=61217, si_uid=1000, si_status=0, si_utime=63 /* 0.63 s */, si_stime=17 /* 0.17 s */} ---
+61251 execve("/usr/bin/python3", ["/usr/bin/python3", "-B", "/usr/share/neinos-kern/maintenance.py", "serve"], 0x7ffe5d8c9018 /* 75 vars */) = 0
+61252 execve("/usr/bin/python3", ["/usr/bin/python3", "-I", "-B", "-S", "/usr/share/neinos-kern/_kern_worker.py"], 0x7f06be88cb70 /* 0 vars */) = 0
+61251 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=61252, si_uid=1000, si_status=0, si_utime=3 /* 0.03 s */, si_stime=0} ---
+61271 execve("/usr/bin/python3", ["/usr/bin/python3", "-I", "-B", "-S", "/usr/share/neinos-kern/_kern_worker.py"], 0x7f43e6360f90 /* 0 vars */) = 0
+61214 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=61271, si_uid=1000, si_status=0, si_utime=2 /* 0.02 s */, si_stime=0} ---
+61272 execve("/usr/bin/python3", ["/usr/bin/python3", "-I", "-B", "-S", "/usr/share/neinos-kern/_kern_worker.py"], 0x7f06be88cb70 /* 0 vars */) = 0
+61251 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=61272, si_uid=1000, si_status=0, si_utime=1 /* 0.01 s */, si_stime=0} ---
+61251 --- SIGTERM {si_signo=SIGTERM, si_code=SI_USER, si_pid=61214, si_uid=1000} ---
+61251 +++ killed by SIGTERM +++
+61214 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_KILLED, si_pid=61251, si_uid=1000, si_status=SIGTERM, si_utime=4 /* 0.04 s */, si_stime=2 /* 0.02 s */} ---
+61273 execve("/usr/bin/python3", ["/usr/bin/python3", "-I", "-B", "-S", "/usr/share/neinos-kern/_kern_worker.py"], 0x7f43e6360f90 /* 0 vars */) = 0
+61214 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=61273, si_uid=1000, si_status=0, si_utime=1 /* 0.01 s */, si_stime=1 /* 0.01 s */} ---
+61274 execve("/usr/bin/python3", ["/usr/bin/python3", "-I", "-B", "-S", "/usr/share/neinos-kern/_kern_worker.py"], 0x7f43e6360f90 /* 0 vars */) = 0
+61214 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=61274, si_uid=1000, si_status=0, si_utime=1 /* 0.01 s */, si_stime=0} ---
+61324 execve("/usr/bin/python3", ["/usr/bin/python3", "-I", "-B", "-S", "/usr/share/neinos-kern/_kern_worker.py"], 0x7f43e6360fb0 /* 0 vars */) = 0
+61214 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=61324, si_uid=1000, si_status=0, si_utime=2 /* 0.02 s */, si_stime=1 /* 0.01 s */} ---
+61330 execve("/usr/bin/python3", ["/usr/bin/python3", "-I", "-B", "-S", "/usr/share/neinos-kern/_kern_worker.py"], 0x7f43e6360f50 /* 0 vars */) = 0
+61214 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=61330, si_uid=1000, si_status=0, si_utime=2 /* 0.02 s */, si_stime=1 /* 0.01 s */} ---
+61337 execve("/usr/bin/python3", ["/usr/bin/python3", "-B", "/workspace/work/kern-verification/components/verification/kern/maintenance_campaign.py", "reopen", "/workspace/work/qa-sprint4/campaign4"], 0x7ffe5d8c9018 /* 75 vars */) = 0
+61344 execve("/usr/bin/python3", ["/usr/bin/python3", "-I", "-B", "-S", "/usr/share/neinos-kern/_kern_worker.py"], 0x7f5d45024ce0 /* 0 vars */) = 0
+61343 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=61344, si_uid=1000, si_status=0, si_utime=1 /* 0.01 s */, si_stime=1 /* 0.01 s */} ---
+61214 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=61337, si_uid=1000, si_status=0, si_utime=33 /* 0.33 s */, si_stime=10 /* 0.10 s */} ---
+61354 execve("/usr/bin/python3", ["/usr/bin/python3", "-I", "-B", "-S", "/usr/share/neinos-kern/_kern_worker.py"], 0x7f43e6360f50 /* 0 vars */) = 0
+61214 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=61354, si_uid=1000, si_status=0, si_utime=1 /* 0.01 s */, si_stime=1 /* 0.01 s */} ---
+61355 execve("/usr/bin/python3", ["/usr/bin/python3", "-I", "-B", "-S", "/usr/share/neinos-kern/_kern_worker.py"], 0x7f43e6360f50 /* 0 vars */) = 0
+61214 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=61355, si_uid=1000, si_status=0, si_utime=2 /* 0.02 s */, si_stime=0} ---
+61356 execve("/usr/bin/python3", ["/usr/bin/python3", "-I", "-B", "-S", "/usr/share/neinos-kern/_kern_worker.py"], 0x7f43e6360fb0 /* 0 vars */) = 0
+61214 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=61356, si_uid=1000, si_status=0, si_utime=2 /* 0.02 s */, si_stime=0} ---
