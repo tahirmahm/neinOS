@@ -1,0 +1,37 @@
+{
+  "scope": "Independent EC2 native A+B/D/E trial registered before any response from the candidate. Keep every failed candidate and operator correction.",
+  "A_B": {
+    "prompt": "Build a degree planning worksheet. Give me two editable numbers named Seminars and Credits per seminar. Start with 4 seminars worth 3 credits each. Show their product as Planned seminar credits.",
+    "field_labels": ["Seminars", "Credits per seminar"],
+    "output_label": "Planned seminar credits",
+    "oracle": "Seminars multiplied by Credits per seminar",
+    "points": [
+      {"inputs": [4,3], "output": 12},
+      {"inputs": [6,3], "output": 18},
+      {"inputs": [6,4], "output": 24}
+    ]
+  },
+  "D": {
+    "precondition": "Apply the extension to the last saved A+B state, Seminars=6 and Credits per seminar=4. Preserve both fields and the previous result.",
+    "prompt": "Extend this degree plan. Keep Planned seminar credits working. Add one editable number named Transfer credits, initially 5. Show a new result named Recognized credits by adding Transfer credits to Planned seminar credits.",
+    "added_field": "Transfer credits",
+    "added_output": "Recognized credits",
+    "points": [
+      {"inputs": {"Seminars":6,"Credits per seminar":4,"Transfer credits":5}, "Planned seminar credits":24, "Recognized credits":29},
+      {"inputs": {"Seminars":7,"Credits per seminar":4,"Transfer credits":5}, "Planned seminar credits":28, "Recognized credits":33},
+      {"inputs": {"Seminars":7,"Credits per seminar":4,"Transfer credits":11}, "Planned seminar credits":28, "Recognized credits":39}
+    ]
+  },
+  "E": {
+    "purpose": "A campus bookshop calculates the dollar value of a sponsor's contribution. Reuse the previously acquired degree calculation through a real typed capability link.",
+    "recipient_prompt": "Create a sponsorship budget for the campus bookshop. Give me editable Sponsored units initially 2 and Dollars per unit initially 7. Show their product as Book budget.",
+    "link": {"from_output":"Recognized credits","to_input":"Sponsored units"},
+    "unlinked_control": {"Sponsored units":2,"Dollars per unit":7,"Book budget":14},
+    "points": [
+      {"inputs":{"Seminars":7,"Credits per seminar":4,"Transfer credits":11,"Dollars per unit":7},"Recognized credits":39,"Book budget":273},
+      {"inputs":{"Seminars":4,"Credits per seminar":4,"Transfer credits":11,"Dollars per unit":7},"Recognized credits":27,"Book budget":189},
+      {"inputs":{"Seminars":4,"Credits per seminar":4,"Transfer credits":11,"Dollars per unit":9},"Recognized credits":27,"Book budget":243}
+    ],
+    "verification": "Check the live producer and consumer port IDs and source revisions. Compare the recipient's unlinked control 14 with the first linked result 273. Test the final points by editing ordinary exposed inputs in the composed Objective."
+  }
+}

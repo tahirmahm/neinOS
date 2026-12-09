@@ -1,0 +1,37 @@
+{
+  "phase": "activate-before",
+  "counts": {
+    "env": 1,
+    "chroot": 1,
+    "setpriv": 1,
+    "workflow.py": 1,
+    "maintenance.py": 1,
+    "_kern_worker.py": 1
+  },
+  "execs": [
+    {
+      "pid": 214,
+      "executable": "env"
+    },
+    {
+      "pid": 214,
+      "executable": "chroot"
+    },
+    {
+      "pid": 214,
+      "executable": "setpriv"
+    },
+    {
+      "pid": 214,
+      "executable": "workflow.py"
+    },
+    {
+      "pid": 215,
+      "executable": "maintenance.py"
+    },
+    {
+      "pid": 216,
+      "executable": "_kern_worker.py"
+    }
+  ]
+}

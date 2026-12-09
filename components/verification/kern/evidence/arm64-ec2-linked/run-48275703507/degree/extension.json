@@ -1,0 +1,614 @@
+{
+  "phase": "extension",
+  "actions": [
+    {
+      "click": "manageRoute",
+      "time": 167.617
+    },
+    {
+      "click": "objective_5cda9b63621f4db19e944f3a94c577e3",
+      "time": 167.636
+    },
+    {
+      "click": "inspectButton",
+      "time": 167.694
+    },
+    {
+      "click": "Extend\u2026",
+      "time": 167.696
+    },
+    {
+      "click": "previewExtension",
+      "time": 167.713
+    },
+    {
+      "click": "inspectButton",
+      "time": 185.915
+    },
+    {
+      "click": "applyButton",
+      "time": 185.92
+    },
+    {
+      "click": "applyButton",
+      "time": 186.011
+    },
+    {
+      "click": "saveButton",
+      "time": 186.102
+    }
+  ],
+  "oracle": [
+    {
+      "expected": 24,
+      "rendered": 24.0,
+      "stored": 24.0
+    },
+    {
+      "expected": 24,
+      "rendered": 24.0,
+      "stored": 24.0
+    },
+    {
+      "expected": 29,
+      "rendered": 29.0,
+      "stored": 29.0
+    },
+    {
+      "expected": 28,
+      "rendered": 28.0,
+      "stored": 28.0
+    },
+    {
+      "expected": 33,
+      "rendered": 33.0,
+      "stored": 33.0
+    },
+    {
+      "expected": 28,
+      "rendered": 28.0,
+      "stored": 28.0
+    },
+    {
+      "expected": 39,
+      "rendered": 39.0,
+      "stored": 39.0
+    }
+  ],
+  "corrections": [],
+  "passed": true,
+  "architecture": "aarch64",
+  "kernel": "7.0.0-1020-azure",
+  "uid": 1000,
+  "network_interfaces": [
+    "lo"
+  ],
+  "ipv4_routes": 0,
+  "internet_families_blocked": {
+    "AF_INET": true,
+    "AF_INET6": true
+  },
+  "root_read_only": true,
+  "cpu_affinity": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "effective_capabilities": 0,
+  "no_new_privileges": 1,
+  "runner_credentials_present": false,
+  "cpu_quota": 400000,
+  "cpu_period": 100000,
+  "memory_limit_bytes": 4294967296,
+  "swap_limit_bytes": 0,
+  "process_id": 65,
+  "boot_id": "63ef6708-ad8a-4c63-8cc6-6ee754db3bfc",
+  "qt": "6.8.2",
+  "graphics": "Qt Quick software, offscreen",
+  "prompt": "Extend this degree plan. Keep Planned seminar credits working. Add one editable number named Transfer credits, initially 5. Show a new result named Recognized credits by adding Transfer credits to Planned seminar credits.",
+  "native_status": [
+    [
+      0.0,
+      "Preparing synthesis\u2026",
+      "0:00 elapsed"
+    ],
+    [
+      0.02,
+      "Verifying model integrity\u2026",
+      "0:00 elapsed"
+    ],
+    [
+      0.77,
+      "Loading the local model\u2026",
+      "0:00 elapsed"
+    ],
+    [
+      0.99,
+      "Loading the local model\u2026",
+      "0:01 elapsed"
+    ],
+    [
+      1.68,
+      "Waiting for the local model\u2026",
+      "0:01 elapsed  \u00b7  Attempt 1 of 2"
+    ],
+    [
+      2.01,
+      "Waiting for the local model\u2026",
+      "0:02 elapsed  \u00b7  Attempt 1 of 2"
+    ],
+    [
+      3.0,
+      "Waiting for the local model\u2026",
+      "0:03 elapsed  \u00b7  Attempt 1 of 2"
+    ],
+    [
+      3.34,
+      "Processing the prompt\u2026",
+      "0:03 elapsed  \u00b7  Attempt 1 of 2  \u00b7  64 prefill tokens"
+    ],
+    [
+      4.01,
+      "Processing the prompt\u2026",
+      "0:04 elapsed  \u00b7  Attempt 1 of 2  \u00b7  64 prefill tokens"
+    ],
+    [
+      5.0,
+      "Processing the prompt\u2026",
+      "0:05 elapsed  \u00b7  Attempt 1 of 2  \u00b7  64 prefill tokens"
+    ],
+    [
+      5.02,
+      "Processing the prompt\u2026",
+      "0:05 elapsed  \u00b7  Attempt 1 of 2  \u00b7  128 prefill tokens"
+    ],
+    [
+      5.99,
+      "Processing the prompt\u2026",
+      "0:06 elapsed  \u00b7  Attempt 1 of 2  \u00b7  128 prefill tokens"
+    ],
+    [
+      6.74,
+      "Processing the prompt\u2026",
+      "0:06 elapsed  \u00b7  Attempt 1 of 2  \u00b7  192 prefill tokens"
+    ],
+    [
+      7.01,
+      "Processing the prompt\u2026",
+      "0:07 elapsed  \u00b7  Attempt 1 of 2  \u00b7  192 prefill tokens"
+    ],
+    [
+      7.99,
+      "Processing the prompt\u2026",
+      "0:08 elapsed  \u00b7  Attempt 1 of 2  \u00b7  192 prefill tokens"
+    ],
+    [
+      8.52,
+      "Processing the prompt\u2026",
+      "0:08 elapsed  \u00b7  Attempt 1 of 2  \u00b7  256 prefill tokens"
+    ],
+    [
+      9.01,
+      "Processing the prompt\u2026",
+      "0:09 elapsed  \u00b7  Attempt 1 of 2  \u00b7  256 prefill tokens"
+    ],
+    [
+      10.0,
+      "Processing the prompt\u2026",
+      "0:10 elapsed  \u00b7  Attempt 1 of 2  \u00b7  256 prefill tokens"
+    ],
+    [
+      10.51,
+      "Processing the prompt\u2026",
+      "0:10 elapsed  \u00b7  Attempt 1 of 2  \u00b7  316 prefill tokens"
+    ],
+    [
+      10.55,
+      "Generating the response\u2026",
+      "0:10 elapsed  \u00b7  Attempt 1 of 2  \u00b7  316 prefill tokens  \u00b7  1 tokens emitted"
+    ],
+    [
+      10.85,
+      "Generating the response\u2026",
+      "0:10 elapsed  \u00b7  Attempt 1 of 2  \u00b7  316 prefill tokens  \u00b7  4 tokens emitted"
+    ],
+    [
+      11.0,
+      "Generating the response\u2026",
+      "0:11 elapsed  \u00b7  Attempt 1 of 2  \u00b7  316 prefill tokens  \u00b7  4 tokens emitted"
+    ],
+    [
+      11.14,
+      "Generating the response\u2026",
+      "0:11 elapsed  \u00b7  Attempt 1 of 2  \u00b7  316 prefill tokens  \u00b7  7 tokens emitted"
+    ],
+    [
+      11.4,
+      "Generating the response\u2026",
+      "0:11 elapsed  \u00b7  Attempt 1 of 2  \u00b7  316 prefill tokens  \u00b7  10 tokens emitted"
+    ],
+    [
+      11.69,
+      "Generating the response\u2026",
+      "0:11 elapsed  \u00b7  Attempt 1 of 2  \u00b7  316 prefill tokens  \u00b7  13 tokens emitted"
+    ],
+    [
+      11.98,
+      "Generating the response\u2026",
+      "0:11 elapsed  \u00b7  Attempt 1 of 2  \u00b7  316 prefill tokens  \u00b7  16 tokens emitted"
+    ],
+    [
+      12.0,
+      "Generating the response\u2026",
+      "0:12 elapsed  \u00b7  Attempt 1 of 2  \u00b7  316 prefill tokens  \u00b7  16 tokens emitted"
+    ],
+    [
+      12.24,
+      "Generating the response\u2026",
+      "0:12 elapsed  \u00b7  Attempt 1 of 2  \u00b7  316 prefill tokens  \u00b7  19 tokens emitted"
+    ],
+    [
+      12.53,
+      "Generating the response\u2026",
+      "0:12 elapsed  \u00b7  Attempt 1 of 2  \u00b7  316 prefill tokens  \u00b7  22 tokens emitted"
+    ],
+    [
+      12.81,
+      "Generating the response\u2026",
+      "0:12 elapsed  \u00b7  Attempt 1 of 2  \u00b7  316 prefill tokens  \u00b7  25 tokens emitted"
+    ],
+    [
+      12.99,
+      "Generating the response\u2026",
+      "0:13 elapsed  \u00b7  Attempt 1 of 2  \u00b7  316 prefill tokens  \u00b7  25 tokens emitted"
+    ],
+    [
+      13.12,
+      "Generating the response\u2026",
+      "0:13 elapsed  \u00b7  Attempt 1 of 2  \u00b7  316 prefill tokens  \u00b7  28 tokens emitted"
+    ],
+    [
+      13.4,
+      "Generating the response\u2026",
+      "0:13 elapsed  \u00b7  Attempt 1 of 2  \u00b7  316 prefill tokens  \u00b7  31 tokens emitted"
+    ],
+    [
+      13.67,
+      "Generating the response\u2026",
+      "0:13 elapsed  \u00b7  Attempt 1 of 2  \u00b7  316 prefill tokens  \u00b7  34 tokens emitted"
+    ],
+    [
+      13.98,
+      "Generating the response\u2026",
+      "0:13 elapsed  \u00b7  Attempt 1 of 2  \u00b7  316 prefill tokens  \u00b7  37 tokens emitted"
+    ],
+    [
+      14.0,
+      "Generating the response\u2026",
+      "0:14 elapsed  \u00b7  Attempt 1 of 2  \u00b7  316 prefill tokens  \u00b7  37 tokens emitted"
+    ],
+    [
+      14.26,
+      "Generating the response\u2026",
+      "0:14 elapsed  \u00b7  Attempt 1 of 2  \u00b7  316 prefill tokens  \u00b7  40 tokens emitted"
+    ],
+    [
+      14.55,
+      "Generating the response\u2026",
+      "0:14 elapsed  \u00b7  Attempt 1 of 2  \u00b7  316 prefill tokens  \u00b7  43 tokens emitted"
+    ],
+    [
+      14.82,
+      "Generating the response\u2026",
+      "0:14 elapsed  \u00b7  Attempt 1 of 2  \u00b7  316 prefill tokens  \u00b7  46 tokens emitted"
+    ],
+    [
+      15.01,
+      "Generating the response\u2026",
+      "0:15 elapsed  \u00b7  Attempt 1 of 2  \u00b7  316 prefill tokens  \u00b7  46 tokens emitted"
+    ],
+    [
+      15.11,
+      "Generating the response\u2026",
+      "0:15 elapsed  \u00b7  Attempt 1 of 2  \u00b7  316 prefill tokens  \u00b7  49 tokens emitted"
+    ],
+    [
+      15.4,
+      "Generating the response\u2026",
+      "0:15 elapsed  \u00b7  Attempt 1 of 2  \u00b7  316 prefill tokens  \u00b7  52 tokens emitted"
+    ],
+    [
+      15.67,
+      "Generating the response\u2026",
+      "0:15 elapsed  \u00b7  Attempt 1 of 2  \u00b7  316 prefill tokens  \u00b7  55 tokens emitted"
+    ],
+    [
+      15.97,
+      "Generating the response\u2026",
+      "0:15 elapsed  \u00b7  Attempt 1 of 2  \u00b7  316 prefill tokens  \u00b7  58 tokens emitted"
+    ],
+    [
+      15.99,
+      "Generating the response\u2026",
+      "0:16 elapsed  \u00b7  Attempt 1 of 2  \u00b7  316 prefill tokens  \u00b7  58 tokens emitted"
+    ],
+    [
+      16.26,
+      "Generating the response\u2026",
+      "0:16 elapsed  \u00b7  Attempt 1 of 2  \u00b7  316 prefill tokens  \u00b7  61 tokens emitted"
+    ],
+    [
+      16.53,
+      "Generating the response\u2026",
+      "0:16 elapsed  \u00b7  Attempt 1 of 2  \u00b7  316 prefill tokens  \u00b7  64 tokens emitted"
+    ],
+    [
+      16.81,
+      "Generating the response\u2026",
+      "0:16 elapsed  \u00b7  Attempt 1 of 2  \u00b7  316 prefill tokens  \u00b7  67 tokens emitted"
+    ],
+    [
+      17.0,
+      "Generating the response\u2026",
+      "0:17 elapsed  \u00b7  Attempt 1 of 2  \u00b7  316 prefill tokens  \u00b7  67 tokens emitted"
+    ],
+    [
+      17.14,
+      "Generating the response\u2026",
+      "0:17 elapsed  \u00b7  Attempt 1 of 2  \u00b7  316 prefill tokens  \u00b7  70 tokens emitted"
+    ],
+    [
+      17.43,
+      "Generating the response\u2026",
+      "0:17 elapsed  \u00b7  Attempt 1 of 2  \u00b7  316 prefill tokens  \u00b7  73 tokens emitted"
+    ],
+    [
+      17.72,
+      "Generating the response\u2026",
+      "0:17 elapsed  \u00b7  Attempt 1 of 2  \u00b7  316 prefill tokens  \u00b7  76 tokens emitted"
+    ],
+    [
+      18.0,
+      "Checking the response\u2026",
+      "0:18 elapsed  \u00b7  Attempt 1 of 2  \u00b7  316 prefill tokens  \u00b7  79 tokens emitted"
+    ]
+  ],
+  "generation_seconds": 18.177,
+  "generated": {
+    "id": "",
+    "revision": 1,
+    "prompt": "Build a degree planning worksheet. Give me two editable numbers named Seminars and Credits per seminar. Start with 4 seminars worth 3 credits each. Show their product as Planned seminar credits.",
+    "program": {
+      "fields": [
+        {
+          "default": 4,
+          "id": "in_seminars",
+          "kind": "number",
+          "label": "Seminars"
+        },
+        {
+          "default": 3,
+          "id": "in_seminars_credits",
+          "kind": "number",
+          "label": "Credits per seminar"
+        },
+        {
+          "id": "in_ext1_transfer",
+          "label": "Transfer credits",
+          "kind": "number",
+          "default": 5
+        }
+      ],
+      "outputs": [
+        {
+          "args": [
+            "in_seminars",
+            "in_seminars_credits"
+          ],
+          "id": "out_seminars_credits",
+          "label": "Planned seminar credits",
+          "op": "multiply"
+        },
+        {
+          "id": "out_ext1_recognized",
+          "label": "Recognized credits",
+          "op": "add",
+          "args": [
+            "out_seminars_credits",
+            "in_ext1_transfer"
+          ]
+        }
+      ],
+      "title": "Degree Planning",
+      "version": 1
+    },
+    "values": {
+      "in_seminars": 6.0,
+      "in_seminars_credits": 4.0,
+      "in_ext1_transfer": 5
+    },
+    "results": {
+      "out_seminars_credits": 24.0,
+      "out_ext1_recognized": 29.0
+    },
+    "preview": "extension",
+    "trace": {
+      "recomputed": [
+        "out_seminars_credits",
+        "out_ext1_recognized"
+      ],
+      "reused": []
+    },
+    "provenance": {
+      "sources": []
+    },
+    "patch": {
+      "fields": [
+        {
+          "id": "in_ext1_transfer",
+          "label": "Transfer credits",
+          "kind": "number",
+          "default": 5
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out_ext1_recognized",
+          "label": "Recognized credits",
+          "op": "add",
+          "args": [
+            "out_seminars_credits",
+            "in_ext1_transfer"
+          ]
+        }
+      ]
+    }
+  },
+  "model_at_exit": "qwen3.5-2b",
+  "database_after": {
+    "sqlite_integrity": [
+      [
+        "ok"
+      ]
+    ],
+    "verified_snapshot_hashes": [
+      [
+        "5cda9b63621f4db19e944f3a94c577e3",
+        1,
+        "8ea59c4fa7bcf1da4d1610286ce3c3174aa2992fd6efb107a8b462cc1d3a7c2e"
+      ],
+      [
+        "5cda9b63621f4db19e944f3a94c577e3",
+        2,
+        "73ed5d3a6970156b5c19220835927ed9292d0286c28cac6d2909d643310c2fe3"
+      ]
+    ],
+    "records": [
+      {
+        "capability": {
+          "id": "5cda9b63621f4db19e944f3a94c577e3",
+          "program_sha256": "e164c6b4dde31579f93c27ba214a3d2a5e054ac0368ca63dce044205d59ff42f",
+          "version": 2
+        },
+        "created_at": "2026-12-09T09:56:57.644616+00:00",
+        "evaluator": "vektor-sis1/1",
+        "id": "5cda9b63621f4db19e944f3a94c577e3",
+        "program": {
+          "fields": [
+            {
+              "default": 4,
+              "id": "in_seminars",
+              "kind": "number",
+              "label": "Seminars"
+            },
+            {
+              "default": 3,
+              "id": "in_seminars_credits",
+              "kind": "number",
+              "label": "Credits per seminar"
+            },
+            {
+              "default": 5,
+              "id": "in_ext1_transfer",
+              "kind": "number",
+              "label": "Transfer credits"
+            }
+          ],
+          "outputs": [
+            {
+              "args": [
+                "in_seminars",
+                "in_seminars_credits"
+              ],
+              "id": "out_seminars_credits",
+              "label": "Planned seminar credits",
+              "op": "multiply"
+            },
+            {
+              "args": [
+                "out_seminars_credits",
+                "in_ext1_transfer"
+              ],
+              "id": "out_ext1_recognized",
+              "label": "Recognized credits",
+              "op": "add"
+            }
+          ],
+          "title": "Degree Planning",
+          "version": 1
+        },
+        "prompt": "Build a degree planning worksheet. Give me two editable numbers named Seminars and Credits per seminar. Start with 4 seminars worth 3 credits each. Show their product as Planned seminar credits.",
+        "provenance": {
+          "links": [],
+          "nodes": {
+            "in_ext1_transfer": {
+              "dependencies": [],
+              "evaluated_revision": 2,
+              "validity_sha256": "dab02bde6af8898e7dda3adfcbf39943109455d37bc0f1cc1f9f453e3c2ba4d0",
+              "value_sha256": "56824d16dcb61c982fc31a731cf6f20594c0a3f1da2aff349ee804bf1c4544d1"
+            },
+            "in_seminars": {
+              "dependencies": [],
+              "evaluated_revision": 2,
+              "validity_sha256": "06de9111d629e1a5fd63f787801da27b67616a5cf44ac6cc735760e9af882164",
+              "value_sha256": "0de7cf39e1e6366122309794e86d197d025a81235881e67ec4f011c9db2df252"
+            },
+            "in_seminars_credits": {
+              "dependencies": [],
+              "evaluated_revision": 2,
+              "validity_sha256": "806e4a47bcc53a673d08ba0e7d1c9755ea14d8da4010131ecc3815811fad8d1c",
+              "value_sha256": "fbd04e1aae9ce0b11a8946e2c9ac2619f7428a64d32d01eff61d809dcb70ee8e"
+            },
+            "out_ext1_recognized": {
+              "dependencies": [
+                "out_seminars_credits",
+                "in_ext1_transfer"
+              ],
+              "evaluated_revision": 2,
+              "validity_sha256": "2b353863147aa95f59ae7ac783a738737a57f6f8f61f80afb02709369ebeed96",
+              "value_sha256": "3883138a87732955cea4ec542b22ef82c5342262ca1dab6dbbbd0ebba20b017f"
+            },
+            "out_seminars_credits": {
+              "dependencies": [
+                "in_seminars",
+                "in_seminars_credits"
+              ],
+              "evaluated_revision": 2,
+              "validity_sha256": "0582283a8b3ff5d691c400acc0aeea5efb19e9eecb3a0ab620b496822b742aec",
+              "value_sha256": "3884d73b84f2e88d36a540aa9587c500a76922cf48463d3c130917896b5fcac4"
+            }
+          },
+          "sources": []
+        },
+        "results": {
+          "out_ext1_recognized": 39.0,
+          "out_seminars_credits": 28.0
+        },
+        "revision": 2,
+        "state": "ready",
+        "trace": {
+          "changed_fields": [
+            "in_seminars",
+            "in_seminars_credits",
+            "in_ext1_transfer"
+          ],
+          "dispatches": 1,
+          "recomputed": [
+            "out_seminars_credits",
+            "out_ext1_recognized"
+          ],
+          "reused": [],
+          "shared": {}
+        },
+        "updated_at": "2026-12-09T09:57:16.981665+00:00",
+        "values": {
+          "in_ext1_transfer": 11.0,
+          "in_seminars": 7.0,
+          "in_seminars_credits": 4.0
+        }
+      }
+    ]
+  },
+  "memory_peak_bytes": 1676083200
+}

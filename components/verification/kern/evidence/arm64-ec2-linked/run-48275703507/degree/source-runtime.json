@@ -1,0 +1,43 @@
+{
+  "events": [
+    {
+      "phase": "submitted",
+      "seconds": 0.0,
+      "prompt_processed": 0,
+      "predicted_tokens": 0,
+      "content_chunks": 0
+    },
+    {
+      "phase": "prefill",
+      "seconds": 1.66,
+      "prompt_processed": 64,
+      "predicted_tokens": 0,
+      "content_chunks": 0
+    },
+    {
+      "phase": "generating",
+      "seconds": 7.65,
+      "prompt_processed": 278,
+      "predicted_tokens": 1,
+      "content_chunks": 1
+    },
+    {
+      "phase": "stream-ended",
+      "seconds": 19.15,
+      "prompt_processed": 278,
+      "predicted_tokens": 126,
+      "content_chunks": 125
+    }
+  ],
+  "outcomes": [
+    {
+      "verify_seconds": 2.261,
+      "start_seconds": 1.014,
+      "peak_model_rss_kib": 1457684,
+      "attempts": 1,
+      "threads": 3,
+      "child_reaped": true
+    }
+  ],
+  "startup_indicators": []
+}

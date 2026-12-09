@@ -1,0 +1,802 @@
+{
+  "phase": "replay",
+  "actions": [
+    {
+      "click": "manageRoute",
+      "time": 216.418
+    },
+    {
+      "click": "objective_411c8405c7794f43bcd6a5bbfdf884cb",
+      "time": 216.443
+    },
+    {
+      "click": "applyButton",
+      "time": 216.496
+    }
+  ],
+  "oracle": [
+    {
+      "expected": 243,
+      "rendered": 243.0,
+      "stored": 243.0
+    },
+    {
+      "expected": 216,
+      "rendered": 216.0,
+      "stored": 216.0
+    }
+  ],
+  "corrections": [],
+  "passed": true,
+  "architecture": "aarch64",
+  "kernel": "7.0.0-1020-azure",
+  "uid": 1000,
+  "network_interfaces": [
+    "lo"
+  ],
+  "ipv4_routes": 0,
+  "internet_families_blocked": {
+    "AF_INET": true,
+    "AF_INET6": true
+  },
+  "root_read_only": true,
+  "cpu_affinity": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "effective_capabilities": 0,
+  "no_new_privileges": 1,
+  "runner_credentials_present": false,
+  "cpu_quota": 400000,
+  "cpu_period": 100000,
+  "memory_limit_bytes": 4294967296,
+  "swap_limit_bytes": 0,
+  "process_id": 245,
+  "boot_id": "63ef6708-ad8a-4c63-8cc6-6ee754db3bfc",
+  "qt": "6.8.2",
+  "graphics": "Qt Quick software, offscreen",
+  "model_at_exit": "disabled",
+  "database_after": {
+    "sqlite_integrity": [
+      [
+        "ok"
+      ]
+    ],
+    "verified_snapshot_hashes": [
+      [
+        "411c8405c7794f43bcd6a5bbfdf884cb",
+        1,
+        "5b9eb5fe6fb3e37ec01297a0c5e83e50fb0a82433f63c04627b62c2349fcbd96"
+      ],
+      [
+        "411c8405c7794f43bcd6a5bbfdf884cb",
+        2,
+        "ffcbe0f1eab0209679db0edc654f78c7ed7dadf7f5db8db2434f419c58375706"
+      ],
+      [
+        "411c8405c7794f43bcd6a5bbfdf884cb",
+        3,
+        "df8dae2543c62961067dd45896a5a0ea627136db1845546b94b0f3de73194c87"
+      ],
+      [
+        "411c8405c7794f43bcd6a5bbfdf884cb",
+        4,
+        "12d9111a5da91406cba789966fa5ef61356ed6ff20f77c2cd40346c5bd6741a9"
+      ],
+      [
+        "5cda9b63621f4db19e944f3a94c577e3",
+        1,
+        "8ea59c4fa7bcf1da4d1610286ce3c3174aa2992fd6efb107a8b462cc1d3a7c2e"
+      ],
+      [
+        "5cda9b63621f4db19e944f3a94c577e3",
+        2,
+        "73ed5d3a6970156b5c19220835927ed9292d0286c28cac6d2909d643310c2fe3"
+      ],
+      [
+        "5cda9b63621f4db19e944f3a94c577e3",
+        3,
+        "8162d8214aa44f5025dd3953ed855fe105eb3d26ce6a846e164f2e87075343b2"
+      ],
+      [
+        "8166d5e4b936466ab3b127cbcb944a07",
+        1,
+        "1024766064df211c59dd5c31b30d91107fbb45b197e7af85bb2d0b77e076b594"
+      ],
+      [
+        "8166d5e4b936466ab3b127cbcb944a07",
+        2,
+        "f9c9f81d7bf11ee0cc09aa8b7047eee2060cf56080a0af7dae36024add1e810b"
+      ],
+      [
+        "8166d5e4b936466ab3b127cbcb944a07",
+        3,
+        "a7ce15e093f9037b3c489509b78166cfeeffdc80b73624cc7d474559f86dd2e4"
+      ],
+      [
+        "b88270e51d0f4f739004e579663871d1",
+        1,
+        "549cc843eac8afd851446df8e3de6365b9503d4bcb250a411cd08207a1f316ef"
+      ],
+      [
+        "b88270e51d0f4f739004e579663871d1",
+        2,
+        "c69856473dd3503e028fec226cde44be9fd56dd4fb3caf77545b4f0016b88946"
+      ],
+      [
+        "b88270e51d0f4f739004e579663871d1",
+        3,
+        "e4f611ab16d2d28b4f027c855f72d12872d8f8c2c0a4bda5677e04504412a452"
+      ]
+    ],
+    "records": [
+      {
+        "capability": {
+          "id": "411c8405c7794f43bcd6a5bbfdf884cb",
+          "program_sha256": "820f63986cd29bf6ed83733e01c4f871ed8fa195f0bb85b4f04d3f511977127d",
+          "version": 1
+        },
+        "created_at": "2026-12-09T09:57:40.824551+00:00",
+        "evaluator": "vektor-sis1/1",
+        "id": "411c8405c7794f43bcd6a5bbfdf884cb",
+        "program": {
+          "fields": [
+            {
+              "default": 7.0,
+              "id": "s1_n1_in_seminars",
+              "kind": "number",
+              "label": "Seminars"
+            },
+            {
+              "default": 4.0,
+              "id": "s1_n2_in_seminars_credits",
+              "kind": "number",
+              "label": "Credits per seminar"
+            },
+            {
+              "default": 11.0,
+              "id": "s1_n3_in_ext1_transfer",
+              "kind": "number",
+              "label": "Transfer credits"
+            },
+            {
+              "default": 7,
+              "id": "s2_n2_in_dollars_per_unit",
+              "kind": "number",
+              "label": "Dollars per unit"
+            }
+          ],
+          "outputs": [
+            {
+              "args": [
+                "s1_n1_in_seminars",
+                "s1_n2_in_seminars_credits"
+              ],
+              "id": "s1_n4_out_seminars_credits",
+              "label": "Planned seminar credits",
+              "op": "multiply"
+            },
+            {
+              "args": [
+                "s1_n4_out_seminars_credits",
+                "s1_n3_in_ext1_transfer"
+              ],
+              "id": "s1_n5_out_ext1_recognized",
+              "label": "Recognized credits",
+              "op": "add"
+            },
+            {
+              "args": [
+                "s1_n5_out_ext1_recognized",
+                "s2_n2_in_dollars_per_unit"
+              ],
+              "id": "s2_n3_out_budget",
+              "label": "Book budget",
+              "op": "multiply"
+            }
+          ],
+          "title": "Scholar sponsor allocation",
+          "version": 1
+        },
+        "prompt": "Scholar sponsor allocation",
+        "provenance": {
+          "links": [
+            {
+              "field": "in_units",
+              "from_objective": "5cda9b63621f4db19e944f3a94c577e3",
+              "output": "out_ext1_recognized",
+              "to_objective": "8166d5e4b936466ab3b127cbcb944a07"
+            }
+          ],
+          "nodes": {
+            "s1_n1_in_seminars": {
+              "dependencies": [],
+              "evaluated_revision": 2,
+              "validity_sha256": "f6940ddefed64276180d427ca9225b4e2d37e13a50f54c44df2d179e57917d9f",
+              "value_sha256": "fbd04e1aae9ce0b11a8946e2c9ac2619f7428a64d32d01eff61d809dcb70ee8e"
+            },
+            "s1_n2_in_seminars_credits": {
+              "dependencies": [],
+              "evaluated_revision": 1,
+              "validity_sha256": "44664604bb00cf7eaff299ac8273fe23d029c89977f014a6e0cbe98d194a0dbc",
+              "value_sha256": "fbd04e1aae9ce0b11a8946e2c9ac2619f7428a64d32d01eff61d809dcb70ee8e"
+            },
+            "s1_n3_in_ext1_transfer": {
+              "dependencies": [],
+              "evaluated_revision": 1,
+              "validity_sha256": "6e629d56e86cd217c20d1d9d7a0adf0f1f6b738ee962606a78b6a9c86ae4c922",
+              "value_sha256": "56824d16dcb61c982fc31a731cf6f20594c0a3f1da2aff349ee804bf1c4544d1"
+            },
+            "s1_n4_out_seminars_credits": {
+              "dependencies": [
+                "s1_n1_in_seminars",
+                "s1_n2_in_seminars_credits"
+              ],
+              "evaluated_revision": 2,
+              "validity_sha256": "5803dd2464b0a033efb0f92579e16bdf04bc3870f6275ece18a14b6728aa5e3a",
+              "value_sha256": "e38e216cb55bf07f1b4188684ef9d47945ad0247c1bb6314fe03f2b99a0c7145"
+            },
+            "s1_n5_out_ext1_recognized": {
+              "dependencies": [
+                "s1_n4_out_seminars_credits",
+                "s1_n3_in_ext1_transfer"
+              ],
+              "evaluated_revision": 2,
+              "validity_sha256": "3fc7e916a3588e464fb88d7a6b7562b85d1ad2b5fa294993fe6206fa4f5923d7",
+              "value_sha256": "3d0c8283603d59c94f8a0dc23a50483c8dd132521e28c98fa688fd0c692a278e"
+            },
+            "s2_n2_in_dollars_per_unit": {
+              "dependencies": [],
+              "evaluated_revision": 4,
+              "validity_sha256": "b8d8dd4d4841fa30d2c2630d3c572feaea76915aaefcf4f1262e9d5b641d680c",
+              "value_sha256": "7b1bd53949b752d143d871408483b5382371b5bc48d195d0c040ec93cfa2748b"
+            },
+            "s2_n3_out_budget": {
+              "dependencies": [
+                "s1_n5_out_ext1_recognized",
+                "s2_n2_in_dollars_per_unit"
+              ],
+              "evaluated_revision": 4,
+              "validity_sha256": "f2c691b17ebdbbc8e19d749e34751fa58d5ba87287ac133fc1dc1518aee54e4f",
+              "value_sha256": "ce269049ff0c29216625b05b92fa849a6d02139bc3ac86138c2fd9ffd541ed84"
+            }
+          },
+          "sources": [
+            {
+              "capability": {
+                "id": "5cda9b63621f4db19e944f3a94c577e3",
+                "program_sha256": "e164c6b4dde31579f93c27ba214a3d2a5e054ac0368ca63dce044205d59ff42f",
+                "version": 2
+              },
+              "id": "5cda9b63621f4db19e944f3a94c577e3",
+              "nodes": {
+                "in_ext1_transfer": "s1_n3_in_ext1_transfer",
+                "in_seminars": "s1_n1_in_seminars",
+                "in_seminars_credits": "s1_n2_in_seminars_credits",
+                "out_ext1_recognized": "s1_n5_out_ext1_recognized",
+                "out_seminars_credits": "s1_n4_out_seminars_credits"
+              },
+              "revision": 2,
+              "snapshot_sha256": "73ed5d3a6970156b5c19220835927ed9292d0286c28cac6d2909d643310c2fe3",
+              "title": "Degree Planning"
+            },
+            {
+              "capability": {
+                "id": "8166d5e4b936466ab3b127cbcb944a07",
+                "program_sha256": "595215122245849b081c3b469635920d55b25fd5f08f26d2d9e3fec800d94f09",
+                "version": 1
+              },
+              "id": "8166d5e4b936466ab3b127cbcb944a07",
+              "nodes": {
+                "in_dollars_per_unit": "s2_n2_in_dollars_per_unit",
+                "in_units": "s1_n5_out_ext1_recognized",
+                "out_budget": "s2_n3_out_budget"
+              },
+              "revision": 1,
+              "snapshot_sha256": "1024766064df211c59dd5c31b30d91107fbb45b197e7af85bb2d0b77e076b594",
+              "title": "Campus Bookshop Sponsorship Budget"
+            }
+          ]
+        },
+        "results": {
+          "s1_n4_out_seminars_credits": 16.0,
+          "s1_n5_out_ext1_recognized": 27.0,
+          "s2_n3_out_budget": 216.0
+        },
+        "revision": 4,
+        "state": "ready",
+        "trace": {
+          "changed_fields": [
+            "s2_n2_in_dollars_per_unit"
+          ],
+          "dispatches": 1,
+          "recomputed": [
+            "s2_n3_out_budget"
+          ],
+          "reused": [
+            "s1_n4_out_seminars_credits",
+            "s1_n5_out_ext1_recognized"
+          ],
+          "shared": {}
+        },
+        "updated_at": "2026-12-09T09:57:47.377283+00:00",
+        "values": {
+          "s1_n1_in_seminars": 4.0,
+          "s1_n2_in_seminars_credits": 4.0,
+          "s1_n3_in_ext1_transfer": 11.0,
+          "s2_n2_in_dollars_per_unit": 8.0
+        }
+      },
+      {
+        "capability": {
+          "id": "b88270e51d0f4f739004e579663871d1",
+          "program_sha256": "0e7e6f79b14dfb2459e71f90e0627ce70f8ac8e206cb7289fa8a54853f1541af",
+          "version": 1
+        },
+        "created_at": "2026-12-09T09:57:41.867981+00:00",
+        "evaluator": "vektor-sis1/1",
+        "id": "b88270e51d0f4f739004e579663871d1",
+        "managed_sources": true,
+        "program": {
+          "fields": [
+            {
+              "default": 7.0,
+              "id": "s1_n1_in_seminars",
+              "kind": "number",
+              "label": "Seminars"
+            },
+            {
+              "default": 4.0,
+              "id": "s1_n2_in_seminars_credits",
+              "kind": "number",
+              "label": "Credits per seminar"
+            },
+            {
+              "default": 11.0,
+              "id": "s1_n3_in_ext1_transfer",
+              "kind": "number",
+              "label": "Transfer credits"
+            },
+            {
+              "default": 2.0,
+              "id": "s2_n1_in_units",
+              "kind": "number",
+              "label": "Sponsored units"
+            },
+            {
+              "default": 7,
+              "id": "s2_n2_in_dollars_per_unit",
+              "kind": "number",
+              "label": "Dollars per unit"
+            }
+          ],
+          "outputs": [
+            {
+              "args": [
+                "s1_n1_in_seminars",
+                "s1_n2_in_seminars_credits"
+              ],
+              "id": "s1_n4_out_seminars_credits",
+              "label": "Planned seminar credits",
+              "op": "multiply"
+            },
+            {
+              "args": [
+                "s1_n4_out_seminars_credits",
+                "s1_n3_in_ext1_transfer"
+              ],
+              "id": "s1_n5_out_ext1_recognized",
+              "label": "Recognized credits",
+              "op": "add"
+            },
+            {
+              "args": [
+                "s2_n1_in_units",
+                "s2_n2_in_dollars_per_unit"
+              ],
+              "id": "s2_n3_out_budget",
+              "label": "Book budget",
+              "op": "multiply"
+            }
+          ],
+          "title": "Campus sponsor audit",
+          "version": 1
+        },
+        "prompt": "Campus sponsor audit",
+        "provenance": {
+          "links": [],
+          "maintenance": {
+            "attempt_id": "ccc5b93223104f74bc31e9569f5e8451",
+            "checked_generations": {
+              "5cda9b63621f4db19e944f3a94c577e3": 3
+            },
+            "grant_id": "9085615ed36b4012afe7bafbe9cf01f3",
+            "source_id": "5cda9b63621f4db19e944f3a94c577e3",
+            "source_key": "out_ext1_recognized",
+            "source_revision": 3,
+            "target_field": "s2_n1_in_units"
+          },
+          "maintenance_grants": {
+            "s2_n1_in_units": [
+              [
+                "b88270e51d0f4f739004e579663871d1",
+                "9085615ed36b4012afe7bafbe9cf01f3"
+              ]
+            ]
+          },
+          "managed_inputs": {
+            "s2_n1_in_units": [
+              "5cda9b63621f4db19e944f3a94c577e3",
+              3,
+              "out_ext1_recognized"
+            ]
+          },
+          "nodes": {
+            "s1_n1_in_seminars": {
+              "dependencies": [],
+              "evaluated_revision": 1,
+              "validity_sha256": "e5acd9a9281c98c357e0045ba585b235aaa1bbc5b2534f3730c88532f3c4e760",
+              "value_sha256": "0de7cf39e1e6366122309794e86d197d025a81235881e67ec4f011c9db2df252"
+            },
+            "s1_n2_in_seminars_credits": {
+              "dependencies": [],
+              "evaluated_revision": 1,
+              "validity_sha256": "44664604bb00cf7eaff299ac8273fe23d029c89977f014a6e0cbe98d194a0dbc",
+              "value_sha256": "fbd04e1aae9ce0b11a8946e2c9ac2619f7428a64d32d01eff61d809dcb70ee8e"
+            },
+            "s1_n3_in_ext1_transfer": {
+              "dependencies": [],
+              "evaluated_revision": 1,
+              "validity_sha256": "6e629d56e86cd217c20d1d9d7a0adf0f1f6b738ee962606a78b6a9c86ae4c922",
+              "value_sha256": "56824d16dcb61c982fc31a731cf6f20594c0a3f1da2aff349ee804bf1c4544d1"
+            },
+            "s1_n4_out_seminars_credits": {
+              "dependencies": [
+                "s1_n1_in_seminars",
+                "s1_n2_in_seminars_credits"
+              ],
+              "evaluated_revision": 1,
+              "validity_sha256": "0945503ec241485f9fc4ddfa528c1443982187205dbeff77eb89370703ad0a8f",
+              "value_sha256": "3884d73b84f2e88d36a540aa9587c500a76922cf48463d3c130917896b5fcac4"
+            },
+            "s1_n5_out_ext1_recognized": {
+              "dependencies": [
+                "s1_n4_out_seminars_credits",
+                "s1_n3_in_ext1_transfer"
+              ],
+              "evaluated_revision": 1,
+              "validity_sha256": "f2496228341695a32d27ed625d1b2274dbc613f0c45f2716cdd50296cfa93b80",
+              "value_sha256": "3883138a87732955cea4ec542b22ef82c5342262ca1dab6dbbbd0ebba20b017f"
+            },
+            "s2_n1_in_units": {
+              "dependencies": [],
+              "evaluated_revision": 3,
+              "validity_sha256": "439aacd2e9afe9c1213cb70dd199cc08bd74c9d6a9c0d5d15b628b92d1ad9383",
+              "value_sha256": "aae57dbd4a6b14eb112a98a258bd5de68e894b13e89752c57b1b2d9d62d07e54"
+            },
+            "s2_n2_in_dollars_per_unit": {
+              "dependencies": [],
+              "evaluated_revision": 1,
+              "validity_sha256": "309205cd58d40f1ec31d3f5d602404878ed11d6f28a8b62c796ab4202903e896",
+              "value_sha256": "7902699be42c8a8e46fbbb4501726517e86b22c56a189f7625a6da49081b2451"
+            },
+            "s2_n3_out_budget": {
+              "dependencies": [
+                "s2_n1_in_units",
+                "s2_n2_in_dollars_per_unit"
+              ],
+              "evaluated_revision": 3,
+              "validity_sha256": "75eab64cbf073f7bac7b8766e6d1e59f0353f8fae8a093748a514c37ae4416a9",
+              "value_sha256": "754b27d46057fef6ee25402d6c1be025b6852da90f25909082e0b4a193f32be9"
+            }
+          },
+          "sources": [
+            {
+              "capability": {
+                "id": "5cda9b63621f4db19e944f3a94c577e3",
+                "program_sha256": "e164c6b4dde31579f93c27ba214a3d2a5e054ac0368ca63dce044205d59ff42f",
+                "version": 2
+              },
+              "id": "5cda9b63621f4db19e944f3a94c577e3",
+              "nodes": {
+                "in_ext1_transfer": "s1_n3_in_ext1_transfer",
+                "in_seminars": "s1_n1_in_seminars",
+                "in_seminars_credits": "s1_n2_in_seminars_credits",
+                "out_ext1_recognized": "s1_n5_out_ext1_recognized",
+                "out_seminars_credits": "s1_n4_out_seminars_credits"
+              },
+              "revision": 2,
+              "snapshot_sha256": "73ed5d3a6970156b5c19220835927ed9292d0286c28cac6d2909d643310c2fe3",
+              "title": "Degree Planning"
+            },
+            {
+              "capability": {
+                "id": "8166d5e4b936466ab3b127cbcb944a07",
+                "program_sha256": "595215122245849b081c3b469635920d55b25fd5f08f26d2d9e3fec800d94f09",
+                "version": 1
+              },
+              "id": "8166d5e4b936466ab3b127cbcb944a07",
+              "nodes": {
+                "in_dollars_per_unit": "s2_n2_in_dollars_per_unit",
+                "in_units": "s2_n1_in_units",
+                "out_budget": "s2_n3_out_budget"
+              },
+              "revision": 1,
+              "snapshot_sha256": "1024766064df211c59dd5c31b30d91107fbb45b197e7af85bb2d0b77e076b594",
+              "title": "Campus Bookshop Sponsorship Budget"
+            }
+          ]
+        },
+        "results": {
+          "s1_n4_out_seminars_credits": 28.0,
+          "s1_n5_out_ext1_recognized": 39.0,
+          "s2_n3_out_budget": 287.0
+        },
+        "revision": 3,
+        "state": "ready",
+        "trace": {
+          "changed_fields": [
+            "s2_n1_in_units"
+          ],
+          "dispatches": 0,
+          "recomputed": [],
+          "reused": [
+            "s1_n4_out_seminars_credits",
+            "s1_n5_out_ext1_recognized"
+          ],
+          "shared": [
+            "s2_n3_out_budget"
+          ]
+        },
+        "updated_at": "2026-12-09T09:57:46.453365+00:00",
+        "values": {
+          "s1_n1_in_seminars": 7.0,
+          "s1_n2_in_seminars_credits": 4.0,
+          "s1_n3_in_ext1_transfer": 11.0,
+          "s2_n1_in_units": 41.0,
+          "s2_n2_in_dollars_per_unit": 7
+        }
+      },
+      {
+        "capability": {
+          "id": "8166d5e4b936466ab3b127cbcb944a07",
+          "program_sha256": "595215122245849b081c3b469635920d55b25fd5f08f26d2d9e3fec800d94f09",
+          "version": 1
+        },
+        "created_at": "2026-12-09T09:57:39.135385+00:00",
+        "evaluator": "vektor-sis1/1",
+        "id": "8166d5e4b936466ab3b127cbcb944a07",
+        "managed_sources": true,
+        "program": {
+          "fields": [
+            {
+              "default": 2,
+              "id": "in_units",
+              "kind": "number",
+              "label": "Sponsored units"
+            },
+            {
+              "default": 7,
+              "id": "in_dollars_per_unit",
+              "kind": "number",
+              "label": "Dollars per unit"
+            }
+          ],
+          "outputs": [
+            {
+              "args": [
+                "in_units",
+                "in_dollars_per_unit"
+              ],
+              "id": "out_budget",
+              "label": "Book budget",
+              "op": "multiply"
+            }
+          ],
+          "title": "Campus Bookshop Sponsorship Budget",
+          "version": 1
+        },
+        "prompt": "Create a sponsorship budget for the campus bookshop. Give me editable Sponsored units initially 2 and Dollars per unit initially 7. Show their product as Book budget.",
+        "provenance": {
+          "links": [],
+          "maintenance": {
+            "attempt_id": "8dbc680563614897939493b4d28098f9",
+            "checked_generations": {
+              "5cda9b63621f4db19e944f3a94c577e3": 3
+            },
+            "grant_id": "003224f119d145c9bf1fa45877e8cb04",
+            "source_id": "5cda9b63621f4db19e944f3a94c577e3",
+            "source_key": "out_ext1_recognized",
+            "source_revision": 3,
+            "target_field": "in_units"
+          },
+          "maintenance_grants": {
+            "in_units": [
+              [
+                "8166d5e4b936466ab3b127cbcb944a07",
+                "003224f119d145c9bf1fa45877e8cb04"
+              ]
+            ]
+          },
+          "managed_inputs": {
+            "in_units": [
+              "5cda9b63621f4db19e944f3a94c577e3",
+              3,
+              "out_ext1_recognized"
+            ]
+          },
+          "nodes": {
+            "in_dollars_per_unit": {
+              "dependencies": [],
+              "evaluated_revision": 1,
+              "validity_sha256": "7aa42d3d3f02b66da5c3aae639163ad3375d3f55f62640d976bebf821f2261c2",
+              "value_sha256": "7902699be42c8a8e46fbbb4501726517e86b22c56a189f7625a6da49081b2451"
+            },
+            "in_units": {
+              "dependencies": [],
+              "evaluated_revision": 3,
+              "validity_sha256": "d4aac53f670c0298f273c3492d9c877ae66088994ed3efff43fe563ca9654921",
+              "value_sha256": "aae57dbd4a6b14eb112a98a258bd5de68e894b13e89752c57b1b2d9d62d07e54"
+            },
+            "out_budget": {
+              "dependencies": [
+                "in_units",
+                "in_dollars_per_unit"
+              ],
+              "evaluated_revision": 3,
+              "validity_sha256": "37b591c1de716114958d43b68c089a41de680a069d4689e69613184f51d11411",
+              "value_sha256": "754b27d46057fef6ee25402d6c1be025b6852da90f25909082e0b4a193f32be9"
+            }
+          },
+          "sources": []
+        },
+        "results": {
+          "out_budget": 287.0
+        },
+        "revision": 3,
+        "state": "ready",
+        "trace": {
+          "changed_fields": [
+            "in_units"
+          ],
+          "dispatches": 1,
+          "recomputed": [
+            "out_budget"
+          ],
+          "reused": [],
+          "shared": []
+        },
+        "updated_at": "2026-12-09T09:57:46.446485+00:00",
+        "values": {
+          "in_dollars_per_unit": 7,
+          "in_units": 41.0
+        }
+      },
+      {
+        "capability": {
+          "id": "5cda9b63621f4db19e944f3a94c577e3",
+          "program_sha256": "e164c6b4dde31579f93c27ba214a3d2a5e054ac0368ca63dce044205d59ff42f",
+          "version": 2
+        },
+        "created_at": "2026-12-09T09:56:57.644616+00:00",
+        "evaluator": "vektor-sis1/1",
+        "id": "5cda9b63621f4db19e944f3a94c577e3",
+        "program": {
+          "fields": [
+            {
+              "default": 4,
+              "id": "in_seminars",
+              "kind": "number",
+              "label": "Seminars"
+            },
+            {
+              "default": 3,
+              "id": "in_seminars_credits",
+              "kind": "number",
+              "label": "Credits per seminar"
+            },
+            {
+              "default": 5,
+              "id": "in_ext1_transfer",
+              "kind": "number",
+              "label": "Transfer credits"
+            }
+          ],
+          "outputs": [
+            {
+              "args": [
+                "in_seminars",
+                "in_seminars_credits"
+              ],
+              "id": "out_seminars_credits",
+              "label": "Planned seminar credits",
+              "op": "multiply"
+            },
+            {
+              "args": [
+                "out_seminars_credits",
+                "in_ext1_transfer"
+              ],
+              "id": "out_ext1_recognized",
+              "label": "Recognized credits",
+              "op": "add"
+            }
+          ],
+          "title": "Degree Planning",
+          "version": 1
+        },
+        "prompt": "Build a degree planning worksheet. Give me two editable numbers named Seminars and Credits per seminar. Start with 4 seminars worth 3 credits each. Show their product as Planned seminar credits.",
+        "provenance": {
+          "links": [],
+          "nodes": {
+            "in_ext1_transfer": {
+              "dependencies": [],
+              "evaluated_revision": 3,
+              "validity_sha256": "8ceb16eb86c43dc0556fd4b4a459f34fb2a6366a4dc889c364cc70d5047ee338",
+              "value_sha256": "be293da5be477078cbeee7feef7b384f879f730ef26f51a674ce59f6ee0251d4"
+            },
+            "in_seminars": {
+              "dependencies": [],
+              "evaluated_revision": 2,
+              "validity_sha256": "06de9111d629e1a5fd63f787801da27b67616a5cf44ac6cc735760e9af882164",
+              "value_sha256": "0de7cf39e1e6366122309794e86d197d025a81235881e67ec4f011c9db2df252"
+            },
+            "in_seminars_credits": {
+              "dependencies": [],
+              "evaluated_revision": 2,
+              "validity_sha256": "806e4a47bcc53a673d08ba0e7d1c9755ea14d8da4010131ecc3815811fad8d1c",
+              "value_sha256": "fbd04e1aae9ce0b11a8946e2c9ac2619f7428a64d32d01eff61d809dcb70ee8e"
+            },
+            "out_ext1_recognized": {
+              "dependencies": [
+                "out_seminars_credits",
+                "in_ext1_transfer"
+              ],
+              "evaluated_revision": 3,
+              "validity_sha256": "44a7664fd7b18abfe170b3932dee4570eb43a76743e827180b8184c61d6751ae",
+              "value_sha256": "aae57dbd4a6b14eb112a98a258bd5de68e894b13e89752c57b1b2d9d62d07e54"
+            },
+            "out_seminars_credits": {
+              "dependencies": [
+                "in_seminars",
+                "in_seminars_credits"
+              ],
+              "evaluated_revision": 2,
+              "validity_sha256": "0582283a8b3ff5d691c400acc0aeea5efb19e9eecb3a0ab620b496822b742aec",
+              "value_sha256": "3884d73b84f2e88d36a540aa9587c500a76922cf48463d3c130917896b5fcac4"
+            }
+          },
+          "sources": []
+        },
+        "results": {
+          "out_ext1_recognized": 41.0,
+          "out_seminars_credits": 28.0
+        },
+        "revision": 3,
+        "state": "ready",
+        "trace": {
+          "changed_fields": [
+            "in_ext1_transfer"
+          ],
+          "dispatches": 1,
+          "recomputed": [
+            "out_ext1_recognized"
+          ],
+          "reused": [
+            "out_seminars_credits"
+          ],
+          "shared": {}
+        },
+        "updated_at": "2026-12-09T09:57:45.325098+00:00",
+        "values": {
+          "in_ext1_transfer": 13.0,
+          "in_seminars": 7.0,
+          "in_seminars_credits": 4.0
+        }
+      }
+    ]
+  },
+  "memory_peak_bytes": 1676083200
+}
