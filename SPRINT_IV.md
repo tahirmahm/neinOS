@@ -6,6 +6,8 @@ The complete founder directive and original review images are available under `d
 
 ## Internal ARM64 candidates
 
+EC1 is available over anonymous HTTPS for physical M1 testing. The download script verifies both parts and the reconstructed 2,231,762,944-byte QCOW2. An external machine reproduced the disk SHA-256 `f4e230d9105e2a14e74b5537d1bfbd41ed5142099230245e2e51dedbc8e5f221`. Searchlight generated and reopened the seed workspace on constrained native ARM64 userspace. The same request timed out on a fully booted ARM64 guest using software CPU emulation. [Download EC1](https://github.com/tahirmahm/neinOS/tree/kern-ec1-download/downloads/EC1) · [UTM setup](docs/kern/utm-internal-candidate.md) · [External readback](https://github.com/tahirmahm/neinOS/actions/runs/48271297829) · [Native generation evidence](components/verification/kern/evidence/arm64-ec1-native/)
+
 Use a fresh destination for each stage, build and VM run. The donor is the Sprint III revision 2 disk at SHA-256 `9eb294570c575ae66871d14a368c50917808766b00bacd2638025706323fb6b9`. Its installed ARM64 runtime is verified again during refresh. The KERN stage reinstalls the checkpoint's current native applications and user service.
 
 ```sh
@@ -29,7 +31,7 @@ The experimental compositor and exact ARM64 image results determine the remainin
 
 ## Compositor and guest profiles
 
-The image stage fetches three checksum-pinned Debian ARM64 archives for Wayfire or uses a local cache specified by `NEINOS_WAYFIRE_DEBS`. The deferred private refractor is optional. For an engineering build, set `NEINOS_WAYFIRE_PRIVATE_BASE` to the calibrated ARM64 library built by the [compositor build procedure](components/liquid/materials/wayfire/). The guest installer verifies the component archives and registers them with Debian's package manager. In a usable VirtIO 3D session, Auto selects Frost. Selecting Liquid requires the calibrated private library. A software display uses labwc.
+The image stage fetches checksum-pinned Debian packages for Wayfire, screen locking and native file previews. An offline build can use a populated archive cache supplied through `NEINOS_WAYFIRE_DEBS`. The deferred private refractor is optional. For an engineering build, set `NEINOS_WAYFIRE_PRIVATE_BASE` to the calibrated ARM64 library built by the [compositor build procedure](components/liquid/materials/wayfire/). The guest installer verifies the component archives and registers them with Debian's package manager. In a usable VirtIO 3D session, Auto selects Frost. Selecting Liquid requires the calibrated private library. A software display uses labwc.
 
 To reproduce the Linux 3D guest test, make a writable qcow2 child, configure a host GTK OpenGL display and set `NEINOS_QA_VIRGL=1` for `components/foundation/run-delta-arm64-vm.sh`. With only the child and new run directory as arguments the guest gets four vCPUs, 4 GiB, EFI and no network or shared folder. The Linux runner uses TCG. The native Apple Silicon UTM trial requires its own observations. [Current gate ledger](evidence/sprint4/gates.md)
 
