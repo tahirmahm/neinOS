@@ -13,6 +13,7 @@ import tempfile
 import threading
 import time
 
+import remote_provider
 from engine import Graph
 from formula import lower
 from models import HERE, ModelError, ModelManager, lock
@@ -169,14 +170,14 @@ def session(manager, model_fd, metrics, deadline, cancelled=None, diagnostics=Fa
                 raise SynthesisError("Model synthesis cancelled.")
 
 
-def completion(path, messages, deadline, attempt, grammar, check, measurement=None):
+def completion(path, messages, deadline, attempt, grammar, check, measurement=None, remote_send=None):
     body = {"model": "kern", "messages": messages, "grammar": grammar,
             "chat_template_kwargs": {"enable_thinking": False}, "temperature": 0.0 if attempt == 1 else 0.2,
             "seed": 41 + attempt, "max_tokens": MAX_TOKENS, "stream": False}
     remaining = deadline - time.monotonic()
     if remaining <= 0:
         raise SynthesisError("Synthesis timed out. Try a smaller model or a shorter request.")
-    result = request(path, "/v1/chat/completions", remaining, body)
+    result = remote_send(body) if remote_send else request(path, "/v1/chat/completions", remaining, body)
     choice = result["choices"][0]
     if measurement is not None:
         measurement["tokens"] = result.get("usage", {})
@@ -188,6 +189,32 @@ def completion(path, messages, deadline, attempt, grammar, check, measurement=No
     if candidate is None:
         raise SynthesisError("This request is outside the worksheet instruction set. Describe editable inputs and a calculation.")
     return check(candidate)
+
+
+@contextmanager
+def _target(manager, stats, start, deadline, cancelled, diagnostics):
+    if manager.selected() == remote_provider.REMOTE:
+        profile = manager.remote_profile()
+        if profile is None:
+            raise ModelError("The selected remote profile is missing. Configure a provider in KERN Models.")
+        deadline = min(deadline, start + remote_provider.MAX_SECONDS)
+        stats.update(provider="remote", model_id=profile["model"])
+
+        def send(body):
+            def stopped():
+                return (cancelled and cancelled()) or manager.selected() != remote_provider.REMOTE
+            return remote_provider.send(profile, {**body, "model": profile["model"]}, deadline, stopped)
+
+        yield None, send, deadline
+        return
+    with manager.verified(deadline=deadline, cancelled=cancelled) as (model, stream):
+        stats.update(provider="local", model_id=model["id"], model_sha256=model["sha256"],
+                     verify_seconds=round(time.monotonic() - start, 3))
+        admission(model)
+        if cancelled and cancelled():
+            raise SynthesisError("Model synthesis cancelled.")
+        with session(manager, stream.fileno(), stats, deadline, cancelled, diagnostics) as path:
+            yield path, None, deadline
 
 
 def _generate(prompt, system, grammar, check, manager, metrics, cancelled):
@@ -202,34 +229,28 @@ def _generate(prompt, system, grammar, check, manager, metrics, cancelled):
     messages = [{"role": "system", "content": system}, {"role": "user", "content": prompt}]
     try:
         with lock(manager.config / "synthesis.lock", "Another Objective is being generated. Wait for it to finish."):
-            with manager.verified(deadline=deadline, cancelled=cancelled) as (model, stream):
-                stats.update(model_id=model["id"], model_sha256=model["sha256"],
-                             verify_seconds=round(time.monotonic() - start, 3))
-                admission(model)
-                if cancelled and cancelled():
-                    raise SynthesisError("Model synthesis cancelled.")
-                with session(manager, stream.fileno(), stats, deadline, cancelled, metrics is not None) as path:
-                    calls = stats["calls"] = []
-                    for attempt in (1, 2):
-                        stats["attempts"] = attempt
-                        measurement = {"attempt": attempt}
-                        calls.append(measurement)
-                        began = time.monotonic()
-                        try:
-                            return completion(path, messages, deadline, attempt, grammar, check,
-                                              measurement if metrics is not None else None)
-                        except (ValueError, KeyError, TypeError, IndexError, RecursionError) as exc:
-                            measurement["validation_error"] = str(exc)[:160]
-                            if attempt == 2:
-                                raise SynthesisError("The local model produced two invalid candidates. Simplify the calculation or select a larger model.") from exc
-                            # Only the validator's short error crosses back; never execute or trust model-proposed actions.
-                            detail = str(exc)[:160]
-                            messages.append({"role": "user", "content": f"Regenerate the whole worksheet. Fix this validation problem: {detail}"})
-                        finally:
-                            measurement["seconds"] = round(time.monotonic() - began, 3)
-    except (ModelError, OSError, http.client.HTTPException) as exc:
-        if isinstance(exc, ModelError):
-            raise SynthesisError(str(exc)) from exc
+            with _target(manager, stats, start, deadline, cancelled, metrics is not None) as (path, send, deadline):
+                calls = stats["calls"] = []
+                for attempt in (1, 2):
+                    stats["attempts"] = attempt
+                    measurement = {"attempt": attempt}
+                    calls.append(measurement)
+                    began = time.monotonic()
+                    try:
+                        return completion(path, messages, deadline, attempt, grammar, check,
+                                          measurement if metrics is not None and not send else None, send)
+                    except (ValueError, KeyError, TypeError, IndexError, RecursionError) as exc:
+                        detail = "invalid candidate structure or graph" if send else str(exc)[:160]
+                        measurement["validation_error"] = detail
+                        if attempt == 2:
+                            raise SynthesisError("The selected model produced two invalid candidates. Simplify the calculation or choose another model.") from None
+                        # Only the validator's short error crosses back; never execute or trust model-proposed actions.
+                        messages.append({"role": "user", "content": f"Regenerate the whole worksheet. Fix this validation problem: {detail}"})
+                    finally:
+                        measurement["seconds"] = round(time.monotonic() - began, 3)
+    except (ModelError, remote_provider.RemoteError, OSError, http.client.HTTPException) as exc:
+        if isinstance(exc, (ModelError, remote_provider.RemoteError)):
+            raise SynthesisError(str(exc)) from None
         raise SynthesisError("The local model connection ended or timed out. Check memory or select a smaller model.") from exc
     finally:
         stats["total_seconds"] = round(time.monotonic() - start, 3)

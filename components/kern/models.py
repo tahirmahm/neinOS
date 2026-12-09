@@ -1,6 +1,7 @@
 """Install and select versioned local GGUFs. No provider is contacted by status or selection."""
 
 import argparse
+import getpass
 from contextlib import contextmanager
 import fcntl
 import hashlib
@@ -13,6 +14,8 @@ import tempfile
 import time
 from urllib.parse import urlsplit
 from urllib.request import build_opener, HTTPRedirectHandler, Request
+
+import remote_provider
 
 HERE = Path(__file__).resolve().parent
 CATALOG = json.loads((HERE / "models/catalog.json").read_text())
@@ -78,6 +81,7 @@ class ModelManager:
     def __init__(self, *, home=None, bundled=None, runtime=RUNTIME):
         # Production paths match the image layout. Overloads are for staging and tests.
         home = Path.home() if home is None else Path(home)
+        self.home = home
         self.directory = home / ".local/share/neinos-kern/models"
         self.config = home / ".config/neinos-kern"
         self.preference = self.config / "model"
@@ -86,8 +90,8 @@ class ModelManager:
 
     def selected(self):
         try:
-            with self.preference.open() as stream:
-                model_id = stream.read(80).strip()
+            with remote_provider.config_directory(self.home) as directory:
+                model_id = remote_provider.read_file(directory, "model", 80).decode("ascii").strip()
         except FileNotFoundError:
             # Packaging stages exactly one qualified model in Complete. Lite never guesses
             # that an additional download, including the optional 4B, should be activated.
@@ -95,7 +99,9 @@ class ModelManager:
                 if model["automatic"] and installed(self.bundled / model["filename"], model):
                     return model["id"]
             return DISABLED
-        if model_id != DISABLED:
+        except (OSError, UnicodeError, remote_provider.RemoteError):
+            raise ModelError("The provider selection is unreadable. Check its location and permissions.") from None
+        if model_id not in (DISABLED, remote_provider.REMOTE):
             known(model_id)
         return model_id
 
@@ -117,24 +123,59 @@ class ModelManager:
             bundled = installed(self.bundled / name, model)
             rows.append({**model, "installed": bundled or installed(self.directory / name, model),
                          "bundled": bundled, "selected": model["id"] == selected})
-        return {"selected": selected, "runtime": self.runtime.is_file() and os.access(self.runtime, os.X_OK),
+        try:
+            profile = self.remote_profile()
+            public = {key: profile[key] for key in ("endpoint", "model")} if profile else {}
+        except ModelError as exc:
+            public = {"error": str(exc)}
+        return {"selected": selected, "remote": public, "runtime": self.runtime.is_file() and os.access(self.runtime, os.X_OK),
                 "models": rows}
 
     def _set_preference(self, model_id):
-        self.config.mkdir(mode=0o700, parents=True, exist_ok=True)
-        fd, name = tempfile.mkstemp(prefix=".model-", dir=self.config)
+        with remote_provider.config_directory(self.home, create=True) as directory:
+            remote_provider.write_file(directory, "model", (model_id + "\n").encode("ascii"))
+
+    def remote_profile(self):
         try:
-            with os.fdopen(fd, "w") as stream:
-                stream.write(model_id + "\n")
-                stream.flush()
-                os.fsync(stream.fileno())
-            os.replace(name, self.preference)
-        finally:
-            Path(name).unlink(missing_ok=True)
+            return remote_provider.load(self.home)
+        except remote_provider.RemoteError as exc:
+            raise ModelError(str(exc)) from None
+
+    def configure_remote(self, endpoint, model, token=""):
+        try:
+            profile = remote_provider.checked(endpoint, model, token)
+            with remote_provider.config_directory(self.home, create=True) as directory:
+                with lock(self.config / "management.lock", "Another window is changing KERN Models."), \
+                        lock(self.config / "synthesis.lock", "Finish or cancel synthesis before changing the endpoint."):
+                    if self.selected() == remote_provider.REMOTE:
+                        self._set_preference(DISABLED)
+                    remote_provider.write_file(directory, remote_provider.PRIVATE_FILE, json.dumps(profile).encode())
+        except remote_provider.RemoteError as exc:
+            raise ModelError(str(exc)) from None
+        except OSError:
+            raise ModelError("Unable to save private provider settings. Check ownership and directory permissions.") from None
+
+    def forget_remote(self):
+        try:
+            with remote_provider.config_directory(self.home, create=True) as directory:
+                with lock(self.config / "management.lock", "Another window is changing KERN Models."), \
+                        lock(self.config / "synthesis.lock", "Finish or cancel synthesis before removing the endpoint."):
+                    if self.selected() == remote_provider.REMOTE:
+                        self._set_preference(DISABLED)
+                    try:
+                        os.unlink(remote_provider.PRIVATE_FILE, dir_fd=directory)
+                    except FileNotFoundError:
+                        pass
+        except (remote_provider.RemoteError, OSError):
+            raise ModelError("Unable to remove the private provider settings. Check directory permissions.") from None
 
     def select(self, model_id):
         with lock(self.config / "management.lock", "Another window is changing KERN Models."):
-            self.path(known(model_id))
+            if model_id == remote_provider.REMOTE:
+                if self.remote_profile() is None:
+                    raise ModelError("Configure and save an HTTPS provider before selecting it.")
+            else:
+                self.path(known(model_id))
             self._set_preference(model_id)
 
     def disable(self):
@@ -232,9 +273,14 @@ def main():
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("status")
     commands.add_parser("disable")
+    remote = commands.add_parser("configure-remote", help="Save a provider without activating it")
+    remote.add_argument("endpoint")
+    remote.add_argument("model")
+    remote.add_argument("--with-token", action="store_true", help="Prompt privately for a bearer token")
+    commands.add_parser("forget-remote")
     for action in ("install", "select", "remove"):
         command = commands.add_parser(action)
-        command.add_argument("id", choices=MODELS)
+        command.add_argument("id", choices=[*MODELS, remote_provider.REMOTE] if action == "select" else MODELS)
         if action == "install":
             command.add_argument("--file", type=Path, help="Import an exact copy of the catalog GGUF")
     args = parser.parse_args()
@@ -242,6 +288,12 @@ def main():
     try:
         if args.command == "status":
             print(json.dumps(manager.status(), indent=2))
+        elif args.command == "configure-remote":
+            if args.with_token and not os.isatty(0):
+                raise ModelError("Enter the bearer token in a private terminal or KERN Models.")
+            manager.configure_remote(args.endpoint, args.model, getpass.getpass("Bearer token: ") if args.with_token else "")
+        elif args.command == "forget-remote":
+            manager.forget_remote()
         elif args.command == "install":
             manager.install(args.id, args.file)
         elif args.command == "disable":

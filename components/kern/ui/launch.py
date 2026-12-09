@@ -183,7 +183,7 @@ class Searchlight(QObject):
         elif action == "objects":
             self._objects = result
             self.objectsChanged.emit()
-        elif action in {"models", "install", "select", "disable", "remove"}:
+        elif action in {"models", "install", "select", "disable", "remove", "configureRemote", "forgetRemote"}:
             self._models = result
             self.modelsChanged.emit()
         self.changed.emit()
@@ -336,7 +336,7 @@ class Searchlight(QObject):
 
     @Slot(str, str, QUrl)
     def modelAction(self, action, identifier, source):
-        if action not in {"install", "select", "disable", "remove"} or self._page != "models":
+        if action not in {"install", "select", "disable", "remove", "forgetRemote"} or self._page != "models":
             return
 
         def apply():
@@ -350,11 +350,25 @@ class Searchlight(QObject):
                 m.disable()
             elif action == "select":
                 m.select(identifier)
+            elif action == "forgetRemote":
+                m.forget_remote()
             else:
                 m.remove(identifier)
             return m.status()
 
         self._work(action, apply)
+
+    @Slot(str, str, str)
+    def configureRemote(self, endpoint, model, token):
+        if self._page != "models" or self._busy:
+            return
+
+        def apply():
+            m = manager()
+            m.configure_remote(endpoint.strip(), model.strip(), token)
+            return m.status()
+
+        self._work("configureRemote", apply)
 
     @Slot()
     def cancelOperation(self):
