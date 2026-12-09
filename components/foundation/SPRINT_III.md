@@ -41,4 +41,6 @@ The Settings first-run page links to Models. Select the pinned local model using
 
 Use writable children of the final release file and record its SHA-256 before testing. The normal QA runner uses QEMU TCG with no network. Use `NEINOS_QA_NETWORK=1` for an explicit outbound browsing or model-download test. `NEINOS_QA_AUDIO=1` adds a virtual audio sink for GUI volume-state testing. `NEINOS_QA_READ_ONLY_CDROM=/absolute/path/to/model.iso` adds an optional read-only transfer CD for an ordinary import through Files and the model picker. Leave the disposable recovery seed argument empty for user-facing acceptance tests.
 
+For x86 Cloud testing of the local model, `NEINOS_QA_NEON=1` with the same runner disables emulated SVE and SME and exercises the packaged ASIMD/NEON backend. This is a QEMU TCG test profile. The Apple Silicon UTM instructions above use the host's virtualized ARM64 CPU features.
+
 Separate normal EFI cold boots, changes across restart, model configuration, visual inspection and interaction timings in the evidence. Report whether a sink was emulated or physical and whether the model arrived over the network or removable media. Apple Silicon acceleration and founder testing require the actual target machine.

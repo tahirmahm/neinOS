@@ -9,6 +9,10 @@ fi
 disk=$(realpath -e -- "$1")
 firmware=${NEINOS_ARM64_FIRMWARE:-/usr/share/qemu-efi-aarch64/QEMU_EFI.fd}
 qemu=${NEINOS_QEMU_ARM64:-qemu-system-aarch64}
+cpu=max
+if [[ ${NEINOS_QA_NEON:-0} == 1 ]]; then
+    cpu=max,sve=off,sme=off
+fi
 mkdir -m 700 -- "$2"
 run=$(realpath -e -- "$2")
 media=()
@@ -45,7 +49,7 @@ if [[ -n ${NEINOS_DELTA_REFRESH_KERNEL:-} ]]; then
 fi
 [[ "$disk$run" != *,* && ${#run} -le 84 ]]
 exec "$qemu" \
-    -machine virt,gic-version=3 -accel tcg,tb-size=512 -cpu max -smp 4 -m 4096 \
+    -machine virt,gic-version=3 -accel tcg,tb-size=512 -cpu "$cpu" -smp 4 -m 4096 \
     -bios "$firmware" -nodefaults -no-reboot \
     -device virtio-gpu-pci -device qemu-xhci -device usb-kbd -device usb-tablet \
     -drive "if=none,id=system,format=qcow2,file=$disk" \
