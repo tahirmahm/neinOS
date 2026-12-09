@@ -1,0 +1,54 @@
+{
+  "phase": "source",
+  "counts": {
+    "env": 1,
+    "chroot": 1,
+    "setpriv": 1,
+    "workflow.py": 1,
+    "model_runner.py": 1,
+    "llama-server": 1,
+    "_kern_worker.py": 4
+  },
+  "execs": [
+    {
+      "pid": 32,
+      "executable": "env"
+    },
+    {
+      "pid": 32,
+      "executable": "chroot"
+    },
+    {
+      "pid": 32,
+      "executable": "setpriv"
+    },
+    {
+      "pid": 32,
+      "executable": "workflow.py"
+    },
+    {
+      "pid": 39,
+      "executable": "model_runner.py"
+    },
+    {
+      "pid": 39,
+      "executable": "llama-server"
+    },
+    {
+      "pid": 53,
+      "executable": "_kern_worker.py"
+    },
+    {
+      "pid": 55,
+      "executable": "_kern_worker.py"
+    },
+    {
+      "pid": 57,
+      "executable": "_kern_worker.py"
+    },
+    {
+      "pid": 59,
+      "executable": "_kern_worker.py"
+    }
+  ]
+}

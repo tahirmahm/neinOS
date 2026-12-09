@@ -1,0 +1,223 @@
+{
+  "scope": "EC2 read-only userspace, native ARM64 runner kernel, fresh processes on one boot",
+  "A_to_E_with_fresh_process_reopen": true,
+  "full_guest_reboot": false,
+  "two_managed_subscribers_and_mutation": true,
+  "zero_model_calls_in_deterministic_phases": true,
+  "inflight_revocation_and_supersession": true,
+  "stages": {
+    "source": {
+      "passed": true,
+      "error": null,
+      "model_requests": 1,
+      "model_processes": 1,
+      "evaluators": 4,
+      "model_processes_reaped": true,
+      "sqlite_integrity": [
+        [
+          "ok"
+        ]
+      ],
+      "default_corrections": 0
+    },
+    "extension": {
+      "passed": true,
+      "error": null,
+      "model_requests": 1,
+      "model_processes": 1,
+      "evaluators": 4,
+      "model_processes_reaped": true,
+      "sqlite_integrity": [
+        [
+          "ok"
+        ]
+      ],
+      "default_corrections": 0
+    },
+    "recipient": {
+      "passed": true,
+      "error": null,
+      "model_requests": 1,
+      "model_processes": 1,
+      "evaluators": 4,
+      "model_processes_reaped": true,
+      "sqlite_integrity": [
+        [
+          "ok"
+        ]
+      ],
+      "default_corrections": 0
+    },
+    "disable": {
+      "passed": true,
+      "error": null,
+      "model_requests": 0,
+      "model_processes": 0,
+      "evaluators": 0,
+      "model_processes_reaped": true,
+      "sqlite_integrity": [
+        [
+          "ok"
+        ]
+      ],
+      "default_corrections": 0
+    },
+    "compose": {
+      "passed": true,
+      "error": null,
+      "model_requests": 0,
+      "model_processes": 0,
+      "evaluators": 3,
+      "model_processes_reaped": true,
+      "sqlite_integrity": [
+        [
+          "ok"
+        ]
+      ],
+      "default_corrections": 0
+    },
+    "audit": {
+      "passed": true,
+      "error": null,
+      "model_requests": 0,
+      "model_processes": 0,
+      "evaluators": 0,
+      "model_processes_reaped": true,
+      "sqlite_integrity": [
+        [
+          "ok"
+        ]
+      ],
+      "default_corrections": 0
+    },
+    "grant-one": {
+      "passed": true,
+      "error": null,
+      "model_requests": 0,
+      "model_processes": 0,
+      "evaluators": 0,
+      "model_processes_reaped": true,
+      "sqlite_integrity": [
+        [
+          "ok"
+        ]
+      ],
+      "default_corrections": 0
+    },
+    "grant-two": {
+      "passed": true,
+      "error": null,
+      "model_requests": 0,
+      "model_processes": 0,
+      "evaluators": 0,
+      "model_processes_reaped": true,
+      "sqlite_integrity": [
+        [
+          "ok"
+        ]
+      ],
+      "default_corrections": 0
+    },
+    "activate-before": {
+      "passed": true,
+      "error": null,
+      "model_requests": 0,
+      "model_processes": 0,
+      "evaluators": 1,
+      "model_processes_reaped": true,
+      "sqlite_integrity": [
+        [
+          "ok"
+        ]
+      ],
+      "default_corrections": 0
+    },
+    "mutate": {
+      "passed": true,
+      "error": null,
+      "model_requests": 0,
+      "model_processes": 0,
+      "evaluators": 1,
+      "model_processes_reaped": true,
+      "sqlite_integrity": [
+        [
+          "ok"
+        ]
+      ],
+      "default_corrections": 0
+    },
+    "activate-after": {
+      "passed": true,
+      "error": null,
+      "model_requests": 0,
+      "model_processes": 0,
+      "evaluators": 1,
+      "model_processes_reaped": true,
+      "sqlite_integrity": [
+        [
+          "ok"
+        ]
+      ],
+      "default_corrections": 0
+    },
+    "prime-race": {
+      "passed": true,
+      "error": null,
+      "model_requests": 0,
+      "model_processes": 0,
+      "evaluators": 1,
+      "model_processes_reaped": true,
+      "sqlite_integrity": [
+        [
+          "ok"
+        ]
+      ],
+      "default_corrections": 0
+    },
+    "race": {
+      "passed": true,
+      "error": null,
+      "model_requests": 0,
+      "model_processes": 0,
+      "evaluators": 3,
+      "model_processes_reaped": true,
+      "sqlite_integrity": [
+        [
+          "ok"
+        ]
+      ],
+      "default_corrections": 0
+    },
+    "replay": {
+      "passed": true,
+      "error": null,
+      "model_requests": 0,
+      "model_processes": 0,
+      "evaluators": 1,
+      "model_processes_reaped": true,
+      "sqlite_integrity": [
+        [
+          "ok"
+        ]
+      ],
+      "default_corrections": 0
+    },
+    "unavailable": {
+      "passed": true,
+      "error": null,
+      "model_requests": 0,
+      "model_processes": 0,
+      "evaluators": 0,
+      "model_processes_reaped": true,
+      "sqlite_integrity": [
+        [
+          "ok"
+        ]
+      ],
+      "default_corrections": 0
+    }
+  },
+  "attempts_total": 3,
+  "model_processes_total": 3,
+  "evaluators_total": 23
+}

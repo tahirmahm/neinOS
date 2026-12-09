@@ -1,0 +1,605 @@
+{
+  "phase": "source",
+  "actions": [
+    {
+      "click": "createRoute",
+      "time": 350.884
+    },
+    {
+      "click": "generateButton",
+      "time": 350.91
+    },
+    {
+      "click": "applyButton",
+      "time": 374.637
+    },
+    {
+      "click": "applyButton",
+      "time": 374.727
+    },
+    {
+      "click": "saveButton",
+      "time": 374.793
+    }
+  ],
+  "oracle": [
+    {
+      "expected": 12,
+      "rendered": 12.0,
+      "stored": 12
+    },
+    {
+      "expected": 18,
+      "rendered": 18.0,
+      "stored": 18.0
+    },
+    {
+      "expected": 24,
+      "rendered": 24.0,
+      "stored": 24.0
+    }
+  ],
+  "corrections": [],
+  "passed": true,
+  "architecture": "aarch64",
+  "kernel": "7.0.0-1020-azure",
+  "uid": 1000,
+  "network_interfaces": [
+    "lo"
+  ],
+  "ipv4_routes": 0,
+  "internet_families_blocked": {
+    "AF_INET": true,
+    "AF_INET6": true
+  },
+  "root_read_only": true,
+  "cpu_affinity": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "effective_capabilities": 0,
+  "no_new_privileges": 1,
+  "runner_credentials_present": false,
+  "cpu_quota": 400000,
+  "cpu_period": 100000,
+  "memory_limit_bytes": 4294967296,
+  "swap_limit_bytes": 0,
+  "process_id": 32,
+  "boot_id": "41c72b9c-a13a-40fe-a0bf-db4473edec3a",
+  "qt": "6.8.2",
+  "graphics": "Qt Quick software, offscreen",
+  "prompt": "Build a degree planning worksheet. Give me two editable numbers named Seminars and Credits per seminar. Start with 4 seminars worth 3 credits each. Show their product as Planned seminar credits.",
+  "native_status": [
+    [
+      0.0,
+      "Preparing synthesis\u2026",
+      "0:00 elapsed"
+    ],
+    [
+      0.02,
+      "Verifying model integrity\u2026",
+      "0:00 elapsed"
+    ],
+    [
+      1.02,
+      "Verifying model integrity\u2026",
+      "0:01 elapsed"
+    ],
+    [
+      2.0,
+      "Verifying model integrity\u2026",
+      "0:02 elapsed"
+    ],
+    [
+      2.56,
+      "Loading the local model\u2026",
+      "0:02 elapsed"
+    ],
+    [
+      3.01,
+      "Loading the local model\u2026",
+      "0:03 elapsed"
+    ],
+    [
+      3.79,
+      "Waiting for the local model\u2026",
+      "0:03 elapsed  \u00b7  Attempt 1 of 2"
+    ],
+    [
+      4.01,
+      "Waiting for the local model\u2026",
+      "0:04 elapsed  \u00b7  Attempt 1 of 2"
+    ],
+    [
+      5.0,
+      "Waiting for the local model\u2026",
+      "0:05 elapsed  \u00b7  Attempt 1 of 2"
+    ],
+    [
+      5.43,
+      "Processing the prompt\u2026",
+      "0:05 elapsed  \u00b7  Attempt 1 of 2  \u00b7  64 prefill tokens"
+    ],
+    [
+      6.0,
+      "Processing the prompt\u2026",
+      "0:06 elapsed  \u00b7  Attempt 1 of 2  \u00b7  64 prefill tokens"
+    ],
+    [
+      7.01,
+      "Processing the prompt\u2026",
+      "0:07 elapsed  \u00b7  Attempt 1 of 2  \u00b7  64 prefill tokens"
+    ],
+    [
+      7.14,
+      "Processing the prompt\u2026",
+      "0:07 elapsed  \u00b7  Attempt 1 of 2  \u00b7  128 prefill tokens"
+    ],
+    [
+      8.01,
+      "Processing the prompt\u2026",
+      "0:08 elapsed  \u00b7  Attempt 1 of 2  \u00b7  128 prefill tokens"
+    ],
+    [
+      8.88,
+      "Processing the prompt\u2026",
+      "0:08 elapsed  \u00b7  Attempt 1 of 2  \u00b7  192 prefill tokens"
+    ],
+    [
+      9.0,
+      "Processing the prompt\u2026",
+      "0:09 elapsed  \u00b7  Attempt 1 of 2  \u00b7  192 prefill tokens"
+    ],
+    [
+      10.0,
+      "Processing the prompt\u2026",
+      "0:10 elapsed  \u00b7  Attempt 1 of 2  \u00b7  192 prefill tokens"
+    ],
+    [
+      10.67,
+      "Processing the prompt\u2026",
+      "0:10 elapsed  \u00b7  Attempt 1 of 2  \u00b7  256 prefill tokens"
+    ],
+    [
+      11.02,
+      "Processing the prompt\u2026",
+      "0:11 elapsed  \u00b7  Attempt 1 of 2  \u00b7  256 prefill tokens"
+    ],
+    [
+      11.44,
+      "Processing the prompt\u2026",
+      "0:11 elapsed  \u00b7  Attempt 1 of 2  \u00b7  278 prefill tokens"
+    ],
+    [
+      11.48,
+      "Generating the response\u2026",
+      "0:11 elapsed  \u00b7  Attempt 1 of 2  \u00b7  278 prefill tokens  \u00b7  1 tokens emitted"
+    ],
+    [
+      11.79,
+      "Generating the response\u2026",
+      "0:11 elapsed  \u00b7  Attempt 1 of 2  \u00b7  278 prefill tokens  \u00b7  4 tokens emitted"
+    ],
+    [
+      12.0,
+      "Generating the response\u2026",
+      "0:12 elapsed  \u00b7  Attempt 1 of 2  \u00b7  278 prefill tokens  \u00b7  4 tokens emitted"
+    ],
+    [
+      12.09,
+      "Generating the response\u2026",
+      "0:12 elapsed  \u00b7  Attempt 1 of 2  \u00b7  278 prefill tokens  \u00b7  7 tokens emitted"
+    ],
+    [
+      12.38,
+      "Generating the response\u2026",
+      "0:12 elapsed  \u00b7  Attempt 1 of 2  \u00b7  278 prefill tokens  \u00b7  10 tokens emitted"
+    ],
+    [
+      12.67,
+      "Generating the response\u2026",
+      "0:12 elapsed  \u00b7  Attempt 1 of 2  \u00b7  278 prefill tokens  \u00b7  13 tokens emitted"
+    ],
+    [
+      12.96,
+      "Generating the response\u2026",
+      "0:12 elapsed  \u00b7  Attempt 1 of 2  \u00b7  278 prefill tokens  \u00b7  16 tokens emitted"
+    ],
+    [
+      13.0,
+      "Generating the response\u2026",
+      "0:13 elapsed  \u00b7  Attempt 1 of 2  \u00b7  278 prefill tokens  \u00b7  16 tokens emitted"
+    ],
+    [
+      13.26,
+      "Generating the response\u2026",
+      "0:13 elapsed  \u00b7  Attempt 1 of 2  \u00b7  278 prefill tokens  \u00b7  19 tokens emitted"
+    ],
+    [
+      13.55,
+      "Generating the response\u2026",
+      "0:13 elapsed  \u00b7  Attempt 1 of 2  \u00b7  278 prefill tokens  \u00b7  22 tokens emitted"
+    ],
+    [
+      13.84,
+      "Generating the response\u2026",
+      "0:13 elapsed  \u00b7  Attempt 1 of 2  \u00b7  278 prefill tokens  \u00b7  25 tokens emitted"
+    ],
+    [
+      14.0,
+      "Generating the response\u2026",
+      "0:14 elapsed  \u00b7  Attempt 1 of 2  \u00b7  278 prefill tokens  \u00b7  25 tokens emitted"
+    ],
+    [
+      14.12,
+      "Generating the response\u2026",
+      "0:14 elapsed  \u00b7  Attempt 1 of 2  \u00b7  278 prefill tokens  \u00b7  28 tokens emitted"
+    ],
+    [
+      14.41,
+      "Generating the response\u2026",
+      "0:14 elapsed  \u00b7  Attempt 1 of 2  \u00b7  278 prefill tokens  \u00b7  31 tokens emitted"
+    ],
+    [
+      14.7,
+      "Generating the response\u2026",
+      "0:14 elapsed  \u00b7  Attempt 1 of 2  \u00b7  278 prefill tokens  \u00b7  34 tokens emitted"
+    ],
+    [
+      14.96,
+      "Generating the response\u2026",
+      "0:14 elapsed  \u00b7  Attempt 1 of 2  \u00b7  278 prefill tokens  \u00b7  37 tokens emitted"
+    ],
+    [
+      15.0,
+      "Generating the response\u2026",
+      "0:15 elapsed  \u00b7  Attempt 1 of 2  \u00b7  278 prefill tokens  \u00b7  37 tokens emitted"
+    ],
+    [
+      15.27,
+      "Generating the response\u2026",
+      "0:15 elapsed  \u00b7  Attempt 1 of 2  \u00b7  278 prefill tokens  \u00b7  40 tokens emitted"
+    ],
+    [
+      15.54,
+      "Generating the response\u2026",
+      "0:15 elapsed  \u00b7  Attempt 1 of 2  \u00b7  278 prefill tokens  \u00b7  43 tokens emitted"
+    ],
+    [
+      15.82,
+      "Generating the response\u2026",
+      "0:15 elapsed  \u00b7  Attempt 1 of 2  \u00b7  278 prefill tokens  \u00b7  46 tokens emitted"
+    ],
+    [
+      16.01,
+      "Generating the response\u2026",
+      "0:16 elapsed  \u00b7  Attempt 1 of 2  \u00b7  278 prefill tokens  \u00b7  46 tokens emitted"
+    ],
+    [
+      16.11,
+      "Generating the response\u2026",
+      "0:16 elapsed  \u00b7  Attempt 1 of 2  \u00b7  278 prefill tokens  \u00b7  49 tokens emitted"
+    ],
+    [
+      16.4,
+      "Generating the response\u2026",
+      "0:16 elapsed  \u00b7  Attempt 1 of 2  \u00b7  278 prefill tokens  \u00b7  52 tokens emitted"
+    ],
+    [
+      16.68,
+      "Generating the response\u2026",
+      "0:16 elapsed  \u00b7  Attempt 1 of 2  \u00b7  278 prefill tokens  \u00b7  55 tokens emitted"
+    ],
+    [
+      16.97,
+      "Generating the response\u2026",
+      "0:16 elapsed  \u00b7  Attempt 1 of 2  \u00b7  278 prefill tokens  \u00b7  58 tokens emitted"
+    ],
+    [
+      17.01,
+      "Generating the response\u2026",
+      "0:17 elapsed  \u00b7  Attempt 1 of 2  \u00b7  278 prefill tokens  \u00b7  58 tokens emitted"
+    ],
+    [
+      17.25,
+      "Generating the response\u2026",
+      "0:17 elapsed  \u00b7  Attempt 1 of 2  \u00b7  278 prefill tokens  \u00b7  61 tokens emitted"
+    ],
+    [
+      17.54,
+      "Generating the response\u2026",
+      "0:17 elapsed  \u00b7  Attempt 1 of 2  \u00b7  278 prefill tokens  \u00b7  64 tokens emitted"
+    ],
+    [
+      17.81,
+      "Generating the response\u2026",
+      "0:17 elapsed  \u00b7  Attempt 1 of 2  \u00b7  278 prefill tokens  \u00b7  67 tokens emitted"
+    ],
+    [
+      18.01,
+      "Generating the response\u2026",
+      "0:18 elapsed  \u00b7  Attempt 1 of 2  \u00b7  278 prefill tokens  \u00b7  67 tokens emitted"
+    ],
+    [
+      18.09,
+      "Generating the response\u2026",
+      "0:18 elapsed  \u00b7  Attempt 1 of 2  \u00b7  278 prefill tokens  \u00b7  70 tokens emitted"
+    ],
+    [
+      18.38,
+      "Generating the response\u2026",
+      "0:18 elapsed  \u00b7  Attempt 1 of 2  \u00b7  278 prefill tokens  \u00b7  73 tokens emitted"
+    ],
+    [
+      18.68,
+      "Generating the response\u2026",
+      "0:18 elapsed  \u00b7  Attempt 1 of 2  \u00b7  278 prefill tokens  \u00b7  76 tokens emitted"
+    ],
+    [
+      18.97,
+      "Generating the response\u2026",
+      "0:18 elapsed  \u00b7  Attempt 1 of 2  \u00b7  278 prefill tokens  \u00b7  79 tokens emitted"
+    ],
+    [
+      19.01,
+      "Generating the response\u2026",
+      "0:19 elapsed  \u00b7  Attempt 1 of 2  \u00b7  278 prefill tokens  \u00b7  79 tokens emitted"
+    ],
+    [
+      19.26,
+      "Generating the response\u2026",
+      "0:19 elapsed  \u00b7  Attempt 1 of 2  \u00b7  278 prefill tokens  \u00b7  82 tokens emitted"
+    ],
+    [
+      19.54,
+      "Generating the response\u2026",
+      "0:19 elapsed  \u00b7  Attempt 1 of 2  \u00b7  278 prefill tokens  \u00b7  85 tokens emitted"
+    ],
+    [
+      19.83,
+      "Generating the response\u2026",
+      "0:19 elapsed  \u00b7  Attempt 1 of 2  \u00b7  278 prefill tokens  \u00b7  88 tokens emitted"
+    ],
+    [
+      20.01,
+      "Generating the response\u2026",
+      "0:20 elapsed  \u00b7  Attempt 1 of 2  \u00b7  278 prefill tokens  \u00b7  88 tokens emitted"
+    ],
+    [
+      20.12,
+      "Generating the response\u2026",
+      "0:20 elapsed  \u00b7  Attempt 1 of 2  \u00b7  278 prefill tokens  \u00b7  91 tokens emitted"
+    ],
+    [
+      20.38,
+      "Generating the response\u2026",
+      "0:20 elapsed  \u00b7  Attempt 1 of 2  \u00b7  278 prefill tokens  \u00b7  94 tokens emitted"
+    ],
+    [
+      20.67,
+      "Generating the response\u2026",
+      "0:20 elapsed  \u00b7  Attempt 1 of 2  \u00b7  278 prefill tokens  \u00b7  97 tokens emitted"
+    ],
+    [
+      20.95,
+      "Generating the response\u2026",
+      "0:20 elapsed  \u00b7  Attempt 1 of 2  \u00b7  278 prefill tokens  \u00b7  100 tokens emitted"
+    ],
+    [
+      21.02,
+      "Generating the response\u2026",
+      "0:21 elapsed  \u00b7  Attempt 1 of 2  \u00b7  278 prefill tokens  \u00b7  100 tokens emitted"
+    ],
+    [
+      21.24,
+      "Generating the response\u2026",
+      "0:21 elapsed  \u00b7  Attempt 1 of 2  \u00b7  278 prefill tokens  \u00b7  103 tokens emitted"
+    ],
+    [
+      21.55,
+      "Generating the response\u2026",
+      "0:21 elapsed  \u00b7  Attempt 1 of 2  \u00b7  278 prefill tokens  \u00b7  106 tokens emitted"
+    ],
+    [
+      21.83,
+      "Generating the response\u2026",
+      "0:21 elapsed  \u00b7  Attempt 1 of 2  \u00b7  278 prefill tokens  \u00b7  109 tokens emitted"
+    ],
+    [
+      22.02,
+      "Generating the response\u2026",
+      "0:22 elapsed  \u00b7  Attempt 1 of 2  \u00b7  278 prefill tokens  \u00b7  109 tokens emitted"
+    ],
+    [
+      22.12,
+      "Generating the response\u2026",
+      "0:22 elapsed  \u00b7  Attempt 1 of 2  \u00b7  278 prefill tokens  \u00b7  112 tokens emitted"
+    ],
+    [
+      22.43,
+      "Generating the response\u2026",
+      "0:22 elapsed  \u00b7  Attempt 1 of 2  \u00b7  278 prefill tokens  \u00b7  115 tokens emitted"
+    ],
+    [
+      22.71,
+      "Generating the response\u2026",
+      "0:22 elapsed  \u00b7  Attempt 1 of 2  \u00b7  278 prefill tokens  \u00b7  118 tokens emitted"
+    ],
+    [
+      23.0,
+      "Generating the response\u2026",
+      "0:23 elapsed  \u00b7  Attempt 1 of 2  \u00b7  278 prefill tokens  \u00b7  121 tokens emitted"
+    ],
+    [
+      23.28,
+      "Generating the response\u2026",
+      "0:23 elapsed  \u00b7  Attempt 1 of 2  \u00b7  278 prefill tokens  \u00b7  124 tokens emitted"
+    ],
+    [
+      23.49,
+      "Checking the response\u2026",
+      "0:23 elapsed  \u00b7  Attempt 1 of 2  \u00b7  278 prefill tokens  \u00b7  126 tokens emitted"
+    ]
+  ],
+  "generation_seconds": 23.701,
+  "generated": {
+    "id": "",
+    "revision": 0,
+    "prompt": "Build a degree planning worksheet. Give me two editable numbers named Seminars and Credits per seminar. Start with 4 seminars worth 3 credits each. Show their product as Planned seminar credits.",
+    "program": {
+      "version": 1,
+      "title": "Degree Planning",
+      "fields": [
+        {
+          "id": "in_seminars",
+          "label": "Seminars",
+          "kind": "number",
+          "default": 4
+        },
+        {
+          "id": "in_seminars_credits",
+          "label": "Credits per seminar",
+          "kind": "number",
+          "default": 3
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out_seminars_credits",
+          "label": "Planned seminar credits",
+          "op": "multiply",
+          "args": [
+            "in_seminars",
+            "in_seminars_credits"
+          ]
+        }
+      ]
+    },
+    "values": {
+      "in_seminars": 4,
+      "in_seminars_credits": 3
+    },
+    "results": {
+      "out_seminars_credits": 12
+    },
+    "preview": "new",
+    "trace": {
+      "recomputed": [
+        "out_seminars_credits"
+      ],
+      "reused": []
+    },
+    "provenance": {
+      "sources": []
+    }
+  },
+  "model_at_exit": "qwen3.5-2b",
+  "database_after": {
+    "sqlite_integrity": [
+      [
+        "ok"
+      ]
+    ],
+    "verified_snapshot_hashes": [
+      [
+        "30430fb208e04262ae675ff5196a0399",
+        1,
+        "617f2f9baee815fe9178bdaa13ee6aa4281377dbaa08f4d8e777d4a97160243d"
+      ]
+    ],
+    "records": [
+      {
+        "capability": {
+          "id": "30430fb208e04262ae675ff5196a0399",
+          "program_sha256": "957d9a9033006b15fda7a24a0421ee116c64c78addadf0479d45d6df5b9a2365",
+          "version": 1
+        },
+        "created_at": "2026-12-09T10:03:31.248352+00:00",
+        "evaluator": "vektor-sis1/1",
+        "id": "30430fb208e04262ae675ff5196a0399",
+        "program": {
+          "fields": [
+            {
+              "default": 4,
+              "id": "in_seminars",
+              "kind": "number",
+              "label": "Seminars"
+            },
+            {
+              "default": 3,
+              "id": "in_seminars_credits",
+              "kind": "number",
+              "label": "Credits per seminar"
+            }
+          ],
+          "outputs": [
+            {
+              "args": [
+                "in_seminars",
+                "in_seminars_credits"
+              ],
+              "id": "out_seminars_credits",
+              "label": "Planned seminar credits",
+              "op": "multiply"
+            }
+          ],
+          "title": "Degree Planning",
+          "version": 1
+        },
+        "prompt": "Build a degree planning worksheet. Give me two editable numbers named Seminars and Credits per seminar. Start with 4 seminars worth 3 credits each. Show their product as Planned seminar credits.",
+        "provenance": {
+          "links": [],
+          "nodes": {
+            "in_seminars": {
+              "dependencies": [],
+              "evaluated_revision": 1,
+              "validity_sha256": "f1a83c7ff70b147b475d90b41973fc7ab3f6a18e9a9afdbc8ea8acd5bcaad4e9",
+              "value_sha256": "8ab31b5afaea56114427e1f01b81d001b079a0f59539f6db3f099816ca794055"
+            },
+            "in_seminars_credits": {
+              "dependencies": [],
+              "evaluated_revision": 1,
+              "validity_sha256": "806e4a47bcc53a673d08ba0e7d1c9755ea14d8da4010131ecc3815811fad8d1c",
+              "value_sha256": "fbd04e1aae9ce0b11a8946e2c9ac2619f7428a64d32d01eff61d809dcb70ee8e"
+            },
+            "out_seminars_credits": {
+              "dependencies": [
+                "in_seminars",
+                "in_seminars_credits"
+              ],
+              "evaluated_revision": 1,
+              "validity_sha256": "972bded15ea843a8d71a08658f3d362062628132704ba5520e6c0124d990b185",
+              "value_sha256": "dce81cca484053ef71096b308cb234b77b4ff19b507b7e033677c6a3827eaeef"
+            }
+          },
+          "sources": []
+        },
+        "results": {
+          "out_seminars_credits": 24.0
+        },
+        "revision": 1,
+        "state": "ready",
+        "trace": {
+          "changed_fields": [
+            "in_seminars",
+            "in_seminars_credits"
+          ],
+          "dispatches": 1,
+          "recomputed": [
+            "out_seminars_credits"
+          ],
+          "reused": [],
+          "shared": {}
+        },
+        "updated_at": "2026-12-09T10:03:31.248352+00:00",
+        "values": {
+          "in_seminars": 6.0,
+          "in_seminars_credits": 4.0
+        }
+      }
+    ]
+  },
+  "memory_peak_bytes": 1668079616
+}

@@ -1,0 +1,13 @@
+{
+  "scope": "Native EC2 userspace on the runner kernel; fresh application processes",
+  "host_arch": "aarch64",
+  "host_kernel": "7.0.0-1020-azure",
+  "kvm": {
+    "device_present": false,
+    "used": false,
+    "errno": 2
+  },
+  "qcow2_sha256": "aca19c8e9f292f942658536cfbf57bb3c433b8c8fe70417d503623bd217eea59",
+  "root_mount": "nbd read-only ext4 noload",
+  "cpus_requested": "0,1,2,3"
+}

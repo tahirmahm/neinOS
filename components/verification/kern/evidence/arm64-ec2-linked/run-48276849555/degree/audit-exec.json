@@ -1,0 +1,27 @@
+{
+  "phase": "audit",
+  "counts": {
+    "env": 1,
+    "chroot": 1,
+    "setpriv": 1,
+    "workflow.py": 1
+  },
+  "execs": [
+    {
+      "pid": 165,
+      "executable": "env"
+    },
+    {
+      "pid": 165,
+      "executable": "chroot"
+    },
+    {
+      "pid": 165,
+      "executable": "setpriv"
+    },
+    {
+      "pid": 165,
+      "executable": "workflow.py"
+    }
+  ]
+}
