@@ -1,0 +1,591 @@
+{
+  "observer_grim": {
+    "path": "/home/neinos/kern-optics/grim",
+    "sha256": "b5b035e7f2a63489921aa7987aa50b7e8d4ec8794ea9c6368f7f15dd386f7a8d"
+  },
+  "boot_id": "e77f6667-0807-4ec6-8563-5f18a9363467",
+  "cmdline": "BOOT_IMAGE=/boot/vmlinuz-6.12.121+deb13-arm64 root=PARTUUID=a36d6405-4f2a-424e-acc7-fb778ec85041 ro quiet console=tty0 console=ttyAMA0,115200",
+  "mem": [
+    "MemTotal:        4004948 kB",
+    "MemFree:         3279708 kB",
+    "MemAvailable:    3476052 kB"
+  ],
+  "cpu": 4,
+  "interfaces": [
+    "lo"
+  ],
+  "variables": {
+    "WAYFIRE_SOCKET": "/run/user/1000/neinos-wayfire-00fu0s0x/ipc.sock",
+    "NEINOS_COMPOSITOR": "wayfire",
+    "WAYLAND_DISPLAY": "wayland-1",
+    "XDG_SESSION_TYPE": "wayland",
+    "WLR_RENDERER": null
+  },
+  "outputs": {
+    "status": 0,
+    "out": "[\n  {\n    \"name\": \"Virtual-1\",\n    \"description\": \"Red Hat, Inc. QEMU Monitor (Virtual-1)\",\n    \"make\": \"Red Hat, Inc.\",\n    \"model\": \"QEMU Monitor\",\n    \"serial\": null,\n    \"physical_size\": {\n      \"width\": 320,\n      \"height\": 200\n    },\n    \"enabled\": true,\n    \"modes\": [\n      {\n        \"width\": 1280,\n        \"height\": 800,\n        \"refresh\": 74.994003,\n        \"preferred\": true,\n        \"current\": false\n      },\n      {\n        \"width\": 5120,\n        \"height\": 2160,\n        \"refresh\": 50.000000,\n        \"preferred\": false,\n        \"current\": false\n      },\n      {\n        \"width\": 4096,\n        \"height\": 2160,\n        \"refresh\": 50.000000,\n        \"preferred\": false,\n        \"current\": false\n      },\n      {\n        \"width\": 3840,\n        \"height\": 2160,\n        \"refresh\": 60.000000,\n        \"preferred\": false,\n        \"current\": false\n      },\n      {\n        \"width\": 3840,\n        \"height\": 2160,\n        \"refresh\": 59.939999,\n        \"preferred\": false,\n        \"current\": false\n      },\n      {\n        \"width\": 3840,\n        \"height\": 2160,\n        \"refresh\": 50.000000,\n        \"preferred\": false,\n        \"current\": false\n      },\n      {\n        \"width\": 1920,\n        \"height\": 1440,\n        \"refresh\": 60.000000,\n        \"preferred\": false,\n        \"current\": false\n      },\n      {\n        \"width\": 2560,\n        \"height\": 1080,\n        \"refresh\": 50.000000,\n        \"preferred\": false,\n        \"current\": false\n      },\n      {\n        \"width\": 1856,\n        \"height\": 1392,\n        \"refresh\": 59.994999,\n        \"preferred\": false,\n        \"current\": false\n      },\n      {\n        \"width\": 1792,\n        \"height\": 1344,\n        \"refresh\": 60.000000,\n        \"preferred\": false,\n        \"current\": false\n      },\n      {\n        \"width\": 2048,\n        \"height\": 1152,\n        \"refresh\": 60.000000,\n        \"preferred\": false,\n        \"current\": false\n      },\n      {\n        \"width\": 1920,\n        \"height\": 1200,\n        \"refresh\": 59.884998,\n        \"preferred\": false,\n        \"current\": false\n      },\n      {\n        \"width\": 1920,\n        \"height\": 1080,\n        \"refresh\": 60.000000,\n        \"preferred\": false,\n        \"current\": false\n      },\n      {\n        \"width\": 1920,\n        \"height\": 1080,\n        \"refresh\": 50.000000,\n        \"preferred\": false,\n        \"current\": false\n      },\n      {\n        \"width\": 1600,\n        \"height\": 1200,\n        \"refresh\": 60.000000,\n        \"preferred\": false,\n        \"current\": false\n      },\n      {\n        \"width\": 1680,\n        \"height\": 1050,\n        \"refresh\": 59.953999,\n        \"preferred\": false,\n        \"current\": false\n      },\n      {\n        \"width\": 1400,\n        \"height\": 1050,\n        \"refresh\": 59.978001,\n        \"preferred\": false,\n        \"current\": false\n      },\n      {\n        \"width\": 1280,\n        \"height\": 1024,\n        \"refresh\": 60.020000,\n        \"preferred\": false,\n        \"current\": false\n      },\n      {\n        \"width\": 1440,\n        \"height\": 900,\n        \"refresh\": 59.887001,\n        \"preferred\": false,\n        \"current\": true\n      },\n      {\n        \"width\": 1280,\n        \"height\": 960,\n        \"refresh\": 60.000000,\n        \"preferred\": false,\n        \"current\": false\n      },\n      {\n        \"width\": 1360,\n        \"height\": 768,\n        \"refresh\": 60.014999,\n        \"preferred\": false,\n        \"current\": false\n      },\n      {\n        \"width\": 1280,\n        \"height\": 768,\n        \"refresh\": 59.869999,\n        \"preferred\": false,\n        \"current\": false\n      },\n      {\n        \"width\": 1024,\n        \"height\": 768,\n        \"refresh\": 60.004002,\n        \"preferred\": false,\n        \"current\": false\n      },\n      {\n        \"width\": 800,\n        \"height\": 600,\n        \"refresh\": 60.317001,\n        \"preferred\": false,\n        \"current\": false\n      },\n      {\n        \"width\": 640,\n        \"height\": 480,\n        \"refresh\": 60.000000,\n        \"preferred\": false,\n        \"current\": false\n      },\n      {\n        \"width\": 640,\n        \"height\": 480,\n        \"refresh\": 59.939999,\n        \"preferred\": false,\n        \"current\": false\n      }\n    ],\n    \"position\": {\n      \"x\": 0,\n      \"y\": 0\n    },\n    \"transform\": \"normal\",\n    \"scale\": 1.000000,\n    \"adaptive_sync\": false\n  }\n]\n",
+    "err": ""
+  },
+  "profile": {
+    "status": 0,
+    "out": "{\"schema\": 1, \"session\": \"wayland\", \"compositor\": \"wayfire\", \"renderer\": \"unknown\", \"requested\": \"Auto\", \"selected\": \"Frost\", \"active\": \"Frost\", \"profiles\": {\"Auto\": {\"available\": true, \"reason\": \"Frost is active on this desktop.\"}, \"Liquid\": {\"available\": true, \"reason\": \"Calibrated compositor edge displacement on native shell surfaces.\"}, \"Frost\": {\"available\": true, \"reason\": \"Compositor blur is available on the calibrated native shell surfaces.\"}, \"Translucent\": {\"available\": true, \"reason\": \"Composited alpha on native shell surfaces.\"}, \"Solid\": {\"available\": true, \"reason\": \"Opaque surfaces with consistent contrast.\"}}, \"blur_protocols\": []}\n",
+    "err": ""
+  },
+  "drm": [
+    "/dev/dri/by-path",
+    "/dev/dri/card0",
+    "/dev/dri/renderD128"
+  ],
+  "session_log": "2026-12-09T10:15:23Z Starting Wayfire with the KERN optical session configuration.\n2026-12-09T10:15:46Z Wayfire mapped the native panel and dock.\n2026-12-09T10:15:46Z Native shell filtered tint enabled for Auto.\n",
+  "pci": {
+    "status": 0,
+    "out": "00:00.0 Host bridge [0600]: Red Hat, Inc. QEMU PCIe Host bridge [1b36:0008]\n\tSubsystem: Red Hat, Inc. Device [1af4:1100]\n00:01.0 Display controller [0380]: Red Hat, Inc. Virtio 1.0 GPU [1af4:1050] (rev 01)\n\tSubsystem: Red Hat, Inc. QEMU [1af4:1100]\n\tKernel driver in use: virtio-pci\n00:02.0 USB controller [0c03]: Red Hat, Inc. QEMU XHCI Host Controller [1b36:000d] (rev 01)\n\tSubsystem: Red Hat, Inc. Device [1af4:1100]\n\tKernel driver in use: xhci_hcd\n\tKernel modules: xhci_pci\n00:03.0 SCSI storage controller [0100]: Red Hat, Inc. Virtio block device [1af4:1001]\n\tSubsystem: Red Hat, Inc. Device [1af4:0002]\n\tKernel driver in use: virtio-pci\n00:04.0 SCSI storage controller [0100]: Red Hat, Inc. Virtio SCSI [1af4:1004]\n\tSubsystem: Red Hat, Inc. Device [1af4:0008]\n\tKernel driver in use: virtio-pci\n",
+    "err": ""
+  },
+  "driver": {
+    "status": 0,
+    "out": "/sys/bus/pci/drivers/virtio-pci\n/sys/bus/pci/drivers/virtio-pci\n",
+    "err": ""
+  },
+  "drm_journal": {
+    "status": 1,
+    "out": "-- No entries --\n",
+    "err": "Hint: You are currently not seeing messages from other users and the system.\n      Users in groups 'adm', 'systemd-journal' can see all messages.\n      Pass -q to turn off this notice.\n"
+  },
+  "rendernode_egl": {
+    "status": 0,
+    "out": "{\"vendor\": \"Mesa\", \"renderer\": \"virgl (LLVMPIPE (LLVM 19.1.7, 256 bits))\", \"gles_version\": \"OpenGL ES 3.2 Mesa 25.0.7-2+deb13u1\", \"render_node\": \"/dev/dri/renderD128\", \"egl_vendor\": \"Mesa Project\", \"egl_version\": \"1.5\"}\n",
+    "err": ""
+  },
+  "captures": {
+    "desktop-initial": {
+      "bytes": 1058482,
+      "sha256": "86c0ddb0f2210b219e2d1b7da8b6ee6740ec7f94ef4a38fa8c9fe13fa5e2690e"
+    },
+    "translucent": {
+      "bytes": 1071947,
+      "sha256": "d5132641148b01bede141f907900bba852d81da91b050589773599f4fffff812"
+    },
+    "translucent-moved": {
+      "bytes": 1057944,
+      "sha256": "d79997a214f859dc272d965e52938e4625c3f6b59e78f55403fd50754348b92a"
+    },
+    "frost": {
+      "bytes": 1028759,
+      "sha256": "4dca88a16842f78c8c1eaa13e441b2798de23903abc44c82894c80941ca62f41"
+    },
+    "frost-moved": {
+      "bytes": 1015118,
+      "sha256": "efe1da704b83c8d084f34b5779e6799aac5f2b724be65c385528e371c089ea9e"
+    },
+    "liquid": {
+      "bytes": 1029365,
+      "sha256": "b21058f76a1f0dd5e05e6dffc01182a4a518eac45961229c30baf65dc7d64660"
+    },
+    "liquid-moved": {
+      "bytes": 1015751,
+      "sha256": "06ce5477e1c78436afc6173688efd50587ca49e17f6ad7bb6265e591d8e98684"
+    },
+    "control-before": {
+      "bytes": 870920,
+      "sha256": "0e5fd181a8d9f284c362aa49b186f0002811326efd79070349da11ca822db186"
+    },
+    "control-after": {
+      "bytes": 871484,
+      "sha256": "7c084334bd40df0dc96fd0de6fc817b70821e0fe47c6505e88efc99ebc4bb8b0"
+    }
+  },
+  "peer": {
+    "pid": 720,
+    "exe": "/usr/bin/wayfire",
+    "cmdline": "wayfire -c /usr/share/neinos-shell/wayfire/wayfire.ini ",
+    "libraries": {
+      "/usr/lib/aarch64-linux-gnu/libEGL.so.1.1.0": "40c8eb369e48dd97017e504c6adf5e3ec7f9647c3f11625df4b55f73370ff3d9",
+      "/usr/lib/aarch64-linux-gnu/libEGL_mesa.so.0.0.0": "77229fa4fd9136f8e471ea0d9f95909d0966db401259d5bef3b14382d9d71f64",
+      "/usr/lib/aarch64-linux-gnu/libGLESv2.so.2.1.0": "955d7bf5a98cbcdf3a52c3e9160acfccc6e36efee479502a66c629bc68a89f05",
+      "/usr/lib/aarch64-linux-gnu/libgallium-25.0.7-2+deb13u1.so": "a8c1b59f6a80a0685d87735c4f6026ebc8f6508394f10f113eef345345f9a86d",
+      "/usr/lib/aarch64-linux-gnu/libwlroots-0.18.so": "926556cdbec5ff0120dacbb4bbb7600c9f534d3761df0e75c668211deffc9108",
+      "/usr/lib/aarch64-linux-gnu/wayfire/libblur.so": "83f95c123fbe3a5020b5096fc08886135f5ea2ed1342b97ed1014ad4afa71339",
+      "/usr/lib/neinos/wayfire/refraction/libwayfire-blur-base.so": "ef136117b845854455760387d23823937b154b0045cbae3a2454f4d383393dab"
+    }
+  },
+  "baseline": {
+    "live": {
+      "frost": true,
+      "liquid": true,
+      "active": "Frost",
+      "authenticated": true
+    },
+    "material": {
+      "status": 0,
+      "out": "{\"schema\": 1, \"session\": \"wayland\", \"compositor\": \"wayfire\", \"renderer\": \"unknown\", \"requested\": \"Auto\", \"selected\": \"Frost\", \"active\": \"Frost\", \"profiles\": {\"Auto\": {\"available\": true, \"reason\": \"Frost is active on this desktop.\"}, \"Liquid\": {\"available\": true, \"reason\": \"Calibrated compositor edge displacement on native shell surfaces.\"}, \"Frost\": {\"available\": true, \"reason\": \"Compositor blur is available on the calibrated native shell surfaces.\"}, \"Translucent\": {\"available\": true, \"reason\": \"Composited alpha on native shell surfaces.\"}, \"Solid\": {\"available\": true, \"reason\": \"Opaque surfaces with consistent contrast.\"}}, \"blur_protocols\": []}\n",
+      "err": ""
+    },
+    "views": [
+      {
+        "id": 3,
+        "title": "layer-shell",
+        "app-id": "wallpaper",
+        "geometry": {
+          "height": 900,
+          "width": 1440,
+          "x": 0,
+          "y": 0
+        },
+        "layer": "background",
+        "mapped": true,
+        "role": "desktop-environment"
+      },
+      {
+        "id": 4,
+        "title": "layer-shell",
+        "app-id": "neinos-dock",
+        "geometry": {
+          "height": 102,
+          "width": 620,
+          "x": 410,
+          "y": 786
+        },
+        "layer": "top",
+        "mapped": true,
+        "role": "desktop-environment"
+      },
+      {
+        "id": 5,
+        "title": "layer-shell",
+        "app-id": "neinos-panel",
+        "geometry": {
+          "height": 33,
+          "width": 1440,
+          "x": 0,
+          "y": 0
+        },
+        "layer": "top",
+        "mapped": true,
+        "role": "desktop-environment"
+      },
+      {
+        "id": 6,
+        "title": "Setup",
+        "app-id": "org.neinos.Setup",
+        "geometry": {
+          "height": 393,
+          "width": 686,
+          "x": 337,
+          "y": 223
+        },
+        "layer": "workspace",
+        "mapped": true,
+        "role": "toplevel"
+      },
+      {
+        "id": 8,
+        "title": "foot",
+        "app-id": "foot",
+        "geometry": {
+          "height": 526,
+          "width": 698,
+          "x": 327,
+          "y": 113
+        },
+        "layer": "workspace",
+        "mapped": true,
+        "role": "toplevel"
+      }
+    ]
+  },
+  "calibration_geometry": {
+    "height": 190,
+    "width": 440,
+    "x": 500,
+    "y": 314
+  },
+  "backdrop_before": {
+    "id": 10,
+    "title": "Backdrop calibration",
+    "app-id": "org.neinos.OpticsBackdrop",
+    "geometry": {
+      "height": 452,
+      "width": 762,
+      "x": 340,
+      "y": 199
+    },
+    "layer": "workspace",
+    "mapped": true,
+    "role": "toplevel"
+  },
+  "modes": {
+    "translucent": {
+      "live": {
+        "frost": true,
+        "liquid": true,
+        "active": null,
+        "authenticated": true
+      },
+      "material": {
+        "status": 0,
+        "out": "{\"schema\": 1, \"session\": \"wayland\", \"compositor\": \"wayfire\", \"renderer\": \"unknown\", \"requested\": \"Auto\", \"selected\": \"Translucent\", \"active\": \"Translucent\", \"profiles\": {\"Auto\": {\"available\": true, \"reason\": \"Translucent is active on this desktop.\"}, \"Liquid\": {\"available\": true, \"reason\": \"Calibrated compositor edge displacement on native shell surfaces.\"}, \"Frost\": {\"available\": true, \"reason\": \"Compositor blur is available on the calibrated native shell surfaces.\"}, \"Translucent\": {\"available\": true, \"reason\": \"Composited alpha on native shell surfaces.\"}, \"Solid\": {\"available\": true, \"reason\": \"Opaque surfaces with consistent contrast.\"}}, \"blur_protocols\": []}\n",
+        "err": ""
+      },
+      "views": [
+        {
+          "id": 3,
+          "title": "layer-shell",
+          "app-id": "wallpaper",
+          "geometry": {
+            "height": 900,
+            "width": 1440,
+            "x": 0,
+            "y": 0
+          },
+          "layer": "background",
+          "mapped": true,
+          "role": "desktop-environment"
+        },
+        {
+          "id": 4,
+          "title": "layer-shell",
+          "app-id": "neinos-dock",
+          "geometry": {
+            "height": 102,
+            "width": 620,
+            "x": 410,
+            "y": 786
+          },
+          "layer": "top",
+          "mapped": true,
+          "role": "desktop-environment"
+        },
+        {
+          "id": 5,
+          "title": "layer-shell",
+          "app-id": "neinos-panel",
+          "geometry": {
+            "height": 33,
+            "width": 1440,
+            "x": 0,
+            "y": 0
+          },
+          "layer": "top",
+          "mapped": true,
+          "role": "desktop-environment"
+        },
+        {
+          "id": 6,
+          "title": "Setup",
+          "app-id": "org.neinos.Setup",
+          "geometry": {
+            "height": 393,
+            "width": 686,
+            "x": 337,
+            "y": 223
+          },
+          "layer": "workspace",
+          "mapped": true,
+          "role": "toplevel"
+        },
+        {
+          "id": 8,
+          "title": "foot",
+          "app-id": "foot",
+          "geometry": {
+            "height": 526,
+            "width": 698,
+            "x": 327,
+            "y": 113
+          },
+          "layer": "workspace",
+          "mapped": true,
+          "role": "toplevel"
+        },
+        {
+          "id": 10,
+          "title": "Backdrop calibration",
+          "app-id": "org.neinos.OpticsBackdrop",
+          "geometry": {
+            "height": 452,
+            "width": 762,
+            "x": 340,
+            "y": 199
+          },
+          "layer": "workspace",
+          "mapped": true,
+          "role": "toplevel"
+        },
+        {
+          "id": 12,
+          "title": "layer-shell",
+          "app-id": "neinos-panel",
+          "geometry": {
+            "height": 190,
+            "width": 440,
+            "x": 500,
+            "y": 314
+          },
+          "layer": "top",
+          "mapped": true,
+          "role": "desktop-environment"
+        }
+      ]
+    },
+    "frost": {
+      "live": {},
+      "material": {
+        "status": 0,
+        "out": "{\"schema\": 1, \"session\": \"wayland\", \"compositor\": \"wayfire\", \"renderer\": \"unknown\", \"requested\": \"Auto\", \"selected\": \"Frost\", \"active\": \"Frost\", \"profiles\": {\"Auto\": {\"available\": true, \"reason\": \"Frost is active on this desktop.\"}, \"Liquid\": {\"available\": true, \"reason\": \"Calibrated compositor edge displacement on native shell surfaces.\"}, \"Frost\": {\"available\": true, \"reason\": \"Compositor blur is available on the calibrated native shell surfaces.\"}, \"Translucent\": {\"available\": true, \"reason\": \"Composited alpha on native shell surfaces.\"}, \"Solid\": {\"available\": true, \"reason\": \"Opaque surfaces with consistent contrast.\"}}, \"blur_protocols\": []}\n",
+        "err": ""
+      },
+      "views": [
+        {
+          "id": 3,
+          "title": "layer-shell",
+          "app-id": "wallpaper",
+          "geometry": {
+            "height": 900,
+            "width": 1440,
+            "x": 0,
+            "y": 0
+          },
+          "layer": "background",
+          "mapped": true,
+          "role": "desktop-environment"
+        },
+        {
+          "id": 4,
+          "title": "layer-shell",
+          "app-id": "neinos-dock",
+          "geometry": {
+            "height": 102,
+            "width": 620,
+            "x": 410,
+            "y": 786
+          },
+          "layer": "top",
+          "mapped": true,
+          "role": "desktop-environment"
+        },
+        {
+          "id": 5,
+          "title": "layer-shell",
+          "app-id": "neinos-panel",
+          "geometry": {
+            "height": 33,
+            "width": 1440,
+            "x": 0,
+            "y": 0
+          },
+          "layer": "top",
+          "mapped": true,
+          "role": "desktop-environment"
+        },
+        {
+          "id": 6,
+          "title": "Setup",
+          "app-id": "org.neinos.Setup",
+          "geometry": {
+            "height": 393,
+            "width": 686,
+            "x": 337,
+            "y": 223
+          },
+          "layer": "workspace",
+          "mapped": true,
+          "role": "toplevel"
+        },
+        {
+          "id": 8,
+          "title": "foot",
+          "app-id": "foot",
+          "geometry": {
+            "height": 526,
+            "width": 698,
+            "x": 327,
+            "y": 113
+          },
+          "layer": "workspace",
+          "mapped": true,
+          "role": "toplevel"
+        },
+        {
+          "id": 10,
+          "title": "Backdrop calibration",
+          "app-id": "org.neinos.OpticsBackdrop",
+          "geometry": {
+            "height": 452,
+            "width": 762,
+            "x": 357,
+            "y": 199
+          },
+          "layer": "workspace",
+          "mapped": true,
+          "role": "toplevel"
+        },
+        {
+          "id": 12,
+          "title": "layer-shell",
+          "app-id": "neinos-panel",
+          "geometry": {
+            "height": 190,
+            "width": 440,
+            "x": 500,
+            "y": 314
+          },
+          "layer": "top",
+          "mapped": true,
+          "role": "desktop-environment"
+        }
+      ]
+    },
+    "liquid": {
+      "live": {},
+      "material": {
+        "status": 0,
+        "out": "{\"schema\": 1, \"session\": \"wayland\", \"compositor\": \"wayfire\", \"renderer\": \"unknown\", \"requested\": \"Auto\", \"selected\": \"Liquid\", \"active\": \"Liquid\", \"profiles\": {\"Auto\": {\"available\": true, \"reason\": \"Liquid is active on this desktop.\"}, \"Liquid\": {\"available\": true, \"reason\": \"Calibrated compositor edge displacement on native shell surfaces.\"}, \"Frost\": {\"available\": true, \"reason\": \"Compositor blur is available on the calibrated native shell surfaces.\"}, \"Translucent\": {\"available\": true, \"reason\": \"Composited alpha on native shell surfaces.\"}, \"Solid\": {\"available\": true, \"reason\": \"Opaque surfaces with consistent contrast.\"}}, \"blur_protocols\": []}\n",
+        "err": ""
+      },
+      "views": [
+        {
+          "id": 3,
+          "title": "layer-shell",
+          "app-id": "wallpaper",
+          "geometry": {
+            "height": 900,
+            "width": 1440,
+            "x": 0,
+            "y": 0
+          },
+          "layer": "background",
+          "mapped": true,
+          "role": "desktop-environment"
+        },
+        {
+          "id": 4,
+          "title": "layer-shell",
+          "app-id": "neinos-dock",
+          "geometry": {
+            "height": 102,
+            "width": 620,
+            "x": 410,
+            "y": 786
+          },
+          "layer": "top",
+          "mapped": true,
+          "role": "desktop-environment"
+        },
+        {
+          "id": 5,
+          "title": "layer-shell",
+          "app-id": "neinos-panel",
+          "geometry": {
+            "height": 33,
+            "width": 1440,
+            "x": 0,
+            "y": 0
+          },
+          "layer": "top",
+          "mapped": true,
+          "role": "desktop-environment"
+        },
+        {
+          "id": 6,
+          "title": "Setup",
+          "app-id": "org.neinos.Setup",
+          "geometry": {
+            "height": 393,
+            "width": 686,
+            "x": 337,
+            "y": 223
+          },
+          "layer": "workspace",
+          "mapped": true,
+          "role": "toplevel"
+        },
+        {
+          "id": 8,
+          "title": "foot",
+          "app-id": "foot",
+          "geometry": {
+            "height": 526,
+            "width": 698,
+            "x": 327,
+            "y": 113
+          },
+          "layer": "workspace",
+          "mapped": true,
+          "role": "toplevel"
+        },
+        {
+          "id": 10,
+          "title": "Backdrop calibration",
+          "app-id": "org.neinos.OpticsBackdrop",
+          "geometry": {
+            "height": 452,
+            "width": 762,
+            "x": 357,
+            "y": 199
+          },
+          "layer": "workspace",
+          "mapped": true,
+          "role": "toplevel"
+        },
+        {
+          "id": 12,
+          "title": "layer-shell",
+          "app-id": "neinos-panel",
+          "geometry": {
+            "height": 190,
+            "width": 440,
+            "x": 500,
+            "y": 314
+          },
+          "layer": "top",
+          "mapped": true,
+          "role": "desktop-environment"
+        }
+      ]
+    }
+  },
+  "native_control": {
+    "id": 13,
+    "title": "Control Centre",
+    "app-id": "org.neinos.ControlCentre",
+    "geometry": {
+      "height": 372,
+      "width": 353,
+      "x": 1079,
+      "y": 41
+    },
+    "layer": "workspace",
+    "mapped": true,
+    "role": "toplevel"
+  },
+  "native_backdrop_before": {
+    "id": 10,
+    "title": "Backdrop calibration",
+    "app-id": "org.neinos.OpticsBackdrop",
+    "geometry": {
+      "height": 452,
+      "width": 762,
+      "x": 929,
+      "y": 53
+    },
+    "layer": "workspace",
+    "mapped": true,
+    "role": "toplevel"
+  },
+  "native_backdrop_after": {
+    "id": 10,
+    "title": "Backdrop calibration",
+    "app-id": "org.neinos.OpticsBackdrop",
+    "geometry": {
+      "height": 452,
+      "width": 762,
+      "x": 946,
+      "y": 53
+    },
+    "layer": "workspace",
+    "mapped": true,
+    "role": "toplevel"
+  },
+  "finished": true
+}
