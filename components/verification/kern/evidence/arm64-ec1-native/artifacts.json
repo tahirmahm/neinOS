@@ -1,0 +1,28 @@
+{
+  "repository": "tahirmahm/neinOS",
+  "workflow_branch": "verification/kern-native-arm64",
+  "input_qcow2_sha256": "f4e230d9105e2a14e74b5537d1bfbd41ed5142099230245e2e51dedbc8e5f221",
+  "runs": [
+    {
+      "id": 48269930169,
+      "commit": "ca951f789eb685515371b2f63bcaeb0b0e90552c",
+      "result": "GitHub denied draft asset GET with contents:read; no image trial"
+    },
+    {
+      "id": 48270244556,
+      "commit": "68061f076bcda2561f70a22d1177173a57937f6c",
+      "result": "Files restored and mounted; incomplete preflight profile, no inference",
+      "artifact_id": 16268075157,
+      "archive_bytes": 807,
+      "archive_sha256": "c27a537e27644c533ece5016cb2a422c0ee5a69a9e763759d303d66308ee1317"
+    },
+    {
+      "id": 48271432006,
+      "commit": "cb51c51fb972cc22fb34eb406863b44a3f8511b4",
+      "result": "passed",
+      "artifact_id": 16267968503,
+      "archive_bytes": 221412,
+      "archive_sha256": "f6d4c9c81633ec4ae54bb9106aab3b17501c2f28b625c70675b083c254b8ebef"
+    }
+  ]
+}
