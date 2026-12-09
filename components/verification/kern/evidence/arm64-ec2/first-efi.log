@@ -1,0 +1,10 @@
+UEFI firmware (version 2025.02-8+deb13u1 built at 18:06:17 on Nov  8 2025)
+[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01HBdsDxe: loading Boot0001 "UEFI Misc Device" from PciRoot(0x0)/Pci(0x3,0x0)
+BdsDxe: starting Boot0001 "UEFI Misc Device" from PciRoot(0x0)/Pci(0x3,0x0)
+/dev/vda1: clean, 51932/1040384 files, 965394/4161531 blocks
+[!p]104[?7h[    8.001666] systemd-ssh-generator[254]: Failed to query local AF_VSOCK CID: Cannot assign requested address
+[    8.008885] (sd-exec-[244]: /usr/lib/systemd/system-generators/systemd-ssh-generator failed with exit status 1.
+[!p]104[?7h[6n[32766;32766H[6n[!p]104[?7h[6n[32766;32766H[6n
+Debian GNU/Linux 13 neinos-delta ttyAMA0
+
+neinos-delta login: 
