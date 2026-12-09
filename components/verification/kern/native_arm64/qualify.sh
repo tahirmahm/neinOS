@@ -57,6 +57,6 @@ Path(out).write_text(json.dumps({"scope": "Native EC1 userspace on the runner ke
     "root_mount": mode + " read-only ext4 noload", "cpus_requested": cpus}, indent=2) + "\n")
 PY
 systemd-run --quiet --wait --pipe --collect --service-type=exec \
-    -p MemoryMax=4294967296 -p MemorySwapMax=0 -p CPUQuota=400% -p "AllowedCPUs=$cpus" -p TasksMax=128 \
+    -p MemoryMax=4294967296 -p MemorySwapMax=0 -p CPUQuota=400% -p "AllowedCPUs=$cpus" -p TasksMax=128 -p 'RestrictAddressFamilies=AF_UNIX AF_NETLINK' \
     /usr/bin/unshare --mount --pid --fork --kill-child --net --ipc --uts --propagation private \
     "$here/namespace.sh" "$work" "$uid" "$gid"

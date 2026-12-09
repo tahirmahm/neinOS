@@ -1,4 +1,5 @@
 """One real installed Searchlight process per phase. Requires the constrained EC1 namespace."""
+import errno
 import hashlib
 import json
 import math
@@ -38,16 +39,32 @@ def profile():
     affinity = sorted(os.sched_getaffinity(0))
     nics = [name for _, name in socket.if_nameindex()]
     status = dict(line.split(":", 1) for line in Path("/proc/self/status").read_text().splitlines() if ":" in line)
-    assert memory == 4 * 1024**3 and swap == 0 and quota == 4 * period and len(affinity) == 4
-    assert nics == ["lo"] and len(Path("/proc/net/route").read_text().splitlines()) == 1
-    assert os.geteuid() and int(status["CapEff"].strip(), 16) == 0 and status["NoNewPrivs"].strip() == "1"
-    assert platform.machine() == "aarch64" and os.statvfs("/").f_flag & os.ST_RDONLY
-    assert not any(key.startswith(("GITHUB_", "GH_", "ACTIONS_")) for key in os.environ)
+    routes = [line.split()[1] for line in Path("/proc/net/route").read_text().splitlines()[1:] if line.strip()]
+    blocked = {}
+    for family in (socket.AF_INET, socket.AF_INET6):
+        try:
+            with socket.socket(family, socket.SOCK_STREAM):
+                blocked[family.name] = False
+        except OSError as exc:
+            blocked[family.name] = exc.errno in (errno.EPERM, errno.EACCES, errno.EAFNOSUPPORT)
     return {"architecture": platform.machine(), "kernel": platform.release(), "uid": os.geteuid(),
-            "network_interfaces": nics, "default_routes": 0, "rootfs": "read-only", "cpu_affinity": affinity,
+            "network_interfaces": nics, "ipv4_routes": len(routes), "internet_families_blocked": blocked,
+            "root_read_only": bool(os.statvfs("/").f_flag & os.ST_RDONLY), "cpu_affinity": affinity,
+            "effective_capabilities": int(status["CapEff"].strip(), 16),
+            "no_new_privileges": int(status["NoNewPrivs"].strip()),
+            "runner_credentials_present": any(k.startswith(("GITHUB_", "GH_", "ACTIONS_")) for k in os.environ),
             "cpu_quota": quota, "cpu_period": period, "memory_limit_bytes": memory, "swap_limit_bytes": swap,
             "process_id": os.getpid(), "boot_id": Path("/proc/sys/kernel/random/boot_id").read_text().strip(),
             "qt": qVersion(), "graphics": "Qt Quick software, offscreen"}
+
+
+def check_limits(row):
+    assert row["memory_limit_bytes"] == 2**32 and row["swap_limit_bytes"] == 0, "4 GiB/no-swap limit missing"
+    assert row["cpu_quota"] == 4 * row["cpu_period"] and len(row["cpu_affinity"]) == 4, "four-CPU limit missing"
+    assert all(row["internet_families_blocked"].values()) and row["ipv4_routes"] == 0, "network access available"
+    assert row["uid"] > 0 and row["effective_capabilities"] == 0 and row["no_new_privileges"], "privileged child"
+    assert row["architecture"] == "aarch64" and row["root_read_only"], "expected ARM64 read-only userspace"
+    assert not row["runner_credentials_present"], "unexpected runner variables"
 
 
 def walk(item):
@@ -182,6 +199,7 @@ def main():
     ui = None
     try:
         report.update(profile())
+        check_limits(report)
         app = QGuiApplication([sys.argv[0]])
         app.setApplicationName("Searchlight")
         engine, bridge = load(app)
