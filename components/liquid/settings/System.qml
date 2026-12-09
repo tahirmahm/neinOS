@@ -19,6 +19,8 @@ ApplicationWindow {
     function showModule(key) { return !settings.controlLayout.hidden.includes(key) }
     function moduleRow(key) { return settings.controlLayout.order.indexOf(key) }
     property bool restoreAfterScalePreview: false
+    property bool scaleRequestInFlight: false
+    property var scaleAfterMaximize: null
     property real setupLaunchOffsetX: 0
     property real setupLaunchOffsetY: 0
     readonly property bool compact: mode === "control"
@@ -91,12 +93,48 @@ ApplicationWindow {
     }
 
     function previewDisplayScale(output, target, previous) {
-        // A floating Wayland window can retain its old position as the work area shrinks.
+        if (window.scaleRequestInFlight || target === previous)
+            return
+        window.scaleRequestInFlight = true
         if (!window.welcome && !window.compact && target > previous && window.visibility === Window.Windowed) {
             window.restoreAfterScalePreview = true
+            window.scaleAfterMaximize = { output: output, target: target, oldWidth: window.width, oldHeight: window.height }
             window.showMaximized()
+            maximizeTimeout.start()
+            return
         }
         settings.previewScale(output, target)
+    }
+
+    // Wayland acknowledges maximize with a configure. QWindow can announce the
+    // requested state before the client has resized and submitted that frame.
+    onFrameSwapped: {
+        if (window.scaleAfterMaximize && window.visibility === Window.Maximized
+                && (window.width !== window.scaleAfterMaximize.oldWidth || window.height !== window.scaleAfterMaximize.oldHeight
+                    || window.width >= Screen.desktopAvailableWidth - 2) && !settledScale.running)
+            settledScale.start()
+    }
+    Timer {
+        id: settledScale
+        interval: 200
+        onTriggered: {
+            const request = window.scaleAfterMaximize
+            if (request) {
+                window.scaleAfterMaximize = null
+                maximizeTimeout.stop()
+                settings.previewScale(request.output, request.target)
+            }
+        }
+    }
+    Timer {
+        id: maximizeTimeout
+        interval: 30000
+        onTriggered: {
+            if (window.scaleAfterMaximize) {
+                window.scaleAfterMaximize = null
+                settings.cancelScalePreparation()
+            }
+        }
     }
 
     Component.onCompleted: {
@@ -125,6 +163,7 @@ ApplicationWindow {
                 confirmScale.close()
         }
         function onScalePreviewFinished(kept) {
+            window.scaleRequestInFlight = false
             if (window.restoreAfterScalePreview && !kept && window.visible && window.visibility === Window.Maximized)
                 window.showNormal()
             window.restoreAfterScalePreview = false
@@ -472,8 +511,14 @@ ApplicationWindow {
                         textRole: "label"
                         valueRole: "value"
                         currentIndex: model.findIndex(function(option) { return option.value === displayRow.modelData.scale })
-                        enabled: !settings.preview.token
-                        onActivated: window.previewDisplayScale(displayRow.modelData.name, currentValue, displayRow.modelData.scale)
+                        enabled: !window.scaleRequestInFlight && !settings.preview.token
+                        onActivated: {
+                            const requested = currentValue
+                            currentIndex = Qt.binding(function() {
+                                return model.findIndex(function(option) { return option.value === displayRow.modelData.scale })
+                            })
+                            window.previewDisplayScale(displayRow.modelData.name, requested, displayRow.modelData.scale)
+                        }
                     }
                 }
             }
