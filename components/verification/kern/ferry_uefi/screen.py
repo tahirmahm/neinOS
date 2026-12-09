@@ -1,10 +1,8 @@
 """Locate and click actual guest desktop controls through the QMP scanout."""
 import csv
 import io
-import json
 import re
 import shutil
-import socket
 import subprocess
 import time
 
@@ -13,21 +11,9 @@ def normalized(text):
 
 
 class Display:
-    def __init__(self, boot, work, out, guest):
+    def __init__(self, q, work, out, guest):
         self.work,self.out,self.guest = work,out,guest
-        self.socket = socket.socket(socket.AF_UNIX)
-        self.socket.settimeout(12)
-        self.socket.connect(str(boot/'qmp.sock'))
-        self.wire = self.socket.makefile('rwb',buffering=0)
-        assert 'QMP' in json.loads(self.wire.readline())
-        self.call('qmp_capabilities')
-
-    def call(self,api,args=None):
-        self.wire.write((json.dumps({'execute':api,'arguments':args or {}})+'\n').encode())
-        while True:
-            reply = json.loads(self.wire.readline())
-            if 'error' in reply: raise RuntimeError(reply['error'])
-            if 'return' in reply: return reply['return']
+        self.call = q.call
 
     def sample(self):
         self.call('screendump',{'filename':str(self.work/'frame.ppm')})

@@ -63,7 +63,7 @@ try:
                "command":Path(f"/proc/{process.pid}/cmdline").read_bytes().decode().strip("\0").split("\0"),
                "query_cpus":q.call("query-cpus-fast"),"query_memory_size":q.call("query-memory-size-summary")}
     (evidence/"host.json").write_text(json.dumps(profile,indent=2)+"\n")
-    display = Display(machine,run,evidence,process)
+    display = Display(q,run,evidence,process)
     target = display.wait("setup",lambda: display.phrase("open","desktop") if "welcome" in display.text.lower() else None,620)
     display.click(target)
     display.wait("desktop",lambda: not display.phrase("open","desktop") and "intelligence" in display.text.lower(),145)
