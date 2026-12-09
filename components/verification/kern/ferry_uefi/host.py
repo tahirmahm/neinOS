@@ -10,6 +10,7 @@ import sys
 import time
 from PIL import Image
 from qmp import QMP
+from screen import Display
 
 here = Path(__file__).resolve().parent
 run = Path(os.environ["FERRY_RUN"]).resolve()
@@ -62,13 +63,15 @@ try:
                "command":Path(f"/proc/{process.pid}/cmdline").read_bytes().decode().strip("\0").split("\0"),
                "query_cpus":q.call("query-cpus-fast"),"query_memory_size":q.call("query-memory-size-summary")}
     (evidence/"host.json").write_text(json.dumps(profile,indent=2)+"\n")
-    time.sleep(50)
-    frame("desktop")
+    display = Display(machine,run,evidence,process)
+    target = display.wait("setup",lambda: display.phrase("open","desktop") if "welcome" in display.text.lower() else None,620)
+    display.click(target)
+    display.wait("desktop",lambda: not display.phrase("open","desktop") and "intelligence" in display.text.lower(),145)
     # Standard shell accelerator as on the primary guest. The CD holds QA only.
-    command = "udisksctl mount -b /dev/sr0; python3 /media/neinos/KERNTEST/run.py"
+    command = "udisksctl mount -b /dev/sr0 > ferry-mount.log 2>&1; python3 \"$(lsblk -no MOUNTPOINT /dev/sr0)/run.py\" > ferry-launch.log 2>&1"
     for attempt in range(2):
         q.key("meta_l","ret")
-        time.sleep(10)
+        display.wait("terminal-"+str(attempt),lambda: "neinos-delta" in display.text.lower() or "neinos@" in display.text.lower(),145)
         q.text(command)
         q.key("ret")
         time.sleep(35)
@@ -77,6 +80,8 @@ try:
             print("Read-only CD observer launched in the desktop session",flush=True)
             break
         frame("startup-"+str(attempt))
+        for filename in ("ferry-mount.log","ferry-launch.log"):
+            sp.run([sys.executable,str(here/"read-ext4.py"),frozen,str(evidence),"/home/neinos/"+filename],capture_output=True,timeout=25)
     else:
         raise RuntimeError("Terminal did not start the CD observer")
     for pos in range(26):

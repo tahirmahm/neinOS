@@ -20,7 +20,7 @@ jobs:
       - name: Install official distribution packages
         run: |
           sudo apt-get -qq update
-          sudo apt-get install -y --no-install-recommends qemu-utils qemu-system-arm qemu-efi-aarch64 xorriso python3-pil
+          sudo apt-get install -y --no-install-recommends qemu-utils qemu-system-arm qemu-efi-aarch64 xorriso python3-pil tesseract-ocr
       - name: Cold boot the public image and exercise Searchlight's native controls
         run: FERRY_RUN="$RUNNER_TEMP/ferry" bash components/verification/kern/ferry_uefi/host.sh
       - name: Preserve native frames, Objective history and compiler counters

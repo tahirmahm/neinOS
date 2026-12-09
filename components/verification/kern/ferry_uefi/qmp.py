@@ -13,9 +13,10 @@ class QMP:
  def key(self,*keys):
   self.call('input-send-event',{'events':[{'type':'key','data':{'down':down,'key':{'type':'qcode','data':k}}} for down in (True,False) for k in (keys if down else reversed(keys))]})
  def text(self,text):
-  special={' ':'spc','/':'slash',';':'semicolon','.':'dot','-':'minus'}
+  special={">":("shift","dot"),"&":("shift","7"),'"':("shift","apostrophe"),"$":("shift","4"),"(":("shift","9"),")":("shift","0"),"@":("shift","2"),' ':'spc','/':'slash' ,';':'semicolon','.':'dot','-':'minus'}
   for c in text:
-   self.key(*(['shift',c.lower()] if c.isupper() else [special.get(c,c)]));time.sleep(.065)
+   keys = special.get(c,("shift",c.lower()) if c.isupper() else (c,))
+   self.key(*((keys,) if isinstance(keys,str) else keys));time.sleep(.09)
  def snapshot(self,path):
   self.call('stop')
   try:
