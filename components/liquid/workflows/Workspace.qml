@@ -272,17 +272,18 @@ ApplicationWindow {
                 Layout.fillHeight: true
                 clip: true
                 spacing: 2
-                model: section === "workflows" ? view.workflows : view.projects
+                model: window.section === "workflows" ? view.workflows : view.projects
                 ScrollBar.vertical: ScrollBar { }
                 delegate: Choice {
                     required property var modelData
+                    objectName: "library-row-" + modelData.id
                     width: ListView.view.width - 4
                     text: modelData.name
-                    selected: section === "workflows" ? modelData.id === view.activeWorkflow : modelData.id === view.activeProject
-                    glyph: section === "workflows" ? "workflow" : "document"
+                    selected: window.section === "workflows" ? modelData.id === view.activeWorkflow : modelData.id === view.activeProject
+                    glyph: window.section === "workflows" ? "workflow" : "document"
                     enabled: !view.busy
                     onClicked: {
-                        if (section === "workflows") {
+                        if (window.section === "workflows") {
                             controller.selectWorkflow(modelData.id)
                             workflowPage = "details"
                         } else {
@@ -330,6 +331,7 @@ ApplicationWindow {
                     clip: true
                     contentWidth: availableWidth
                     ScrollBar.horizontal.policy: ScrollBar.AlwaysOff
+                    ScrollBar.vertical: ScrollBar { policy: ScrollBar.AsNeeded; active: true }
                     ColumnLayout {
                         width: host.availableWidth
                         spacing: 14
@@ -501,7 +503,6 @@ ApplicationWindow {
                                 Accessible.name: "Choose a saved run to inspect"
                                 onActivated: index => controller.selectRun(view.runs[index].key)
                             }
-                            Copy { Layout.fillWidth: true; visible: view.activeRun !== ""; text: view.runLabel }
                             Repeater {
                                 model: view.runLog
                                 Copy { required property string modelData; Layout.fillWidth: true; text: modelData }

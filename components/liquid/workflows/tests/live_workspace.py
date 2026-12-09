@@ -154,6 +154,7 @@ def run(daemon, captures, model):
                 capture(window, captures / "workflow-editor.png")
                 click(window, "save-workflow")
                 assert workspace.view["workflows"][0]["steps"][0]["query"] == "ledger"
+                workflow_key = workspace.view["workflows"][0]["id"]
                 click(window, "run-workflow")
                 until(lambda: workspace.view["runLabel"] == "Completed", "offline search completed")
                 assert "found 1 matching file" in workspace.view["runLog"][0], workspace.view
@@ -194,6 +195,12 @@ def run(daemon, captures, model):
                 assert content == "Project ledger for the community studio.\n\nTotal: 29", content
                 assert numbers.read_text() == "4\n25\n"
                 print("PASS native Delta Intent persistence, changed-source denial, selective reuse, verified new artifact")
+
+                click(window, "saved-workflows-tab")
+                click(window, "library-row-" + workflow_key)
+                assert workspace.view["activeWorkflow"] == workflow_key
+                assert len(workspace.view["runs"]) == 2
+                print("PASS sidebar navigation restores the selected saved workflow and history")
 
                 restarted = Workspace()
                 assert len(restarted.view["workflows"]) == 1 and len(restarted.view["projects"]) == 1
