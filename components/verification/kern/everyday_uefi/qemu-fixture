@@ -1,0 +1,8 @@
+#!/usr/bin/python3
+"""Limit the sealed network-enabled test guest to an explicit loopback HTTP fixture."""
+import os,sys
+args=sys.argv[1:]
+index=args.index('-netdev')+1
+assert args[index]=='user,id=qa'
+args[index]='user,id=qa,restrict=on,guestfwd=tcp:10.0.2.100:8080-cmd:nc 127.0.0.1 8765'
+os.execvp('qemu-system-aarch64',['qemu-system-aarch64',*args])

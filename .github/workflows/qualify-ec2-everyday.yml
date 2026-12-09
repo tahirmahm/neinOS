@@ -1,0 +1,45 @@
+name: Qualify ordinary desktop journeys in sealed EC2 ARM64 UEFI
+on:
+  push:
+    branches: [verification/ec2-everyday-uefi]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  desktop:
+    if: github.repository == 'tahirmahm/neinOS' && github.ref == 'refs/heads/verification/ec2-everyday-uefi'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            components/foundation
+            components/verification/kern/ferry_uefi
+            components/verification/kern/everyday_uefi
+      - name: Fetch and verify the anonymously distributed Complete image
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/desktop/evidence"
+          cd "$RUNNER_TEMP/desktop"
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/tahirmahm/neinOS/6a0c8a64a578acb1b639783c25f23b819d1a60ed/downloads/EC2/download-ec2.sh -o get.sh
+          echo '103d373c760a9dcb33c827f2295ca62f98d97d4c4411bfeeaf1baeea9e6f3916  get.sh' | sha256sum --strict -c -
+          sh get.sh
+      - name: Install host display capture and fixture tools
+        run: |
+          sudo apt-get -qq update
+          sudo apt-get install -y --no-install-recommends qemu-utils qemu-system-arm qemu-efi-aarch64 xorriso python3-pil tesseract-ocr tesseract-ocr-eng netcat-openbsd
+      - name: Exercise browser, local documents, native windows, sound and account controls
+        run: |
+          probe=components/verification/kern/everyday_uefi
+          xorriso -as mkisofs -V KERNTEST -J -R -o "$RUNNER_TEMP/desktop/test.iso" "$probe/media"
+          /usr/bin/python3 "$probe/desktop.py"
+      - name: Preserve observed desktop and file evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ec2-everyday-${{ github.run_id }}
+          path: ${{ runner.temp }}/desktop/evidence/
+          retention-days: 14
+          if-no-files-found: warn
