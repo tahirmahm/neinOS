@@ -37,8 +37,14 @@ def main(root=Path("/")):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=["install", "rollback"])
     args = parser.parse_args()
-    if (root == Path("/") and os.geteuid()) or json.loads((root / "usr/share/neinos-kern/release.json").read_text())["source_commit"] != BASE:
-        raise SystemExit("Run with sudo on the EC2 installation.")
+    if root == Path("/") and os.geteuid():
+        raise SystemExit("Use sh phase-a.sh install or rollback from the signed-in desktop account.")
+    try:
+        version = json.loads((root / "usr/share/neinos-kern/release.json").read_text())
+    except (OSError, ValueError):
+        raise SystemExit("KERN EC2 release metadata is missing or unreadable.")
+    if version.get("source_commit") != BASE:
+        raise SystemExit("This update requires the EC2 installation. No files changed.")
     state = root / "var/lib/neinos-phase-a"
     state.mkdir(mode=0o700, exist_ok=True)
     lock = (state / "lock").open("a")
