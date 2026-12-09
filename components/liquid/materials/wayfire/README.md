@@ -33,3 +33,5 @@ The rewritten Cutefish desktop is a separate C++/Skia shell, compositor and nati
 [Cutefish build requirements](https://github.com/cutefishos/cutefish/blob/5589a98d0ef9ddb60e06725760a711a71bdf5ab7/docs/building.md) · [Cutefish compositor architecture](https://github.com/cutefishos/cutefish/blob/5589a98d0ef9ddb60e06725760a711a71bdf5ab7/docs/architecture.md)
 
 [ARM64 test instructions, captured frames and measurements](qa/README.md)
+
+The desktop's lock action uses the separately pinned Debian `swaylock=1.8.2-1` package (28,644 bytes). The stock compositor closure above excludes this optional user-facing function. Debian's PAM configuration and package notice are installed by dpkg.
