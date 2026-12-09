@@ -8,6 +8,8 @@ usage() {
 }
 [[ $# -ge 2 ]] || usage
 edition=$1
+profile=${NEINOS_KERN_SYNTHESIS_PROFILE:-standard}
+case "$profile" in standard|compact|tcg-evaluation) ;; *) echo 'Unknown synthesis profile.' >&2; exit 2 ;; esac
 case "$edition:$#" in core:2|complete:4) ;; *) usage ;; esac
 repo=$(cd -- "$(dirname -- "$0")/.." && pwd)
 source_dir="$repo/components/kern"
@@ -20,7 +22,7 @@ install -d "$stage"
 DESTDIR="$stage" PREFIX=/usr "$repo/components/liquid/install.sh"
 install -Dm644 "$repo/LICENSE" "$stage/usr/share/doc/neinos-kern/LICENSE"
 kern="$stage/usr/share/neinos-kern"
-for filename in engine.py store.py vektor.py sandbox.py _kern_worker.py synthesis.py models.py model_runner.py remote_provider.py formula.py maintenance.py registry.py composition.py; do
+for filename in engine.py store.py vektor.py sandbox.py _kern_worker.py synthesis.py models.py model_runner.py remote_provider.py formula.py tcg_profile.py maintenance.py registry.py composition.py; do
     test -s "$source_dir/$filename"
 done
 test -s "$source_dir/ui/launch.py"
@@ -83,8 +85,8 @@ with target.open("rb") as stream:
         raise SystemExit("Staged weights failed size or SHA-256 verification.")
 PY
 fi
-printf '{"name":"neinOS KERN","edition":"%s","source_commit":"%s","model_id":"%s","base_sha256":"%s"}\n' \
-    "$edition" "$(git -C "$repo" rev-parse HEAD)" "$model_id" \
+printf '{"name":"neinOS KERN","edition":"%s","source_commit":"%s","model_id":"%s","synthesis_profile":"%s","base_sha256":"%s"}\n' \
+    "$edition" "$(git -C "$repo" rev-parse HEAD)" "$model_id" "$profile" \
     9eb294570c575ae66871d14a368c50917808766b00bacd2638025706323fb6b9 > "$kern/release.json"
 find "$stage" \( -type f -o -type d \) -exec chmod a+rX -- {} +
 mv -nT -- "$stage" "$dest"
