@@ -19,6 +19,22 @@ class ServiceTests(unittest.TestCase):
         self.addCleanup(env.stop)
         self.store = services.Preferences()
 
+    def test_cold_material_query_retries_only_a_timeout(self):
+        expired = services.subprocess.TimeoutExpired(["neinos-materials"], 4)
+        delayed = services.ServiceError("material status timed out")
+        delayed.__cause__ = expired
+        state = services.fallback_materials()
+        state.update(selected="Frost", active="Frost")
+        with patch.object(services, "command", side_effect=[delayed, json.dumps(state)]) as run:
+            self.assertEqual(services.materials()["active"], "Frost")
+            self.assertEqual(run.call_args.kwargs, {"timeout": 15})
+        with patch.object(services, "command", side_effect=[delayed, delayed]) as run:
+            self.assertEqual(services.materials()["selected"], "Solid")
+            self.assertEqual(run.call_count, 2)
+        with patch.object(services, "command", side_effect=services.ServiceError("unavailable")) as run:
+            self.assertEqual(services.materials()["selected"], "Solid")
+            self.assertEqual(run.call_count, 1)
+
     def test_control_modules_recover_order_from_old_or_malformed_preferences(self):
         expected = list(services.CONTROL_MODULES)
         self.assertEqual(services.control_layout({"controlCentre": None})["order"], expected)
