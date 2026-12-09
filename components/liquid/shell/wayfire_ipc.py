@@ -29,9 +29,9 @@ def peer_pid(channel):
 
 
 @contextlib.contextmanager
-def connection(socket_path=None):
+def connection(socket_path=None, timeout=.6):
     with socket.socket(socket.AF_UNIX) as channel:
-        channel.settimeout(.6)
+        channel.settimeout(timeout)
         channel.connect(os.environ["WAYFIRE_SOCKET"] if socket_path is None else str(socket_path))
         peer_pid(channel)
         with channel.makefile("rb") as reader:
@@ -60,8 +60,8 @@ def exchange(channel, reader, method, data):
     return read_message(reader)
 
 
-def request(method, data, socket_path=None):
-    with connection(socket_path) as (channel, reader):
+def request(method, data, socket_path=None, timeout=.6):
+    with connection(socket_path, timeout) as (channel, reader):
         return exchange(channel, reader, method, data)
 
 
@@ -93,40 +93,47 @@ def watch_windows():
         key = (app, output, geo["width"], geo["height"])
         if output < 0 or min(geo["width"], geo["height"]) <= 0 or known.get(view["id"]) == key:
             return
-        work = request("window-rules/output-info", {"id": output})["workarea"]
+        work = request("window-rules/output-info", {"id": output}, timeout=4)["workarea"]
         target = place_geometry(app, geo, work)
         if geo != target:
-            request("window-rules/configure-view", {"id": view["id"], "geometry": target})
+            request("window-rules/configure-view", {"id": view["id"], "geometry": target}, timeout=4)
         known[view["id"]] = key
 
-    try:
-        with connection() as (channel, reader):
-            exchange(channel, reader, "window-rules/events/watch", {"events": EVENTS})
-            channel.settimeout(None)
-            for view in request("window-rules/list-views", {}):
-                place(view)
-            while True:
-                event = read_message(reader)
-                view = event.get("view") or {}
-                if event.get("event") == "view-unmapped":
-                    known.pop(view.get("id"), None)
-                elif view:
-                    try:
-                        place(view)
-                    except (ValueError, KeyError) as error:
-                        # The window may already have vanished between event and request.
-                        record_startup(f"Could not place a Wayfire window ({error}).")
-    except (OSError, EOFError, KeyError, ValueError) as error:
-        record_startup(f"Wayfire window positioning stopped ({error}).")
-
+    with connection(timeout=4) as (channel, reader):
+        exchange(channel, reader, "window-rules/events/watch", {"events": EVENTS})
+        channel.settimeout(None)
+        for view in request("window-rules/list-views", {}, timeout=4):
+            place(view)
+        while True:
+            event = read_message(reader)
+            view = event.get("view") or {}
+            if event.get("event") == "view-unmapped":
+                known.pop(view.get("id"), None)
+            elif view:
+                try:
+                    place(view)
+                except (ValueError, KeyError) as error:
+                    # The window may already have vanished between event and request.
+                    record_startup(f"Could not place a Wayfire window ({error}).")
 
 def start_placement():
-    threading.Thread(target=watch_windows, daemon=True, name="wayfire-placement").start()
+    def supervise():
+        delay = .25
+        while Path(os.environ["WAYFIRE_SOCKET"]).is_socket():
+            try:
+                watch_windows()
+            except (OSError, EOFError, KeyError, ValueError) as error:
+                if delay == .25:
+                    record_startup(f"Retrying Wayfire window positioning ({error}).")
+                time.sleep(delay)
+                delay = min(4, delay * 2)
+
+    threading.Thread(target=supervise, daemon=True, name="wayfire-placement").start()
 
 
 def set_material(profile):
     """Removing stock blur also clears existing views' blur transformers."""
-    with connection() as (channel, reader):
+    with connection(timeout=3) as (channel, reader):
         def call(method, data):
             return exchange(channel, reader, method, data)
 
