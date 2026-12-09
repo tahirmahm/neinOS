@@ -128,12 +128,18 @@ def materials():
 
 
 def display_outputs():
-    try:
-        outputs = json.loads(command("wlr-randr", "--json"))
-    except (ServiceError, ValueError):
-        return []
-    if not isinstance(outputs, list):
-        return []
+    # A busy compositor can delay the read during a window resize. A failed
+    # read must not look like a disconnected display to the UI or watchdog.
+    for attempt in range(2):
+        try:
+            outputs = json.loads(command("wlr-randr", "--json"))
+            if not isinstance(outputs, list):
+                raise ValueError("Invalid output configuration")
+            break
+        except (ServiceError, ValueError) as error:
+            if attempt:
+                raise ServiceError("The compositor did not return its display configuration. Try again.") from error
+            time.sleep(.15)
     result = []
     enabled = [entry for entry in outputs if isinstance(entry, dict) and entry.get("enabled") and entry.get("name")]
     for entry in enabled:
@@ -176,8 +182,12 @@ class DisplayPreview:
     def start(self, output, target, watchdog_entry):
         lock, receipt = self._paths()
         with locked(lock):
-            if read_json(receipt):
-                raise ServiceError("A display change is already awaiting confirmation.")
+            previous = read_json(receipt)
+            if previous:
+                if previous.get("expires", 0) > time.monotonic():
+                    raise ServiceError("A display change is already awaiting confirmation.")
+                self._restore(previous)
+                receipt.unlink(missing_ok=True)
             display = next((item for item in display_outputs() if item["name"] == output), None)
             if display is None or target not in [option["value"] for option in display["options"]]:
                 raise ServiceError("This display scale is unavailable.")
@@ -200,7 +210,15 @@ class DisplayPreview:
                 # Leave the receipt armed: the compositor may have applied the request
                 # before its response timed out.
                 raise ServiceError("The display did not confirm the requested scale.") from None
+            state["expires"] = time.monotonic() + PREVIEW_SECONDS
+            write_json(receipt, state)
             return state
+
+    def _restore(self, state):
+        # A genuine disconnect or a third-party scale change ends this preview.
+        display = next((item for item in display_outputs() if item["name"] == state["output"]), None)
+        if display is not None and display["scale"] == state["target"]:
+            set_scale(state["output"], state["old"])
 
     def finish(self, token, keep):
         lock, receipt = self._paths()
@@ -218,13 +236,8 @@ class DisplayPreview:
                 self.preferences.update(persist)
                 receipt.unlink()
                 return True
-            try:
-                # Avoid overwriting a third-party change to the same output.
-                display = next((item for item in display_outputs() if item["name"] == state["output"]), None)
-                if display is not None and display["scale"] == state["target"]:
-                    set_scale(state["output"], state["old"])
-            finally:
-                receipt.unlink(missing_ok=True)
+            self._restore(state)
+            receipt.unlink(missing_ok=True)
             return False
 
     def watchdog(self, token):
@@ -236,7 +249,14 @@ class DisplayPreview:
             delay = state["expires"] - time.monotonic()
         if delay > 0:
             time.sleep(delay)
-        self.finish(token, keep=False)
+        for attempt in range(3):
+            try:
+                self.finish(token, keep=False)
+                return
+            except ServiceError:
+                if attempt < 2:
+                    time.sleep(1)
+        # Keep the receipt so the next attempt can recover the previous scale.
 
 
 def sound():
