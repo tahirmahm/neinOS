@@ -46,8 +46,8 @@ the plain JSON variant, `run_document_workflow`. With either variant, only a
 configured local provider should receive project content. Prefer checking this
 before invoking discovery.
 
-Execution is bounded to 16 catalog entries, 4 reads, 7 model calls, 52 seconds
-overall and 25 seconds per model turn. Tool calls use the supplied synchronous
+Execution is bounded to 16 catalog entries, 4 reads, 7 model calls, 300 seconds
+overall and 120 seconds per model turn. Tool calls use the supplied synchronous
 broker, which must bound its own read latency. Each document contributes a
 UTF-8 excerpt of at most 1,400 bytes. Subsequent execution checks remain subject
 to the request's original scope. Cancellation drops an in-flight model request

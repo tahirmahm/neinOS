@@ -1,4 +1,4 @@
-use std::{collections::VecDeque, future};
+use std::{collections::VecDeque, future, time::Duration};
 
 use neinos_swarm::document::{
     run_document_workflow, run_document_workflow_with_schema, DocumentDraft, DocumentError,
@@ -181,6 +181,56 @@ async fn invalid_drafts_exhaust_a_fixed_budget() {
     .await;
     assert_eq!(result, Err(DocumentError::Budget));
     assert_eq!(calls, 7);
+    assert!(tools.reads.is_empty());
+}
+
+#[tokio::test(start_paused = true)]
+async fn slow_cpu_planner_can_complete_multiple_bounded_turns() {
+    let mut tools = Fixture::new();
+    let mut turns = VecDeque::from([
+        json!({"action":"read", "id":0}),
+        json!({"action":"read", "id":1}),
+        json!({"action":"draft", "text":"Status is green (valid/a.txt, valid/z.txt)."}),
+    ]);
+    let result = run_document_workflow(
+        "Report status from both documents",
+        &mut tools,
+        |_| {
+            let response = turns.pop_front().unwrap();
+            async move {
+                tokio::time::sleep(Duration::from_secs(35)).await;
+                Ok::<Value, ()>(response)
+            }
+        },
+        &RunCancellation::default(),
+    )
+    .await
+    .unwrap();
+    assert_eq!(tools.reads, ["valid/a.txt", "valid/z.txt"]);
+    assert_eq!(result.model_calls, 3);
+}
+
+#[tokio::test(start_paused = true)]
+async fn overall_deadline_stops_slow_invalid_proposals() {
+    let mut tools = Fixture::new();
+    let mut calls = 0;
+    let start = tokio::time::Instant::now();
+    let result = run_document_workflow(
+        "Report status",
+        &mut tools,
+        |_| {
+            calls += 1;
+            async {
+                tokio::time::sleep(Duration::from_secs(80)).await;
+                Ok::<Value, ()>(json!({"action":"draft", "text":"No source read"}))
+            }
+        },
+        &RunCancellation::default(),
+    )
+    .await;
+    assert_eq!(result, Err(DocumentError::Timeout));
+    assert_eq!(start.elapsed(), Duration::from_secs(300));
+    assert_eq!(calls, 4);
     assert!(tools.reads.is_empty());
 }
 
