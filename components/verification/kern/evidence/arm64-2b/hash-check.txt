@@ -1,0 +1,2 @@
+complete-2b-internal.qcow2: OK
+9325246f3f30bf9abac951558219fb95051fffa98c22e08d845cf9f156763bec  complete-2b-internal.qcow2
