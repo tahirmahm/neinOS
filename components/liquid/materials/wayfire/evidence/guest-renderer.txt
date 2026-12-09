@@ -1,0 +1,10 @@
+[   44.861277] [drm] features: +virgl +edid -resource_blob -host_visible
+[   44.868419] [drm] number of cap sets: 2
+II 09-12-26 08:05:08.431 - [render/egl.c:359] EGL vendor: Mesa Project
+II 09-12-26 08:05:08.530 - [render/gles2/renderer.c:539] Using OpenGL ES 3.2 Mesa 25.0.7-2+deb13u1
+II 09-12-26 08:05:08.530 - [render/gles2/renderer.c:541] GL renderer: virgl (LLVMPIPE (LLVM 19.1.7, 256 bits))
+II 09-12-26 08:07:13.487 - [backend/drm/drm.c:917] connector Virtual-1: Modesetting with 1440x900 @ 59.887 Hz
+II 09-12-26 08:10:03.972 - [backend/drm/drm.c:917] connector Virtual-1: Modesetting with 1440x900 @ 59.887 Hz
+{'default': 'false', 'result': 'ok', 'value': 'false'}
+ffffb0990000-ffffb09a1000 r-xp 00000000 fe:01 150383                     /usr/lib/neinos/wayfire/refraction/libwayfire-blur-base.so
+{'default': 'false', 'result': 'ok', 'value': 'true'}
