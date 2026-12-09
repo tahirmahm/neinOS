@@ -1,0 +1,164 @@
+{
+  "sealed_sha256": "3e61661336dee88998c84f26c809623e6ecd995cedb03c264b5e305a0e30105e",
+  "actions": [
+    {
+      "seconds": 387.68,
+      "action": "Observed setup"
+    },
+    {
+      "seconds": 387.98,
+      "action": "Clicked Open desktop"
+    },
+    {
+      "seconds": 415.37,
+      "action": "Observed desktop"
+    },
+    {
+      "seconds": 415.37,
+      "action": "Opened Searchlight with Super+Space"
+    },
+    {
+      "seconds": 477.37,
+      "action": "Observed searchlight"
+    },
+    {
+      "seconds": 477.67,
+      "action": "Clicked Manage objectives"
+    },
+    {
+      "seconds": 492.35,
+      "action": "Observed objectives"
+    },
+    {
+      "seconds": 492.65,
+      "action": "Clicked Models"
+    },
+    {
+      "seconds": 520.8,
+      "action": "Observed models"
+    }
+  ],
+  "scope": "QEMU TCG, ARM64 guest, software VirtIO display. Host keyboard and USB tablet input only.",
+  "qemu_arguments": [
+    "qemu-system-aarch64",
+    "-machine",
+    "virt,gic-version=3",
+    "-accel",
+    "tcg,tb-size=512",
+    "-cpu",
+    "max",
+    "-smp",
+    "4",
+    "-m",
+    "4096",
+    "-bios",
+    "/usr/share/qemu-efi-aarch64/QEMU_EFI.fd",
+    "-nodefaults",
+    "-no-reboot",
+    "-device",
+    "virtio-gpu-pci",
+    "-display",
+    "none",
+    "-device",
+    "qemu-xhci",
+    "-device",
+    "usb-kbd",
+    "-device",
+    "usb-tablet",
+    "-drive",
+    "if=none,id=system,format=qcow2,file=/home/runner/work/_temp/core-desktop/child.qcow2",
+    "-device",
+    "virtio-blk-pci,drive=system,bootindex=0",
+    "-nic",
+    "none",
+    "-qmp",
+    "unix:/home/runner/work/_temp/core-desktop/boot/qmp.sock,server=on,wait=off",
+    "-chardev",
+    "socket,id=serial,path=/home/runner/work/_temp/core-desktop/boot/tty.sock,server=on,wait=off,logfile=/home/runner/work/_temp/core-desktop/boot/serial.log",
+    "-serial",
+    "chardev:serial"
+  ],
+  "block_devices": [
+    {
+      "io-status": "ok",
+      "device": "system",
+      "locked": false,
+      "removable": false,
+      "inserted": {
+        "iops_rd": 0,
+        "detect_zeroes": "off",
+        "image": {
+          "backing-image": {
+            "virtual-size": 17179869184,
+            "filename": "/home/runner/work/_temp/core-desktop/core.qcow2",
+            "cluster-size": 65536,
+            "format": "qcow2",
+            "actual-size": 983629824,
+            "format-specific": {
+              "type": "qcow2",
+              "data": {
+                "compat": "1.1",
+                "compression-type": "zlib",
+                "lazy-refcounts": false,
+                "refcount-bits": 16,
+                "corrupt": false,
+                "extended-l2": false
+              }
+            },
+            "dirty-flag": false
+          },
+          "backing-filename-format": "qcow2",
+          "virtual-size": 17179869184,
+          "filename": "/home/runner/work/_temp/core-desktop/child.qcow2",
+          "cluster-size": 65536,
+          "format": "qcow2",
+          "actual-size": 200704,
+          "format-specific": {
+            "type": "qcow2",
+            "data": {
+              "compat": "1.1",
+              "compression-type": "zlib",
+              "lazy-refcounts": false,
+              "refcount-bits": 16,
+              "corrupt": false,
+              "extended-l2": false
+            }
+          },
+          "full-backing-filename": "/home/runner/work/_temp/core-desktop/core.qcow2",
+          "backing-filename": "/home/runner/work/_temp/core-desktop/core.qcow2",
+          "dirty-flag": false
+        },
+        "iops_wr": 0,
+        "ro": false,
+        "node-name": "#block122",
+        "backing_file_depth": 1,
+        "drv": "qcow2",
+        "iops": 0,
+        "bps_wr": 0,
+        "write_threshold": 0,
+        "backing_file": "/home/runner/work/_temp/core-desktop/core.qcow2",
+        "encrypted": false,
+        "bps": 0,
+        "bps_rd": 0,
+        "cache": {
+          "no-flush": false,
+          "direct": false,
+          "writeback": true
+        },
+        "file": "/home/runner/work/_temp/core-desktop/child.qcow2"
+      },
+      "qdev": "/machine/peripheral-anon/device[4]/virtio-backend",
+      "type": "unknown"
+    }
+  ],
+  "network": "",
+  "model_screen_text": "9 neinos\nFile\nIntelligence\nWindow\nQ\n88\n3\nWed 09 Dec 10:16\nBack\n9 Searchlight\nSynthesis models\nif\nSynthesis is disabled. Saved objectives run locally.\nVal\nQwen3.5 2B\nVin\n119 GiB\nAvailable\nFi\n\u201dy,\nDownload\nImport...\nas\nWp\nQwen3.5 0.8B\ni]\n0.50 GiB\nAvailable\nGy\nSE\npp\nDownload\nImport...\nEE,\ng\nQwen3.5 4B (larger machines)\niD\n2.55 GiB Available\n7h\nDownload\nImport...\nyr\nFF\nGy\nMOI\nOr\natte\nv\n6",
+  "frame_size": [
+    1280,
+    800
+  ],
+  "model_screen_sha256": "a79ffa350afa424555e28bdaa66c76ff81dc1258dff7dfc4c88ed0450daa7135",
+  "graphical_gate": "passed",
+  "shutdown": "guest powerdown",
+  "sealed_sha256_after": "3e61661336dee88998c84f26c809623e6ecd995cedb03c264b5e305a0e30105e"
+}
