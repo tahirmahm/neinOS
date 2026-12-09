@@ -11,7 +11,6 @@ import shutil
 import stat
 import subprocess
 import tempfile
-import threading
 import time
 from urllib.error import URLError
 from urllib.parse import urlsplit
@@ -175,8 +174,8 @@ class ModelSetup:
         if ":" in str(root):
             raise SetupError("Choose a project folder whose path does not contain a colon.")
         updates = {"NEINOS_PROJECT_ROOT": str(root), "NEINOS_INDEX_ROOTS": str(root)}
-        if self.update(updates):
-            self.control("restart", CORE_SERVICE)
+        self.update(updates)
+        self.control("restart", CORE_SERVICE)
         return root
 
     def new_project(self):
@@ -184,8 +183,8 @@ class ModelSetup:
         return self.configure_project(self.project)
 
     def revoke_project(self):
-        if self.update({"NEINOS_PROJECT_ROOT": "", "NEINOS_INDEX_ROOTS": ""}):
-            self.control("restart", CORE_SERVICE)
+        self.update({"NEINOS_PROJECT_ROOT": "", "NEINOS_INDEX_ROOTS": ""})
+        self.control("restart", CORE_SERVICE)
 
     def install(self, source_path, progress, cancelled):
         private_directory(self.models)
@@ -251,7 +250,8 @@ class ModelSetup:
         try:
             result = subprocess.run(
                 ["/usr/bin/systemctl", "--user", action, unit], stdin=subprocess.DEVNULL,
-                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=15, check=False,
+                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                timeout=60 if action == "start" and unit == MODEL_SERVICE else 15, check=False,
             )
         except (OSError, subprocess.TimeoutExpired) as error:
             if not required:
@@ -295,13 +295,13 @@ class ModelSetup:
 
     def activate(self):
         self.start_managed()
-        if self.update({"NEINOS_INFERENCE_MODE": "local", "NEINOS_MODEL": MODEL_ALIAS, "NEINOS_MODEL_REVISION": MODEL_SHA}):
-            self.control("restart", CORE_SERVICE)
+        self.update({"NEINOS_INFERENCE_MODE": "local", "NEINOS_MODEL": MODEL_ALIAS, "NEINOS_MODEL_REVISION": MODEL_SHA})
+        self.control("restart", CORE_SERVICE)
 
     def connect(self, alias):
         self.test_provider(alias)
-        if self.update({"NEINOS_INFERENCE_MODE": "local", "NEINOS_MODEL": alias, "NEINOS_MODEL_REVISION": ""}):
-            self.control("restart", CORE_SERVICE)
+        self.update({"NEINOS_INFERENCE_MODE": "local", "NEINOS_MODEL": alias, "NEINOS_MODEL_REVISION": ""})
+        self.control("restart", CORE_SERVICE)
 
     def ensure_ready(self):
         state = self.current()
@@ -309,9 +309,10 @@ class ModelSetup:
             self.start_managed()
 
     def stop(self):
-        self.control("stop", MODEL_SERVICE, required=False)
-        if self.update({"NEINOS_INFERENCE_MODE": "disabled"}):
-            self.control("restart", CORE_SERVICE)
+        self.update({"NEINOS_INFERENCE_MODE": "disabled"})
+        self.control("restart", CORE_SERVICE)
+        if RUNTIME.is_file():
+            self.control("stop", MODEL_SERVICE)
 
     def remove(self):
         private_directory(self.models)
@@ -319,8 +320,8 @@ class ModelSetup:
             state = self.current()
             if state["managed"] and state["mode"] == "local":
                 self.stop()
-            else:
-                self.control("stop", MODEL_SERVICE, required=False)
+            elif RUNTIME.is_file():
+                self.control("stop", MODEL_SERVICE)
             try:
                 fd = secure_fd(self.weights, os.O_RDONLY)
             except FileNotFoundError:
