@@ -43,6 +43,7 @@ ColumnLayout {
             Copy { text: view.draft ? (view.record.preview === "extension" ? "Extension preview · unsaved" : "Generated draft · check the calculations") : "Revision " + view.record.revision; font.pixelSize: 13; color: Optical.secondary }
         }
         KButton {
+            objectName: "inspectButton"
             text: view.inspecting ? "Workspace" : "Inspect"
             onClicked: view.inspecting = !view.inspecting
         }
@@ -105,6 +106,7 @@ ColumnLayout {
                     KButton { text: "Extend…"; onClicked: view.editing = !view.editing }
                     KButton { text: "Versions"; enabled: !kern.working; onClicked: kern.history() }
                     KButton {
+                        objectName: "maintenanceToggle"
                         text: "Maintain…"; enabled: !kern.working
                         onClicked: { view.maintaining = !view.maintaining; if (view.maintaining) kern.maintain("status", {}) }
                     }
@@ -225,12 +227,14 @@ ColumnLayout {
                                 }
                                 Entry {
                                     id: expected
+                                    objectName: "expected_" + output.modelData.id
                                     Layout.fillWidth: true; visible: view.draft
                                     placeholderText: "Expected result (optional)"
                                     Accessible.name: output.modelData.label + " expected result"
                                 }
                                 Copy {
                                     Layout.fillWidth: true; visible: view.draft && !!expected.text
+                                    objectName: "comparison_" + output.modelData.id
                                     text: {
                                         const actual = view.record.results[output.modelData.id]
                                         const match = typeof actual === "number" ?

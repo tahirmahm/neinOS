@@ -1,9 +1,10 @@
 """Trusted deterministic desktop search; queries and model output are never commands."""
 from configparser import ConfigParser, Error as ConfigError
-import os
 from pathlib import Path
 import shutil
+import logging
 import sys
+import threading
 
 from PySide6.QtCore import QObject, Property, QProcess, QTimer, Signal, Slot
 
@@ -34,11 +35,11 @@ APPS = {
 def system_applications():
     """Index the launchable entries installed in trusted system application directories."""
     entries = {}
-    if not shutil.which("gtk-launch"):
+    if not shutil.which("gio"):
         return entries
     for root in (Path("/usr/local/share/applications"), Path("/usr/share/applications")):
         for path in sorted(root.glob("*.desktop")):
-            if path.name.startswith("-") or path.name in entries:
+            if path.name.startswith("-"):
                 continue
             try:
                 parser = ConfigParser(interpolation=None, strict=False)
@@ -52,7 +53,7 @@ def system_applications():
                 if entry.get("TryExec") and not shutil.which(entry["TryExec"]):
                     continue
                 title = entry["Name"]
-                entries[path.name] = (title, entry.get("GenericName", "") + " " + entry.get("Keywords", ""))
+                entries[str(path)] = (title, entry.get("GenericName", "") + " " + entry.get("Keywords", ""))
             except (OSError, KeyError, ValueError, UnicodeError, ConfigError):
                 continue
     return entries
@@ -67,6 +68,8 @@ def fixed_launch(command):
 class LocalSearch(QObject):
     changed = Signal()
     navigate = Signal(str)
+    openObjective = Signal(str)
+    metadataReady = Signal(str, object, object)
     failed = Signal(str)
     launched = Signal()
 
@@ -74,6 +77,8 @@ class LocalSearch(QObject):
         super().__init__(parent)
         self.rpc = LocalRpc(self)
         self.system_apps = None
+        self.scanning = False
+        self.metadataReady.connect(self._receive_metadata)
         self._query = ""
         self._rows = []
         self._file_note = ""
@@ -102,12 +107,9 @@ class LocalSearch(QObject):
         if self._query:
             if not files_only:
                 query = self._query.casefold()
-                if self.system_apps is None:
-                    self.system_apps = system_applications()
-                for kind, entries in (("app", APPS), ("desktop", self.system_apps)):
-                    for key, (title, terms) in entries.items():
-                        if query in (title + " " + terms).casefold():
-                            self._add(kind, key, title, "Application")
+                for key, (title, terms) in APPS.items():
+                    if query in (title + " " + terms).casefold():
+                        self._add("app", key, title, "Application")
                 for key, label in SECTIONS.items():
                     if query in label.casefold():
                         self._add("setting", key, label.split(" · ")[0], "Settings")
@@ -121,7 +123,44 @@ class LocalSearch(QObject):
         if len(self._rows) < 30:
             self._rows.append({"kind": kind, "key": key, "title": title, "detail": detail})
 
+    def _query_metadata(self):
+        if self.scanning or self._files_only or not self._query:
+            return
+        self.scanning = True
+        query = self._query
+        apps = self.system_apps
+
+        def read():
+            installed = system_applications() if apps is None else apps
+            try:
+                from store import Store
+                lookup = query.encode("utf-8")[:128].decode("utf-8", errors="ignore")
+                objectives = Store().search(lookup, limit=8)
+            except Exception:
+                logging.exception("Could not read the Objective index")
+                objectives = []
+            self.metadataReady.emit(query, installed, objectives)
+
+        threading.Thread(target=read, daemon=True, name="kern-local-search").start()
+
+    @Slot(str, object, object)
+    def _receive_metadata(self, query, installed, objectives):
+        self.scanning = False
+        self.system_apps = installed
+        if self._files_only or not self._query:
+            return
+        if query != self._query:
+            self._query_metadata()
+            return
+        for record in objectives:
+            self._add("objective", record["id"], record["title"], "Saved workspace")
+        for key, (title, terms) in installed.items():
+            if query.casefold() in (title + " " + terms).casefold():
+                self._add("desktop", key, title, "Installed application")
+        self.changed.emit()
+
     def _query_files(self):
+        self._query_metadata()
         self.rpc.invoke("memory.search", {"query": self._query, "limit": 8},
                         self._got_files, self._unavailable)
 
@@ -144,6 +183,9 @@ class LocalSearch(QObject):
         row = self._rows[index]
         kind, key = row["kind"], row["key"]
         try:
+            if kind == "objective":
+                self.openObjective.emit(key)
+                return
             if kind == "page":
                 self.navigate.emit(key)
                 return
@@ -166,7 +208,7 @@ class LocalSearch(QObject):
             elif kind == "app" and key in APPS:
                 fixed_launch(["neinos-shell", "open", key])
             elif kind == "desktop" and key in (self.system_apps or {}):
-                fixed_launch(["gtk-launch", key])
+                fixed_launch(["gio", "launch", key])
             else:
                 return
             self.launched.emit()

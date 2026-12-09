@@ -22,7 +22,7 @@ ColumnLayout {
             font.pixelSize: 23 * view.density
             onTextChanged: kern.search.search(text, view.filesOnly)
             onAccepted: {
-                if (matches.currentIndex >= 0) kern.search.activate(matches.currentIndex)
+                if (matches.count > 0) kern.search.activate(matches.currentIndex >= 0 ? matches.currentIndex : 0)
                 else if (text.trim() && !view.filesOnly) kern.prepare(text)
                 else if (!view.searching) files.forceActiveFocus()
             }

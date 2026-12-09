@@ -19,8 +19,18 @@ ColumnLayout {
         Layout.fillWidth: true; visible: !!kern.maintenance.last_error
         text: kern.maintenance.last_error || ""; color: Optical.secondary
     }
+    Repeater {
+        model: (kern.maintenance.attempts || []).slice(0, 3)
+        delegate: Copy {
+            required property var modelData
+            Layout.fillWidth: true; color: Optical.secondary; font.pixelSize: 13
+            text: "Source revision " + modelData.source_revision + " · " + modelData.state +
+                  " · " + modelData.dispatches + " dispatched · " + modelData.shared + " shared"
+        }
+    }
     RowLayout {
         KButton {
+            objectName: "chooseMaintenanceSource"
             text: "Choose source"; enabled: !kern.working
             onClicked: kern.listSources()
         }
@@ -35,12 +45,14 @@ ColumnLayout {
     }
     ComboBox {
         id: chooser
+        objectName: "maintenanceSource"
         Layout.fillWidth: true
         model: kern.objects.filter(r => r.id !== view.record.id)
         textRole: "title"; valueRole: "id"; Accessible.name: "Source objective"
         visible: count > 0
     }
     KButton {
+        objectName: "reviewMaintenanceSource"
         text: "Review source revision"; visible: !!chooser.currentValue; enabled: !kern.working
         onClicked: kern.loadSources([chooser.currentValue])
     }
@@ -62,10 +74,11 @@ ColumnLayout {
         }
         Copy {
             Layout.fillWidth: true
-            text: "Allow up to 16 updates over 24 hours, at least two seconds apart. This continues after you close Searchlight."
+            text: "Allow the maintenance service to update this input after Searchlight closes. Limit: 16 updates over 24 hours, at least two seconds apart."
             font.pixelSize: 13; color: Optical.secondary
         }
         KButton {
+            objectName: "authorizeMaintenance"
             text: "Authorize updates"; primary: true
             enabled: !!value.currentValue && !!field.currentValue && !kern.working
             onClicked: kern.maintain("authorize", {"field": field.currentValue, "source": view.source.id,

@@ -14,6 +14,7 @@ ColumnLayout {
         Layout.fillWidth: true
         Copy { Layout.fillWidth: true; text: "Objectives"; font.pixelSize: 24; font.weight: Font.DemiBold }
         KButton {
+            objectName: "compositionToggle"
             text: view.selecting ? "Cancel" : "Combine"
             visible: kern.objects.length > 1
             enabled: !kern.working
@@ -72,6 +73,7 @@ ColumnLayout {
     ColumnLayout {
         Layout.fillWidth: true; visible: view.selecting && view.selected.length >= 2
         KButton {
+            objectName: "connectionToggle"
             text: view.wiring ? "Hide connections" : "Connect outputs to inputs…"
             enabled: !kern.working
             onClicked: {
@@ -84,29 +86,34 @@ ColumnLayout {
             Layout.fillWidth: true; columns: view.width < 600 ? 1 : 2
             ComboBox {
                 id: from
+                objectName: "connectionSource"
                 Layout.fillWidth: true
                 model: kern.sources.map(r => ({"title": r.program.title, "id": r.id}))
                 textRole: "title"; valueRole: "id"; Accessible.name: "Source workspace"
             }
             ComboBox {
                 id: output
+                objectName: "connectionOutput"
                 Layout.fillWidth: true
                 model: kern.sources.find(r => r.id === from.currentValue)?.program.outputs || []
                 textRole: "label"; valueRole: "id"; Accessible.name: "Source output"
             }
             ComboBox {
                 id: to
+                objectName: "connectionTarget"
                 Layout.fillWidth: true
                 model: kern.sources.filter(r => r.id !== from.currentValue).map(r => ({"title": r.program.title, "id": r.id}))
                 textRole: "title"; valueRole: "id"; Accessible.name: "Receiving workspace"
             }
             ComboBox {
                 id: field
+                objectName: "connectionField"
                 Layout.fillWidth: true
                 model: kern.sources.find(r => r.id === to.currentValue)?.program.fields || []
                 textRole: "label"; valueRole: "id"; Accessible.name: "Receiving input"
             }
             KButton {
+                objectName: "connectPorts"
                 text: "Connect"; enabled: !!output.currentValue && !!field.currentValue
                 onClicked: {
                     const remaining = view.links.filter(e => e.to_objective !== to.currentValue || e.field !== field.currentValue)
@@ -128,8 +135,9 @@ ColumnLayout {
     RowLayout {
         visible: view.selecting
         Layout.fillWidth: true
-        Entry { id: title; Layout.fillWidth: true; placeholderText: "Combined workspace name"; Accessible.name: placeholderText }
+        Entry { id: title; objectName: "compositionTitle"; Layout.fillWidth: true; placeholderText: "Combined workspace name"; Accessible.name: placeholderText }
         KButton {
+            objectName: "combineButton"
             text: "Combine (" + view.selected.length + ")"
             enabled: view.selected.length >= 2 && !!title.text.trim() && !kern.working
             primary: true

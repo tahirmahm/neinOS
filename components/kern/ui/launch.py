@@ -58,6 +58,7 @@ class Searchlight(QObject):
         super().__init__()
         self._search = LocalSearch(self)
         self._search.navigate.connect(self.go)
+        self._search.openObjective.connect(self.open)
         self._search.failed.connect(self._search_error)
         self._page = "command"
         self._request = ""
@@ -248,7 +249,7 @@ class Searchlight(QObject):
             self._work("save", lambda: store().create(record["prompt"], record["program"], record["values"]))
         elif record.get("preview") == "extension":
             base = self._before_patch
-            self._work("applyPatch", lambda: store().apply_patch(base["id"], record["patch"], base["revision"]))
+            self._work("applyPatch", lambda: store().apply_patch(base["id"], record["patch"], base["revision"], record["values"]))
 
     @Slot(str)
     def extend(self, prompt):
