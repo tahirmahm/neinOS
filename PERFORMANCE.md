@@ -15,6 +15,7 @@ Actual results use the artifact and environment in the evidence record.
 | Candidate 1 download | 972,292,096 bytes | Full authenticated GitHub download of the 16 GiB writable disk |
 | Revision 2 cold setup | First setup frame captured within 88.768 s | Same ARM64 TCG, normal EFI, four vCPUs and 4 GiB |
 | Revision 2 Command editor launch | First identifiable Mousepad frame within 20.480 s | QMP observation at 125% with the real model copying concurrently. Includes software emulation and a cold editor start. |
+| Revision 2 on default QEMU `max` CPU | 31.827 s for a 12-token local completion | llama.cpp ARMv8.6/SVE2 backend. Eight uncached prompt tokens at 0.666 tokens/s, 12 generated at 0.564 tokens/s, 24 cached prompt tokens. The full report timed out in this configuration. |
 | Revision 2 download | 972,488,704 bytes | Full authenticated GitHub readback of the 16 GiB writable disk |
 
 The dock time measures restoration of an existing window. The cold boot time is an observation bound. Final image steady-state and workload samples use separate records. Apple Silicon acceleration and input latency require a hardware run.
