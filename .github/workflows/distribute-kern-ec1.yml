@@ -1,0 +1,60 @@
+name: Distribute sealed KERN Complete EC1
+on:
+  push:
+    branches: [distribution/kern-ec1]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: neinos-kern-ec1-distribution
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.repository == 'tahirmahm/neinOS' && github.ref == 'refs/heads/distribution/kern-ec1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GIT_TERMINAL_PROMPT: '0'
+      RELEASE_ID: '474904549'
+      RELEASE_TAG: v0.4.0-kern-internal-ec1
+      SOURCE: 0d6a1390399cc992df5ab789cc74dd473b72788f
+      IMAGE: neinos-0.4-kern-complete-arm64-ec1.qcow2
+      IMAGE_SHA: f4e230d9105e2a14e74b5537d1bfbd41ed5142099230245e2e51dedbc8e5f221
+    steps:
+      - name: Recover immutable LFS uploads and verify the assembled disk
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/assets"
+          cd "$RUNNER_TEMP/assets"
+          git init -q "$RUNNER_TEMP/lfs"
+          git -C "$RUNNER_TEMP/lfs" remote add origin "https://github.com/$GITHUB_REPOSITORY.git"
+          git -C "$RUNNER_TEMP/lfs" config credential.https://github.com.helper '!gh auth git-credential'
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/packaging/ec1/objects.tsv?ref=$GITHUB_SHA" > "$RUNNER_TEMP/objects.tsv"
+          while read -r digest size name; do
+            [[ "$digest" =~ ^[0-9a-f]{64}$ && "$size" =~ ^[0-9]+$ && "$name" =~ ^[a-zA-Z0-9_.-]+$ ]]
+            printf 'version https://git-lfs.github.com/spec/v1\noid sha256:%s\nsize %s\n' "$digest" "$size" |
+              git -C "$RUNNER_TEMP/lfs" lfs smudge -- "$name" > "$name"
+            test "$(stat -c '%s' "$name")" = "$size"
+            printf '%s  %s\n' "$digest" "$name" | sha256sum --strict -c -
+          done < "$RUNNER_TEMP/objects.tsv"
+          sha256sum "$IMAGE".part-* > PARTS.sha256
+          printf '%s  %s\n' "$IMAGE_SHA" "$IMAGE" > "$IMAGE.sha256"
+          cat "$IMAGE.part-0000" "$IMAGE.part-0001" | sha256sum | cut -d ' ' -f1 | grep -Fx "$IMAGE_SHA"
+      - name: Attach and verify founder-only draft assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/assets"
+          api="repos/$GITHUB_REPOSITORY/releases/$RELEASE_ID"
+          gh api "$api" | jq -e --arg src "$SOURCE" --arg tag "$RELEASE_TAG" '.draft and .target_commitish == $src and .tag_name == $tag' >/dev/null
+          for file in *; do
+            if ! gh api "$api/assets" | jq -e --arg name "$file" 'any(.[]; .name==$name)' >/dev/null; then
+              gh release upload "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" "$file"
+            fi
+            bytes=$(stat -c '%s' "$file")
+            hash=$(sha256sum "$file" | cut -d ' ' -f1)
+            gh api "$api/assets" | jq -e --arg name "$file" --argjson bytes "$bytes" --arg hash "sha256:$hash" 'any(.[]; .name==$name and .state=="uploaded" and .size==$bytes and .digest==$hash)' >/dev/null
+          done
