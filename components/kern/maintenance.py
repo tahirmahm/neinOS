@@ -53,6 +53,10 @@ def _limit(value, low, high, name):
         raise ValueError(f"{name} must be an integer between {low} and {high}")
 
 
+def _program_version(record):
+    return vektor.digest([record["evaluator"], record["program"]])
+
+
 def _lineage(record, replaced_field=None):
     grants = record["provenance"].get("maintenance_grants", {})
     if record.get("managed_sources") and not grants:
@@ -136,6 +140,8 @@ class Maintenance:
             source = self.store._read(db, source_id)
             if target["revision"] != target_revision or source["revision"] != source_revision:
                 raise ValueError("an Objective changed; reload both before authorizing")
+            if source["evaluator"] != vektor.EVALUATOR or target["evaluator"] != vektor.EVALUATOR:
+                raise ValueError("reopen both Objectives in the current evaluator before authorizing")
             tg, sg = Graph(target["program"]), Graph(source["program"])
             if (type(target_field) is not str or type(source_key) is not str
                     or target_field not in tg.fields or source_key not in sg.kinds
@@ -164,7 +170,7 @@ class Maintenance:
             db.execute("""INSERT OR REPLACE INTO maintenance VALUES
                        (?,?,?,?,?,?,?,'waiting',?,?,?,0,0,'',NULL,0)""",
                        (target_id, target_field, source_id, source_key,
-                        vektor.digest(source["program"]), vektor.digest(target["program"]),
+                        _program_version(source), _program_version(target),
                         uuid.uuid4().hex, max_runs, now + ttl_seconds, min_interval))
         return self.status(target_id)
 
@@ -233,8 +239,9 @@ class Maintenance:
             for target_id, field, source_id, key, grant, target_program, source_program in rows:
                 target = self.store._read(db, target_id)
                 source = self.store._read(db, source_id)
-                if (vektor.digest(target["program"]) != target_program
-                        or vektor.digest(source["program"]) != source_program):
+                if (source["evaluator"] != vektor.EVALUATOR or target["evaluator"] != vektor.EVALUATOR
+                        or _program_version(target) != target_program
+                        or _program_version(source) != source_program):
                     db.execute("""UPDATE maintenance SET state='suspended',last_error=?
                                   WHERE target_id=?""", ("Program changed; review authorization", target_id))
                     continue
