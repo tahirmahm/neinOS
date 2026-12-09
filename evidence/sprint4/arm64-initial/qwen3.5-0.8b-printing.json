@@ -1,0 +1,24 @@
+{
+  "mode": "synthesis-api",
+  "architecture": "aarch64",
+  "case": {
+    "family": "printing",
+    "seed": 420371,
+    "prompt": "Create an interactive workspace called \"Trial 66a13\". The editable fields are Sheets (initially 28), Copies (initially 6), Spoilage (initially 5). Display a result labeled \"Usable impressions\": multiply Sheets by Copies, then subtract Spoilage. Use the requested field and result labels.",
+    "output": "Usable impressions",
+    "original": {
+      "Sheets": 28,
+      "Copies": 6,
+      "Spoilage": 5
+    },
+    "edited": {
+      "Sheets": 39,
+      "Copies": 9,
+      "Spoilage": 1
+    }
+  },
+  "outcome": "failed",
+  "failure": "SynthesisError: The local model connection ended or timed out. Check memory or select a smaller model.",
+  "elapsed_seconds": 360.55,
+  "child_max_rss_kib": 721708
+}

@@ -1,3 +1,7 @@
+# Sprint IV release gates
+
+The current engineering verdicts, including qualification still in progress, are in the [Sprint IV gate ledger](evidence/sprint4/gates.md).
+
 # Sprint III release gates
 
 These product gates replace the Delta judgments. The founder's rejection reopens visual coherence, usability, intelligence, workflows and distribution for 0.3.

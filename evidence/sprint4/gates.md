@@ -1,0 +1,21 @@
+# Sprint IV verification ledger
+
+The branch began at `7a72e055dbd563a42ddcc5a93e1c68efe1db6dbb`. This ledger covers engineering candidates. Each verdict identifies the environment in which the result holds. The original delivery baseline remains in the [Sprint III handover](../../docs/sprint3-handover.md).
+
+| Gate | State | Observed result and outstanding evidence |
+| --- | --- | --- |
+| 1. Visual identity | Partial | Independent review compared native 16:10 captures against the ten verified originals. Native Thunar and first-run Searchlight legibility need further work. [Captures](native-desktop/) · [First-image review](../../components/verification/kern/evidence/formula-host/guest-visual-review.md) |
+| 2. Live optical materials | Partial | The labwc native alpha/opaque fallback was measured. Experiments on the separate Wayfire ARM64 guest require integrated distribution and representative scene review. [Fallback measurements](native-desktop/) |
+| 3. Everyday desktop | Partial | Native volume adjustment, file browsing, module customization, wallpaper and scale reversion passed host checks. Device-specific network, brightness and Bluetooth functions require matching hardware. [Desktop evidence](native-desktop/) |
+| 4. Searchlight | Partial | Native search covers installed desktop entries, settings routes, scoped user files and saved Objectives. The first-boot guest opens the creation page. [Search implementation](../../components/kern/ui/local_search.py) |
+| 5. Local neural synthesis | Partial | The revised compiler and 2B passed three matched held-out calculations on x86-64. The smaller model passed zero. Two earlier ARM64 development runs timed out. [Current model trials](../../components/kern/evidence/) · [Initial ARM64 failures](arm64-initial/) |
+| 6. Generated native controls | Pass for reviewed host calculation | A generated field was changed using Qt controls. Its displayed value and stored deterministic result agreed, including after a model-generated extension. [Native trial](../../components/verification/kern/evidence/formula-host/native/) |
+| 7. Offline cold restart | Partial | Reopening a saved Objective in a fresh host process and editing it with inference disabled passed. Full guest power-off, new boot ID and same-disk oracle checks are required. |
+| 8. Held-out composition | Partial | A new transfer used the acquired printing capability. A human corrected a model-proposed price during review. A controlled comparison with the complete baseline set is outstanding. [Transfer trial](../../components/verification/kern/transfer_trial.py) |
+| 9. Persistent event-driven Objectives | Partial | A user service watches managed source changes after the GUI closes. Grants, budgets and revision checks have executable tests. The scope is managed Objective ports. [Maintenance](../../components/kern/maintenance.py) |
+| 10. Cross-Objective sharing | Partial | The registry and maintenance batch reuse checked deterministic work across Objectives, with test-observed worker invocations. Mixed workloads, fairness, and high fan-out need measurement. [Registry](../../components/kern/registry.py) |
+| 11. DELTA selective repair | Pass for regression scope | The original DELTA deterministic recipe and IPC regression passed. The KERN evaluator also exercises dirty descendants and exact reused values. [Regression results](checkpoint-regressions.json) |
+| 12. Coherence and security | Partial | Revision conflicts, stale sources, revoked grants and evaluator syscall restrictions have tests. The GUI, broker and SQLite owner share the user account. [Trust boundaries](../../SECURITY.md) |
+| 13. Resource behavior | Partial | Host synthesis timings, model buffer sizes and two ARM64 development timeouts are recorded. M1 responsiveness and sustained accelerator frame rates remain open. [Model data](../../components/kern/evidence/) |
+| 14. Durable distribution and offline Complete | Partial | Core and Complete staging and sealed engineering-image startup work. Default model selection, independent offline packaged synthesis, persistent cold restart and final release readback are pending. |
+| 15. Founder and M1 UTM | Pending founder | A founder decision applies to a named native candidate after independent review. An actual M1 UTM run is required. |

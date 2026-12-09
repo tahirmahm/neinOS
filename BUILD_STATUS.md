@@ -1,3 +1,7 @@
+# Sprint IV integration
+
+The integrated branch is `sprint4/integration`. Its checkpoint, observed results and release conditions are in the [Sprint IV gate ledger](evidence/sprint4/gates.md).
+
 # Sprint III build status
 
 Baseline `d9f7fc826f72dc718e68a090ceb28d305988fac8` on `sprint3/integration`. The founder's M1 UTM result confirms boot and ordinary browsing. Scope, visual quality, controls, agents and workflows remain product acceptance work. Refer to the [Sprint III brief](SPRINT_III.md) and [shared contracts](contracts/sprint3.md).

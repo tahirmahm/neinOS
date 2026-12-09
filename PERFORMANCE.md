@@ -1,3 +1,7 @@
+# Sprint IV measurements
+
+Measured host accuracy, latency and resource consumption accompany the [compiler trials](components/kern/evidence/). The [initial ARM64 development trials](evidence/sprint4/arm64-initial/) record timeouts under software emulation.
+
 # Sprint III performance
 
 Actual results use the artifact and environment in the evidence record.

@@ -1,3 +1,7 @@
+# Sprint IV design authority
+
+The [reference manifest](docs/kern/design-references.md) identifies the ten founder originals and their hashes. The native [framebuffer review](evidence/sprint4/native-desktop/) records observed differences.
+
 # nein Liquid
 
 The Sprint III implementation failed founder visual review. This specification and the original identity assets are retained as engineering reference. Sprint IV owns its separately approved visual system. [Engineering handover](docs/sprint3-handover.md)
