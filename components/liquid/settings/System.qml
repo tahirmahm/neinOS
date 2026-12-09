@@ -911,7 +911,9 @@ ApplicationWindow {
                         columns: 2; columnSpacing: 8; rowSpacing: 8
                         QuickTile {
                             text: settings.connectivity.wifiAvailable ? "Wi-Fi" : "Network"
-                            detail: settings.connectivity.name || settings.connectivity.stateLabel || "Unavailable"
+                            detail: settings.connectivity.wifiAvailable
+                                ? (settings.connectivity.wifiEnabled ? settings.connectivity.wifiName || "On" : "Off")
+                                : settings.connectivity.name || settings.connectivity.stateLabel || "Unavailable"
                             pictogram: "network"
                             enabled: !!settings.connectivity.wifiAvailable || !!settings.links.networkEditor
                             onClicked: settings.connectivity.wifiAvailable

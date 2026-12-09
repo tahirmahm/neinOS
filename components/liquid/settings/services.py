@@ -287,11 +287,13 @@ def network():
     except ServiceError:
         return unavailable
     active = next((line.split(":", 2)[2] for line in devices if re.match(r"(?:ethernet|wifi):connected:", line)), "")
+    wifi_name = next((line.split(":", 2)[2] for line in devices if line.startswith("wifi:connected:")), "")
     state = {"connected": "Connected", "connected (local only)": "Connected locally",
              "connected (site only)": "Connected to local network", "connecting": "Connecting",
              "disconnecting": "Disconnecting", "asleep": "Networking off"}.get(summary[0], "Disconnected")
     return {"available": True, "stateLabel": state, "scope": summary[1],
             "name": active.replace(r"\:", ":").replace(r"\\", "\\"),
+            "wifiName": wifi_name.replace(r"\:", ":").replace(r"\\", "\\"),
             "wifiAvailable": any(line.startswith("wifi:") and ":unmanaged:" not in line for line in devices),
             "wifiEnabled": summary[2] == "enabled"}
 
