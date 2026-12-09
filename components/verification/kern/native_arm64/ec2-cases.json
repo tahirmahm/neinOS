@@ -1,0 +1,36 @@
+{
+  "seed": {
+    "prompt": "I run a seed library. Make me a worksheet that adds returned packets and donated packets so I can see how many packets arrived. Start with 17 returned packets and 8 donated packets.",
+    "prompt_sha256": "bcdbc62b3465637c4f5a5ea7a07b53ec48b33fdc2b48a301b667dff0a9e842e5",
+    "defaults": [
+      17,
+      8
+    ],
+    "edits": [
+      20,
+      3
+    ],
+    "expected": [
+      25,
+      28,
+      23
+    ]
+  },
+  "greenhouse": {
+    "prompt": "Build a greenhouse row planner. Give me editable Rows starting at 7 and Seedlings per row starting at 13. Show their product as Total seedlings.",
+    "prompt_sha256": "8517c2bbd04bb6f1196818f13e3154817b54af347423e2ec8904f126c0c28fd4",
+    "defaults": [
+      7,
+      13
+    ],
+    "edits": [
+      8,
+      9
+    ],
+    "expected": [
+      91,
+      104,
+      72
+    ]
+  }
+}
