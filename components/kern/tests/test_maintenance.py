@@ -174,6 +174,18 @@ class MaintenanceTests(unittest.TestCase):
         attempts = self.service.status(self.target["id"])["attempts"]
         self.assertEqual([a["state"] for a in attempts], ["committed", "interrupted"])
 
+    def test_multiple_workers_share_admission_budget(self):
+        self.authorize()
+        for i in range(maintenance.BATCH):
+            self.authorize(self.store.create(f"Consumer {i + 2}", graph("Consumer", 0)))
+        first = self.service._claim()
+        other = Maintenance(self.path)
+        self.assertEqual(len(first), maintenance.BATCH)
+        self.assertEqual(other._claim(), [])
+        self.assertGreater(other._wait_seconds(), 0)
+        self.service.revoke(first[0][0]["id"])
+        self.assertEqual(len(other._claim()), 1)
+
     def test_live_service_after_client_exit_reacts_to_committed_source_changes(self):
         self.authorize(min_interval=1)
         command = ["/usr/bin/python3", "-I", "-B", str(KERN / "maintenance.py"),

@@ -221,12 +221,15 @@ class Maintenance:
                         WHEN remaining=0 THEN 'exhausted' ELSE 'waiting' END,
                         lease_until=0,attempt_id=NULL WHERE state IN ('waiting','running')
                         AND (expires_at<=? OR (state='running' AND lease_until<=?))""", (now, now, now))
+            # Independent CLI/service processes share the same admission cap.
+            running = db.execute("SELECT count(*) FROM maintenance WHERE state='running'").fetchone()[0]
+            available_slots = max(0, BATCH - running)
             rows = db.execute("""SELECT m.target_id,m.target_field,m.source_id,m.source_key,
                             m.grant_id,m.target_program,m.source_program FROM maintenance m
                             JOIN objective s ON s.id=m.source_id WHERE m.state='waiting'
                             AND m.remaining>0 AND m.next_due<=? AND m.expires_at>?
                             AND s.revision>m.last_source_revision ORDER BY m.next_due,m.target_id
-                            LIMIT ?""", (now, now, BATCH)).fetchall()
+                            LIMIT ?""", (now, now, available_slots)).fetchall()
             for target_id, field, source_id, key, grant, target_program, source_program in rows:
                 target = self.store._read(db, target_id)
                 source = self.store._read(db, source_id)
@@ -343,7 +346,8 @@ class Maintenance:
                 UNION ALL SELECT min(lease_until) FROM maintenance WHERE state='running'
                 UNION ALL SELECT min(next_due) FROM maintenance m JOIN objective s ON s.id=m.source_id
                     WHERE m.state='waiting' AND m.remaining>0 AND s.revision>m.last_source_revision
-            )""").fetchone()
+                    AND (SELECT count(*) FROM maintenance WHERE state='running')<?
+            )""", (BATCH,)).fetchone()
         return max(0.0, min(60.0, row[0] - now)) if row[0] is not None else 60.0
 
     def serve(self):
