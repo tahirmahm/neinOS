@@ -44,6 +44,13 @@ class ServiceTests(unittest.TestCase):
         self.assertEqual(display["name"], "DP-1")
         self.assertEqual([row["value"] for row in display["options"]], [1, 1.25, 1.5, 1.75, 2])
 
+    def test_virtual_display_label_preserves_wayland_identity(self):
+        outputs = [{"enabled": True, "name": "Virtual-1", "description": "Red Hat, Inc. QEMU Monitor",
+                    "scale": 1.25, "modes": [{"current": True, "width": 1280, "height": 800}]}]
+        with patch.object(services, "command", return_value=json.dumps(outputs)):
+            (display,) = services.display_outputs()
+        self.assertEqual((display["name"], display["label"], display["scale"]), ("Virtual-1", "Virtual display", 1.25))
+
     def preview(self):
         self.preview_service = services.DisplayPreview(self.store)
         output = {"name": "DP-1", "scale": 1.0, "options": [{"value": 1.25}]}

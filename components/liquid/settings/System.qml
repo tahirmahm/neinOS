@@ -9,6 +9,9 @@ ApplicationWindow {
     property string page: settings.initialSection
     property int step: 0
     property string query: ""
+    property bool hadControlFocus: false
+    property real setupLaunchOffsetX: 0
+    property real setupLaunchOffsetY: 0
     readonly property bool compact: mode === "control"
     readonly property bool welcome: mode === "setup"
     readonly property bool narrow: width < 820
@@ -26,15 +29,15 @@ ApplicationWindow {
     })
     readonly property var category: categories.find(function(item) { return item.key === page }) || categories[0]
 
-    width: Math.min(compact ? 378 : welcome ? 680 : 960, Math.max(328, Screen.width * 0.80))
-    height: Math.min(compact ? 306 + (settings.audio.available ? 56 : 0)
-                     + ((settings.audio.outputs || []).length > 1 ? 46 : 0)
-                     + (settings.notifications.available || settings.powerAvailable ? 58 : 0)
-                     : welcome ? 560 : 635, Math.max(300, Screen.height * 0.74))
-    minimumWidth: compact ? 318 : 590
-    minimumHeight: compact ? 300 : 360
+    width: Math.min(compact ? 378 : welcome ? Math.min(680, Math.max(420, Screen.width - setupLaunchOffsetX - 18)) : 960,
+                    Math.max(328, Screen.width * 0.80))
+    height: Math.min(compact ? 109 + controlBody.implicitHeight + (controlNotice.visible ? controlNotice.implicitHeight + 12 : 0)
+                     : welcome ? Math.min(360, Math.max(220, Screen.height - setupLaunchOffsetY - 86)) : 635,
+                     Math.max(welcome ? 220 : 300, Screen.height * (welcome ? 0.50 : 0.74)))
+    minimumWidth: compact ? 318 : welcome ? 420 : 590
+    minimumHeight: compact ? 220 : welcome ? 220 : 360
     flags: compact ? Qt.Window | Qt.FramelessWindowHint : Qt.Window
-    title: compact ? "Control Centre" : welcome ? "Welcome to neinOS" : "System Settings"
+    title: compact ? "Control Centre" : welcome ? "Setup" : "System Settings"
     visible: true
     color: compact ? "transparent" : Liquid.Tokens.background
     font.family: Liquid.Tokens.fontFamily
@@ -58,7 +61,21 @@ ApplicationWindow {
             page = matches[0].key
     }
 
-    Component.onCompleted: updateTokens()
+    Component.onCompleted: {
+        // A live output change resizes, but does not reposition, a Wayland window.
+        // Retain room for the original centred placement and the dock reserve.
+        if (window.welcome) {
+            window.setupLaunchOffsetX = Math.max(0, (Screen.width - window.width) / 2)
+            window.setupLaunchOffsetY = Math.max(0, (Screen.height - window.height) / 2)
+        }
+        updateTokens()
+    }
+    onActiveChanged: {
+        if (window.compact) {
+            if (window.active) window.hadControlFocus = true
+            else if (window.hadControlFocus && !confirmPower.opened) window.close()
+        }
+    }
     Connections {
         target: settings
         function onPrefsChanged() { window.updateTokens() }
@@ -71,7 +88,8 @@ ApplicationWindow {
         }
     }
     onClosing: if (settings.preview.token) settings.finishScale(false)
-    Shortcut { sequence: "Esc"; enabled: window.compact && !confirmScale.opened; onActivated: window.close() }
+    Shortcut { sequence: "Esc"; enabled: window.compact && !confirmScale.opened && !confirmPower.opened; onActivated: window.close() }
+    Shortcut { sequence: "Esc"; enabled: confirmScale.opened; onActivated: settings.finishScale(false) }
     Shortcut { sequence: "Ctrl+F"; enabled: !window.compact && !window.welcome; onActivated: search.forceActiveFocus() }
 
     component DisplayText: Label {
@@ -210,7 +228,7 @@ ApplicationWindow {
                     const profiles = settings.materials.profiles
                     const unavailable = ["Frost", "Liquid"].filter(name => !profiles[name].available)
                     if (unavailable.length === 2 && profiles.Frost.reason === profiles.Liquid.reason)
-                        return "Frost and Liquid are unavailable. " + profiles.Frost.reason
+                        return "Frost and Liquid require compositor effects. This session uses Solid."
                     if (unavailable.length)
                         return unavailable.map(name => name + " is unavailable. " + profiles[name].reason).join(" ")
                     return (profiles[settings.prefs.appearance] || profiles.Auto).reason
@@ -286,7 +304,8 @@ ApplicationWindow {
                     }
                     SubtleText {
                         Layout.fillWidth: true
-                        text: settings.audio.available ? settings.audio.name : "No audio output is available."
+                        text: settings.audio.available ? settings.audio.name
+                            : (settings.audio.reason || "Checking sound…")
                     }
                 }
                 Liquid.IconButton {
@@ -296,37 +315,46 @@ ApplicationWindow {
                     onClicked: settings.toggleMute()
                 }
             }
-            Slider {
-                id: volume
+            RowLayout {
                 Layout.fillWidth: true
                 visible: !!settings.audio.available
-                Accessible.name: "Output volume"
-                from: 0; to: 100; stepSize: 1
-                value: settings.audio.value || 0
-                onMoved: volumeUpdate.restart()
-                Timer {
-                    id: volumeUpdate
-                    interval: 150; repeat: false
-                    onTriggered: settings.setVolume(Math.round(volume.value))
-                }
-                background: Rectangle {
-                    x: volume.leftPadding
-                    y: volume.topPadding + (volume.availableHeight - height) / 2
-                    width: volume.availableWidth; height: 8
-                    radius: height / 2; color: Liquid.Tokens.divider
-                    Rectangle {
-                        width: parent.width * volume.visualPosition
-                        height: parent.height; radius: parent.radius
-                        color: Liquid.Tokens.text
+                spacing: 8
+                Slider {
+                    id: volume
+                    Layout.fillWidth: true
+                    Accessible.name: "Output volume"
+                    from: 0; to: 100; stepSize: 1
+                    value: settings.audio.value || 0
+                    onMoved: volumeUpdate.restart()
+                    Timer {
+                        id: volumeUpdate
+                        interval: 150; repeat: false
+                        onTriggered: settings.setVolume(Math.round(volume.value))
+                    }
+                    background: Rectangle {
+                        x: volume.leftPadding
+                        y: volume.topPadding + (volume.availableHeight - height) / 2
+                        width: volume.availableWidth; height: 8
+                        radius: height / 2; color: Liquid.Tokens.divider
+                        Rectangle {
+                            width: parent.width * volume.visualPosition
+                            height: parent.height; radius: parent.radius
+                            color: Liquid.Tokens.text
+                        }
+                    }
+                    handle: Rectangle {
+                        x: volume.leftPadding + volume.visualPosition * (volume.availableWidth - width)
+                        y: volume.topPadding + volume.availableHeight / 2 - height / 2
+                        width: 20; height: 20; radius: 10
+                        color: Liquid.Tokens.surface
+                        border.width: volume.activeFocus ? 2 : 1
+                        border.color: volume.activeFocus ? Liquid.Tokens.focus : Liquid.Tokens.secondary
                     }
                 }
-                handle: Rectangle {
-                    x: volume.leftPadding + volume.visualPosition * (volume.availableWidth - width)
-                    y: volume.topPadding + volume.availableHeight / 2 - height / 2
-                    width: 20; height: 20; radius: 10
-                    color: Liquid.Tokens.surface
-                    border.width: volume.activeFocus ? 2 : 1
-                    border.color: volume.activeFocus ? Liquid.Tokens.focus : Liquid.Tokens.secondary
+                SubtleText {
+                    Layout.preferredWidth: 42
+                    horizontalAlignment: Text.AlignRight
+                    text: Math.round(volume.value) + "%"
                 }
             }
             Picker {
@@ -387,7 +415,12 @@ ApplicationWindow {
         id: modelsContent
         ColumnLayout {
             spacing: 12
-            SubtleText { Layout.fillWidth: true; text: "Configure an optional model and choose the project folder agents may access." }
+            SubtleText {
+                Layout.fillWidth: true
+                text: settings.links.models
+                    ? "Configure an optional model and choose the project folder agents may access."
+                    : "Model Settings are unavailable in this session. You can continue to the desktop."
+            }
             Liquid.ActionButton {
                 text: "Open Model Settings"
                 iconName: "model"
@@ -417,6 +450,31 @@ ApplicationWindow {
             }
             DisplayText { text: "neinOS " + settings.version; font.weight: Font.DemiBold }
             SubtleText { Layout.fillWidth: true; text: "Local account  ·  " + settings.account }
+        }
+    }
+
+    Component {
+        id: welcomeContent
+        ColumnLayout {
+            spacing: 16
+            SubtleText {
+                Layout.fillWidth: true
+                text: "You are using the local session for " + settings.account + ". Choose an appearance to get started."
+            }
+            RowLayout {
+                Layout.fillWidth: true
+                spacing: 8
+                Repeater {
+                    model: [{ key: "light", label: "Light" }, { key: "dark", label: "Dark" }, { key: "system", label: "System" }]
+                    delegate: Liquid.ActionButton {
+                        required property var modelData
+                        Layout.fillWidth: true
+                        text: modelData.label
+                        primary: (settings.prefs.scheme || "system") === modelData.key
+                        onClicked: settings.selectScheme(modelData.key)
+                    }
+                }
+            }
         }
     }
 
@@ -571,6 +629,7 @@ ApplicationWindow {
                 contentWidth: availableWidth
                 clip: true
                 ColumnLayout {
+                    id: controlBody
                     width: controls.availableWidth
                     spacing: 14
                     Loader { Layout.fillWidth: true; sourceComponent: networkContent }
@@ -617,6 +676,7 @@ ApplicationWindow {
                 }
             }
             Liquid.StatusLine {
+                id: controlNotice
                 Layout.fillWidth: true
                 visible: !!settings.notice.text
                 text: settings.notice.text || ""
@@ -655,14 +715,9 @@ ApplicationWindow {
             ColumnLayout {
                 width: onboarding.availableWidth
                 spacing: 14
-                SubtleText {
-                    Layout.fillWidth: true
-                    visible: step === 0
-                    text: "You are using the local session for " + settings.account + ". Choose an appearance to get started."
-                }
                 Loader {
                     Layout.fillWidth: true
-                    sourceComponent: [appearanceContent, displayContent, networkContent, modelsContent][step]
+                    sourceComponent: [welcomeContent, displayContent, networkContent, modelsContent][step]
                 }
             }
         }
