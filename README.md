@@ -1,7 +1,8 @@
 # neinOS 0.3 Sprint III
 
-The Experience Release is in development on `sprint3/integration`. This branch retains the verified Delta ARM64 foundation and adds the native desktop, Settings, local model setup and workflow surfaces.
+Sprint III closes at the engineering checkpoint on `sprint3/checkpoint`. It preserves the verified Delta ARM64 foundation, local Intelligence, Workflows, DELTA, persistence and delivery tooling. The founder rejected the visual implementation and PR #12 remains a draft.
 
+- [Engineering handover](docs/sprint3-handover.md)
 - [Start using Sprint III](docs/using-sprint3.md)
 - [ARM64 build and UTM setup](components/foundation/SPRINT_III.md)
 - [Design system](DESIGN_SYSTEM.md) and [reviewed native design skills](.agents/skills/SOURCE_AUDIT.md)

@@ -2,11 +2,13 @@
 
 Baseline `d9f7fc826f72dc718e68a090ceb28d305988fac8` on `sprint3/integration`. The founder's M1 UTM result confirms boot and ordinary browsing. Scope, visual quality, controls, agents and workflows remain product acceptance work. Refer to the [Sprint III brief](SPRINT_III.md) and [shared contracts](contracts/sprint3.md).
 
-## Native appearance review
+## Sprint III closeout
 
-The founder rejected the latest appearance and reopened the visual gate. The approved identity boards now drive a substantial desktop and application redesign. Complete image packaging is paused until the founder reviews actual native screenshots and approves the appearance. Revision 3 remained at staging. [Native visual contract](contracts/sprint3-visual.md)
+The founder rejected the latest appearance and closed further Sprint III visual work. The native experiments and their existing evidence are archived in separate branches. Complete image packaging stopped at staging. The stable engineering ref is `sprint3/checkpoint`. [Engineering handover](docs/sprint3-handover.md) · [Archived visual contract](contracts/sprint3-visual.md)
 
 The existing revision 2 disk and independent evidence are preserved. The same sealed disk, tested with the NEON QEMU CPU profile and no network, completed the authorized two-source report. Three real model calls produced the two facts, and the reviewed 69-byte file was saved with SHA-256 `bc6d7333ccc4a81d3182f2ba403274d734a1d338a1190379350f9b5bcd554b28`. [Independent runtime review](components/verification/evidence/sprint3-candidate-2-guest-review.md)
+
+Closeout passed 65 Rust tests, 27 Python tests, 13 independent broker checks and four Core and Delta IPC smoke runs over x86-64 and ARM64 user emulation. One optional embedding test was ignored. The authenticated GitHub payload was read back in full and matched the sealed bytes and sidecar. [Closeout result data](evidence/sprint3/handover-regressions.json)
 
 | Workstream | Assigned directory | Current status |
 | --- | --- | --- |

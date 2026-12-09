@@ -1,0 +1,176 @@
+{
+  "tested_source_tree": "d2b70468a2fbe87125130f77b48e5bfea36531b1",
+  "compiled_runtimes_sha256": {
+    "x86_64": "d56b633a7ec0061dec6ed8ae21f1f308fa292d49ba356ebc21a88845b4564025",
+    "aarch64_musl": "2ce14ca8419467b2af6a9349c6d3c092b5cf633fa6a7fb30f5c38be899bee725"
+  },
+  "component_regressions": {
+    "rust": {
+      "suites": {
+        "core": {
+          "passed": 9,
+          "failed": 0,
+          "ignored": 0
+        },
+        "delta": {
+          "passed": 6,
+          "failed": 0,
+          "ignored": 0
+        },
+        "fabric": {
+          "passed": 5,
+          "failed": 0,
+          "ignored": 0
+        },
+        "guard": {
+          "passed": 8,
+          "failed": 0,
+          "ignored": 0
+        },
+        "hands": {
+          "passed": 11,
+          "failed": 0,
+          "ignored": 0
+        },
+        "memory": {
+          "passed": 7,
+          "failed": 0,
+          "ignored": 1
+        },
+        "mind": {
+          "passed": 5,
+          "failed": 0,
+          "ignored": 0
+        },
+        "swarm": {
+          "passed": 14,
+          "failed": 0,
+          "ignored": 0
+        }
+      },
+      "totals": {
+        "passed": 65,
+        "failed": 0,
+        "ignored": 1
+      }
+    },
+    "python": {
+      "suites": {
+        "materials": {
+          "passed": 3
+        },
+        "model": {
+          "passed": 5
+        },
+        "sbom": {
+          "passed": 4
+        },
+        "settings": {
+          "passed": 10
+        },
+        "workflows": {
+          "passed": 5
+        }
+      },
+      "totals": {
+        "passed": 27,
+        "failed": 0,
+        "ignored": 0
+      }
+    }
+  },
+  "smoke": {
+    "core-ipc-arm64-user": [
+      "PASS socket permissions, ping, registry, denial, FTS5, workflow execution",
+      "PASS workflow status survives daemon restart and can be replayed",
+      "PASS clearing project scope removes access and keeps the daemon healthy"
+    ],
+    "core-ipc-x86": [
+      "PASS socket permissions, ping, registry, denial, FTS5, workflow execution",
+      "PASS workflow status survives daemon restart and can be replayed",
+      "PASS clearing project scope removes access and keeps the daemon healthy"
+    ],
+    "delta-ipc-arm64-user": [
+      "PASS event-driven FTS creation and deletion",
+      "PASS scoped Intent repair, reuse, full-equivalent digest, stale denial, verified create-new receipt",
+      "PASS explicit plugin install, invoke, revoke and removal",
+      "PASS Intent history, receipt and revocation across a daemon restart"
+    ],
+    "delta-ipc-x86": [
+      "PASS event-driven FTS creation and deletion",
+      "PASS scoped Intent repair, reuse, full-equivalent digest, stale denial, verified create-new receipt",
+      "PASS explicit plugin install, invoke, revoke and removal",
+      "PASS Intent history, receipt and revocation across a daemon restart"
+    ]
+  },
+  "guard_fixture": {
+    "passed": 13,
+    "fixture": "scripted loopback model, no real inference",
+    "checks": [
+      {
+        "check": "v1_socket_modes_and_capabilities",
+        "status": "pass",
+        "capability_count": 35
+      },
+      {
+        "check": "scope_and_identity_are_server_owned",
+        "status": "pass"
+      },
+      {
+        "check": "workflow_cannot_approve_agent_effects",
+        "status": "pass"
+      },
+      {
+        "check": "plugin_lifecycle_and_invocation_are_brokered",
+        "status": "pass"
+      },
+      {
+        "check": "exact_approval_is_required_and_cannot_replay",
+        "status": "pass",
+        "artifact_sha256": "1d50afa49422d835c5459aaa6d4a02c948aa95e764380b00a9009290fd0ace54"
+      },
+      {
+        "check": "changed_source_blocks_approval",
+        "status": "pass"
+      },
+      {
+        "check": "existing_destination_is_preserved",
+        "status": "pass"
+      },
+      {
+        "check": "revocation_blocks_effect",
+        "status": "pass"
+      },
+      {
+        "check": "in_flight_cancellation_observed",
+        "status": "pass"
+      },
+      {
+        "check": "unknown_proposals_fail_closed",
+        "status": "pass"
+      },
+      {
+        "check": "restart_drops_review_authority",
+        "status": "pass"
+      },
+      {
+        "check": "workflow_survives_restart_and_replays_without_model",
+        "status": "pass"
+      },
+      {
+        "check": "offline_runtime_denies_model_tasks_cleanly",
+        "status": "pass"
+      }
+    ]
+  },
+  "packaging_shell_syntax_checks": 7,
+  "delivery": {
+    "authenticated_github_release": 474770892,
+    "asset": 854078508,
+    "size_bytes": 972488704,
+    "sha256": "9eb294570c575ae66871d14a368c50917808766b00bacd2638025706323fb6b9",
+    "complete_stream_match": true,
+    "checksum_sidecar_match": true,
+    "readback_utc": "2026-12-09T07:24:31Z"
+  }
+}

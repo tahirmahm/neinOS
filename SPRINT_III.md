@@ -14,4 +14,4 @@ Sprint III starts at `d9f7fc826f72dc718e68a090ceb28d305988fac8`, the verified De
 
 ## Founder visual review
 
-The founder rejected the appearance of the latest development desktop. The dock, menu bar, window decorations, system controls, Settings and Intelligence require a substantial redesign. The approved visual boards govern the next implementation. Native captures of all redesigned surfaces and measured compositor evidence go to the founder for approval. Complete image packaging is paused until that approval. [Visual redesign contract](contracts/sprint3-visual.md)
+The founder rejected the appearance of the latest development desktop and closed further Sprint III visual work. The native trials remain archived and complete image packaging stopped at staging. Sprint IV owns the separately approved design system and KERN / VEKTOR architecture. [Engineering handover](docs/sprint3-handover.md) · [Archived native visual contract](contracts/sprint3-visual.md)

@@ -30,7 +30,7 @@ Each new UI directory is installed to `/usr/share/neinos-sprint3/<workstream>`. 
 
 ## Acceptance order
 
-The founder's subsequent visual rejection places the native appearance review before further complete image packaging. Follow the [visual redesign contract](sprint3-visual.md) for the next acceptance round.
+The founder's subsequent visual rejection and closeout direction end Sprint III appearance work. The [engineering handover](../docs/sprint3-handover.md) records the verified checkpoint and archived native trials.
 
 1. Compare independent Delta reproduction and native gallery at 1280×800 and 1440×900. Confirm scaled content, focus, contrast and low-motion fallback.
 2. Package an exact ARM64 image. Verify boot, no-model desktop, graphical setup, Control Centre, Settings, app switching, dock persistence and ordinary files/Firefox.

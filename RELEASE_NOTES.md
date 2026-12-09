@@ -1,10 +1,10 @@
-# neinOS 0.3 Sprint III development image
+# neinOS 0.3 Sprint III engineering reference
 
 Build source `2b7e23c31c6355dd1029aae001ed639847adc4d8` on the verified Delta baseline `d9f7fc826f72dc718e68a090ceb28d305988fac8`. The 16 GiB persistent ARM64 disk is delivered as `neinos-0.3-sprint3-arm64.qcow2`, exactly 972,488,704 bytes. SHA-256 `9eb294570c575ae66871d14a368c50917808766b00bacd2638025706323fb6b9`. GitHub authenticated readback matched the complete image. [Revision 2 draft](https://github.com/tahirmahm/neinOS/releases/tag/untagged-1cf0f9725fcad21f6972) · [Delivery verification](evidence/sprint3/delivery.md#revision-2)
 
 The native desktop adds a centered dock, real window switching, Control Centre, searchable Settings and graphical display/appearance setup. Intelligence offers authorized project search and optional guest-local Qwen through Models. Workflows handles saved searches and scoped reports. Live Projects exposes the deterministic Delta repair path. The system uses Solid materials on labwc, with separate native gallery examples for Frost and Liquid. Core shares the local user's trust boundary.
 
-Verify the image before booting a writable copy with four ARM64 vCPUs, 4 GiB RAM, UEFI, VirtIO disk and VirtIO GPU display. Public release and the founder's Apple M1 acceptance remain pending. [UTM, recovery and image build](components/foundation/SPRINT_III.md) · [Using the system](docs/using-sprint3.md) · [Release gates](RELEASE_GATES.md) · [Known limitations](KNOWN_LIMITATIONS.md)
+Verify the image before booting a writable copy with four ARM64 vCPUs, 4 GiB RAM, UEFI, VirtIO disk and VirtIO GPU display. The founder rejected the Sprint III appearance. This image remains a draft engineering reference, with Apple M1 acceptance pending. [Engineering handover](docs/sprint3-handover.md) · [UTM, recovery and image build](components/foundation/SPRINT_III.md) · [Release gates](RELEASE_GATES.md) · [Known limitations](KNOWN_LIMITATIONS.md)
 
 ## Archived Delta development notes
 

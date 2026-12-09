@@ -11,6 +11,8 @@
 - At 1280×800 in Cloud QEMU, the 150% live preview can put part of an already
   open Settings window outside the viewport. The timed rollback restores the
   previous scale. The fractional menu bar can also show brief repaint rectangles.
+  The checkpoint includes the host-tested Settings geometry correction as a
+  source change. Installed-image verification remains open.
   [Packaged evidence](evidence/sprint3/candidate-2/) · [Panel investigation](evidence/sprint3/panel-repaint.md)
 - The managed Models pane verifies one supported CPU model. Additional local
   compatible providers use the configured loopback server and alias. The

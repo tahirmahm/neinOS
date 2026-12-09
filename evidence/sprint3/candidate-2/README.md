@@ -10,6 +10,8 @@ With the initial QEMU `max` CPU, the real two-document agent remained active aft
 
 A short diagnostic request to the same guest-local server generated 12 tokens in 31.827 seconds. The provider reported 8 uncached prompt tokens at approximately 0.666 tokens per second and 12 completion tokens at approximately 0.564 tokens per second. It reported 24 cached prompt tokens. This measures a short completion separately from the multi-turn agent result. [Direct completion and timings](direct-completion-diagnostic.png)
 
+On a clean same-child restart with SVE and SME disabled, the model and authorized project state persisted. The `armv8.2_2` backend completed the same report in three model calls with two actual reads. GUI approval saved the reviewed 69 bytes, which matched the verified file content and SHA-256 `bc6d7333ccc4a81d3182f2ba403274d734a1d338a1190379350f9b5bcd554b28`. The cancelled output was absent. [Review](neon-agent-review.png) · [Approval result](neon-agent-approved.png) · [Opened report](neon-report-opened.png) · [Byte readback](neon-report-byte-verification.png)
+
 The live 150% display preview moved part of the existing Settings window beyond the viewport at 1280×800. The timed watchdog returned the compositor and selector to 125%. This confirmed a reachable rollback and a remaining geometry defect. [Settings at 125%](settings-display-125.png) · [150% preview](preview-scale-150.png) · [Settled rollback](scale-rollback-125.png) · [Separate panel investigation](../panel-repaint.md)
 
 ## Live Projects

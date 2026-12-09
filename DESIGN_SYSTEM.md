@@ -1,5 +1,7 @@
 # nein Liquid
 
+The Sprint III implementation failed founder visual review. This specification and the original identity assets are retained as engineering reference. Sprint IV owns its separately approved visual system. [Engineering handover](docs/sprint3-handover.md)
+
 The approved n/9 mark and monochrome Schiphol-inspired pictograms identify neinOS. Swiss labels, restrained information density and generous optical spacing make a coherent everyday desktop. The founder's reference boards guide composition and material quality. System artwork and control geometry use original neinOS assets.
 
 ## Tokens

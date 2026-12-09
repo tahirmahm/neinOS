@@ -1,6 +1,6 @@
 # Sprint III native visual redesign
 
-The approved neinOS identity and desktop boards are the visual acceptance reference. The founder rejected the appearance of the latest packaged desktop. Native redesign, measured compositor evaluation and the founder's approval precede further complete image packaging. The verified development image and its backend evidence remain available for engineering reference. [Reopened release gates](../RELEASE_GATES.md)
+This contract records the scoped native experiments after the founder first rejected the Sprint III appearance. The later closeout instruction stopped their execution and complete image packaging. The verified development image and native experiments are preserved as engineering evidence. Sprint IV owns its approved visual standards. [Engineering handover](../docs/sprint3-handover.md)
 
 ## Native scenes for founder review
 
