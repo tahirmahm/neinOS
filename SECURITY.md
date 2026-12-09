@@ -1,5 +1,26 @@
 # Security boundary
 
+## Sprint III desktop and model services
+
+Graphical setup runs under the existing unprivileged user account. Password
+recovery uses the existing guest console path. The default shell gives newly
+created files private permissions. Project changes remain an explicit trusted
+user action and restart the broker with the resulting scope. Clearing access
+removes the previous index results and keeps the ordinary daemon APIs working.
+
+The managed CPU model has a fixed user service and loopback address. Setup
+verifies the entire model before activation, and the service checks its SHA-256
+before starting. Its private environment file takes precedence over the
+operator's older service file. The runtime starts only for explicit managed
+model use. Its CPU niceness and memory limits bound the normal service.
+
+Model-generated text never grants authority. The native report review exposes
+the proposed bytes and new destination. The existing broker checks source
+versions, exact approval, revocation and no-replace creation. Fabric's native
+manager calls a local data-only catalog. Same-UID applications remain trusted
+clients. Stronger isolation for hostile executables and autonomous browsing
+remain outside the implemented boundary.
+
 The Unix socket authenticates a local UID. It is a trusted-client boundary
 and does not prove a person clicked a control. An execution plan, provider
 reply, document and plugin manifest are data. They cannot grant authority.

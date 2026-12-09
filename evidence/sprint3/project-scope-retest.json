@@ -1,0 +1,25 @@
+{
+  "sha256": "26b91555bbbca2a120c1beab7812d9c709fae687b3d883d131aa2c9a1c66ce1d",
+  "scope_authorized": {
+    "system_health": {
+      "capabilities": 34,
+      "events_recorded": 0,
+      "events_retained": 0,
+      "protocol_version": 1,
+      "status": "ok"
+    },
+    "search_hits": 1,
+    "agent_method": "available"
+  },
+  "scope_removed_by_gui": {
+    "system_health": {
+      "capabilities": 21,
+      "events_recorded": 0,
+      "events_retained": 0,
+      "protocol_version": 1,
+      "status": "ok"
+    },
+    "search_hits": 0,
+    "agent_method": "method_unavailable"
+  }
+}

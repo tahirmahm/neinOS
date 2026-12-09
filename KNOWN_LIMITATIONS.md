@@ -1,5 +1,24 @@
 # Known limitations
 
+## Sprint III
+
+- The packaged compositor uses Solid. Frost and Liquid in the design gallery
+  operate on the gallery's own image. Actual desktop backdrop blur and
+  refraction require a verified compositor adapter and supported rendering.
+  [Upstream inspection](docs/adr/0003-upstream-shell-materials.md)
+- Graphical setup configures appearance, display and access to model settings.
+  Initial password enrollment uses the documented guest console recovery path.
+- The managed Models pane verifies one supported CPU model. Additional local
+  compatible providers use the configured loopback server and alias. The
+  implementation keeps the existing legacy provider interface.
+- Equal-title window disambiguation, dock auto-hide, general executable plugins,
+  MCP, and agent-controlled online research remain open. File and report effects
+  stay within a trusted user-selected private project.
+- Apple Silicon acceleration, founder visual acceptance, and the full hardware
+  workload sweep require the founder's actual M1/UTM trial.
+
+## Preserved Delta notes
+
 - The primary hardware target is Apple M1 in UTM. Cloud ARM64 tests use QEMU
   software emulation and do not establish actual M1 usability or graphics
   performance. Release gates remain tracked separately.
