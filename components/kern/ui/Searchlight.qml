@@ -16,6 +16,9 @@ ApplicationWindow {
     width: Math.min(expanded ? Math.max(720, commandWidth) : commandWidth, Math.max(260, Screen.desktopAvailableWidth - 24))
     height: Math.min(expanded ? 540 : (kern.page === "command" && !kern.error ? 376 * density : 440),
                      Math.max(230, Screen.desktopAvailableHeight - 80))
+    // Home uses the live backdrop for navigation. Reading and editing views
+    // retain the higher-opacity surface underneath their native controls.
+    readonly property bool lightCommandGlass: kern.page === "command" && surfaceMaterial.filtered && !Optical.dark
     readonly property bool busy: kern.working.length > 0
     property string modelReturn: "command"
 
@@ -48,8 +51,8 @@ ApplicationWindow {
         border.color: Optical.rim
         gradient: Gradient {
             GradientStop { position: 0; color: surfaceMaterial.filtered ? (Optical.dark ? "#ee252628" : "#e5dfe2e8") : (Optical.dark ? "#252628" : "#dfe2e8") }
-            GradientStop { position: 0.55; color: surfaceMaterial.filtered ? (Optical.dark ? "#e5292a2d" : "#e8f4f4f5") : (Optical.dark ? "#292a2d" : "#f4f4f5") }
-            GradientStop { position: 1; color: surfaceMaterial.filtered ? (Optical.dark ? "#e5232427" : "#e2d5d7db") : (Optical.dark ? "#232427" : "#d5d7db") }
+            GradientStop { position: 0.55; color: win.lightCommandGlass ? "#9de6e7ea" : surfaceMaterial.filtered ? (Optical.dark ? "#e5292a2d" : "#e8f4f4f5") : (Optical.dark ? "#292a2d" : "#f4f4f5") }
+            GradientStop { position: 1; color: win.lightCommandGlass ? "#8dcfd1d7" : surfaceMaterial.filtered ? (Optical.dark ? "#e5232427" : "#e2d5d7db") : (Optical.dark ? "#232427" : "#d5d7db") }
         }
         ColumnLayout {
             anchors.fill: parent
