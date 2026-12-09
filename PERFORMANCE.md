@@ -9,9 +9,13 @@ Actual results use the artifact and environment in the evidence record.
 | Preflight cold boot | First setup frame captured within 90.823 s of launch | ARM64 QEMU 10.0.13 TCG, four vCPUs, 4 GiB, VirtIO GPU, virtual sound, read-only model media |
 | Preflight managed model | 688,168 KiB server RSS and 1,019 MiB total guest memory used | Model loaded and three GUI windows open. The model was installed through the real file picker. |
 | Preflight download | 973,078,528 bytes | 16 GiB virtual writable disk. No model weights bundled. |
+| Candidate 1 cold setup | First setup frame captured within 84.793 s | Normal ARM64 EFI boot, QEMU 10.0.13 TCG, four vCPUs, 4 GiB, 1280×800 |
+| Candidate 1 after clean restart | 354 MiB guest memory used, 5,448 KiB Core PSS | Settled at 125% with one diagnostic terminal and the model service inactive. Three one-second guest CPU idle samples were 99%, 93% and 99%. |
+| Candidate 1 with model resident | 1,270 MiB guest memory used, 716,936 KiB model-server RSS | Several native windows open at 125% and no guest swap |
+| Candidate 1 download | 972,292,096 bytes | Full authenticated GitHub download of the 16 GiB writable disk |
 
 The dock time measures restoration of an existing window. The cold boot time is an observation bound. Final image steady-state and workload samples use separate records. Apple Silicon acceleration and input latency require a hardware run.
-[Host latency records](evidence/sprint3/native-host-dock-latency.json) · [ARM64 preflight](components/foundation/evidence/sprint3-preflight.md)
+[Host latency records](evidence/sprint3/native-host-dock-latency.json) · [ARM64 preflight](components/foundation/evidence/sprint3-preflight.md) · [Independent candidate 1](evidence/sprint3/candidate-1/)
 
 ## Archived Delta results
 
