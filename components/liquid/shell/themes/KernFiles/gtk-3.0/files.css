@@ -4,21 +4,21 @@
     font-family: Inter, "DejaVu Sans", sans-serif;
 }
 .thunar toolbar, .thunar menubar, .thunar statusbar { background: @kern_chrome; }
-.thunar toolbar { padding: 5px 8px; border-bottom: 1px solid @kern_rule; }
+.thunar toolbar { padding: 2px 6px; border-bottom: 1px solid @kern_rule; }
 .thunar headerbar {
-    min-height: 44px;
+    min-height: 29px;
     padding: 2px 8px;
     background: @kern_chrome;
     border-bottom: 1px solid @kern_rule;
-    border-radius: 17px 17px 0 0;
+    border-radius: 12px 12px 0 0;
 }
 .thunar headerbar toolbar { background: transparent; padding: 0; border: 0; }
 .thunar headerbar button { border-radius: 9px; }
 .thunar * {
-    -ThunarAbstractIconView-row-spacing: 18;
+    -ThunarAbstractIconView-row-spacing: 12;
     -ThunarAbstractIconView-column-spacing: 14;
 }
-.thunar .sidebar treeview { -GtkTreeView-vertical-separator: 8; }
+.thunar .sidebar treeview { -GtkTreeView-vertical-separator: 6; }
 .thunar statusbar { padding: 2px 8px; color: @kern_text; border-top: 1px solid @kern_rule; }
 .thunar toolbar button { border-radius: 9px; }
 .thunar .sidebar, .thunar .sidebar .view { color: @kern_text; background-color: @kern_rail; }
