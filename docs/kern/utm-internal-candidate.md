@@ -13,6 +13,8 @@ curl -fLO https://raw.githubusercontent.com/tahirmahm/neinOS/kern-ec1-download/d
 
 Look for three `OK` lines and `Ready: neinos-0.4-kern-complete-arm64-ec1.qcow2` on a fresh download. The finished disk is **2,231,762,944 bytes**, SHA-256 `f4e230d9105e2a14e74b5537d1bfbd41ed5142099230245e2e51dedbc8e5f221`. An external GitHub-hosted job used an empty home and environment, fetched both parts anonymously, and checked this size and digest. [External readback](https://github.com/tahirmahm/neinOS/actions/runs/48271297829) · [Recorded checksum output](../../evidence/sprint4/distribution/ec1/anonymous-readback.log)
 
+A separate external macOS 15.8.2 runner reporting Apple M1 (Virtual) downloaded both EC1 parts anonymously, assembled them with the commands above, and verified the complete QCOW2 using the system `shasum`. This was a file-transfer test on macOS. Physical UTM boot and graphics acceptance still require the founder's Mac. [macOS readback](https://github.com/tahirmahm/neinOS/actions/runs/48274862670)
+
 Duplicate the verified QCOW2 in Finder and name the duplicate `KERN-working.qcow2`. Store the verified original separately. The guest sees a 16 GiB virtual disk. Reserve space on the Mac for the download, working disk and guest writes as it grows. [EC1 disk metadata](../../evidence/sprint4/distribution/ec1/image-info.json)
 
 ### EC2 download
