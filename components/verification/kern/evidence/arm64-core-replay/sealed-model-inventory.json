@@ -1,0 +1,10 @@
+{
+  "directories": 5288,
+  "regular_file_names": 40960,
+  "regular_names_ending_gguf": [],
+  "files_in_installed_model_locations": [
+    "/usr/share/neinos-kern/models/LICENSE-Qwen3.5",
+    "/usr/share/neinos-kern/models/catalog.json",
+    "/usr/share/neinos-kern/models/sis-v1.gbnf"
+  ]
+}
