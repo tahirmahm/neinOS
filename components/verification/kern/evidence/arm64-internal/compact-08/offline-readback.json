@@ -1,0 +1,656 @@
+{
+  "service_unit_sha256": "cf9b56349875ecb18af7537880ca641c4f710f8dbefc0af264cdf1414ab8c92b",
+  "model_preference": null,
+  "packaged_release": {
+    "name": "neinOS KERN",
+    "edition": "complete",
+    "source_commit": "076d62bb263dd4dc138baed1cad434e7f7c5113f",
+    "model_id": "qwen3.5-0.8b",
+    "synthesis_profile": "compact",
+    "base_sha256": "9eb294570c575ae66871d14a368c50917808766b00bacd2638025706323fb6b9"
+  },
+  "native_screen_probes": {
+    "baseline": {
+      "phase": "baseline",
+      "guest": {
+        "interfaces": [
+          "lo"
+        ],
+        "machine": "aarch64",
+        "mem_total_kib": 4004948,
+        "root": "/dev/vda1 ext4",
+        "boot": "a5abf7e8-035e-4bf6-b685-d858c86390bf"
+      },
+      "cpu_count": 4,
+      "platform": "wayland",
+      "geometry": [
+        0,
+        0,
+        1280,
+        800
+      ],
+      "dpr": 1.0,
+      "wlroots": [
+        {
+          "name": "Virtual-1",
+          "description": "Red Hat, Inc. QEMU Monitor (Virtual-1)",
+          "make": "Red Hat, Inc.",
+          "model": "QEMU Monitor",
+          "serial": null,
+          "physical_size": {
+            "width": 320,
+            "height": 200
+          },
+          "enabled": true,
+          "modes": [
+            {
+              "width": 1280,
+              "height": 800,
+              "refresh": 74.994003,
+              "preferred": true,
+              "current": true
+            },
+            {
+              "width": 5120,
+              "height": 2160,
+              "refresh": 50.0,
+              "preferred": false,
+              "current": false
+            },
+            {
+              "width": 4096,
+              "height": 2160,
+              "refresh": 50.0,
+              "preferred": false,
+              "current": false
+            },
+            {
+              "width": 3840,
+              "height": 2160,
+              "refresh": 60.0,
+              "preferred": false,
+              "current": false
+            },
+            {
+              "width": 3840,
+              "height": 2160,
+              "refresh": 59.939999,
+              "preferred": false,
+              "current": false
+            },
+            {
+              "width": 3840,
+              "height": 2160,
+              "refresh": 50.0,
+              "preferred": false,
+              "current": false
+            },
+            {
+              "width": 1920,
+              "height": 1440,
+              "refresh": 60.0,
+              "preferred": false,
+              "current": false
+            },
+            {
+              "width": 2560,
+              "height": 1080,
+              "refresh": 50.0,
+              "preferred": false,
+              "current": false
+            },
+            {
+              "width": 1856,
+              "height": 1392,
+              "refresh": 59.994999,
+              "preferred": false,
+              "current": false
+            },
+            {
+              "width": 1792,
+              "height": 1344,
+              "refresh": 60.0,
+              "preferred": false,
+              "current": false
+            },
+            {
+              "width": 2048,
+              "height": 1152,
+              "refresh": 60.0,
+              "preferred": false,
+              "current": false
+            },
+            {
+              "width": 1920,
+              "height": 1200,
+              "refresh": 59.884998,
+              "preferred": false,
+              "current": false
+            },
+            {
+              "width": 1920,
+              "height": 1080,
+              "refresh": 60.0,
+              "preferred": false,
+              "current": false
+            },
+            {
+              "width": 1920,
+              "height": 1080,
+              "refresh": 50.0,
+              "preferred": false,
+              "current": false
+            },
+            {
+              "width": 1600,
+              "height": 1200,
+              "refresh": 60.0,
+              "preferred": false,
+              "current": false
+            },
+            {
+              "width": 1680,
+              "height": 1050,
+              "refresh": 59.953999,
+              "preferred": false,
+              "current": false
+            },
+            {
+              "width": 1400,
+              "height": 1050,
+              "refresh": 59.978001,
+              "preferred": false,
+              "current": false
+            },
+            {
+              "width": 1280,
+              "height": 1024,
+              "refresh": 60.02,
+              "preferred": false,
+              "current": false
+            },
+            {
+              "width": 1440,
+              "height": 900,
+              "refresh": 59.887001,
+              "preferred": false,
+              "current": false
+            },
+            {
+              "width": 1280,
+              "height": 960,
+              "refresh": 60.0,
+              "preferred": false,
+              "current": false
+            },
+            {
+              "width": 1360,
+              "height": 768,
+              "refresh": 60.014999,
+              "preferred": false,
+              "current": false
+            },
+            {
+              "width": 1280,
+              "height": 768,
+              "refresh": 59.869999,
+              "preferred": false,
+              "current": false
+            },
+            {
+              "width": 1024,
+              "height": 768,
+              "refresh": 60.004002,
+              "preferred": false,
+              "current": false
+            },
+            {
+              "width": 800,
+              "height": 600,
+              "refresh": 60.317001,
+              "preferred": false,
+              "current": false
+            },
+            {
+              "width": 640,
+              "height": 480,
+              "refresh": 60.0,
+              "preferred": false,
+              "current": false
+            },
+            {
+              "width": 640,
+              "height": 480,
+              "refresh": 59.939999,
+              "preferred": false,
+              "current": false
+            }
+          ],
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "transform": "normal",
+          "scale": 1.0,
+          "adaptive_sync": false
+        }
+      ],
+      "settings": {
+        "setupComplete": true
+      },
+      "model": "qwen3.5-0.8b",
+      "providers": []
+    },
+    "failed-preview": {
+      "phase": "failed-preview",
+      "guest": {
+        "interfaces": [
+          "lo"
+        ],
+        "machine": "aarch64",
+        "mem_total_kib": 4004948,
+        "root": "/dev/vda1 ext4",
+        "boot": "a5abf7e8-035e-4bf6-b685-d858c86390bf"
+      },
+      "cpu_count": 4,
+      "platform": "wayland",
+      "geometry": [
+        0,
+        0,
+        1280,
+        800
+      ],
+      "dpr": 1.0,
+      "wlroots": [
+        {
+          "name": "Virtual-1",
+          "description": "Red Hat, Inc. QEMU Monitor (Virtual-1)",
+          "make": "Red Hat, Inc.",
+          "model": "QEMU Monitor",
+          "serial": null,
+          "physical_size": {
+            "width": 320,
+            "height": 200
+          },
+          "enabled": true,
+          "modes": [
+            {
+              "width": 1280,
+              "height": 800,
+              "refresh": 74.994003,
+              "preferred": true,
+              "current": true
+            },
+            {
+              "width": 5120,
+              "height": 2160,
+              "refresh": 50.0,
+              "preferred": false,
+              "current": false
+            },
+            {
+              "width": 4096,
+              "height": 2160,
+              "refresh": 50.0,
+              "preferred": false,
+              "current": false
+            },
+            {
+              "width": 3840,
+              "height": 2160,
+              "refresh": 60.0,
+              "preferred": false,
+              "current": false
+            },
+            {
+              "width": 3840,
+              "height": 2160,
+              "refresh": 59.939999,
+              "preferred": false,
+              "current": false
+            },
+            {
+              "width": 3840,
+              "height": 2160,
+              "refresh": 50.0,
+              "preferred": false,
+              "current": false
+            },
+            {
+              "width": 1920,
+              "height": 1440,
+              "refresh": 60.0,
+              "preferred": false,
+              "current": false
+            },
+            {
+              "width": 2560,
+              "height": 1080,
+              "refresh": 50.0,
+              "preferred": false,
+              "current": false
+            },
+            {
+              "width": 1856,
+              "height": 1392,
+              "refresh": 59.994999,
+              "preferred": false,
+              "current": false
+            },
+            {
+              "width": 1792,
+              "height": 1344,
+              "refresh": 60.0,
+              "preferred": false,
+              "current": false
+            },
+            {
+              "width": 2048,
+              "height": 1152,
+              "refresh": 60.0,
+              "preferred": false,
+              "current": false
+            },
+            {
+              "width": 1920,
+              "height": 1200,
+              "refresh": 59.884998,
+              "preferred": false,
+              "current": false
+            },
+            {
+              "width": 1920,
+              "height": 1080,
+              "refresh": 60.0,
+              "preferred": false,
+              "current": false
+            },
+            {
+              "width": 1920,
+              "height": 1080,
+              "refresh": 50.0,
+              "preferred": false,
+              "current": false
+            },
+            {
+              "width": 1600,
+              "height": 1200,
+              "refresh": 60.0,
+              "preferred": false,
+              "current": false
+            },
+            {
+              "width": 1680,
+              "height": 1050,
+              "refresh": 59.953999,
+              "preferred": false,
+              "current": false
+            },
+            {
+              "width": 1400,
+              "height": 1050,
+              "refresh": 59.978001,
+              "preferred": false,
+              "current": false
+            },
+            {
+              "width": 1280,
+              "height": 1024,
+              "refresh": 60.02,
+              "preferred": false,
+              "current": false
+            },
+            {
+              "width": 1440,
+              "height": 900,
+              "refresh": 59.887001,
+              "preferred": false,
+              "current": false
+            },
+            {
+              "width": 1280,
+              "height": 960,
+              "refresh": 60.0,
+              "preferred": false,
+              "current": false
+            },
+            {
+              "width": 1360,
+              "height": 768,
+              "refresh": 60.014999,
+              "preferred": false,
+              "current": false
+            },
+            {
+              "width": 1280,
+              "height": 768,
+              "refresh": 59.869999,
+              "preferred": false,
+              "current": false
+            },
+            {
+              "width": 1024,
+              "height": 768,
+              "refresh": 60.004002,
+              "preferred": false,
+              "current": false
+            },
+            {
+              "width": 800,
+              "height": 600,
+              "refresh": 60.317001,
+              "preferred": false,
+              "current": false
+            },
+            {
+              "width": 640,
+              "height": 480,
+              "refresh": 60.0,
+              "preferred": false,
+              "current": false
+            },
+            {
+              "width": 640,
+              "height": 480,
+              "refresh": 59.939999,
+              "preferred": false,
+              "current": false
+            }
+          ],
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "transform": "normal",
+          "scale": 1.0,
+          "adaptive_sync": false
+        }
+      ],
+      "settings": {
+        "setupComplete": true
+      },
+      "model": "qwen3.5-0.8b",
+      "providers": []
+    }
+  },
+  "guest_checks": {
+    "qa-compositor": [
+      "707 wayfire -c /usr/share/neinos-shell/wayfire/wayfire.ini"
+    ],
+    "qa-prompt.sha": [
+      "bcdbc62b3465637c4f5a5ea7a07b53ec48b33fdc2b48a301b667dff0a9e842e5  -"
+    ]
+  },
+  "compact_synthesis_events": [
+    {
+      "type": "progress",
+      "data": {
+        "phase": "submitted",
+        "seconds": 0.0,
+        "prompt_processed": 0,
+        "predicted_tokens": 0,
+        "content_chunks": 0
+      }
+    },
+    {
+      "type": "progress",
+      "data": {
+        "phase": "prefill",
+        "seconds": 106.44,
+        "prompt_processed": 128,
+        "predicted_tokens": 0,
+        "content_chunks": 0
+      }
+    },
+    {
+      "type": "progress",
+      "data": {
+        "phase": "prefill",
+        "seconds": 135.57,
+        "prompt_processed": 149,
+        "predicted_tokens": 0,
+        "content_chunks": 0
+      }
+    },
+    {
+      "type": "progress",
+      "data": {
+        "phase": "generating",
+        "seconds": 135.77,
+        "prompt_processed": 149,
+        "predicted_tokens": 1,
+        "content_chunks": 1
+      }
+    },
+    {
+      "type": "progress",
+      "data": {
+        "phase": "generating",
+        "seconds": 156.05,
+        "prompt_processed": 149,
+        "predicted_tokens": 6,
+        "content_chunks": 6
+      }
+    },
+    {
+      "type": "progress",
+      "data": {
+        "phase": "generating",
+        "seconds": 171.93,
+        "prompt_processed": 149,
+        "predicted_tokens": 10,
+        "content_chunks": 10
+      }
+    },
+    {
+      "type": "progress",
+      "data": {
+        "phase": "generating",
+        "seconds": 190.01,
+        "prompt_processed": 149,
+        "predicted_tokens": 14,
+        "content_chunks": 14
+      }
+    },
+    {
+      "type": "progress",
+      "data": {
+        "phase": "generating",
+        "seconds": 206.58,
+        "prompt_processed": 149,
+        "predicted_tokens": 19,
+        "content_chunks": 19
+      }
+    },
+    {
+      "type": "progress",
+      "data": {
+        "phase": "generating",
+        "seconds": 225.91,
+        "prompt_processed": 149,
+        "predicted_tokens": 24,
+        "content_chunks": 24
+      }
+    },
+    {
+      "type": "progress",
+      "data": {
+        "phase": "generating",
+        "seconds": 242.76,
+        "prompt_processed": 149,
+        "predicted_tokens": 28,
+        "content_chunks": 28
+      }
+    },
+    {
+      "type": "progress",
+      "data": {
+        "phase": "generating",
+        "seconds": 259.27,
+        "prompt_processed": 149,
+        "predicted_tokens": 32,
+        "content_chunks": 32
+      }
+    },
+    {
+      "type": "progress",
+      "data": {
+        "phase": "generating",
+        "seconds": 276.5,
+        "prompt_processed": 149,
+        "predicted_tokens": 37,
+        "content_chunks": 37
+      }
+    },
+    {
+      "type": "progress",
+      "data": {
+        "phase": "generating",
+        "seconds": 292.47,
+        "prompt_processed": 149,
+        "predicted_tokens": 41,
+        "content_chunks": 41
+      }
+    },
+    {
+      "type": "progress",
+      "data": {
+        "phase": "generating",
+        "seconds": 309.24,
+        "prompt_processed": 149,
+        "predicted_tokens": 44,
+        "content_chunks": 44
+      }
+    },
+    {
+      "type": "progress",
+      "data": {
+        "phase": "stream-ended",
+        "seconds": 325.67,
+        "prompt_processed": 149,
+        "predicted_tokens": 46,
+        "content_chunks": 46
+      }
+    },
+    {
+      "type": "outcome",
+      "data": {
+        "model_id": "qwen3.5-0.8b",
+        "verify_seconds": 11.976,
+        "start_seconds": 22.792,
+        "peak_model_rss_kib": 724608,
+        "buffers_mib": {
+          "model": 497.39,
+          "output": 0.95,
+          "KV": 24.0,
+          "RS": 19.27,
+          "compute": 5.5
+        },
+        "attempts": 2,
+        "child_reaped": true,
+        "threads": 3
+      }
+    }
+  ],
+  "objectives": []
+}
