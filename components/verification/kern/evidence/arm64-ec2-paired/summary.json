@@ -1,0 +1,204 @@
+{
+  "complete-2b": {
+    "all": {
+      "cases": 14,
+      "validated": 12,
+      "rejected": 2,
+      "valid_but_semantically_wrong": 0,
+      "semantic": 12,
+      "semantic_and_verbatim_labels": 12,
+      "correct_points": 36,
+      "registered_points": 42,
+      "attempt_1_semantic": 12,
+      "built_in_second_attempt": 2,
+      "validated_after_retry": 0,
+      "semantic_after_retry": 0,
+      "semantic_and_labels_after_retry": 0,
+      "total_seconds": {
+        "minimum": 16.717,
+        "p25": 16.955,
+        "median": 17.2195,
+        "p75": 18.636,
+        "p90": 30.676,
+        "p95": 36.898,
+        "maximum": 41.653
+      },
+      "worker_rss_kib": {
+        "minimum": 1457164,
+        "p25": 1457689.0,
+        "median": 1457702.0,
+        "p75": 1457714.0,
+        "p90": 1457804.0,
+        "p95": 1457842.8,
+        "maximum": 1457848
+      }
+    },
+    "original": {
+      "cases": 8,
+      "validated": 6,
+      "rejected": 2,
+      "valid_but_semantically_wrong": 0,
+      "semantic": 6,
+      "semantic_and_verbatim_labels": 6,
+      "correct_points": 18,
+      "registered_points": 24,
+      "attempt_1_semantic": 6,
+      "built_in_second_attempt": 2,
+      "validated_after_retry": 0,
+      "semantic_after_retry": 0,
+      "semantic_and_labels_after_retry": 0,
+      "total_seconds": {
+        "minimum": 16.721,
+        "p25": 17.101,
+        "median": 17.3405,
+        "p75": 22.692,
+        "p90": 36.532,
+        "p95": 39.092,
+        "maximum": 41.653
+      },
+      "worker_rss_kib": {
+        "minimum": 1457164,
+        "p25": 1457558.0,
+        "median": 1457696.0,
+        "p75": 1457741.0,
+        "p90": 1457842.4,
+        "p95": 1457845.2,
+        "maximum": 1457848
+      }
+    },
+    "followup": {
+      "cases": 6,
+      "validated": 6,
+      "rejected": 0,
+      "valid_but_semantically_wrong": 0,
+      "semantic": 6,
+      "semantic_and_verbatim_labels": 6,
+      "correct_points": 18,
+      "registered_points": 18,
+      "attempt_1_semantic": 6,
+      "built_in_second_attempt": 0,
+      "validated_after_retry": 0,
+      "semantic_after_retry": 0,
+      "semantic_and_labels_after_retry": 0,
+      "total_seconds": {
+        "minimum": 16.717,
+        "p25": 16.955,
+        "median": 16.997500000000002,
+        "p75": 17.844,
+        "p90": 20.124,
+        "p95": 21.13,
+        "maximum": 22.135
+      },
+      "worker_rss_kib": {
+        "minimum": 1457172,
+        "p25": 1457701.0,
+        "median": 1457704.0,
+        "p75": 1457713.0,
+        "p90": 1457718.0,
+        "p95": 1457719.0,
+        "maximum": 1457720
+      }
+    }
+  },
+  "optional-08": {
+    "all": {
+      "cases": 14,
+      "validated": 13,
+      "rejected": 1,
+      "valid_but_semantically_wrong": 5,
+      "semantic": 8,
+      "semantic_and_verbatim_labels": 6,
+      "correct_points": 24,
+      "registered_points": 42,
+      "attempt_1_semantic": 8,
+      "built_in_second_attempt": 2,
+      "validated_after_retry": 1,
+      "semantic_after_retry": 0,
+      "semantic_and_labels_after_retry": 0,
+      "total_seconds": {
+        "minimum": 8.211,
+        "p25": 8.302,
+        "median": 8.413499999999999,
+        "p75": 10.027,
+        "p90": 15.387,
+        "p95": 17.068,
+        "maximum": 17.277
+      },
+      "worker_rss_kib": {
+        "minimum": 717036,
+        "p25": 717584.0,
+        "median": 717592.0,
+        "p75": 717608.0,
+        "p90": 717638.4,
+        "p95": 720053.2,
+        "maximum": 724520
+      }
+    },
+    "original": {
+      "cases": 8,
+      "validated": 7,
+      "rejected": 1,
+      "valid_but_semantically_wrong": 3,
+      "semantic": 4,
+      "semantic_and_verbatim_labels": 2,
+      "correct_points": 12,
+      "registered_points": 24,
+      "attempt_1_semantic": 4,
+      "built_in_second_attempt": 1,
+      "validated_after_retry": 0,
+      "semantic_after_retry": 0,
+      "semantic_and_labels_after_retry": 0,
+      "total_seconds": {
+        "minimum": 8.211,
+        "p25": 8.368,
+        "median": 8.4905,
+        "p75": 9.443,
+        "p90": 12.311,
+        "p95": 14.633,
+        "maximum": 16.956
+      },
+      "worker_rss_kib": {
+        "minimum": 717036,
+        "p25": 717570.0,
+        "median": 717592.0,
+        "p75": 717599.0,
+        "p90": 719681.6,
+        "p95": 722100.8,
+        "maximum": 724520
+      }
+    },
+    "followup": {
+      "cases": 6,
+      "validated": 6,
+      "rejected": 0,
+      "valid_but_semantically_wrong": 2,
+      "semantic": 4,
+      "semantic_and_verbatim_labels": 4,
+      "correct_points": 12,
+      "registered_points": 18,
+      "attempt_1_semantic": 4,
+      "built_in_second_attempt": 1,
+      "validated_after_retry": 1,
+      "semantic_after_retry": 0,
+      "semantic_and_labels_after_retry": 0,
+      "total_seconds": {
+        "minimum": 8.298,
+        "p25": 8.302,
+        "median": 8.344999999999999,
+        "p75": 10.888,
+        "p90": 14.501,
+        "p95": 15.889,
+        "maximum": 17.277
+      },
+      "worker_rss_kib": {
+        "minimum": 717584,
+        "p25": 717585.0,
+        "median": 717598.0,
+        "p75": 717614.0,
+        "p90": 717632.0,
+        "p95": 717640.0,
+        "maximum": 717648
+      }
+    }
+  }
+}

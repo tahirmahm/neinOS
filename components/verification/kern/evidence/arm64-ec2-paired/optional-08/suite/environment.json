@@ -1,0 +1,63 @@
+{
+  "limits": {
+    "architecture": "aarch64",
+    "kernel": "7.0.0-1020-azure",
+    "uid": 1000,
+    "network_interfaces": [
+      "lo"
+    ],
+    "ipv4_routes": 0,
+    "internet_families_blocked": {
+      "AF_INET": true,
+      "AF_INET6": true
+    },
+    "root_read_only": true,
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "effective_capabilities": 0,
+    "no_new_privileges": 1,
+    "runner_credentials_present": false,
+    "cpu_quota": 400000,
+    "cpu_period": 100000,
+    "memory_limit_bytes": 4294967296,
+    "swap_limit_bytes": 0,
+    "process_id": 29,
+    "boot_id": "5d3dde3f-8180-4940-a8cc-91a6525ea65f",
+    "qt": "6.8.2",
+    "graphics": "Qt Quick software, offscreen"
+  },
+  "runtime_sha256": "37f3ae5f2f9cf1e3711951f3c7438bed662b60043e372439fc7acfa62dd20559",
+  "runtime_source": "llama.cpp b13077, CPU Linux ARM64 distribution",
+  "model": {
+    "id": "qwen3.5-0.8b",
+    "bytes": 532517120,
+    "sha256": "bd258782e35f7f458f8aced1adc053e6e92e89bc735ba3be89d38a06121dc517",
+    "bundled": false
+  },
+  "sources": {
+    "oracle.json": "2c084f72ef7826d77e0574d650b1f7f85465cc30f5d599612568f94d848360e8",
+    "oracle-extra.json": "66afffc812d3acc9746720969ff7374f04daedc5dfb675747f362a025e592994",
+    "new-holdout.json": "5e7bcf004f4d72bae6df4c7fe9e6faf4e67d0850d1562eafa9813ea1b525e208",
+    "score.py": "0c39fca577300254570aa55a20ab3c5ebdf0ce690e7a1fdc896b7465a532126a"
+  },
+  "groups": {
+    "emulsion": "original",
+    "plinth": "original",
+    "drying": "original",
+    "kiln": "original",
+    "custody": "original",
+    "seedling": "original",
+    "weighing": "original",
+    "boothnoise": "original",
+    "casting": "followup",
+    "reeds": "followup",
+    "pottery": "followup",
+    "lightbox": "followup",
+    "samples": "followup",
+    "balance": "followup"
+  }
+}

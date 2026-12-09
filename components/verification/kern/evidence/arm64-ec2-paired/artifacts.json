@@ -1,0 +1,20 @@
+{
+  "run_id": 48276541608,
+  "workflow_commit": "1dc58118b4f98a52a0d28fc235d136c1c6430ed5",
+  "image_sha256": "aca19c8e9f292f942658536cfbf57bb3c433b8c8fe70417d503623bd217eea59",
+  "image_source": "957a189f2b1e60f70b5fa90a8569c97f2322ec46",
+  "artifacts": {
+    "complete-2b": {
+      "id": 16270816876,
+      "job_id": 148207710254,
+      "bytes": 4895,
+      "sha256": "78fa398774dab952218fa4b497c66c44353e376d51ca19d88a63cd5eb2c58a48"
+    },
+    "optional-08": {
+      "id": 16270826298,
+      "job_id": 148207709935,
+      "bytes": 5110,
+      "sha256": "5e7daae07bc494db011986f05a2294da2114fbae7e09db1f7d6a9e6c7750fcb6"
+    }
+  }
+}
