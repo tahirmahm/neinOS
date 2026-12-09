@@ -1,0 +1,40 @@
+name: Package ready-to-boot Phase A Complete
+on:
+  push:
+    branches: [distribution/phase-a-complete]
+permissions:
+  contents: write
+env:
+  IMAGE: neinos-0.5-phase-a-complete-arm64.qcow2
+jobs:
+  package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            packaging/phase-a-image
+            components/foundation
+            downloads/phase-a
+            evidence/sprint4/distribution/ec2
+          persist-credentials: false
+      - run: sudo apt-get -qq update && sudo apt-get -qy install --no-install-recommends qemu-utils qemu-system-arm qemu-efi-aarch64 xorriso tesseract-ocr python3-pil
+      - run: bash packaging/phase-a-image/package.sh
+      - run: /usr/bin/python3 packaging/phase-a-image/boot.py
+        env:
+          OMP_THREAD_LIMIT: '1'
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: phase-a-boot
+          path: ${{ runner.temp }}/phase-a/evidence
+      - run: bash packaging/phase-a-image/publish.sh
+        env:
+          GH_TOKEN: ${{ github.token }}
+  anonymous:
+    needs: package
+    runs-on: ubuntu-24.04
+    permissions: {}
+    steps:
+      - run: curl -qfsSLO --retry 5 --retry-all-errors https://raw.githubusercontent.com/tahirmahm/neinOS/kern-phase-a-complete-download/downloads/Phase-A/download.sh && env -i HOME="$RUNNER_TEMP" PATH="$PATH" sh download.sh && sha256sum "$IMAGE"
