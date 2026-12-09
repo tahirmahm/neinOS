@@ -1,4 +1,4 @@
-"""Supply initial file-window dimensions through Thunar's native preferences."""
+"""Initialize native Thunar chrome and geometry when the user has no saved preference."""
 import json
 import os
 from pathlib import Path
@@ -22,7 +22,7 @@ def initial_size(outputs):
 
 
 def initialize():
-    if not shutil.which("xfconf-query") or not shutil.which("wlr-randr"):
+    if not shutil.which("xfconf-query"):
         return
     query = ["xfconf-query", "-c", "thunar"]
     def run(args):
@@ -31,15 +31,21 @@ def initialize():
         # A previous Thunar launch can have saved only one axis or a maximized state.
         existing = run(query + ["-l"])
         keys = set(existing.stdout.splitlines())
-        if keys.intersection({"/last-window-width", "/last-window-height", "/last-window-maximized"}):
-            return
-        outputs = run(["wlr-randr", "--json"])
-        if outputs.returncode:
-            return
-        dimensions = initial_size(json.loads(outputs.stdout))
-        if dimensions:
-            for axis, value in zip(("width", "height"), dimensions):
-                run(query + ["-p", "/last-window-" + axis, "--create", "-t", "int", "-s", str(value)])
+        defaults = {
+            "/misc-use-csd": ("bool", "true"),
+            "/last-menubar-visible": ("bool", "false"),
+            "/last-location-bar": ("string", "ThunarLocationButtons"),
+        }
+        if not keys.intersection({"/last-window-width", "/last-window-height", "/last-window-maximized"}) and shutil.which("wlr-randr"):
+            outputs = run(["wlr-randr", "--json"])
+            if not outputs.returncode:
+                dimensions = initial_size(json.loads(outputs.stdout))
+                if dimensions:
+                    for axis, value in zip(("width", "height"), dimensions):
+                        defaults["/last-window-" + axis] = ("int", str(value))
+        for key, (kind, value) in defaults.items():
+            if key not in keys:
+                run(query + ["-p", key, "--create", "-t", kind, "-s", value])
     except (OSError, ValueError, TypeError, KeyError, subprocess.TimeoutExpired):
         pass
 
