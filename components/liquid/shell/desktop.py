@@ -3,6 +3,7 @@
 from datetime import datetime
 import json
 import math
+import os
 from pathlib import Path
 import re
 import shutil
@@ -257,6 +258,11 @@ class Desktop:
         Gtk.StyleContext.add_provider_for_screen(Gdk.Screen.get_default(), self.css, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
         self.windows = []
         self.preferences = {}
+        self.wayfire = os.getenv("NEINOS_COMPOSITOR") == "wayfire" and bool(os.getenv("WAYFIRE_SOCKET"))
+        self.material = None
+        if self.wayfire:
+            from wayfire_ipc import MaterialController
+            self.material_controller = MaterialController()
         self.buttons = {}
         self.status = {}
         self.active_query = False
@@ -282,7 +288,19 @@ class Desktop:
         GLib.timeout_add_seconds(2, self.read_windows)
         GLib.timeout_add_seconds(8, self.read_status)
         GLib.timeout_add_seconds(10, self.set_clock)
+        if self.wayfire:
+            from wayfire_ipc import start_placement
+            start_placement()
+            GLib.timeout_add(100, self.report_wayfire_ready)
         print("neinos-desktop: Wayland bar and dock are ready", flush=True)
+
+    def report_wayfire_ready(self):
+        if not (self.bar.get_mapped() and (self.dock.get_mapped() or not self.displayed_apps())):
+            return GLib.SOURCE_CONTINUE
+        marker = os.getenv("NEINOS_WAYFIRE_READY")
+        if marker:
+            Path(marker).touch(mode=0o600)
+        return GLib.SOURCE_REMOVE
 
     def on_config_changed(self, _watch, old, new, _event):
         if any(path and path.get_basename() == "settings.json" for path in (old, new)):
@@ -307,7 +325,11 @@ class Desktop:
         scheme = settings.get("scheme", "system")
         system_dark = Gtk.Settings.get_default().get_property("gtk-application-prefer-dark-theme")
         dark = scheme == "dark" or (scheme == "system" and system_dark)
-        chrome_alpha = settings.get("appearance", "Auto") in ("Auto", "Translucent")
+        profile = settings.get("appearance", "Auto")
+        if self.wayfire and self.material != profile:
+            self.material_controller.select(profile)
+            self.material = profile
+        chrome_alpha = profile in ("Auto", "Translucent") or (self.wayfire and profile in ("Frost", "Liquid"))
         current = (pins, size, gap, position, dark, bool(settings.get("reducedMotion")), chrome_alpha,
                    dock.get("magnify") is not False, dock.get("autoHide") is True)
         if not force and current == self.preferences:
@@ -561,7 +583,12 @@ class Desktop:
         Layer.set_anchor(self.dock, Layer.Edge.RIGHT, at_right)
         Layer.set_margin(self.dock, Layer.Edge.LEFT, 16 if at_left else 0)
         Layer.set_margin(self.dock, Layer.Edge.RIGHT, 16 if at_right else 0)
-        display_width = self.dock.get_display().get_monitor(0).get_geometry().width
+        display = self.dock.get_display().get_monitor(0).get_geometry()
+        # On compact outputs a scale-confirmation dialog can extend below the
+        # work area. Keep its confirmation controls above the dock in that case.
+        if self.wayfire:
+            Layer.set_layer(self.dock, Layer.Layer.TOP if display.height >= 650 else Layer.Layer.BOTTOM)
+        display_width = display.width
         gap = self.gap if len(apps) * (self.size + self.gap) + 60 <= display_width else 4
         size = min(self.size, max(32, (display_width - 56 - gap * (len(apps) - 1)) // len(apps)))
         emphasis = 12 if "searchlight" in apps else 0

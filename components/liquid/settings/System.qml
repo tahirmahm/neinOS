@@ -11,6 +11,7 @@ ApplicationWindow {
     property int step: 0
     property string query: ""
     property bool hadControlFocus: false
+    readonly property bool translucentChrome: ["Translucent", "Frost", "Liquid"].indexOf(settings.materials.selected) >= 0
     property bool customizing: false
     readonly property var moduleTitles: ({ connections: "Connections", brightness: "Brightness", sound: "Sound", actions: "Quick actions" })
     function showModule(key) { return !settings.controlLayout.hidden.includes(key) }
@@ -205,7 +206,7 @@ ApplicationWindow {
         background: Rectangle {
             radius: 19
             color: quick.down ? Liquid.Tokens.pressed : quick.hovered ? Liquid.Tokens.hover
-                                : window.compact && settings.materials.selected === "Translucent" ? Qt.alpha(Liquid.Tokens.surface, .91) : Liquid.Tokens.surface
+                                : window.compact && window.translucentChrome ? Qt.alpha(Liquid.Tokens.surface, .91) : Liquid.Tokens.surface
             border.width: quick.visualFocus ? 2 : 1
             border.color: quick.visualFocus ? Liquid.Tokens.focus : Liquid.Tokens.divider
         }
@@ -860,7 +861,7 @@ ApplicationWindow {
         anchors.margins: 2
         padding: 16
         radius: 36
-        backgroundColor: settings.materials.selected === "Translucent"
+        backgroundColor: window.translucentChrome
                          ? Qt.alpha(Liquid.Tokens.background, 0.85) : Liquid.Tokens.background
         rimColor: Liquid.Tokens.surface
         ColumnLayout {

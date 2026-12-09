@@ -10,6 +10,8 @@ import subprocess
 import sys
 import tempfile
 
+from wayfire_session import record_startup, run as run_wayfire
+
 DATA = Path(__file__).resolve().parent
 DESIGN = DATA.parent / "neinos-sprint3" / "design"
 if not DESIGN.is_dir():
@@ -157,7 +159,7 @@ def autostart():
     settings = load_settings()
     output_preferences(settings)
     if os.getenv("DBUS_SESSION_BUS_ADDRESS") and shutil.which("dbus-update-activation-environment"):
-        variables = ["WAYLAND_DISPLAY", "DISPLAY", "XDG_CURRENT_DESKTOP", "XDG_SESSION_TYPE", "NEINOS_COMPOSITOR"]
+        variables = ["WAYLAND_DISPLAY", "DISPLAY", "XDG_CURRENT_DESKTOP", "XDG_SESSION_TYPE", "NEINOS_COMPOSITOR", "WAYFIRE_SOCKET"]
         subprocess.run(["dbus-update-activation-environment", "--systemd",
                         *[variable for variable in variables if variable in os.environ]], check=False)
     if shutil.which("mako"):
@@ -166,6 +168,9 @@ def autostart():
     try:
         status = panel.wait(timeout=0.55)
         if status:
+            if os.getenv("NEINOS_WAYFIRE_READY"):
+                Path(os.environ["NEINOS_WAYFIRE_READY"]).with_name("failed").touch(mode=0o600)
+                return
             print("neinos-shell: using the fallback Wayland panel", file=sys.stderr)
             if shutil.which("swaybg"):
                 subprocess.Popen(["swaybg", "-i", str(selected_wallpaper(settings)), "-m", "fill"], stdin=subprocess.DEVNULL)
@@ -188,16 +193,21 @@ def session():
     user_config = config_directory() / "labwc"
     os.environ.pop("NEINOS_MANAGED_LABWC", None)
     if (user_config / "rc.xml").is_file():
+        record_startup("Starting labwc with the existing user configuration.")
         selected = user_config
-    elif os.getenv("XDG_RUNTIME_DIR"):
-        selected = Path(os.environ["XDG_RUNTIME_DIR"]) / "neinos-shell/labwc"
-        selected.mkdir(mode=0o700, parents=True, exist_ok=True)
-        for name in ("rc.xml", "menu.xml", "autostart"):
-            shutil.copy2(DATA / "labwc" / name, selected / name)
-        os.environ["NEINOS_MANAGED_LABWC"] = str(selected)
-        update_decorations(load_settings().get("scheme") == "dark")
     else:
+        settings = load_settings()
+        status = run_wayfire(settings, DATA / "wayfire/wayfire.ini")
+        if status is not None:
+            return status
         selected = DATA / "labwc"
+        if os.getenv("XDG_RUNTIME_DIR"):
+            selected = Path(os.environ["XDG_RUNTIME_DIR"]) / "neinos-shell/labwc"
+            selected.mkdir(mode=0o700, parents=True, exist_ok=True)
+            for name in ("rc.xml", "menu.xml", "autostart"):
+                shutil.copy2(DATA / "labwc" / name, selected / name)
+            os.environ["NEINOS_MANAGED_LABWC"] = str(selected)
+            update_decorations(settings.get("scheme") == "dark")
     os.execvp("labwc", ["labwc", "-C", str(selected)])
 
 
@@ -230,7 +240,7 @@ def main():
     args = parser.parse_args()
     try:
         if args.action == "session":
-            session()
+            return session()
         elif args.action == "autostart":
             autostart()
         elif args.action == "launcher":
