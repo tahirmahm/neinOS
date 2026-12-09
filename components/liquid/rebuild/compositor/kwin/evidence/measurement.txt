@@ -1,0 +1,9 @@
+23fc8f16d3308233ffcb7e403348b71a9ef5e5abcb7c0a1b70ec466208c6b35e  effect-off.png
+3854c0a4a780e062c78bb616fd1a4eb216702d5807567dba26c18ac00d892f76  frost.png
+7b7481034f636f0651740077869a9cdd265110c622e9ce83f8cdce23c8982298  liquid-trial.png
+Gold line centroid by row (Off / Frost / Liquid)
+y=292  [532.00 / 532.66 / 551.49]  Liquid − Frost = +18.83px
+y=321  [561.00 / 561.10 / 561.10]  Liquid − Frost = +0.00px
+y=507  [747.00 / 746.31 / 727.64]  Liquid − Frost = -18.67px
+effect-off to frost, changed region (400, 286, 880, 514), center max Δ 135
+frost to liquid-trial, changed region (400, 286, 880, 514), center max Δ 2
