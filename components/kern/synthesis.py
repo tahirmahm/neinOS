@@ -115,10 +115,12 @@ def session(manager, model_fd, metrics, deadline, cancelled=None, diagnostics=Fa
         path = Path(directory) / "inference.sock"
         threads = str(min(3, len(os.sched_getaffinity(0))))
         metrics["threads"] = int(threads)
+        # EC1 reported its first prefill counter only after 128 tokens on the slow guest.
+        batch = "64" if metrics.get("profile") == "adaptive" else "128"
         flags = ["--host", str(path), "--model", f"/proc/self/fd/{model_fd}",
                  "--alias", "kern", "--offline", "--threads", threads, "--threads-batch", threads,
                  "--poll", "0", "--poll-batch", "0",
-                 "--parallel", "1", "--ctx-size", "2048", "--batch-size", "128", "--ubatch-size", "64",
+                 "--parallel", "1", "--ctx-size", "2048", "--batch-size", batch, "--ubatch-size", "64",
                  "--n-gpu-layers", "0", "--cache-ram", "0", "--ctx-checkpoints", "0",
                  "--no-repack", "--no-warmup", "--no-cache-prompt", "--reasoning", "off",
                  "--no-webui", "--no-webui-mcp-proxy", "--no-slots", "--threads-http", "2"]
@@ -163,7 +165,7 @@ def session(manager, model_fd, metrics, deadline, cancelled=None, diagnostics=Fa
                     child.kill()
                     return
                 progress = experiment.get("progress") if experiment is not None else None
-                if progress and metrics.get("profile") in tcg_profile.EVALUATION_PROFILES and progress.stalled():
+                if progress and metrics.get("profile") in tcg_profile.WATCHED_PROFILES and progress.stalled():
                     stalled.set()
                 if time.monotonic() >= deadline:
                     expired.set()
@@ -258,7 +260,7 @@ def _target(manager, stats, start, deadline, cancelled, diagnostics, report):
     except (OSError, ValueError, RecursionError):
         raise ModelError("The packaged synthesis profile is invalid. Check the installed release metadata.") from None
     stats["profile"] = profile
-    streaming = profile == "compact" or profile in tcg_profile.EVALUATION_PROFILES
+    streaming = profile == "compact" or profile in tcg_profile.WATCHED_PROFILES
     # Reading weights retains the interactive limit; only productive generation gets a longer budget.
     report("verifying")
     with manager.verified(deadline=deadline, cancelled=cancelled) as (model, stream):
@@ -268,7 +270,7 @@ def _target(manager, stats, start, deadline, cancelled, diagnostics, report):
         if cancelled and cancelled():
             raise SynthesisError("Model synthesis cancelled.")
         experiment = {} if streaming else None
-        if profile in tcg_profile.EVALUATION_PROFILES:
+        if profile in tcg_profile.WATCHED_PROFILES:
             deadline = start + tcg_profile.TOTAL_SECONDS
         report("loading")
         with session(manager, stream.fileno(), stats, deadline, cancelled, diagnostics or streaming, experiment) as path:
@@ -298,7 +300,7 @@ def _generate(prompt, system, grammar, check, manager, metrics, cancelled, progr
     try:
         with lock(manager.config / "synthesis.lock", "Another Objective is being generated. Wait for it to finish."):
             with _target(manager, stats, start, deadline, cancelled, metrics is not None, report) as (path, send, deadline):
-                if stats.get("profile") in ("compact", "tcg-evaluation") and check in (lower, _lower_scalar):
+                if stats.get("profile") in ("adaptive", "compact", "tcg-evaluation") and check in (lower, _lower_scalar):
                     lists = check is lower
                     system = tcg_profile.SYSTEM + (tcg_profile.LIST_INSTRUCTIONS if lists else "")
                     grammar = tcg_profile.grammar(grammar, collections=lists)

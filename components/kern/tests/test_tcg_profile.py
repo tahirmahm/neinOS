@@ -28,12 +28,13 @@ class CompactTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as h:
             path = Path(h) / "release.json"
             self.assertEqual(tcg.packaged(path), "standard")
-            for value in ("standard", "compact", "tcg-evaluation", "tcg-standard-evaluation"):
+            for value in ("standard", "compact", "adaptive", "tcg-evaluation", "tcg-standard-evaluation"):
                 path.write_text(json.dumps({"synthesis_profile": value}))
                 self.assertEqual(tcg.packaged(path), value)
-            path.write_text('{"synthesis_profile":"other"}')
-            with self.assertRaises(ValueError):
-                tcg.packaged(path)
+            for invalid in ("other", [], {}, None):
+                path.write_text(json.dumps({"synthesis_profile": invalid}))
+                with self.assertRaises(ValueError):
+                    tcg.packaged(path)
             path.unlink()
             path.symlink_to("release.json")
             with self.assertRaises(OSError):
@@ -102,7 +103,7 @@ class CompactTests(unittest.TestCase):
             self.assertTrue(progress.stalled())
 
     def test_normal_compact_and_extended_profile_use_distinct_deadlines(self):
-        for profile, total in (("compact", 360), ("tcg-evaluation", 1200)):
+        for profile, total in (("compact", 360), ("adaptive", 1200), ("tcg-evaluation", 1200)):
             with self.subTest(profile=profile), tempfile.TemporaryDirectory() as h:
                 manager = ModelManager(home=h, bundled=h)
 
