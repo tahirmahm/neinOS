@@ -1,0 +1,278 @@
+{
+  "architecture": "x86_64",
+  "interfaces": [
+    [
+      1,
+      "lo"
+    ]
+  ],
+  "selected_model": "disabled",
+  "acquisition_sha256": {
+    "evidence/formula-host/native/generate.json": "8d9f0d542c9a5ae51bdd80c36fc5b7172fed013c379445ba1f7d2340bc333641",
+    "evidence/formula-host/transfer/acquired.json": "790e52b1a4e01aeaee052d771b878c98c31bec66c9029e2092813dcbb73aaf2f",
+    "evidence/formula-host/native/extension/extension.json": "b5974ef48081e8bb90af5ab80317803f927bf3bf3723d3904fce89e92298837d"
+  },
+  "events": [
+    {
+      "at_s": 3.147,
+      "event": "Native Searchlight authorized two source revisions, then exited",
+      "pid": 61217,
+      "qt": "6.8.2",
+      "platform": "offscreen"
+    },
+    {
+      "at_s": 3.315,
+      "event": "Both subscribers committed",
+      "source_revision": 1,
+      "value": 325,
+      "retained_product": 465,
+      "journal": [
+        {
+          "id": "835046674bf244129ab650927a4bf0c9",
+          "state": "committed",
+          "source_revision": 1,
+          "target_revision": 1,
+          "dispatches": 0,
+          "shared": 1,
+          "detail": "",
+          "started": 1796807732.8073049,
+          "finished": 1796807732.8598416,
+          "deadline_at": null,
+          "fresh_until": null
+        },
+        {
+          "id": "78f55dcc34384d0d91a1af82f2d76776",
+          "state": "committed",
+          "source_revision": 1,
+          "target_revision": 1,
+          "dispatches": 1,
+          "shared": 0,
+          "detail": "",
+          "started": 1796807732.8073049,
+          "finished": 1796807732.855791,
+          "deadline_at": null,
+          "fresh_until": null
+        }
+      ],
+      "traces": [
+        {
+          "changed_fields": [
+            "in_spoilage"
+          ],
+          "dispatches": 0,
+          "recomputed": [],
+          "reused": [
+            "step_1"
+          ],
+          "shared": [
+            "out_usable_impressions"
+          ]
+        },
+        {
+          "changed_fields": [
+            "in_spoilage"
+          ],
+          "dispatches": 1,
+          "recomputed": [
+            "out_usable_impressions"
+          ],
+          "reused": [
+            "step_1"
+          ],
+          "shared": []
+        }
+      ]
+    },
+    {
+      "at_s": 5.505,
+      "event": "Source changed during closed-window service wait",
+      "pid": 61251,
+      "wait_channel": "do_select",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/usr/share/neinos-kern/maintenance.py",
+        "serve"
+      ],
+      "weekly_pages": 168
+    },
+    {
+      "at_s": 5.56,
+      "event": "Both subscribers committed",
+      "source_revision": 2,
+      "value": 297,
+      "retained_product": 465,
+      "journal": [
+        {
+          "id": "dd8d691edd824c9099649ccac708f7e7",
+          "state": "committed",
+          "source_revision": 2,
+          "target_revision": 2,
+          "dispatches": 0,
+          "shared": 1,
+          "detail": "",
+          "started": 1796807735.0856516,
+          "finished": 1796807735.1168702,
+          "deadline_at": null,
+          "fresh_until": null
+        },
+        {
+          "id": "2d9d163fa5c247d7bbf23f74a273208d",
+          "state": "committed",
+          "source_revision": 2,
+          "target_revision": 2,
+          "dispatches": 1,
+          "shared": 0,
+          "detail": "",
+          "started": 1796807735.0856516,
+          "finished": 1796807735.1145244,
+          "deadline_at": null,
+          "fresh_until": null
+        }
+      ],
+      "traces": [
+        {
+          "changed_fields": [
+            "in_spoilage"
+          ],
+          "dispatches": 0,
+          "recomputed": [],
+          "reused": [
+            "step_1"
+          ],
+          "shared": [
+            "out_usable_impressions"
+          ]
+        },
+        {
+          "changed_fields": [
+            "in_spoilage"
+          ],
+          "dispatches": 1,
+          "recomputed": [
+            "out_usable_impressions"
+          ],
+          "reused": [
+            "step_1"
+          ],
+          "shared": []
+        }
+      ]
+    },
+    {
+      "at_s": 5.675,
+      "event": "Ancestor changed after child evaluation",
+      "checked": {
+        "a582fa3290154f80bb4f40c3cc8a2269": 2,
+        "5a3a198f8daa491386fe36c346bfffb0": 3
+      },
+      "actual_root_revision": 3,
+      "rejected": "stale_lineage",
+      "receipts": [
+        {
+          "revision": 1,
+          "sha256": "3a3acc4c8d63a6eba7ea21535341951c53fc35458bd6a07ecfa5f28a3a2e8942"
+        }
+      ]
+    },
+    {
+      "at_s": 9.441,
+      "event": "Ancestor grant revoked after child evaluation",
+      "rejected": "unauthorized",
+      "child_status": "suspended",
+      "receipts": [
+        {
+          "revision": 1,
+          "sha256": "3a3acc4c8d63a6eba7ea21535341951c53fc35458bd6a07ecfa5f28a3a2e8942"
+        }
+      ]
+    },
+    {
+      "at_s": 11.112,
+      "event": "Second native process edited with disabled provider",
+      "pid": 61337,
+      "qt": "6.8.2",
+      "platform": "offscreen",
+      "rendered_after_edit": 424.0,
+      "visible_receipts": [
+        {
+          "revision": 5,
+          "sha256": "7022872cd2d2546c7657071a28fa745df67c6f7d7f43cf27b5d809eed52cee29"
+        },
+        {
+          "revision": 4,
+          "sha256": "e9a4acf55c13e7486d8e4770b83d46033c2f1341269b776a7692f83c3d2ab637"
+        },
+        {
+          "revision": 3,
+          "sha256": "61f38426273442374a83cdac113c0b7ed27ff8e79f50bd53e19fcd712617950d"
+        },
+        {
+          "revision": 2,
+          "sha256": "a6544337f44677808c5e5558d67196aff54c7fb2b00a578fe893ba8023936de4"
+        },
+        {
+          "revision": 1,
+          "sha256": "cd7b8ac321a009d38569e5705deb66b91bb15c85f9510eb011b05b55db044a60"
+        }
+      ],
+      "synthesis_error": "Synthesis is disabled. Choose an installed model in KERN Models."
+    },
+    {
+      "at_s": 11.155,
+      "event": "Archive failure rolled back definition write, pointer, receipts and cache",
+      "authority_table_digests": {
+        "objective": "f2f5c9c1fb83b5b6946644ac1ee5970f60ea4c9d7dd77fe2986b0eeeb31f86a9",
+        "objective_snapshot": "3a15414d71343bc154dec54e82a0a1dd4f1224848d030f39ca12406594abb0be",
+        "capability_version": "a6678c257dee6ef1434ee20a1a5ed6b9071fc00db75455863ae0d3430fbb9bab",
+        "capability_state": "02be246bcfdd86a860b901b5e5188661b5641fbc4882b95bd0bfc5b2e0fb1a32",
+        "literal_node_result": "352e46955fb1b1eb4a16f4a24c2242cd0f704a433b09bffa5873f9b7b6931a44"
+      }
+    },
+    {
+      "at_s": 11.202,
+      "event": "Valid extension and restore keep all three independently hashed receipts; stale write rejected",
+      "receipts": [
+        {
+          "revision": 3,
+          "sha256": "9b50de4c0429076d12f9408fd3ca00d160dbfd86d8de772daa2a75954354a3d8"
+        },
+        {
+          "revision": 2,
+          "sha256": "1dc6a5dcd9f22a4aca4a8f6139fad5db7d0de46ce576dbf4e3d2251ca2a4fe3d"
+        },
+        {
+          "revision": 1,
+          "sha256": "3a3acc4c8d63a6eba7ea21535341951c53fc35458bd6a07ecfa5f28a3a2e8942"
+        }
+      ]
+    },
+    {
+      "at_s": 13.43,
+      "event": "Real deadline crossed after staging receipt and registry writes",
+      "rejected": "late",
+      "staged_then_rolled_back": {
+        "revision": 4,
+        "sha256": "fe7a4bac1d5ac6faf92d856db5f6fd758ffec587ab7c4a8cfd7e6cd7be3bdafa"
+      },
+      "visible_revisions": [
+        3,
+        2,
+        1
+      ],
+      "attempt": {
+        "id": "ac0b2a76a30a4f43a01bc86d75f50d80",
+        "state": "late",
+        "source_revision": 3,
+        "target_revision": 3,
+        "dispatches": 1,
+        "shared": 0,
+        "detail": "The revision missed its update deadline",
+        "started": 1796807740.7854989,
+        "finished": 1796807742.833214,
+        "deadline_at": 1796807742.7815924,
+        "fresh_until": null
+      }
+    }
+  ]
+}
