@@ -1,0 +1,142 @@
+{
+  "service_queries": [
+    {
+      "elapsed": 1.4116571439999461,
+      "state": {
+        "schema": 1,
+        "session": "wayland",
+        "compositor": "wayfire",
+        "renderer": "unknown",
+        "requested": "Auto",
+        "selected": "Frost",
+        "active": "Frost",
+        "profiles": {
+          "Auto": {
+            "available": true,
+            "reason": "Frost is active on this desktop."
+          },
+          "Liquid": {
+            "available": true,
+            "reason": "Calibrated compositor edge displacement on native shell surfaces."
+          },
+          "Frost": {
+            "available": true,
+            "reason": "Compositor blur is available on the calibrated native shell surfaces."
+          },
+          "Translucent": {
+            "available": true,
+            "reason": "Composited alpha on native shell surfaces."
+          },
+          "Solid": {
+            "available": true,
+            "reason": "Opaque surfaces with consistent contrast."
+          }
+        },
+        "blur_protocols": []
+      }
+    }
+  ],
+  "ui": [
+    {
+      "filteredChrome": false,
+      "translucentChrome": false,
+      "mode": "control",
+      "alpha_size": 8,
+      "qa_backend": "",
+      "actual_face": [
+        [
+          244,
+          244,
+          246,
+          255
+        ]
+      ]
+    },
+    {
+      "filteredChrome": true,
+      "translucentChrome": true,
+      "mode": "control",
+      "alpha_size": 8,
+      "qa_backend": "",
+      "actual_face": [
+        [
+          228,
+          228,
+          231,
+          161
+        ]
+      ]
+    },
+    {
+      "filteredChrome": true,
+      "translucentChrome": true,
+      "mode": "control",
+      "alpha_size": 8,
+      "qa_backend": "",
+      "actual_face": [
+        [
+          228,
+          228,
+          231,
+          161
+        ]
+      ]
+    },
+    {
+      "filteredChrome": true,
+      "translucentChrome": true,
+      "mode": "control",
+      "alpha_size": 8,
+      "qa_backend": "",
+      "actual_face": [
+        [
+          228,
+          228,
+          231,
+          161
+        ]
+      ]
+    }
+  ],
+  "bounds": {
+    "height": 372,
+    "width": 398,
+    "x": 1034,
+    "y": 41
+  },
+  "direct": {
+    "seconds": 0.6670351709999522,
+    "result": {
+      "schema": 1,
+      "session": "wayland",
+      "compositor": "wayfire",
+      "renderer": "unknown",
+      "requested": "Auto",
+      "selected": "Frost",
+      "active": "Frost",
+      "profiles": {
+        "Auto": {
+          "available": true,
+          "reason": "Frost is active on this desktop."
+        },
+        "Liquid": {
+          "available": true,
+          "reason": "Calibrated compositor edge displacement on native shell surfaces."
+        },
+        "Frost": {
+          "available": true,
+          "reason": "Compositor blur is available on the calibrated native shell surfaces."
+        },
+        "Translucent": {
+          "available": true,
+          "reason": "Composited alpha on native shell surfaces."
+        },
+        "Solid": {
+          "available": true,
+          "reason": "Opaque surfaces with consistent contrast."
+        }
+      },
+      "blur_protocols": []
+    }
+  }
+}

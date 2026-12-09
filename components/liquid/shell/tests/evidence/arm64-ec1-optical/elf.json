@@ -1,0 +1,32 @@
+{
+  "wayfire": {
+    "sha256": "b8a1ec6dd957fe419c78fb0ce01171d8e8d7a9a48c08ebb71bb378faebc84d74",
+    "header": {
+      "Class": "ELF64",
+      "Data": "2's complement, little endian",
+      "Type": "DYN (Position-Independent Executable file)",
+      "Machine": "AArch64"
+    },
+    "build_id": "46cc54a2cac67780c8c370a4bcb9ca1041b6f1d0"
+  },
+  "libblur.so": {
+    "sha256": "83f95c123fbe3a5020b5096fc08886135f5ea2ed1342b97ed1014ad4afa71339",
+    "header": {
+      "Class": "ELF64",
+      "Data": "2's complement, little endian",
+      "Type": "DYN (Shared object file)",
+      "Machine": "AArch64"
+    },
+    "build_id": "747894d28d898dc3d39d20e32d6364c38831b671"
+  },
+  "libwayfire-blur-base.so": {
+    "sha256": "ef136117b845854455760387d23823937b154b0045cbae3a2454f4d383393dab",
+    "header": {
+      "Class": "ELF64",
+      "Data": "2's complement, little endian",
+      "Type": "DYN (Shared object file)",
+      "Machine": "AArch64"
+    },
+    "build_id": "d6cfe9d3426f62472faa7f999a0ae514cf3ab441"
+  }
+}

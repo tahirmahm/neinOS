@@ -1,0 +1,92 @@
+{
+  "image_sha256": "1da66b9b6763cde3fabae72209efed745a1d7a99088669782e09732ebe5b4e45",
+  "prior": {
+    "/misc-image-preview-mode": [
+      1,
+      "",
+      "Property \"/misc-image-preview-mode\" does not exist on channel \"thunar\"."
+    ],
+    "/last-image-preview-visible": [
+      1,
+      "",
+      "Property \"/last-image-preview-visible\" does not exist on channel \"thunar\"."
+    ]
+  },
+  "after": {
+    "/misc-image-preview-mode": [
+      0,
+      "THUNAR_IMAGE_PREVIEW_MODE_STANDALONE",
+      ""
+    ],
+    "/last-image-preview-visible": [
+      0,
+      "true",
+      ""
+    ]
+  },
+  "show": [
+    0,
+    "method return time=1796809365.598432 sender=:1.135 -> destination=:1.326 serial=189 reply_serial=2",
+    ""
+  ],
+  "thumbnailer": [
+    0,
+    "tumbler",
+    ""
+  ],
+  "views": [
+    [
+      "neinos - Thunar",
+      {
+        "height": 586,
+        "width": 878,
+        "x": 281,
+        "y": 118
+      }
+    ],
+    [
+      "neinos - Thunar",
+      {
+        "height": 586,
+        "width": 878,
+        "x": 281,
+        "y": 118
+      }
+    ],
+    [
+      "Pictures - Thunar",
+      {
+        "height": 586,
+        "width": 878,
+        "x": 281,
+        "y": 118
+      }
+    ],
+    [
+      "neinos - Thunar",
+      {
+        "height": 586,
+        "width": 878,
+        "x": 281,
+        "y": 118
+      }
+    ]
+  ],
+  "capture": [
+    0,
+    "",
+    ""
+  ],
+  "restored": {
+    "/misc-image-preview-mode": [
+      1,
+      "",
+      "Property \"/misc-image-preview-mode\" does not exist on channel \"thunar\"."
+    ],
+    "/last-image-preview-visible": [
+      1,
+      "",
+      "Property \"/last-image-preview-visible\" does not exist on channel \"thunar\"."
+    ]
+  }
+}
