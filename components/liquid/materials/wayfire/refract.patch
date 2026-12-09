@@ -1,0 +1,152 @@
+diff --git a/plugins/blur/blur-base.cpp b/plugins/blur/blur-base.cpp
+index 52fa172..62c74ee 100644
+--- a/plugins/blur/blur-base.cpp
++++ b/plugins/blur/blur-base.cpp
+@@ -18,7 +18,7 @@ attribute mediump vec2 uv_in;
+ varying mediump vec2 uvpos[2];
+ 
+ uniform mat4 mvp;
+-uniform mat4 background_uv_matrix;
++uniform mediump mat4 background_uv_matrix;
+ 
+ void main() {
+ 
+@@ -35,6 +35,9 @@ precision mediump float;
+ 
+ @builtin@
+ uniform float sat;
++uniform vec2 view_extent;
++uniform float bend_px;
++uniform mediump mat4 background_uv_matrix;
+ uniform sampler2D bg_texture;
+ 
+ varying mediump vec2 uvpos[2];
+@@ -49,7 +52,24 @@ vec3 saturation(vec3 rgb, float adjustment)
+ 
+ void main()
+ {
+-    vec4 bp = texture2D(bg_texture, uvpos[1]);
++    vec2 bg_uv = uvpos[1];
++    if (bend_px > 0.0) {
++        // Distances are in output pixels. The client alpha supplies the final mask.
++        vec2 half_size = max(view_extent * 0.5, vec2(0.5));
++        vec2 local = (uvpos[0] - 0.5) * (2.0 * half_size);
++        float radius = min(24.0, min(half_size.x, half_size.y));
++        vec2 q = abs(local) - (half_size - radius);
++        vec2 corner = max(q, vec2(0.0));
++        float distance = length(corner) + min(max(q.x, q.y), 0.0) - radius;
++        vec2 side = q.x > q.y ? vec2(1.0, 0.0) : vec2(0.0, 1.0);
++        vec2 normal = sign(local) * (length(corner) > 0.001 ? normalize(corner) : side);
++        float edge = 1.0 - smoothstep(0.0, min(radius, 18.0), abs(distance));
++        // Transform view-relative offsets into the actual damage texture's UVs,
++        // including the output transform. Never shift the foreground texture.
++        vec2 delta = (-bend_px * edge * normal) / (2.0 * half_size);
++        bg_uv +=  (background_uv_matrix * vec4(delta, 0.0, 0.0)).xy;
++    }
++    vec4 bp = texture2D(bg_texture, bg_uv);
+     bp = vec4(saturation(bp.rgb, sat), bp.a);
+     vec4 wp = get_pixel(uvpos[0]);
+     vec4 c = clamp(4.0 * wp.a, 0.0, 1.0) * bp;
+@@ -69,6 +89,12 @@ wf_blur_base::wf_blur_base(std::string name)
+     {
+         wf::scene::damage_node(wf::get_core().scene(), wf::get_core().scene()->get_bounding_box());
+     };
++    refraction = wf::get_core().config.get_option<bool>("neinos-optics/refraction");
++    if (refraction)
++    {
++        refraction->add_updated_handler(&options_changed);
++    }
++
+     this->saturation_opt.set_callback(options_changed);
+     this->offset_opt.set_callback(options_changed);
+     this->degrade_opt.set_callback(options_changed);
+@@ -81,6 +107,11 @@ wf_blur_base::wf_blur_base(std::string name)
+ 
+ wf_blur_base::~wf_blur_base()
+ {
++    if (refraction)
++    {
++        refraction->rem_updated_handler(&options_changed);
++    }
++
+     OpenGL::render_begin();
+     fb[0].release();
+     fb[1].release();
+@@ -274,6 +305,9 @@ void wf_blur_base::render(wf::texture_t src_tex, wlr_box src_box, const wf::regi
+     /* XXX: core should give us the number of texture units used */
+     blend_program.uniform1i("bg_texture", 1);
+     blend_program.uniform1f("sat", saturation_opt);
++    blend_program.uniform1f("bend_px", refraction_padding() ? 5.0f : 0.0f);
++    blend_program.uniform2f("view_extent", src_box.width * target_fb.scale,
++        src_box.height * target_fb.scale);
+ 
+     blend_program.set_active_texture(src_tex);
+     GL_CALL(glActiveTexture(GL_TEXTURE0 + 1));
+diff --git a/plugins/blur/blur.hpp b/plugins/blur/blur.hpp
+index a472d81..9a5bb7c 100644
+--- a/plugins/blur/blur.hpp
++++ b/plugins/blur/blur.hpp
+@@ -110,6 +110,11 @@ class wf_blur_base
+     wf::option_wrapper_t<double> offset_opt;
+     wf::option_wrapper_t<int> degrade_opt, iterations_opt;
+     wf::config::option_base_t::updated_callback_t options_changed;
++    std::shared_ptr<wf::config::option_t<bool>> refraction;
++    int refraction_padding() const
++    {
++        return refraction && refraction->get_value() ? 6 : 0;
++    }
+ 
+     /* renders the in texture to the out framebuffer.
+      * assumes a properly bound and initialized GL program */
+diff --git a/plugins/blur/bokeh.cpp b/plugins/blur/bokeh.cpp
+index eea6b28..287ce0b 100644
+--- a/plugins/blur/bokeh.cpp
++++ b/plugins/blur/bokeh.cpp
+@@ -101,7 +101,7 @@ class wf_bokeh_blur : public wf_blur_base
+ 
+     int calculate_blur_radius() override
+     {
+-        return 5 * wf_blur_base::offset_opt*wf_blur_base::degrade_opt;
++        return refraction_padding() + 5 * wf_blur_base::offset_opt*wf_blur_base::degrade_opt;
+     }
+ };
+ 
+diff --git a/plugins/blur/box.cpp b/plugins/blur/box.cpp
+index 3413df5..09040ab 100644
+--- a/plugins/blur/box.cpp
++++ b/plugins/blur/box.cpp
+@@ -140,7 +140,7 @@ class wf_box_blur : public wf_blur_base
+ 
+     int calculate_blur_radius() override
+     {
+-        return 4 * wf_blur_base::calculate_blur_radius();
++        return refraction_padding() + 4 * wf_blur_base::calculate_blur_radius();
+     }
+ };
+ 
+diff --git a/plugins/blur/gaussian.cpp b/plugins/blur/gaussian.cpp
+index a252612..c859a8a 100644
+--- a/plugins/blur/gaussian.cpp
++++ b/plugins/blur/gaussian.cpp
+@@ -136,7 +136,7 @@ class wf_gaussian_blur : public wf_blur_base
+ 
+     int calculate_blur_radius() override
+     {
+-        return 4 * wf_blur_base::calculate_blur_radius();
++        return refraction_padding() + 4 * wf_blur_base::calculate_blur_radius();
+     }
+ };
+ 
+diff --git a/plugins/blur/kawase.cpp b/plugins/blur/kawase.cpp
+index 726888c..d498194 100644
+--- a/plugins/blur/kawase.cpp
++++ b/plugins/blur/kawase.cpp
+@@ -139,7 +139,7 @@ class wf_kawase_blur : public wf_blur_base
+ 
+     int calculate_blur_radius() override
+     {
+-        return pow(2, iterations_opt + 1) * offset_opt * degrade_opt;
++        return refraction_padding() + pow(2, iterations_opt + 1) * offset_opt * degrade_opt;
+     }
+ };
+ 
