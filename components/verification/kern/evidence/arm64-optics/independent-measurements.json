@@ -1,0 +1,48 @@
+{
+  "digests": {
+    "alpha": "21ce6837d1fa47d5593190a3e5c390c14c0238eb8418b98ac373e75a6ce7ccc4",
+    "frost": "461acdbe4a3d2bf06612b038ad97376d0958d6e7bfae510d1776e8f0db0668dd",
+    "frost-moved": "b956318fe5b20783124e12ad519cd63a59b2a54c46a02d4c14d5aa4c22dee2eb",
+    "refract": "a21eb799a929d5f1a8c4c6750ce54b4e5b696035c8cef04cd8c0423d818be645",
+    "refract-moved": "74f31b4390e1ec4bbc3d71f0e10f0733ce27541bec7878908c87d29fff3f8701"
+  },
+  "edge_peak_interior_558_385_to_878_405": {
+    "alpha": 122.0,
+    "frost": 8.0,
+    "refract": 8.0
+  },
+  "edge_peak_exterior_558_310_to_878_330": {
+    "alpha": 170.5,
+    "frost": 170.5,
+    "refract": 170.5
+  },
+  "refract_minus_frost_fit_px_by_row": {
+    "330": 0.0,
+    "358": -2.25,
+    "360": -2.25,
+    "370": -0.25,
+    "400": 0.0,
+    "540": 2.25,
+    "560": 0.0
+  },
+  "source_motion_fit_across_320_columns_px": {
+    "frost": 17.0,
+    "refract": 17.0
+  },
+  "changed_bounds_refract_vs_frost_exclusive": [
+    500,
+    355,
+    940,
+    545
+  ],
+  "changed_pixels": 16705,
+  "unchanged_center": true,
+  "solid_moving_source": {
+    "center_320x90_changed": false,
+    "exterior_320x20_changed": true,
+    "digests": [
+      "2f6b80856a0bea48c553f7fd3f1a2759e378d834afc368b95886db9102b5d9a6",
+      "e27e2088674c5bc5e331bf10b5634fc588e650b9700063b93a13d1a7681bee04"
+    ]
+  }
+}
