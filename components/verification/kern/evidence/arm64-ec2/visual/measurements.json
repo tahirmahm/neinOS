@@ -1,0 +1,446 @@
+{
+  "command_plate_luma": {
+    "founder": {
+      "header": {
+        "box": [
+          793,
+          190,
+          1108,
+          218
+        ],
+        "p5_p50_p95": [
+          213,
+          216,
+          217
+        ]
+      },
+      "entry": {
+        "box": [
+          878,
+          255,
+          1014,
+          293
+        ],
+        "p5_p50_p95": [
+          235,
+          237,
+          238
+        ]
+      },
+      "first_route": {
+        "box": [
+          784,
+          358,
+          1116,
+          410
+        ],
+        "p5_p50_p95": [
+          230,
+          235,
+          239
+        ]
+      },
+      "lower_routes": {
+        "box": [
+          784,
+          531,
+          1116,
+          592
+        ],
+        "p5_p50_p95": [
+          193,
+          198,
+          209
+        ]
+      }
+    },
+    "ec2": {
+      "header": {
+        "box": [
+          720,
+          161,
+          1005,
+          186
+        ],
+        "p5_p50_p95": [
+          218,
+          220,
+          221
+        ]
+      },
+      "entry": {
+        "box": [
+          797,
+          220,
+          920,
+          254
+        ],
+        "p5_p50_p95": [
+          250,
+          250,
+          251
+        ]
+      },
+      "first_route": {
+        "box": [
+          712,
+          314,
+          1013,
+          361
+        ],
+        "p5_p50_p95": [
+          240,
+          242,
+          243
+        ]
+      },
+      "lower_routes": {
+        "box": [
+          712,
+          471,
+          1013,
+          526
+        ],
+        "p5_p50_p95": [
+          223,
+          230,
+          235
+        ]
+      }
+    }
+  },
+  "reference": {
+    "01-optical-monochrome-design-system.png": {
+      "size": [
+        1448,
+        1086
+      ],
+      "sha256": "ab361aa4ddad6ab4fbd52bed3e7e69a0940b9f8f94a2d4c48a837818eed954f9"
+    },
+    "02-floating-dock-system.png": {
+      "size": [
+        1448,
+        1086
+      ],
+      "sha256": "a2886a08a42a7b8d800277431c59ae733bea5b54f4b9c389da51bbbbdb998929"
+    },
+    "03-control-centre-system.png": {
+      "size": [
+        1448,
+        1086
+      ],
+      "sha256": "7a115a3715b1269242609807f4991725946f0ba88370ab2d3b33ad21c7bc18eb"
+    },
+    "04-searchlight-kern-command.png": {
+      "size": [
+        1448,
+        1086
+      ],
+      "sha256": "5f0b53b1529684887092748206fd5e563eefcd9b6b28e28823b0de9e88f863e6"
+    },
+    "05-settings-and-files.png": {
+      "size": [
+        1448,
+        1086
+      ],
+      "sha256": "3f910f66251d3370ec0ebc9c4f417f1967da72e6aeaa84dcb881daa36e098274"
+    },
+    "06-default-wallpaper.png": {
+      "size": [
+        1586,
+        992
+      ],
+      "sha256": "1da66b9b6763cde3fabae72209efed745a1d7a99088669782e09732ebe5b4e45"
+    },
+    "07-desktop-idle.png": {
+      "size": [
+        1586,
+        992
+      ],
+      "sha256": "ddc5f8c206d246eeb34b8d146fe81eba8a86285b683759ade27dae40bb6b6346"
+    },
+    "08-desktop-searchlight.png": {
+      "size": [
+        1586,
+        992
+      ],
+      "sha256": "2149ee86e82058f0accf3be289b9c07deb16c3dd0ab1bb4cb9653673427ec584"
+    },
+    "09-desktop-control-centre.png": {
+      "size": [
+        1586,
+        992
+      ],
+      "sha256": "f25b779308bcfc1bd12e23859fd31369f5d7873b90bdee254f0301e818c96d33"
+    },
+    "10-desktop-files-and-controls.png": {
+      "size": [
+        1586,
+        992
+      ],
+      "sha256": "f5bb52afb594558df3491cddf87d1114e910071adc4eb2061af49b8ff4740409"
+    }
+  },
+  "raw_captures": {
+    "clean-control": {
+      "size": [
+        1440,
+        900
+      ],
+      "sha256": "24d0c56afee4b2089871d02ff6435f6f3b298062566766570cf04bd6b74f056b"
+    },
+    "clean-desktop": {
+      "size": [
+        1440,
+        900
+      ],
+      "sha256": "e97c7c58a60a8d52efd1a71900191f47315a1a834b1ee3e969d495c142da2370"
+    },
+    "clean-files-control": {
+      "size": [
+        1440,
+        900
+      ],
+      "sha256": "97ca7e93d8b1a31db3e9a4d9df0121ebf676c64fa1ad5d77c69d6000547be314"
+    },
+    "clean-searchlight": {
+      "size": [
+        1440,
+        900
+      ],
+      "sha256": "219cbff454bdbc92b1c403b9f11b769b15814e6248a0885047c7ce7a27b01243"
+    },
+    "control-after": {
+      "size": [
+        1440,
+        900
+      ],
+      "sha256": "7c084334bd40df0dc96fd0de6fc817b70821e0fe47c6505e88efc99ebc4bb8b0"
+    },
+    "control-before": {
+      "size": [
+        1440,
+        900
+      ],
+      "sha256": "0e5fd181a8d9f284c362aa49b186f0002811326efd79070349da11ca822db186"
+    },
+    "desktop-initial": {
+      "size": [
+        1440,
+        900
+      ],
+      "sha256": "86c0ddb0f2210b219e2d1b7da8b6ee6740ec7f94ef4a38fa8c9fe13fa5e2690e"
+    },
+    "files-preview-final": {
+      "size": [
+        1440,
+        900
+      ],
+      "sha256": "2122716255b6f128f15f64963d82d2c990282be397aa05cf3fbec356325d0ce8"
+    },
+    "frost-moved": {
+      "size": [
+        1440,
+        900
+      ],
+      "sha256": "efe1da704b83c8d084f34b5779e6799aac5f2b724be65c385528e371c089ea9e"
+    },
+    "frost": {
+      "size": [
+        1440,
+        900
+      ],
+      "sha256": "4dca88a16842f78c8c1eaa13e441b2798de23903abc44c82894c80941ca62f41"
+    },
+    "liquid-moved": {
+      "size": [
+        1440,
+        900
+      ],
+      "sha256": "06ce5477e1c78436afc6173688efd50587ca49e17f6ad7bb6265e591d8e98684"
+    },
+    "liquid": {
+      "size": [
+        1440,
+        900
+      ],
+      "sha256": "b21058f76a1f0dd5e05e6dffc01182a4a518eac45961229c30baf65dc7d64660"
+    },
+    "native-desktop": {
+      "size": [
+        1440,
+        900
+      ],
+      "sha256": "40da3b2a145e5ecce0fcb4d8ff361141f9b29eb8b7f4275bf2702e576e4b989b"
+    },
+    "native-searchlight": {
+      "size": [
+        1440,
+        900
+      ],
+      "sha256": "4cb22e762b029b22975cdfa0918078d35c6e70a4bb5ee782db72d08a527bf46a"
+    },
+    "real-dock-moved": {
+      "size": [
+        1440,
+        900
+      ],
+      "sha256": "be5bee79a8d8a663f0a6e5abd48d1ca7e8587cd83904e94ffaba33dc6c1c6ce3"
+    },
+    "real-dock": {
+      "size": [
+        1440,
+        900
+      ],
+      "sha256": "6a256e0991b72fb53b6dba464150f64cc372fc8fc5f1b3f6dd55ef8f7b68c0da"
+    },
+    "retina-searchlight": {
+      "size": [
+        2560,
+        1600
+      ],
+      "sha256": "5646cf6f4eebe60c2a368b41a65e0748592fcf5c729182bef02f0bb6f04f2149"
+    },
+    "settled-control-moved": {
+      "size": [
+        1440,
+        900
+      ],
+      "sha256": "e043715cebbd454980416cae078a9161516457f9414afec475f0599f81544a0e"
+    },
+    "settled-control": {
+      "size": [
+        1440,
+        900
+      ],
+      "sha256": "4a038716f21fd9966f6e74bc07fb14cd143980fc251117ae51469b66fb4814bd"
+    },
+    "translucent-moved": {
+      "size": [
+        1440,
+        900
+      ],
+      "sha256": "d79997a214f859dc272d965e52938e4625c3f6b59e78f55403fd50754348b92a"
+    },
+    "translucent": {
+      "size": [
+        1440,
+        900
+      ],
+      "sha256": "d5132641148b01bede141f907900bba852d81da91b050589773599f4fffff812"
+    }
+  },
+  "wallpaper": {
+    "area": [
+      12,
+      60,
+      1428,
+      780
+    ],
+    "mean_absolute_rgb_code_difference": 0.6099370291902072
+  },
+  "calibration_geometry": {
+    "height": 190,
+    "width": 440,
+    "x": 500,
+    "y": 314
+  },
+  "calibration": {
+    "translucent": {
+      "median_peak_gradient_inside": 122.0,
+      "median_peak_gradient_outside": 171.0,
+      "moving_source_shift_px_center": 17.0
+    },
+    "frost": {
+      "median_peak_gradient_inside": 8.0,
+      "median_peak_gradient_outside": 171.0,
+      "moving_source_shift_px_center": 17.0
+    },
+    "liquid": {
+      "median_peak_gradient_inside": 8.0,
+      "median_peak_gradient_outside": 171.0,
+      "moving_source_shift_px_center": 17.0
+    }
+  },
+  "liquid_minus_frost_px": {
+    "305": 0.0,
+    "317": -2.0,
+    "319": -2.0,
+    "328": -0.375,
+    "395": 0.0,
+    "499": 2.0,
+    "510": 0.0
+  },
+  "controls_geometry": {
+    "height": 372,
+    "width": 353,
+    "x": 1079,
+    "y": 41
+  },
+  "native": {
+    "initial": {
+      "panel_interior": {
+        "box": [
+          1094,
+          58,
+          1415,
+          408
+        ],
+        "pixels": 112350,
+        "changed": 103881,
+        "changed_at_least_3": 96243,
+        "mean_absolute_luma_delta": 21.035
+      },
+      "moving_background_outside": {
+        "box": [
+          1054,
+          66,
+          1071,
+          401
+        ],
+        "pixels": 5695,
+        "changed": 2728,
+        "changed_at_least_3": 2677,
+        "mean_absolute_luma_delta": 92.82
+      }
+    },
+    "settled": {
+      "panel_interior": {
+        "box": [
+          1094,
+          58,
+          1415,
+          408
+        ],
+        "pixels": 112350,
+        "changed": 104167,
+        "changed_at_least_3": 96244,
+        "mean_absolute_luma_delta": 21.038
+      },
+      "moving_background_outside": {
+        "box": [
+          1054,
+          66,
+          1071,
+          401
+        ],
+        "pixels": 5695,
+        "changed": 2728,
+        "changed_at_least_3": 2677,
+        "mean_absolute_luma_delta": 92.82
+      }
+    },
+    "dock": {
+      "box": [
+        426,
+        826,
+        440,
+        852
+      ],
+      "pixels": 364,
+      "changed": 359,
+      "changed_at_least_3": 331,
+      "mean_absolute_luma_delta": 14.371
+    }
+  }
+}
