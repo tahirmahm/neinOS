@@ -1,0 +1,145 @@
+{
+  "sprint3_base": "7a72e055dbd563a42ddcc5a93e1c68efe1db6dbb",
+  "source_on_disk": "2b7e23c31c6355dd1029aae001ed639847adc4d8",
+  "rust_version": "1.100.1",
+  "rust_tests_pass_fail_ignored": {
+    "core": [
+      9,
+      0,
+      0
+    ],
+    "delta": [
+      6,
+      0,
+      0
+    ],
+    "fabric": [
+      5,
+      0,
+      0
+    ],
+    "guard": [
+      8,
+      0,
+      0
+    ],
+    "hands": [
+      11,
+      0,
+      0
+    ],
+    "memory": [
+      7,
+      0,
+      1
+    ],
+    "mind": [
+      5,
+      0,
+      0
+    ],
+    "swarm": [
+      14,
+      0,
+      0
+    ]
+  },
+  "broker_checks": {
+    "fixture": "scripted loopback model, no real inference",
+    "os_release": "PRETTY_NAME=\"Debian GNU/Linux 13 (trixie)\"\nNAME=\"Debian GNU/Linux\"\nVERSION_ID=\"13\"\nVERSION=\"13 (trixie)\"\nVERSION_CODENAME=trixie\nDEBIAN_VERSION_FULL=13.7\nID=debian\nHOME_URL=\"https://www.debian.org/\"\nSUPPORT_URL=\"https://www.debian.org/support\"\nBUG_REPORT_URL=\"https://bugs.debian.org/\"\n",
+    "architecture": "x86_64",
+    "kernel": "6.18.64",
+    "binary_sha256": "9c505338a2f6dae0619d92fdb0c7bfe490f1f328ea7c27295fc04999d94a8b26",
+    "fixture_model_calls": 18,
+    "checks": [
+      {
+        "check": "v1_socket_modes_and_capabilities",
+        "status": "pass",
+        "capability_count": 35
+      },
+      {
+        "check": "scope_and_identity_are_server_owned",
+        "status": "pass"
+      },
+      {
+        "check": "workflow_cannot_approve_agent_effects",
+        "status": "pass"
+      },
+      {
+        "check": "plugin_lifecycle_and_invocation_are_brokered",
+        "status": "pass"
+      },
+      {
+        "check": "exact_approval_is_required_and_cannot_replay",
+        "status": "pass",
+        "artifact_sha256": "1d50afa49422d835c5459aaa6d4a02c948aa95e764380b00a9009290fd0ace54"
+      },
+      {
+        "check": "changed_source_blocks_approval",
+        "status": "pass"
+      },
+      {
+        "check": "existing_destination_is_preserved",
+        "status": "pass"
+      },
+      {
+        "check": "revocation_blocks_effect",
+        "status": "pass"
+      },
+      {
+        "check": "in_flight_cancellation_observed",
+        "status": "pass"
+      },
+      {
+        "check": "unknown_proposals_fail_closed",
+        "status": "pass"
+      },
+      {
+        "check": "restart_drops_review_authority",
+        "status": "pass"
+      },
+      {
+        "check": "workflow_survives_restart_and_replays_without_model",
+        "status": "pass"
+      },
+      {
+        "check": "offline_runtime_denies_model_tasks_cleanly",
+        "status": "pass"
+      }
+    ]
+  },
+  "rust_commands": [
+    "cargo test --manifest-path components/<package>/Cargo.toml --locked",
+    "cargo build --manifest-path integration/Cargo.toml --locked"
+  ],
+  "ipc_commands": [
+    "python3 integration/smoke.py BINARY",
+    "python3 integration/phase2_smoke.py --plugin components/fabric/examples/normalize-whitespace.json BINARY"
+  ],
+  "ipc": {
+    "core-ipc": [
+      "PASS socket permissions, ping, registry, denial, FTS5, workflow execution",
+      "PASS workflow status survives daemon restart and can be replayed",
+      "PASS clearing project scope removes access and keeps the daemon healthy"
+    ],
+    "delta-ipc": [
+      "PASS event-driven FTS creation and deletion",
+      "PASS scoped Intent repair, reuse, full-equivalent digest, stale denial, verified create-new receipt",
+      "PASS explicit plugin install, invoke, revoke and removal",
+      "PASS Intent history, receipt and revocation across a daemon restart"
+    ],
+    "arm-core": [
+      "PASS socket permissions, ping, registry, denial, FTS5, workflow execution",
+      "PASS workflow status survives daemon restart and can be replayed",
+      "PASS clearing project scope removes access and keeps the daemon healthy"
+    ],
+    "arm-delta": [
+      "PASS event-driven FTS creation and deletion",
+      "PASS scoped Intent repair, reuse, full-equivalent digest, stale denial, verified create-new receipt",
+      "PASS explicit plugin install, invoke, revoke and removal",
+      "PASS Intent history, receipt and revocation across a daemon restart"
+    ]
+  },
+  "arm64_binary_sha256": "2ce14ca8419467b2af6a9349c6d3c092b5cf633fa6a7fb30f5c38be899bee725",
+  "arm64_mode": "Distribution binary extracted from verified Sprint III disk, qemu-user on amd64"
+}

@@ -1,5 +1,7 @@
 # neinOS architecture
 
+The active Sprint IV design is documented in [KERN architecture](docs/kern/architecture.md). The historical foundations below describe earlier revisions.
+
 Phase II seams and ownership are in [DELTA contracts](contracts/phase2.md).
 The active desktop decision is tracked in [the foundation evaluation](docs/adr/0001-desktop-evaluation.md).
 
