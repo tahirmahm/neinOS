@@ -100,9 +100,12 @@ if "plugins.list" in methods:
 PY
 ```
 
-Fabric currently provides local offline document plugins. Executable
-plugins, native management UI, external connectors, remote authentication
-and MCP transport remain outside this component's implemented surface.
+The native [Plugin Manager](../liquid/plugins/README.md) reviews and
+installs local Fabric manifests, manages their permission and runs the
+two compiled document operations. Its client is inside the trusted desktop
+UID. Fabric accepts text and activation state through the existing broker.
+Executable plugins, external connectors, remote authentication and MCP
+transport remain disabled.
 
 ## Verification
 
