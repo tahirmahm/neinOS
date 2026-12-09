@@ -15,7 +15,7 @@ import time
 
 import remote_provider
 import tcg_profile
-from engine import Graph
+from engine import Graph, check_value
 from formula import lower
 from models import HERE, ModelError, ModelManager, lock
 
@@ -32,6 +32,25 @@ LIST_INSTRUCTIONS = (" For an editable numeric collection use kind number_list w
                      "filter_at_least(xs,k). The last two return lists. mean needs a nonempty list.")
 LIST_REQUEST = re.compile(r"\b(?:(?:numeric|number|editable number)\s+(?:lists?|arrays?|series)|"
                           r"(?:list|array|series)\s+of\s+numbers)\b", re.IGNORECASE)
+LIST_NOUN = re.compile(r"\b(?:lists?|arrays?|series)\b", re.IGNORECASE)
+
+
+def _has_numeric_array(prompt):
+    decoder = json.JSONDecoder()
+    offset = 0
+    while (start := prompt.find("[", offset)) != -1:
+        try:
+            candidate, offset = decoder.raw_decode(prompt, start)
+        except (ValueError, RecursionError):
+            offset = start + 1
+            continue
+        try:
+            check_value("number_list", candidate)
+            return True
+        except ValueError:
+            continue
+    return False
+
 
 
 def _want_lists(prompt, requested):
@@ -39,7 +58,9 @@ def _want_lists(prompt, requested):
         raise SynthesisError("the numeric collection choice must be a boolean")
     if requested is not None:
         return requested
-    return type(prompt) is str and len(prompt) <= MAX_PROMPT_BYTES and bool(LIST_REQUEST.search(prompt))
+    if type(prompt) is not str or len(prompt) > MAX_PROMPT_BYTES:
+        return False
+    return bool(LIST_REQUEST.search(prompt) or (LIST_NOUN.search(prompt) and _has_numeric_array(prompt)))
 
 
 def _lower_scalar(candidate):
