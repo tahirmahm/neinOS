@@ -1,4 +1,4 @@
 #!/bin/sh
 set -eu
-bindir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+bindir=$(CDPATH= cd -- "$(dirname -- "$(readlink -f -- "$0")")" && pwd)
 exec python3 "$bindir/../share/neinos-shell/shell.py" "$@"

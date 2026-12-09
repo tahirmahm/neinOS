@@ -46,9 +46,9 @@ ApplicationWindow {
         border.width: 1
         border.color: Optical.rim
         gradient: Gradient {
-            GradientStop { position: 0; color: Optical.dark ? "#ee252628" : "#e5dfe2e8" }
-            GradientStop { position: 0.55; color: Optical.dark ? "#e5292a2d" : "#e8f4f4f5" }
-            GradientStop { position: 1; color: Optical.dark ? "#e5232427" : "#e2d5d7db" }
+            GradientStop { position: 0; color: surfaceMaterial.filtered ? (Optical.dark ? "#ee252628" : "#e5dfe2e8") : (Optical.dark ? "#252628" : "#dfe2e8") }
+            GradientStop { position: 0.55; color: surfaceMaterial.filtered ? (Optical.dark ? "#e5292a2d" : "#e8f4f4f5") : (Optical.dark ? "#292a2d" : "#f4f4f5") }
+            GradientStop { position: 1; color: surfaceMaterial.filtered ? (Optical.dark ? "#e5232427" : "#e2d5d7db") : (Optical.dark ? "#232427" : "#d5d7db") }
         }
         ColumnLayout {
             anchors.fill: parent

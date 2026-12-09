@@ -8,6 +8,7 @@ import sys
 import threading
 
 from local_search import LocalSearch
+from surface_material import SurfaceMaterial
 
 from PySide6.QtCore import QObject, Property, QTimer, QUrl, Signal, Slot
 from PySide6.QtGui import QDesktopServices, QGuiApplication
@@ -365,6 +366,8 @@ def load(app, initial="command"):
     engine = QQmlApplicationEngine()
     bridge = Searchlight()
     bridge.setParent(engine)
+    bridge.surface_material = SurfaceMaterial(bridge)
+    engine.rootContext().setContextProperty("surfaceMaterial", bridge.surface_material)
     engine.rootContext().setContextProperty("kern", bridge)
     engine.load(QUrl.fromLocalFile(str(HERE / "Searchlight.qml")))
     if not engine.rootObjects():

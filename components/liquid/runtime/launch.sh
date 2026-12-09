@@ -2,7 +2,7 @@
 set -eu
 
 name=${0##*/}
-assets=$(CDPATH= cd -- "$(dirname -- "$0")/../share/neinos-sprint3" && pwd)
+assets=$(CDPATH= cd -- "$(dirname -- "$(readlink -f -- "$0")")/../share/neinos-sprint3" && pwd)
 case "$name" in
     neinos-system) app=settings ;;
     neinos-intelligence) app=intelligence ;;
