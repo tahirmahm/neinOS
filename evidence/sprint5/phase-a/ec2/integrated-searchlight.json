@@ -1,0 +1,237 @@
+[
+  {
+    "activated": false,
+    "app-id": "wallpaper",
+    "base-geometry": {
+      "height": 800,
+      "width": 1280,
+      "x": 0,
+      "y": 0
+    },
+    "bbox": {
+      "height": 800,
+      "width": 1280,
+      "x": 0,
+      "y": 0
+    },
+    "focusable": true,
+    "fullscreen": false,
+    "geometry": {
+      "height": 800,
+      "width": 1280,
+      "x": 0,
+      "y": 0
+    },
+    "id": 3,
+    "last-focus-timestamp": 0,
+    "layer": "background",
+    "mapped": true,
+    "max-size": {
+      "height": 0,
+      "width": 0
+    },
+    "min-size": {
+      "height": 0,
+      "width": 0
+    },
+    "minimized": false,
+    "output-id": 1,
+    "output-name": "Virtual-1",
+    "parent": -1,
+    "pid": 2615,
+    "role": "desktop-environment",
+    "sticky": false,
+    "tiled-edges": 0,
+    "title": "layer-shell",
+    "type": "background",
+    "wset-index": 18446744073709551615
+  },
+  {
+    "activated": false,
+    "app-id": "neinos-dock",
+    "base-geometry": {
+      "height": 58,
+      "width": 351,
+      "x": 465,
+      "y": 734
+    },
+    "bbox": {
+      "height": 58,
+      "width": 351,
+      "x": 465,
+      "y": 734
+    },
+    "focusable": true,
+    "fullscreen": false,
+    "geometry": {
+      "height": 58,
+      "width": 351,
+      "x": 465,
+      "y": 734
+    },
+    "id": 4,
+    "last-focus-timestamp": 892063241336,
+    "layer": "top",
+    "mapped": true,
+    "max-size": {
+      "height": 0,
+      "width": 0
+    },
+    "min-size": {
+      "height": 0,
+      "width": 0
+    },
+    "minimized": false,
+    "output-id": 1,
+    "output-name": "Virtual-1",
+    "parent": -1,
+    "pid": 2573,
+    "role": "desktop-environment",
+    "sticky": false,
+    "tiled-edges": 0,
+    "title": "layer-shell",
+    "type": "panel",
+    "wset-index": 18446744073709551615
+  },
+  {
+    "activated": false,
+    "app-id": "neinos-panel",
+    "base-geometry": {
+      "height": 27,
+      "width": 1280,
+      "x": 0,
+      "y": 0
+    },
+    "bbox": {
+      "height": 27,
+      "width": 1280,
+      "x": 0,
+      "y": 0
+    },
+    "focusable": true,
+    "fullscreen": false,
+    "geometry": {
+      "height": 27,
+      "width": 1280,
+      "x": 0,
+      "y": 0
+    },
+    "id": 5,
+    "last-focus-timestamp": 892105941210,
+    "layer": "top",
+    "mapped": true,
+    "max-size": {
+      "height": 0,
+      "width": 0
+    },
+    "min-size": {
+      "height": 0,
+      "width": 0
+    },
+    "minimized": false,
+    "output-id": 1,
+    "output-name": "Virtual-1",
+    "parent": -1,
+    "pid": 2573,
+    "role": "desktop-environment",
+    "sticky": false,
+    "tiled-edges": 0,
+    "title": "layer-shell",
+    "type": "panel",
+    "wset-index": 18446744073709551615
+  },
+  {
+    "activated": false,
+    "app-id": "thunar",
+    "base-geometry": {
+      "height": 500,
+      "width": 780,
+      "x": 146,
+      "y": 146
+    },
+    "bbox": {
+      "height": 532,
+      "width": 782,
+      "x": 145,
+      "y": 115
+    },
+    "focusable": true,
+    "fullscreen": false,
+    "geometry": {
+      "height": 532,
+      "width": 782,
+      "x": 145,
+      "y": 115
+    },
+    "id": 6,
+    "last-focus-timestamp": 981041427807,
+    "layer": "workspace",
+    "mapped": true,
+    "max-size": {
+      "height": 0,
+      "width": 0
+    },
+    "min-size": {
+      "height": 120,
+      "width": 163
+    },
+    "minimized": true,
+    "output-id": 1,
+    "output-name": "Virtual-1",
+    "parent": -1,
+    "pid": 2601,
+    "role": "toplevel",
+    "sticky": false,
+    "tiled-edges": 0,
+    "title": "neinos - Thunar",
+    "type": "toplevel",
+    "wset-index": 1
+  },
+  {
+    "activated": true,
+    "app-id": "org.neinos.Searchlight",
+    "base-geometry": {
+      "height": 354,
+      "width": 640,
+      "x": 320,
+      "y": 119
+    },
+    "bbox": {
+      "height": 354,
+      "width": 640,
+      "x": 320,
+      "y": 119
+    },
+    "focusable": true,
+    "fullscreen": false,
+    "geometry": {
+      "height": 354,
+      "width": 640,
+      "x": 320,
+      "y": 119
+    },
+    "id": 10,
+    "last-focus-timestamp": 1046164727481,
+    "layer": "workspace",
+    "mapped": true,
+    "max-size": {
+      "height": 0,
+      "width": 0
+    },
+    "min-size": {
+      "height": 0,
+      "width": 0
+    },
+    "minimized": false,
+    "output-id": 1,
+    "output-name": "Virtual-1",
+    "parent": -1,
+    "pid": 3120,
+    "role": "toplevel",
+    "sticky": false,
+    "tiled-edges": 0,
+    "title": "Searchlight",
+    "type": "toplevel",
+    "wset-index": 1
+  }
+]
