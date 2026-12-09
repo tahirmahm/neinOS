@@ -4,20 +4,23 @@ These settings apply to the installed Debian 13 ARM64 QCOW2 on the 8 GB M1 MacBo
 
 ## 1. Verify and preserve the disk
 
-Obtain the candidate and its matching checksum through the delivery channel named for that build. Keep each edition and build in its own folder. A Complete disk includes its selected local weights. Core uses the graphical model manager. The following macOS Terminal example uses the **compact 2B internal test image**. Change the name to the exact candidate you received.
+For EC1, sign in with repository write access and open the [GitHub engineering draft](https://github.com/tahirmahm/neinOS/releases/tag/untagged-10889660943cfd06f705). Download both files ending in `.part-0000` and `.part-0001`, plus `PARTS.sha256` and the file ending in `.qcow2.sha256`. Put them together in a fresh folder. Alternatively, with GitHub CLI signed in on the Mac:
 
 ```sh
-image=compact-2b-internal.qcow2
-shasum -a 256 -c "$image.sha256"
+mkdir KERN-EC1 && cd KERN-EC1
+gh release download v0.4.0-kern-internal-ec1 --repo tahirmahm/neinOS --pattern '*.part-*' --pattern '*.sha256'
 ```
 
-Run the check in the download folder. Proceed when it prints `OK`. The compact 2B example is **2,230,648,832 bytes** with SHA-256 `060a493f1a048fb0e02600ceda6be405b1762e362258c9a09ff9d8d264fcb8b2`. Other builds have their own digests. If you received numbered parts, first put all parts and both checksum manifests for that build in a fresh folder and assemble there. For a two-part image the commands are:
+Open macOS Terminal in the download folder. These commands create the standalone, writable QCOW2:
 
 ```sh
+image=neinos-0.4-kern-complete-arm64-ec1.qcow2
 shasum -a 256 -c PARTS.sha256 &&
 cat "$image.part-0000" "$image.part-0001" > "$image" &&
 shasum -a 256 -c "$image.sha256"
 ```
+
+EC1 is 2,231,762,944 bytes and its SHA-256 is `f4e230d9105e2a14e74b5537d1bfbd41ed5142099230245e2e51dedbc8e5f221`. Expect one `OK` line for each part and one for the full disk. Other builds have distinct names and digests.
 
 Duplicate the verified QCOW2 in Finder and name the duplicate `KERN-working.qcow2`. Store the verified original separately. The guest sees a 16 GiB virtual disk. Reserve space on the Mac for the download, working disk and guest writes as it grows. [Image metadata](../../components/verification/kern/evidence/arm64-2b/compact/image-info.json)
 

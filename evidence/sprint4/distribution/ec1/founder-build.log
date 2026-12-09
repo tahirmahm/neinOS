@@ -1,0 +1,13 @@
+/workspace/work/artifacts/sprint3.qcow2: OK
+libwf-config1_0.9.0-2_arm64.deb: OK
+libwf-utils0t64_0.9.0-5_arm64.deb: OK
+wayfire_0.9.0-5_arm64.deb: OK
+swaylock_1.8.2-1_arm64.deb: OK
+xorriso 1.5.6 : RockRidge filesystem manipulator, libburnia project.
+
+debugfs 1.47.2 (1-Jan-2025)
+debugfs 1.47.2 (1-Jan-2025)
+Formatting '/workspace/work/images/build-founder-ec1/refresh.qcow2', fmt=qcow2 cluster_size=65536 extended_l2=off compression_type=zlib size=17179869184 backing_file=/workspace/work/artifacts/sprint3.qcow2 backing_fmt=qcow2 lazy_refcounts=off refcount_bits=16
+No errors were found on the image.
+60911/262144 = 23.24% allocated, 93.33% fragmented, 92.50% compressed clusters
+Image end offset: 2231762944

@@ -64,6 +64,22 @@
         "synthesis_profile": "compact",
         "base_sha256": "9eb294570c575ae66871d14a368c50917808766b00bacd2638025706323fb6b9"
       }
+    },
+    {
+      "name": "neinos-0.4-kern-complete-arm64-ec1.qcow2",
+      "bytes": 2231762944,
+      "sha256": "f4e230d9105e2a14e74b5537d1bfbd41ed5142099230245e2e51dedbc8e5f221",
+      "guest_release": {
+        "name": "neinOS KERN",
+        "edition": "complete",
+        "source_commit": "0d6a1390399cc992df5ab789cc74dd473b72788f",
+        "model_id": "qwen3.5-2b",
+        "synthesis_profile": "compact",
+        "base_sha256": "9eb294570c575ae66871d14a368c50917808766b00bacd2638025706323fb6b9"
+      },
+      "release_id": 474904549,
+      "distribution_commit": "32062fb",
+      "workflow_run_id": 48266594821
     }
   ]
 }
