@@ -1,0 +1,16 @@
+[Unit]
+Description=neinOS on-demand local model
+ConditionPathExists=%h/.local/share/neinos-models/qwen2.5-0.5b-instruct-q4_k_m.gguf
+
+[Service]
+Type=simple
+WorkingDirectory=%h/.local/share/neinos-models
+ExecStartPre=/usr/bin/sha256sum --status --check /usr/share/neinos-sprint3/intelligence/model.sha256
+ExecStart=/usr/lib/neinos/llama/llama-server --host 127.0.0.1 --port 11434 --model %h/.local/share/neinos-models/qwen2.5-0.5b-instruct-q4_k_m.gguf --alias qwen2.5 --ctx-size 4096 --parallel 1 --n-gpu-layers 0 --threads 3 --no-webui
+NoNewPrivileges=yes
+PrivateTmp=yes
+UMask=0077
+Nice=8
+MemoryHigh=1100M
+MemoryMax=1700M
+TimeoutStopSec=10
