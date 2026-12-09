@@ -13,9 +13,17 @@ ApplicationWindow {
     property bool expanded: ["workspace", "objects", "models", "mission"].includes(kern.page)
     readonly property real commandWidth: Math.min(680, Math.max(600, Math.round(Screen.width * 0.50)))
     readonly property real density: Math.max(0.86, Math.min(1.25, width / 680))
-    width: Math.min(expanded ? Math.max(720, commandWidth) : commandWidth, Math.max(260, Screen.desktopAvailableWidth - 24))
-    height: Math.min(expanded ? 540 : (kern.page === "command" && !kern.error ? 376 * density : 440),
-                     Math.max(230, Screen.desktopAvailableHeight - 80))
+    readonly property bool floating: visibility !== Window.FullScreen && visibility !== Window.Maximized
+    Binding on width {
+        when: win.floating
+        restoreMode: Binding.RestoreNone
+        value: Math.min(win.expanded ? Math.max(720, win.commandWidth) : win.commandWidth, Math.max(260, win.Screen.desktopAvailableWidth - 24))
+    }
+    Binding on height {
+        when: win.floating
+        restoreMode: Binding.RestoreNone
+        value: Math.min(win.expanded ? 540 : (kern.page === "command" && !kern.error ? 376 * win.density : 440), Math.max(230, win.Screen.desktopAvailableHeight - 80))
+    }
     // Home uses the live backdrop for navigation. Reading and editing views
     // retain the higher-opacity surface underneath their native controls.
     readonly property bool lightCommandGlass: kern.page === "command" && surfaceMaterial.filtered && !Optical.dark
@@ -45,7 +53,7 @@ ApplicationWindow {
 
     Rectangle {
         anchors.fill: parent
-        radius: 29
+        radius: win.floating ? 23 : 0
         antialiasing: true
         border.width: 1
         border.color: Optical.rim
