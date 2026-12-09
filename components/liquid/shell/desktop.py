@@ -16,7 +16,8 @@ gi.require_version("Gdk", "3.0")
 gi.require_version("GtkLayerShell", "0.1")
 from gi.repository import Gdk, GdkPixbuf, Gio, GLib, Gtk, GtkLayerShell as Layer
 
-from shell import APPS, DATA, DEFAULT_PINS, DESIGN, command_for, config_directory, launcher_command, load_settings, update_dock
+from shell import (APPS, DATA, DEFAULT_PINS, DESIGN, command_for, config_directory,
+                   launcher_command, load_settings, selected_wallpaper, update_decorations, update_dock)
 
 GLib.set_prgname("org.neinos.Desktop")
 MATCH_ID = re.compile(r"[A-Za-z0-9._-]{1,128}\Z")
@@ -49,7 +50,7 @@ FALLBACK_ICONS = {
 
 def start(command):
     try:
-        subprocess.Popen(command, stdin=subprocess.DEVNULL)
+        return subprocess.Popen(command, stdin=subprocess.DEVNULL)
     except OSError as error:
         print(f"neinos-desktop: could not open {command[0]}: {error}", file=sys.stderr)
 
@@ -128,13 +129,38 @@ def icon(name, dark, size=22):
 
 def accessible_button(name, callback):
     button = Gtk.Button()
-    button.set_tooltip_text(name)
-    button.get_accessible().set_name(name)
-    button.connect("clicked", lambda _button: callback())
+    set_button_label(button, name)
+    button.tooltip_blocked = False
+    button.set_has_tooltip(True)
+    button.add_events(Gdk.EventMask.LEAVE_NOTIFY_MASK)
+
+    def show_tooltip(widget, _x, _y, keyboard, tooltip):
+        if widget.tooltip_blocked and not keyboard:
+            return False
+        tooltip.set_text(widget.tooltip_label)
+        return True
+
+    def clicked(widget):
+        widget.tooltip_blocked = True
+        widget.trigger_tooltip_query()
+        callback()
+
+    def leave(widget, _event):
+        widget.tooltip_blocked = False
+        return Gdk.EVENT_PROPAGATE
+
+    button.connect("query-tooltip", show_tooltip)
+    button.connect("leave-notify-event", leave)
+    button.connect("clicked", clicked)
     return button
 
 
-def base_window(namespace, edge):
+def set_button_label(button, name):
+    button.tooltip_label = name
+    button.get_accessible().set_name(name)
+
+
+def base_window(namespace, edge, layer=Layer.Layer.TOP):
     window = Gtk.Window(type=Gtk.WindowType.TOPLEVEL)
     window.set_title(namespace)
     window.set_decorated(False)
@@ -145,7 +171,7 @@ def base_window(namespace, edge):
         window.set_visual(visual)
     Layer.init_for_window(window)
     Layer.set_namespace(window, namespace)
-    Layer.set_layer(window, Layer.Layer.TOP)
+    Layer.set_layer(window, layer)
     Layer.set_anchor(window, edge, True)
     if hasattr(Layer.KeyboardMode, "ON_DEMAND"):
         Layer.set_keyboard_mode(window, Layer.KeyboardMode.ON_DEMAND)
@@ -219,7 +245,9 @@ class Desktop:
         for edge in (Layer.Edge.LEFT, Layer.Edge.RIGHT):
             Layer.set_anchor(self.bar, edge, True)
         Layer.auto_exclusive_zone_enable(self.bar)
-        self.dock = base_window("neinos-dock", Layer.Edge.BOTTOM)
+        # Reserve the work area while allowing a mis-sized application window
+        # to keep its own controls reachable during an output scale change.
+        self.dock = base_window("neinos-dock", Layer.Edge.BOTTOM, Layer.Layer.BOTTOM)
         Layer.set_margin(self.dock, Layer.Edge.BOTTOM, 12)
         self.css = Gtk.CssProvider()
         Gtk.StyleContext.add_provider_for_screen(Gdk.Screen.get_default(), self.css, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
@@ -228,6 +256,10 @@ class Desktop:
         self.buttons = {}
         self.status = {}
         self.active_query = False
+        self.current_app = None
+        self.launching = set()
+        self.wallpaper = None
+        self.wallpaper_process = None
         self.menu = None
         self.apply_preferences(force=True)
         self.bar.show()
@@ -249,6 +281,7 @@ class Desktop:
 
     def apply_preferences(self, force=False):
         settings = load_settings()
+        self.sync_wallpaper(selected_wallpaper(settings))
         dock = settings.get("dock")
         dock = dock if isinstance(dock, dict) else {}
         wanted = dock.get("pins", DEFAULT_PINS)
@@ -267,13 +300,30 @@ class Desktop:
         self.preferences = current
         self.pins, self.size, self.position, self.dark, self.quiet = current
         self.palette = PALETTES["dark" if self.dark else "light"]
+        try:
+            if update_decorations(self.dark):
+                start(("labwc", "--reconfigure"))
+        except OSError as error:
+            print(f"neinos-desktop: could not refresh window decorations: {error}", file=sys.stderr)
         self.apply_css()
         self.build_bar()
         self.build_dock()
 
+    def sync_wallpaper(self, path):
+        if self.wallpaper == path or not shutil.which("swaybg"):
+            return
+        process = start(("swaybg", "-i", str(path), "-m", "fill"))
+        if process:
+            old = self.wallpaper_process
+            self.wallpaper, self.wallpaper_process = path, process
+            if old:
+                old.terminate()
+
     def apply_css(self):
         c = self.palette
-        duration = "0ms" if self.quiet else "100ms"
+        hover_ms = TOKENS.get("hoverDurationMs", 100)
+        hover_ms = min(180, max(0, hover_ms)) if type(hover_ms) is int else 100
+        duration = f"{0 if self.quiet else hover_ms}ms"
         css = f'''
         .shell {{ background-color: transparent; color: {c["ink"]}; font-family: Inter, "DejaVu Sans", sans-serif; }}
         .menu-bar {{ background-color: {c["surface"]}; border-bottom: 1px solid {c["edge"]}; }}
@@ -287,6 +337,7 @@ class Desktop:
         .menu-bar button:focus, .dock-strip button:focus {{ box-shadow: inset 0 0 0 2px {c["focus"]}; }}
         .menu-bar button:disabled, .dock-strip button:disabled {{ opacity: .46; }}
         .brand {{ font-size: 15px; font-weight: 700; color: {c["ink"]}; }}
+        .app-context {{ padding: 0 8px; color: {c["dim"]}; font-size: 13px; }}
         .clock {{ padding: 0 12px; color: {c["ink"]}; font-size: 13px; font-weight: 500; }}
         .running-dot {{ border-radius: 4px; background-color: transparent; }}
         .running-dot.active {{ background-color: {c["dim"]}; }}
@@ -299,7 +350,7 @@ class Desktop:
 
     def bar_button(self, pictogram, label, command, size=19):
         button = accessible_button(label, command)
-        button.set_size_request(38, 32)
+        button.set_size_request(42, 32)
         button.add(icon(pictogram, self.dark, size))
         return button
 
@@ -326,6 +377,9 @@ class Desktop:
         left.pack_start(launcher, False, False, 0)
         workspace = self.bar_button("workspace", "Workspaces and windows", lambda: self.open_overview(workspace))
         left.pack_start(workspace, False, False, 0)
+        self.context_label = Gtk.Label()
+        self.context_label.get_style_context().add_class("app-context")
+        left.pack_start(self.context_label, False, False, 0)
 
         self.status_buttons = {}
         for name, label in (("agents", "Active agents"), ("network", "Network"), ("audio", "Sound"), ("power", "Power")):
@@ -343,7 +397,16 @@ class Desktop:
         strip.show_all()
         for name in self.status_buttons:
             self.set_status(name, self.status.get(name))
+        self.set_app_context(self.current_app)
         self.set_clock()
+
+    def set_app_context(self, app):
+        self.current_app = app
+        if app:
+            self.context_label.set_text(APPS[app][0])
+            self.context_label.show()
+        else:
+            self.context_label.hide()
 
     def set_clock(self):
         self.clock.set_text(datetime.now().strftime("%a %d %b  %H:%M"))
@@ -353,8 +416,7 @@ class Desktop:
         self.status[name] = label
         button = self.status_buttons[name]
         if label:
-            button.set_tooltip_text(label)
-            button.get_accessible().set_name(label)
+            set_button_label(button, label)
             button.show()
         else:
             button.hide()
@@ -375,7 +437,7 @@ class Desktop:
             def agents(result):
                 try:
                     runs = json.loads(result or "{}").get("result", {}).get("runs", [])
-                    count = sum(run.get("state") in {"planning", "running", "queued", "awaiting_approval", "draft", "publishing"} for run in runs)
+                    count = sum(run.get("state") in {"running", "awaiting_approval", "committing"} for run in runs)
                 except (ValueError, AttributeError, TypeError):
                     count = 0
                 self.set_status("agents", f"Active agents: {count}" if count else None)
@@ -427,9 +489,18 @@ class Desktop:
                 self.build_dock()
             else:
                 self.update_indicators()
+            if self.windows:
+                query(("wlrctl", "toplevel", "list", "state:active"), self.refresh_app_context, 2)
+            else:
+                self.set_app_context(None)
 
         query(("wlrctl", "toplevel", "list"), refresh, 2)
         return GLib.SOURCE_CONTINUE
+
+    def refresh_app_context(self, output):
+        active = parse_windows(output)
+        app = next((name for name in APPS if matching(active, name)), None) if len(active) == 1 else None
+        self.set_app_context(app)
 
     def build_dock(self):
         if self.dock.get_child():
@@ -461,7 +532,7 @@ class Desktop:
             tile.set_sensitive(bool(shutil.which(command_for(app)[0])) or bool(matching(self.windows, app)))
             tile.connect("button-press-event", self.context, app)
             column = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=3, valign=Gtk.Align.CENTER, halign=Gtk.Align.CENTER)
-            column.pack_start(icon("intelligence" if app == "palette" else app, self.dark, 22), False, False, 0)
+            column.pack_start(icon("intelligence" if app == "palette" else app, self.dark, min(27, self.size - 18)), False, False, 0)
             dot = Gtk.Box(halign=Gtk.Align.CENTER)
             dot.set_size_request(5, 5)
             dot.get_style_context().add_class("running-dot")
@@ -481,6 +552,8 @@ class Desktop:
     def update_indicators(self):
         for app, (button, dot) in self.buttons.items():
             windows = matching(self.windows, app)
+            if windows:
+                self.launching.discard(app)
             style = dot.get_style_context()
             if windows:
                 style.add_class("active")
@@ -489,9 +562,11 @@ class Desktop:
             label = APPS[app][0]
             if len(windows) > 1:
                 label = f"{label}, {len(windows)} windows"
+            if app in self.launching:
+                label = f"Opening {label}"
             if not button.get_sensitive():
                 label = f"{label} unavailable"
-            button.set_tooltip_text(label)
+            set_button_label(button, label)
 
     def activate(self, app):
         button = self.buttons[app][0]
@@ -502,8 +577,16 @@ class Desktop:
             elif len(windows) > 1:
                 entries = [(display_label(window), lambda selected=window: select_window(selected)) for window in windows]
                 self.menu = menu_for(button, entries)
-            else:
-                start(command_for(app))
+            elif app not in self.launching and start(command_for(app)):
+                self.launching.add(app)
+                self.update_indicators()
+
+                def complete():
+                    self.launching.discard(app)
+                    self.update_indicators()
+                    return GLib.SOURCE_REMOVE
+
+                GLib.timeout_add_seconds(8, complete)
         query(("wlrctl", "toplevel", "list"), choose, 2)
 
     def save_pins(self, pins):

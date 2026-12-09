@@ -26,6 +26,23 @@ APPS = {
     "workflows": ("Workflows", ("neinos-workflows",), ("org.neinos.Workflows",)),
 }
 DEFAULT_PINS = ("files", "browser", "terminal", "palette", "settings")
+DARK_DECORATIONS = """
+window.active.title.bg.color: #242b31
+window.active.label.text.color: #f7f6f1
+window.active.border.color: #59656d
+window.inactive.title.bg.color: #161b20
+window.inactive.label.text.color: #bac3c7
+window.inactive.border.color: #3e484e
+window.active.button.unpressed.image.color: #f7f6f1
+window.inactive.button.unpressed.image.color: #bac3c7
+menu.items.bg.color: #242b31
+menu.items.text.color: #f7f6f1
+menu.items.active.bg.color: #343e47
+menu.items.active.text.color: #f7f6f1
+osd.bg.color: #242b31
+osd.label.text.color: #f7f6f1
+osd.border.color: #3e484e
+"""
 
 
 def config_directory():
@@ -82,8 +99,11 @@ def output_preferences(settings):
         screens = json.loads(run_command(["wlr-randr", "--json"]))
         for screen in screens:
             name = screen.get("name")
-            scale = preferences.get(name)
-            if not screen.get("enabled") or scale is None or str(scale) not in SCALES:
+            try:
+                scale = f"{float(preferences.get(name)):g}"
+            except (TypeError, ValueError):
+                continue
+            if not screen.get("enabled") or scale not in SCALES:
                 continue
             mode = next((mode for mode in screen["modes"] if mode.get("current")), {})
             width, height = mode.get("width", 0), mode.get("height", 0)
@@ -105,6 +125,27 @@ def selected_wallpaper(settings):
     return DATA / "assets/rasp-ridge.png"
 
 
+def update_decorations(dark):
+    configured = os.getenv("NEINOS_MANAGED_LABWC")
+    if not configured:
+        return False
+    target = Path(configured) / "themerc-override"
+    contents = (DATA / "labwc/themerc-override").read_text(encoding="utf-8")
+    if dark:
+        contents += DARK_DECORATIONS
+    if target.is_file() and target.read_text(encoding="utf-8") == contents:
+        return False
+    with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=target.parent, delete=False) as out:
+        temporary = Path(out.name)
+        try:
+            out.write(contents)
+            out.close()
+            temporary.replace(target)
+        finally:
+            temporary.unlink(missing_ok=True)
+    return True
+
+
 def autostart():
     settings = load_settings()
     output_preferences(settings)
@@ -112,17 +153,18 @@ def autostart():
         variables = ["WAYLAND_DISPLAY", "DISPLAY", "XDG_CURRENT_DESKTOP", "XDG_SESSION_TYPE", "NEINOS_COMPOSITOR"]
         subprocess.run(["dbus-update-activation-environment", "--systemd",
                         *[variable for variable in variables if variable in os.environ]], check=False)
-    for command in (("swaybg", "-i", str(selected_wallpaper(settings)), "-m", "fill"),
-                    ("mako", "--config", str(DATA / "mako.ini"))):
-        if shutil.which(command[0]):
-            subprocess.Popen(command, stdin=subprocess.DEVNULL)
+    if shutil.which("mako"):
+        subprocess.Popen(["mako", "--config", str(DATA / "mako.ini")], stdin=subprocess.DEVNULL)
     panel = subprocess.Popen([sys.executable, str(DATA / "desktop.py")], stdin=subprocess.DEVNULL)
     try:
         status = panel.wait(timeout=0.55)
-        if status and shutil.which("waybar"):
+        if status:
             print("neinos-shell: using the fallback Wayland panel", file=sys.stderr)
-            subprocess.Popen(["waybar", "-c", str(DATA / "waybar/config.json"),
-                              "-s", str(DATA / "waybar/style.css")], stdin=subprocess.DEVNULL)
+            if shutil.which("swaybg"):
+                subprocess.Popen(["swaybg", "-i", str(selected_wallpaper(settings)), "-m", "fill"], stdin=subprocess.DEVNULL)
+            if shutil.which("waybar"):
+                subprocess.Popen(["waybar", "-c", str(DATA / "waybar/config.json"),
+                                  "-s", str(DATA / "waybar/style.css")], stdin=subprocess.DEVNULL)
     except subprocess.TimeoutExpired:
         pass
     ready = Path("/usr/lib/neinos/delta-session-ready")
@@ -133,9 +175,22 @@ def autostart():
 def session():
     os.environ.update(XDG_CURRENT_DESKTOP="neinOS", XDG_SESSION_DESKTOP="neinos", XDG_SESSION_TYPE="wayland",
                       NEINOS_COMPOSITOR="labwc")
+    data_dirs = os.getenv("XDG_DATA_DIRS") or "/usr/local/share:/usr/share"
+    os.environ["XDG_DATA_DIRS"] = f"{DATA}:{data_dirs}"
     os.environ.setdefault("MOZ_ENABLE_WAYLAND", "1")
     user_config = config_directory() / "labwc"
-    selected = user_config if (user_config / "rc.xml").is_file() else DATA / "labwc"
+    os.environ.pop("NEINOS_MANAGED_LABWC", None)
+    if (user_config / "rc.xml").is_file():
+        selected = user_config
+    elif os.getenv("XDG_RUNTIME_DIR"):
+        selected = Path(os.environ["XDG_RUNTIME_DIR"]) / "neinos-shell/labwc"
+        selected.mkdir(mode=0o700, parents=True, exist_ok=True)
+        for name in ("rc.xml", "menu.xml", "autostart"):
+            shutil.copy2(DATA / "labwc" / name, selected / name)
+        os.environ["NEINOS_MANAGED_LABWC"] = str(selected)
+        update_decorations(load_settings().get("scheme") == "dark")
+    else:
+        selected = DATA / "labwc"
     os.execvp("labwc", ["labwc", "-C", str(selected)])
 
 
@@ -150,7 +205,12 @@ def focus_application(app):
 
 
 def launcher_command():
-    return ("fuzzel", f"--config={DATA / 'fuzzel.ini'}")
+    command = ("fuzzel", f"--config={DATA / 'fuzzel.ini'}")
+    if load_settings().get("scheme") == "dark":
+        command += ("--background-color=242b31ff", "--text-color=f7f6f1ff", "--prompt-color=bac3c7ff",
+                    "--match-color=8cc6f7ff", "--selection-color=343e47ff", "--selection-text-color=f7f6f1ff",
+                    "--selection-match-color=8cc6f7ff", "--border-color=3e484eff")
+    return command
 
 
 def main():

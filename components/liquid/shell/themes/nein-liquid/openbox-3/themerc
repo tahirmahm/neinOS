@@ -1,0 +1,6 @@
+window.button.width: 25
+window.button.height: 25
+window.button.spacing: 2
+window.button.hover.bg.corner-radius: 12
+window.active.button.unpressed.image.color: #181d20
+window.inactive.button.unpressed.image.color: #525d63
