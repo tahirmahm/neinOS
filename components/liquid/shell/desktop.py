@@ -128,6 +128,59 @@ def icon(name, dark, size=22):
     return fallback
 
 
+def dock_icon(app, dark, size):
+    path = DATA / "assets" / "dock" / f"{app}.svg"
+    if app == "browser":
+        # Load the browser's own full-colour app icon even with the symbolic shell theme.
+        for directory in GLib.get_system_data_dirs():
+            browser = Path(directory) / "icons/hicolor/128x128/apps/firefox-esr.png"
+            if browser.is_file():
+                path = browser
+                break
+    if not path.is_file():
+        name = "intelligence" if app == "palette" else app
+        path = DESIGN / "icons" / f"{name}-{'light' if dark else 'dark'}.svg"
+        if not path.is_file():
+            path = DATA / "assets" / f"{name}.svg"
+    image = Gtk.Image.new_from_gicon(Gio.FileIcon.new(Gio.File.new_for_path(str(path))), Gtk.IconSize.DIALOG)
+    image.set_pixel_size(size)
+    return image
+
+
+def enable_magnification(button, picture, resting_size, hover_size):
+    # The button reserves its maximum footprint. Neighbours, hit targets and
+    # compositor blur bounds stay stationary as the icon follows the frame clock.
+    animation = None
+
+    def resize(widget, event, target):
+        nonlocal animation
+        if event.detail == Gdk.NotifyType.INFERIOR:
+            return Gdk.EVENT_PROPAGATE
+        if animation is not None:
+            widget.remove_tick_callback(animation)
+            animation = None
+        initial = picture.get_pixel_size()
+        if initial == target:
+            return Gdk.EVENT_PROPAGATE
+        began = widget.get_frame_clock().get_frame_time()
+
+        def advance(_widget, clock):
+            nonlocal animation
+            progress = min(1.0, max(0.0, (clock.get_frame_time() - began) / 140_000))
+            eased = 1 - (1 - progress) ** 3
+            picture.set_pixel_size(round(initial + (target - initial) * eased))
+            if progress < 1:
+                return GLib.SOURCE_CONTINUE
+            animation = None
+            return GLib.SOURCE_REMOVE
+
+        animation = widget.add_tick_callback(advance)
+        return Gdk.EVENT_PROPAGATE
+
+    button.connect("enter-notify-event", resize, hover_size)
+    button.connect("leave-notify-event", resize, resting_size)
+
+
 def accessible_button(name, callback):
     button = Gtk.Button()
     set_button_label(button, name)
@@ -181,7 +234,7 @@ def base_window(namespace, edge, layer=Layer.Layer.TOP):
 
 def tray_art(width, height, palette, translucent, filtered, dark):
     inset = 1
-    radius = min(36, min(width, height) / 2 - 2)
+    radius = min(22, min(width, height) / 2 - 2)
     centers = ((width - radius - inset, radius + inset), (width - radius - inset, height - radius - inset),
                (radius + inset, height - radius - inset), (radius + inset, radius + inset))
 
@@ -193,11 +246,11 @@ def tray_art(width, height, palette, translucent, filtered, dark):
         for step in range(25):
             angle = (corner - 1 + step / 24) * math.pi / 2
             points.append(f"{x + curve(math.cos(angle)):.3f},{y + curve(math.sin(angle)):.3f}")
-    top, bottom = palette["surface"], palette["pressed"]
-    top_alpha, bottom_alpha, rim_alpha = (.84, .75, 1) if translucent else (1, 1, 1)
+    top, bottom = ("#3a4146", "#24292e") if dark else ("#f8f6f0", "#dddcd5")
+    top_alpha, bottom_alpha, rim_alpha = (.83, .77, .88) if translucent else (1, 1, 1)
     if filtered:
-        top, bottom = ("#303034", "#151517") if dark else ("#d5d6d8", "#a9aaad")
-        top_alpha, bottom_alpha, rim_alpha = (.72, .68, .25) if dark else (.55, .50, .58)
+        top, bottom = ("#30363c", "#171b20") if dark else ("#fffdf5", "#e7e5df")
+        top_alpha, bottom_alpha, rim_alpha = (.71, .66, .32) if dark else (.56, .42, .78)
     data = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}">'
             f'<defs><linearGradient id="tray" x2="0" y2="1" gradientUnits="objectBoundingBox">'
             f'<stop stop-color="{top}" stop-opacity="{top_alpha}"/>'
@@ -258,7 +311,7 @@ class Desktop:
         # Reserve the work area while allowing a mis-sized application window
         # to keep its own controls reachable during an output scale change.
         self.dock = base_window("neinos-dock", Layer.Edge.BOTTOM, Layer.Layer.BOTTOM)
-        Layer.set_margin(self.dock, Layer.Edge.BOTTOM, 12)
+        Layer.set_margin(self.dock, Layer.Edge.BOTTOM, 8)
         self.css = Gtk.CssProvider()
         Gtk.StyleContext.add_provider_for_screen(Gdk.Screen.get_default(), self.css, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
         self.windows = []
@@ -341,11 +394,11 @@ class Desktop:
         if not isinstance(wanted, (list, tuple)):
             wanted = DEFAULT_PINS
         pins = list(dict.fromkeys(app for app in wanted if isinstance(app, str) and app in APPS))
-        screen = self.bar.get_display().get_monitor(0)
-        default_size = max(44, min(68, round(screen.get_geometry().width * .047))) if screen else 56
+        # GTK sizes are already logical pixels at the compositor’s output scale.
+        default_size = 42
         size = dock.get("size", default_size)
         size = max(40, min(72, size)) if type(size) is int else default_size
-        gap = dock.get("spacing", max(8, round(size * .24)))
+        gap = dock.get("spacing", max(6, min(8, round(size / 6))))
         gap = max(4, min(20, gap)) if type(gap) is int else 8
         position = dock.get("position", "center")
         scheme = settings.get("scheme", "system")
@@ -391,14 +444,10 @@ class Desktop:
         duration = f"{0 if self.quiet else hover_ms}ms"
         surface = c["surface"]
         edge = c["edge"]
-        tile_fill = surface if self.dark else "#f5f5f7"
-        tile = f"alpha({tile_fill}, .60)" if self.filtered else surface
-        primary_tile = f"alpha({surface}, .82)" if self.filtered else surface
-        dock_edge = f"alpha({surface}, .52)" if self.filtered else edge
-        menu_alpha = .72 if self.filtered else .86 if self.chrome_alpha else 1
+        menu_alpha = .76 if self.filtered else .90 if self.chrome_alpha else 1
         css = f'''
         .shell {{ background-color: transparent; color: {c["ink"]}; font-family: Inter, "DejaVu Sans", sans-serif; }}
-        .menu-bar {{ background-color: alpha({c["surface"]}, {menu_alpha}); border-bottom: 1px solid {c["edge"]}; }}
+        .menu-bar {{ background-color: alpha({c["surface"]}, {menu_alpha}); border-bottom: 1px solid alpha({edge}, .72); }}
         .menu-bar button, .dock-strip button {{
             background: transparent; border: 0; border-radius: 10px; color: {c["ink"]};
             padding: 0; min-height: 0; min-width: 0; box-shadow: none; text-shadow: none;
@@ -408,27 +457,26 @@ class Desktop:
         .menu-bar button:active, .dock-strip button:active {{ background-color: {c["pressed"]}; }}
         .menu-bar button:focus, .dock-strip button:focus {{ box-shadow: inset 0 0 0 2px {c["focus"]}; }}
         .menu-bar button:disabled, .dock-strip button:disabled {{ opacity: .46; }}
-        .menu-bar .menu-title {{ padding: 0 7px; font-size: 13px; }}
-        .dock-strip button {{ border-radius: {18 if self.filtered else 14}px; background-color: {tile};
-            border: 1px solid {dock_edge}; box-shadow: inset 0 1px alpha(white, {0.24 if self.filtered else 0.42}); }}
-        .dock-strip button.command-tile {{ background-color: {primary_tile}; border-color: {dock_edge}; }}
-        .dock-strip button.command-tile:hover {{ background-color: {c["hover"]}; }}
+        .menu-bar .menu-title {{ padding: 0 6px; font-size: 12px; }}
+        .dock-strip button {{ border-radius: 10px; }}
+        .dock-strip button:hover {{ background-color: alpha({surface}, .25); }}
+        .dock-strip button:active {{ background-color: alpha({c["ink"]}, .16); }}
         .dock-strip button.command-tile:active {{ background-color: #E8BF00; }}
-        .brand {{ font-size: 15px; font-weight: 700; color: {c["ink"]}; }}
-        .app-context {{ padding: 0 8px; color: {c["dim"]}; font-size: 13px; }}
-        .clock {{ padding: 0 12px; color: {c["ink"]}; font-size: 13px; font-weight: 500; }}
+        .brand {{ font-size: 13px; font-weight: 700; color: {c["ink"]}; }}
+        .app-context {{ padding: 0 5px; color: {c["dim"]}; font-size: 12px; }}
+        .clock {{ padding: 0 8px; color: {c["ink"]}; font-size: 12px; font-weight: 500; }}
         .running-dot {{ border-radius: 4px; background-color: transparent; }}
-        .running-dot.active {{ background-color: {c["dim"]}; }}
+        .running-dot.active {{ background-color: {c["ink"]}; }}
         .tray-fallback {{ background-color: {c["surface"]}; border: 1px solid {c["edge"]}; border-radius: 28px; }}
         menu {{ padding: 6px; background-color: {c["surface"]}; border-color: {c["edge"]}; }}
-        menuitem {{ padding: 8px 12px; color: {c["ink"]}; border-radius: 8px; }}
+        menuitem {{ padding: 4px 10px; min-height: 20px; font-size: 12px; color: {c["ink"]}; border-radius: 8px; }}
         menuitem:hover {{ background-color: {c["hover"]}; }}
         '''
         self.css.load_from_data(css.encode())
 
-    def bar_button(self, pictogram, label, command, size=19):
+    def bar_button(self, pictogram, label, command, size=16):
         button = accessible_button(label, command)
-        button.set_size_request(42, 32)
+        button.set_size_request(29, 26)
         button.add(icon(pictogram, self.dark, size))
         return button
 
@@ -437,19 +485,19 @@ class Desktop:
             self.bar.get_child().destroy()
         strip = Gtk.Box(spacing=3)
         strip.get_style_context().add_class("menu-bar")
-        strip.set_size_request(-1, 32)
-        left = Gtk.Box(spacing=3, margin_start=10, valign=Gtk.Align.CENTER)
+        strip.set_size_request(-1, 27)
+        left = Gtk.Box(spacing=1, margin_start=7, valign=Gtk.Align.CENTER)
         right = Gtk.Box(spacing=1, margin_end=3, valign=Gtk.Align.CENTER)
         strip.pack_start(left, False, False, 0)
         strip.pack_end(right, False, False, 0)
         brand = accessible_button("neinOS system menu", lambda: self.open_system_menu(brand))
-        lockup = Gtk.Box(spacing=7, margin_start=7, margin_end=9)
-        lockup.pack_start(icon("mark", self.dark, 18), False, False, 0)
+        lockup = Gtk.Box(spacing=5, margin_start=5, margin_end=7)
+        lockup.pack_start(icon("mark", self.dark, 16), False, False, 0)
         wordmark = Gtk.Label(label="neinOS")
         wordmark.get_style_context().add_class("brand")
         lockup.pack_start(wordmark, False, False, 0)
         brand.add(lockup)
-        brand.set_size_request(-1, 32)
+        brand.set_size_request(-1, 26)
         left.pack_start(brand, False, False, 0)
         def add_menu(title, populate):
             button = accessible_button(title, lambda: populate(button))
@@ -629,44 +677,42 @@ class Desktop:
         display_width = display.width
         gap = self.gap if len(apps) * (self.size + self.gap) + 60 <= display_width else 4
         size = min(self.size, max(32, (display_width - 56 - gap * (len(apps) - 1)) // len(apps)))
-        emphasis = (max(12, round(size * .24)) if self.filtered else 12) if "searchlight" in apps else 0
-        height = size + emphasis + 18
-        width = 32 + size * len(apps) + emphasis + gap * (len(apps) - 1)
+        # Include the inter-icon gap in the hit target to allow a small smooth
+        # zoom without relayout. At rest the 42px faces sit in a 58px tray.
+        slot_width = size + gap
+        zoom = min(gap - 1, max(3, round(size * .14)))
+        tile_height = size + zoom
+        height = tile_height + 10
+        side = max(1, 7 - gap // 2)
+        width = 2 * side + slot_width * len(apps)
         self.dock_width = width
         self.dock_height = height
-        Layer.set_exclusive_zone(self.dock, height + 12)
-        Layer.set_margin(self.dock, Layer.Edge.BOTTOM, 12)
+        Layer.set_exclusive_zone(self.dock, height + 8)
+        Layer.set_margin(self.dock, Layer.Edge.BOTTOM, 8)
 
         overlay = Gtk.Overlay()
         overlay.add(tray_art(width, height, self.palette, self.chrome_alpha, self.filtered, self.dark))
-        strip = Gtk.Box(spacing=gap, margin_start=16, margin_end=16, margin_top=7, margin_bottom=5)
+        strip = Gtk.Box(margin_start=side, margin_end=side, margin_top=3, margin_bottom=3)
         strip.get_style_context().add_class("dock-strip")
         overlay.add_overlay(strip)
         for app in apps:
             label, _, _ = APPS[app]
             tile = accessible_button(label, lambda key=app: self.activate(key))
-            tile_size = size + (emphasis if app == "searchlight" else 0)
-            tile.set_size_request(tile_size, tile_size)
+            tile.set_size_request(slot_width, tile_height)
             tile.set_sensitive(bool(shutil.which(command_for(app)[0])) or bool(matching(self.windows, app)))
             tile.connect("button-press-event", self.context, app)
-            pictogram = {"searchlight": "mark", "palette": "intelligence", "workflows": "workflow"}.get(app, app)
             prominent = app == "searchlight"
             if prominent:
                 tile.get_style_context().add_class("command-tile")
-            normal = round(tile_size * (0.50 if prominent else 0.45))
-            picture = Gtk.Stack()
-            picture.set_transition_type(Gtk.StackTransitionType.CROSSFADE)
-            picture.set_transition_duration(0 if self.quiet else 160)
-            picture.add_named(icon(pictogram, self.dark, normal), "normal")
-            picture.add_named(icon(pictogram, self.dark, min(tile_size - 6, round(normal * 1.35))), "hover")
+            normal = min(size + 2, tile_height) if prominent else size
+            picture = dock_icon(app, self.dark, normal)
             if self.magnify and not self.quiet:
-                tile.connect("enter-notify-event", lambda _button, _event, face=picture: face.set_visible_child_name("hover"))
-                tile.connect("leave-notify-event", lambda _button, _event, face=picture: face.set_visible_child_name("normal"))
+                enable_magnification(tile, picture, normal, tile_height)
             tile.add(picture)
-            column = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=3, valign=Gtk.Align.CENTER)
+            column = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=1, valign=Gtk.Align.CENTER)
             column.pack_start(tile, False, False, 0)
             dot = Gtk.Box(halign=Gtk.Align.CENTER)
-            dot.set_size_request(4, 4)
+            dot.set_size_request(3, 3)
             dot.get_style_context().add_class("running-dot")
             column.pack_start(dot, False, False, 0)
             if app in self.pins:

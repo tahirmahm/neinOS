@@ -13,7 +13,9 @@ ApplicationWindow {
     property bool hadControlFocus: false
     readonly property bool translucentChrome: ["Translucent", "Frost", "Liquid"].indexOf(settings.materials.selected) >= 0
     readonly property bool filteredChrome: compact && ["Frost", "Liquid"].indexOf(settings.materials.active) >= 0
-    readonly property color filteredTile: Qt.alpha(Liquid.Tokens.surface, Liquid.Tokens.dark ? .46 : .47)
+    readonly property color controlTile: window.filteredChrome
+        ? Qt.alpha(Liquid.Tokens.surface, Liquid.Tokens.dark ? .30 : .32)
+        : window.translucentChrome ? Qt.alpha(Liquid.Tokens.surface, .66) : Liquid.Tokens.surface
     property bool customizing: false
     readonly property var moduleTitles: ({ connections: "Connections", brightness: "Brightness", sound: "Sound", actions: "Quick actions" })
     function showModule(key) { return !settings.controlLayout.hidden.includes(key) }
@@ -47,17 +49,17 @@ ApplicationWindow {
     Binding on width {
         when: window.usePreferredSize
         restoreMode: Binding.RestoreNone
-        value: Math.min(window.compact ? (settings.controlLayout.wide ? 450 : Math.max(334, Math.min(398, Math.round(Screen.width * .245)))) : window.welcome ? Math.min(680, Math.max(420, window.Screen.width - window.setupLaunchOffsetX - 18)) : 960,
+        value: Math.min(window.compact ? (settings.controlLayout.wide ? 390 : 304) : window.welcome ? Math.min(680, Math.max(420, window.Screen.width - window.setupLaunchOffsetX - 18)) : 960,
                         Math.max(328, window.Screen.width * 0.80))
     }
     Binding on height {
         when: window.usePreferredSize
         restoreMode: Binding.RestoreNone
-        value: Math.min(window.compact ? 116 + (window.customizing ? moduleEditor.implicitHeight : controlBody.implicitHeight) + (controlNotice.visible ? controlNotice.implicitHeight + 12 : 0)
+        value: Math.min(window.compact ? 75 + (window.customizing ? moduleEditor.implicitHeight : controlBody.implicitHeight) + (controlNotice.visible ? controlNotice.implicitHeight + 12 : 0)
                         : window.welcome ? Math.min(360, Math.max(220, window.Screen.height - window.setupLaunchOffsetY - 86)) : 635,
                         Math.max(window.welcome ? 220 : 300, window.Screen.height * (window.welcome ? 0.50 : 0.74)))
     }
-    minimumWidth: compact ? 318 : welcome ? 420 : 590
+    minimumWidth: compact ? 272 : welcome ? 420 : 590
     minimumHeight: compact ? 220 : welcome ? 220 : 360
     flags: welcome ? Qt.Window : Qt.Window | Qt.FramelessWindowHint
     title: compact ? "Control Centre" : welcome ? "Setup" : "neinOS KERN — Settings"
@@ -166,9 +168,9 @@ ApplicationWindow {
         color: Liquid.Tokens.divider
     }
     component Tile: Rectangle {
-        radius: 16
-        color: window.filteredChrome ? window.filteredTile : Liquid.Tokens.surface
-        border.width: 1
+        radius: window.compact ? 12 : 16
+        color: window.compact ? window.controlTile : Liquid.Tokens.surface
+        border.width: window.compact ? 0 : 1
         border.color: Liquid.Tokens.divider
         Layout.fillWidth: true
         implicitHeight: 78
@@ -204,41 +206,63 @@ ApplicationWindow {
     component ChromeIcon: Liquid.IconButton {
         background.opacity: window.filteredChrome && !hovered && !down && !visualFocus ? .6 : 1
     }
+    component ControlIcon: Liquid.IconButton {
+        id: action
+        implicitWidth: 29
+        implicitHeight: 29
+        padding: 5
+        iconSize: 16
+        background: Rectangle {
+            radius: 8
+            color: action.down ? Liquid.Tokens.pressed : action.hovered ? Liquid.Tokens.hover : window.controlTile
+            opacity: action.enabled ? 1 : .55
+            border.width: action.visualFocus ? 2 : 0
+            border.color: Liquid.Tokens.focus
+        }
+    }
     component QuickTile: AbstractButton {
         id: quick
         required property string detail
         required property string pictogram
+        property bool engaged: false
         Layout.fillWidth: true
         Layout.minimumWidth: 0
-        Layout.preferredHeight: 62
-        padding: 10
-        focusPolicy: Qt.StrongFocus
+        Layout.preferredHeight: 44
+        padding: 7
         hoverEnabled: true
+        focusPolicy: Qt.StrongFocus
         Accessible.name: text + ", " + detail
         background: Rectangle {
-            radius: 19
-            color: quick.down ? Liquid.Tokens.pressed : quick.hovered ? Liquid.Tokens.hover
-                                : window.filteredChrome ? window.filteredTile
-                                : window.compact && window.translucentChrome ? Qt.alpha(Liquid.Tokens.surface, .91) : Liquid.Tokens.surface
-            border.width: quick.visualFocus ? 2 : 1
-            border.color: quick.visualFocus ? Liquid.Tokens.focus : Liquid.Tokens.divider
+            radius: 12
+            color: quick.down ? Liquid.Tokens.pressed : quick.hovered ? Liquid.Tokens.hover : window.controlTile
+            border.width: quick.visualFocus ? 2 : 0
+            border.color: Liquid.Tokens.focus
         }
         contentItem: RowLayout {
-            spacing: 9
-            Image {
-                Layout.preferredWidth: 22; Layout.preferredHeight: 22
-                source: quick.pictogram === "bluetooth" ? Qt.resolvedUrl(Liquid.Tokens.dark ? "bluetooth-light.svg" : "bluetooth-dark.svg") : Liquid.Tokens.icon(quick.pictogram)
-                fillMode: Image.PreserveAspectFit
+            spacing: 6
+            Rectangle {
+                Layout.preferredWidth: 25; Layout.preferredHeight: 25
+                radius: 13
+                color: quick.engaged ? Liquid.Tokens.accent : Qt.alpha(Liquid.Tokens.text, quick.enabled ? .11 : .06)
+                Image {
+                    anchors.centerIn: parent
+                    width: 15; height: 15
+                    readonly property bool pale: Liquid.Tokens.dark && !quick.engaged
+                    source: quick.pictogram === "bluetooth" ? Qt.resolvedUrl(pale ? "bluetooth-light.svg" : "bluetooth-dark.svg")
+                                                          : Liquid.Tokens.icon(quick.pictogram, pale ? "light" : "dark")
+                    fillMode: Image.PreserveAspectFit
+                }
             }
             ColumnLayout {
                 Layout.fillWidth: true
-                spacing: 2
+                spacing: 0
                 DisplayText {
                     Layout.fillWidth: true; text: quick.text; font.weight: Font.DemiBold
-                    font.pixelSize: 14; wrapMode: Text.NoWrap; elide: Text.ElideRight
+                    font.pixelSize: 12; wrapMode: Text.NoWrap; elide: Text.ElideRight
                 }
                 SubtleText {
-                    Layout.fillWidth: true; text: quick.detail; wrapMode: Text.NoWrap; elide: Text.ElideRight
+                    Layout.fillWidth: true; text: quick.detail; font.pixelSize: 11
+                    wrapMode: Text.NoWrap; elide: Text.ElideRight
                 }
             }
         }
@@ -502,7 +526,7 @@ ApplicationWindow {
     Component {
         id: soundContent
         ColumnLayout {
-            spacing: window.compact ? 10 : 14
+            spacing: window.compact ? 4 : 14
             RowLayout {
                 Layout.fillWidth: true
                 spacing: 8
@@ -517,10 +541,12 @@ ApplicationWindow {
                     DisplayText {
                         Layout.fillWidth: true
                         text: "Sound"
+                        font.pixelSize: window.compact ? 12 : Liquid.Tokens.bodySize
                         font.weight: Font.DemiBold
                     }
                     SubtleText {
                         Layout.fillWidth: true
+                        font.pixelSize: window.compact ? 11 : 13
                         text: settings.audio.available ? settings.audio.name
                             : (settings.audio.reason || "Checking sound…")
                     }
@@ -850,30 +876,30 @@ ApplicationWindow {
         visible: window.compact
         anchors.fill: parent
         anchors.margins: 2
-        padding: 16
-        radius: 36
-        backgroundColor: window.filteredChrome ? Qt.alpha(Liquid.Tokens.dark ? "#1a1a1c" : "#e4e4e7", Liquid.Tokens.dark ? .68 : .63)
+        padding: 11
+        radius: 21
+        backgroundColor: window.filteredChrome ? Qt.alpha(Liquid.Tokens.dark ? "#20262b" : "#f8f6ef", Liquid.Tokens.dark ? .74 : .66)
                          : window.translucentChrome
                          ? Qt.alpha(Liquid.Tokens.background, 0.85) : Liquid.Tokens.background
         rimColor: window.filteredChrome ? Qt.alpha(Liquid.Tokens.surface, .65) : Liquid.Tokens.surface
         ColumnLayout {
             anchors.fill: parent
-            spacing: 12
+            spacing: 7
             RowLayout {
                 Layout.fillWidth: true
-                spacing: 8
+                spacing: 6
                 Image {
-                    Layout.preferredWidth: 21; Layout.preferredHeight: 21
+                    Layout.preferredWidth: 16; Layout.preferredHeight: 16
                     source: Liquid.Tokens.icon("mark"); fillMode: Image.PreserveAspectFit
                 }
                 DisplayText {
                     Layout.fillWidth: true
                     text: "Control Centre"
-                    font.pixelSize: Liquid.Tokens.headingSize
+                    font.pixelSize: 14
                     font.weight: Font.DemiBold
                 }
-                ChromeIcon { text: window.customizing ? "Done" : "Customize modules"; iconName: window.customizing ? "check" : "settings"; onClicked: window.customizing = !window.customizing }
-                ChromeIcon { text: "Close"; iconName: "close"; onClicked: window.close() }
+                ControlIcon { text: window.customizing ? "Done" : "Customize modules"; iconName: window.customizing ? "check" : "settings"; onClicked: window.customizing = !window.customizing }
+                ControlIcon { text: "Close"; iconName: "close"; onClicked: window.close() }
             }
             Rule { }
             ScrollView {
@@ -901,8 +927,8 @@ ApplicationWindow {
                                 checked: window.showModule(parent.modelData)
                                 onClicked: settings.changeModule(parent.modelData, "toggle")
                             }
-                            ChromeIcon { text: "Move " + window.moduleTitles[parent.modelData] + " up"; iconName: "arrow-up"; available: parent.index > 0; onClicked: settings.changeModule(parent.modelData, "up") }
-                            ChromeIcon { text: "Move " + window.moduleTitles[parent.modelData] + " down"; iconName: "arrow-down"; available: parent.index < settings.controlLayout.order.length - 1; onClicked: settings.changeModule(parent.modelData, "down") }
+                            ControlIcon { text: "Move " + window.moduleTitles[parent.modelData] + " up"; iconName: "arrow-up"; available: parent.index > 0; onClicked: settings.changeModule(parent.modelData, "up") }
+                            ControlIcon { text: "Move " + window.moduleTitles[parent.modelData] + " down"; iconName: "arrow-down"; available: parent.index < settings.controlLayout.order.length - 1; onClicked: settings.changeModule(parent.modelData, "down") }
                         }
                     }
                     CheckBox { text: "Keep panel open"; checked: !!settings.controlLayout.pinned; onClicked: settings.changeModule("pinned", "toggle") }
@@ -914,30 +940,33 @@ ApplicationWindow {
                     visible: !window.customizing
                     columns: 1
                     width: controls.availableWidth
-                    rowSpacing: 10
+                    rowSpacing: 6
                     GridLayout {
                         Layout.row: window.moduleRow("connections")
                         visible: window.showModule("connections")
                         Layout.fillWidth: true
-                        columns: 2; columnSpacing: 8; rowSpacing: 8
+                        columns: 2; columnSpacing: 6; rowSpacing: 6
                         QuickTile {
                             text: settings.connectivity.wifiAvailable ? "Wi-Fi" : "Network"
                             detail: settings.connectivity.wifiAvailable
                                 ? (settings.connectivity.wifiEnabled ? settings.connectivity.wifiName || "On" : "Off")
                                 : settings.connectivity.name || settings.connectivity.stateLabel || "Unavailable"
                             pictogram: "network"
+                            engaged: settings.connectivity.wifiAvailable ? !!settings.connectivity.wifiEnabled : !!settings.connectivity.name
                             enabled: !!settings.connectivity.wifiAvailable || !!settings.links.networkEditor
                             onClicked: settings.connectivity.wifiAvailable
                                 ? settings.setWifi(!settings.connectivity.wifiEnabled) : settings.openTarget("network")
                         }
                         QuickTile {
                             text: "Bluetooth"; pictogram: "bluetooth"
+                            engaged: !!settings.bluetoothRadio.enabled
                             enabled: !!settings.bluetoothRadio.available
                             detail: enabled ? (settings.bluetoothRadio.enabled ? "On" : "Off") : "No adapter"
                             onClicked: settings.setBluetooth(!settings.bluetoothRadio.enabled)
                         }
                         QuickTile {
                             text: "Focus"; pictogram: "night"
+                            engaged: !!settings.notifications.quiet
                             enabled: !!settings.notifications.available
                             detail: enabled ? (settings.notifications.quiet ? "Do not disturb" : "Off") : "Unavailable"
                             onClicked: settings.setQuiet(!settings.notifications.quiet)
@@ -951,9 +980,9 @@ ApplicationWindow {
                     Tile {
                         Layout.row: window.moduleRow("brightness")
                         visible: window.showModule("brightness") && !!settings.brightness.available
-                        implicitHeight: 66
+                        implicitHeight: 42
                         RowLayout {
-                            anchors.fill: parent; anchors.margins: 12; spacing: 8
+                            anchors.fill: parent; anchors.margins: 8; spacing: 6
                             DisplayText { text: "Brightness" }
                             Slider {
                                 id: backlight
@@ -968,22 +997,22 @@ ApplicationWindow {
                     Tile {
                         Layout.row: window.moduleRow("sound")
                         visible: window.showModule("sound")
-                        implicitHeight: controlSound.implicitHeight + 24
+                        implicitHeight: controlSound.implicitHeight + 14
                         Loader {
                             id: controlSound
                             anchors.left: parent.left; anchors.right: parent.right; anchors.verticalCenter: parent.verticalCenter
-                            anchors.margins: 12; sourceComponent: soundContent
+                            anchors.margins: 8; sourceComponent: soundContent
                         }
                     }
                     RowLayout {
                         Layout.row: window.moduleRow("actions")
                         visible: window.showModule("actions")
-                        Layout.fillWidth: true; spacing: 8
-                        ChromeIcon { Layout.fillWidth: true; text: "Display settings"; iconName: "display"; onClicked: settings.openTarget("display") }
-                        ChromeIcon { Layout.fillWidth: true; text: "Sound output"; available: !!settings.audio.available; iconName: "audio"; onClicked: settings.openTarget("sound") }
-                        ChromeIcon { Layout.fillWidth: true; text: "Searchlight"; iconName: "mark"; available: !!settings.links.searchlight; onClicked: settings.openTarget("command") }
-                        ChromeIcon { Layout.fillWidth: true; text: "Settings"; iconName: "settings"; onClicked: settings.openTarget("settings") }
-                        ChromeIcon { Layout.fillWidth: true; visible: settings.powerAvailable; text: "Shut down…"; iconName: "power"; onClicked: confirmPower.open() }
+                        Layout.fillWidth: true; spacing: 6
+                        ControlIcon { Layout.fillWidth: true; text: "Display settings"; iconName: "display"; onClicked: settings.openTarget("display") }
+                        ControlIcon { Layout.fillWidth: true; text: "Sound output"; available: !!settings.audio.available; iconName: "audio"; onClicked: settings.openTarget("sound") }
+                        ControlIcon { Layout.fillWidth: true; text: "Searchlight"; iconName: "mark"; available: !!settings.links.searchlight; onClicked: settings.openTarget("command") }
+                        ControlIcon { Layout.fillWidth: true; text: "Settings"; iconName: "settings"; onClicked: settings.openTarget("settings") }
+                        ControlIcon { Layout.fillWidth: true; visible: settings.powerAvailable; text: "Shut down…"; iconName: "power"; onClicked: confirmPower.open() }
                     }
                 }
                 }

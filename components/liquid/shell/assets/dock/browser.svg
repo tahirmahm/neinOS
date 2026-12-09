@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+  <defs><linearGradient id="ocean" x2=".6" y2="1"><stop stop-color="#7edfff"/><stop offset=".7" stop-color="#318ad3"/><stop offset="1" stop-color="#235ca7"/></linearGradient></defs>
+  <circle cx="24" cy="24" r="20" fill="url(#ocean)" stroke="#32789e"/>
+  <g fill="none" stroke="#dafaff" stroke-width="1.6"><ellipse cx="24" cy="24" rx="10" ry="19"/><path d="M5 24h38M9 13c8 5 22 5 30 0M9 35c8-5 22-5 30 0"/></g>
+  <path d="M34 12l-7 15-6-6z" fill="#ff8458" stroke="#8c483d"/><path d="M14 36l7-15 6 6z" fill="#fffdf3" stroke="#848c9f"/>
+</svg>
