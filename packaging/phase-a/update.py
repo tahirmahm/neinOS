@@ -33,12 +33,11 @@ def write(path, data, mode):
             tmp.unlink(missing_ok=True)
 
 
-def main():
+def main(root=Path("/")):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=["install", "rollback"])
     args = parser.parse_args()
-    root = Path("/")
-    if os.geteuid() or json.loads((root / "usr/share/neinos-kern/release.json").read_text())["source_commit"] != BASE:
+    if (root == Path("/") and os.geteuid()) or json.loads((root / "usr/share/neinos-kern/release.json").read_text())["source_commit"] != BASE:
         raise SystemExit("Run with sudo on the EC2 installation.")
     state = root / "var/lib/neinos-phase-a"
     state.mkdir(mode=0o700, exist_ok=True)
@@ -51,7 +50,7 @@ def main():
         entries = json.loads(Path(__file__).with_name("payload.json").read_bytes())
         for entry in entries:
             path = root / entry["path"]
-            if not path.is_relative_to("/usr") or path.resolve() != path:
+            if not path.is_relative_to(root / "usr") or path.resolve() != path:
                 raise SystemExit(f"Unexpected destination {path}")
             old = path.read_bytes() if path.exists() else None
             if digest(old) != entry["base"]:
