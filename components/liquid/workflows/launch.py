@@ -66,7 +66,13 @@ def render_logs(status, engine, definition):
     if engine == "agent":
         detail = status.get("detail")
         if status.get("state") == "failed" and detail:
-            if "model" in detail.lower() or "provider" in detail.lower():
+            failure = detail.strip().casefold()
+            if failure in {
+                "document execution timed out",
+                "the local model took too long to prepare the report. try a shorter request.",
+            }:
+                return ["The local model took too long to prepare the report. Try a shorter request."]
+            if "model" in failure or "provider" in failure:
                 return ["Check the local model in Intelligence and try again."]
             return ["The report could not be prepared. Check the project files and model in Intelligence."]
         receipt = status.get("receipt")

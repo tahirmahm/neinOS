@@ -90,5 +90,19 @@ class ModelSetup:
         self.assertEqual(self.invoke.call_args.args[0], "workflow.submit")
 
 
+class ReportLogTests(unittest.TestCase):
+    def test_timeout_details_recommend_a_shorter_request(self):
+        guidance = "The local model took too long to prepare the report. Try a shorter request."
+        for detail in ("document execution timed out", guidance):
+            with self.subTest(detail=detail):
+                self.assertEqual(launch.render_logs({"state": "failed", "detail": detail}, "agent", {}), [guidance])
+
+    def test_provider_failure_still_recommends_intelligence_setup(self):
+        self.assertEqual(
+            launch.render_logs({"state": "failed", "detail": "local provider did not respond"}, "agent", {}),
+            ["Check the local model in Intelligence and try again."],
+        )
+
+
 if __name__ == "__main__":
     unittest.main()
