@@ -1,0 +1,141 @@
+{
+  "source": "1fb804f1a22ae333cf9ef2780228e05643bbda03",
+  "environment": {
+    "architecture": "amd64",
+    "compositor": "labwc 0.8.3",
+    "backend": "headless",
+    "renderer": "pixman",
+    "gtk": "3.24.49",
+    "qt": "6.10.2 Wayland; Qt Quick software",
+    "material": "host software fallback; no compositor refraction measurement"
+  },
+  "layer_protocol": {
+    "panel_at_1280": [
+      1280,
+      27
+    ],
+    "panel_at_1440": [
+      1440,
+      27
+    ],
+    "dock": [
+      351,
+      58
+    ],
+    "retina_buffer_scale": 2
+  },
+  "observations": {
+    "desktop": {
+      "framebuffer": [
+        1280,
+        800
+      ],
+      "scale": 1,
+      "painted_folder_extent": [
+        38,
+        31
+      ],
+      "sha256": "c0fa7b342c2de7786f7e36180a7c65af0c4f12d14b18f8d4982073fc6c862a26"
+    },
+    "dock-hover": {
+      "framebuffer": [
+        1280,
+        800
+      ],
+      "scale": 1,
+      "painted_folder_extent": [
+        44,
+        35
+      ],
+      "sha256": "f3834aae6a34866e9c3bf58259a6b0a4e0cec7fb9504cb9d49e374d45b4dec7f"
+    },
+    "desktop1440": {
+      "framebuffer": [
+        1440,
+        900
+      ],
+      "scale": 1,
+      "painted_folder_extent": [
+        38,
+        31
+      ],
+      "sha256": "708810a0e31ae73d61d41c610f4d876da21e113bdefb9fe9ecd78ae2a8c376be"
+    },
+    "desktop-retina": {
+      "framebuffer": [
+        2560,
+        1600
+      ],
+      "scale": 2,
+      "painted_folder_extent": [
+        76,
+        60
+      ],
+      "sha256": "2550ca227d95e1bc185a3adf7a86cf76e42d2d6ee31b091cfa45324b4d7bc303"
+    },
+    "control": {
+      "framebuffer": [
+        1280,
+        800
+      ],
+      "scale": 1,
+      "painted_folder_extent": [
+        38,
+        31
+      ],
+      "sha256": "de8536b136f351b70c0e929b94169322fbbe009f4e5d35685b29fc01f6ecfc82"
+    },
+    "custom-static": {
+      "framebuffer": [
+        1280,
+        800
+      ],
+      "scale": 1,
+      "painted_folder_extent": [
+        44,
+        35
+      ],
+      "sha256": "c6984914ffeb42d6250505aee80726d60cc3d539aa76e71a6cd0718ccd54a443"
+    },
+    "custom-hover": {
+      "framebuffer": [
+        1280,
+        800
+      ],
+      "scale": 1,
+      "painted_folder_extent": [
+        44,
+        35
+      ],
+      "sha256": "d84db5c2ed3387ccae0a25a217aba1527102d4ed042544aa16c2ef4fbcfe8136"
+    },
+    "terminal-menu": {
+      "framebuffer": [
+        1280,
+        800
+      ],
+      "scale": 1,
+      "painted_folder_extent": [
+        38,
+        31
+      ],
+      "sha256": "73300270d49ab52d49fb365b834df22a436a2596de1a0fe473ab626a41f5ed57"
+    }
+  },
+  "control_painted_bounds": [
+    972,
+    35,
+    1272,
+    285
+  ],
+  "actual_interactions": {
+    "panel_open": "org.neinos.ControlCentre: Control Centre",
+    "appearance_choice": "dark",
+    "close_button_leaves_no_toplevel": true,
+    "terminal_dock_launch": "foot: foot",
+    "custom_test_settings": {
+      "size": 48,
+      "magnify": false
+    }
+  }
+}

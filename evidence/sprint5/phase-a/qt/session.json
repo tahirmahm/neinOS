@@ -1,0 +1,134 @@
+{
+  "outputs": "[\n  {\n    \"name\": \"HEADLESS-1\",\n    \"description\": \"Headless output 1\",\n    \"make\": null,\n    \"model\": null,\n    \"serial\": null,\n    \"physical_size\": {\n      \"width\": 0,\n      \"height\": 0\n    },\n    \"enabled\": true,\n    \"modes\": [\n      {\n        \"width\": 1280,\n        \"height\": 800,\n        \"refresh\": 0.000000,\n        \"preferred\": false,\n        \"current\": true\n      }\n    ],\n    \"position\": {\n      \"x\": 0,\n      \"y\": 0\n    },\n    \"transform\": \"normal\",\n    \"scale\": 1.000000,\n    \"adaptive_sync\": false\n  }\n]",
+  "qt_logical_and_dpr": "[('HEADLESS-1', 1280, 800, 1.0)]",
+  "gtk_logical_and_integer_scale": "[(1280, 800, 1)]",
+  "scaling_environment": {
+    "QT_SCALE_FACTOR": null,
+    "QT_SCREEN_SCALE_FACTORS": null,
+    "GDK_SCALE": null,
+    "GDK_DPI_SCALE": null,
+    "WLR_RENDERER": "pixman",
+    "LIBGL_ALWAYS_SOFTWARE": null,
+    "XDG_SESSION_TYPE": "wayland"
+  },
+  "render_nodes": [],
+  "egl_render_node": {
+    "error": "Traceback (most recent call last):\n  File \"/workspace/work/kern-phase-a/packaging/phase-a/renderer.py\", line 5, in <module>\n    node=next(Path('/dev/dri').glob('renderD*'))\nStopIteration",
+    "status": 1
+  },
+  "cpu_one_core_percent_and_rss_kib": [
+    [
+      "labwc",
+      0.0,
+      0
+    ],
+    [
+      "labwc",
+      0.0,
+      0
+    ],
+    [
+      "labwc",
+      0.0,
+      0
+    ],
+    [
+      "labwc",
+      0.0,
+      0
+    ],
+    [
+      "labwc",
+      0.0,
+      0
+    ],
+    [
+      "labwc",
+      0.0,
+      0
+    ],
+    [
+      "labwc",
+      0.0,
+      0
+    ],
+    [
+      "llama-server",
+      0.0,
+      0
+    ],
+    [
+      "llama-server",
+      0.0,
+      0
+    ],
+    [
+      "labwc",
+      0.0,
+      0
+    ],
+    [
+      "Xwayland",
+      0.0,
+      0
+    ],
+    [
+      "labwc",
+      0.0,
+      0
+    ],
+    [
+      "labwc",
+      0.0,
+      0
+    ],
+    [
+      "labwc",
+      0.0,
+      0
+    ],
+    [
+      "llama-server",
+      0.0,
+      0
+    ],
+    [
+      "llama-server",
+      0.0,
+      0
+    ],
+    [
+      "llama-server",
+      0.0,
+      0
+    ],
+    [
+      "llama-server",
+      0.0,
+      0
+    ],
+    [
+      "llama-server",
+      0.0,
+      0
+    ],
+    [
+      "labwc",
+      0.0,
+      34496
+    ],
+    [
+      "labwc",
+      0.0,
+      0
+    ]
+  ],
+  "memory": [
+    "MemAvailable:   15801792 kB",
+    "SwapFree:              0 kB"
+  ],
+  "failed_user_services": {
+    "error": "Failed to connect to user scope bus via local transport: No such file or directory",
+    "status": 1
+  }
+}
