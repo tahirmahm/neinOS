@@ -35,6 +35,10 @@ icon settings org.neinos.Controls
 experience="$root/share/neinos-sprint3"
 install -Dm755 "$source_dir/runtime/launch.sh" "$root/bin/neinos-experience"
 install -Dm644 "$source_dir/../fabric/python/neinos_ipc.py" "$experience/runtime/neinos_ipc.py"
+install -Dm644 "$source_dir/runtime/fonts/IBMPlexMono-Regular.ttf" \
+    "$root/share/fonts/truetype/neinos/IBMPlexMono-Regular.ttf"
+install -Dm644 "$source_dir/runtime/fonts/IBMPlexMono-OFL.txt" \
+    "$root/share/doc/neinos/fonts/IBMPlexMono-OFL.txt"
 for app in design materials settings intelligence workflows plugins; do
     [ -d "$source_dir/$app" ] || continue
     find "$source_dir/$app" -type f \
@@ -80,6 +84,8 @@ if [ -f "$experience/workflows/launch.py" ]; then
 fi
 if [ -f "$experience/plugins/launch.py" ]; then
     register_app org.neinos.Plugins Plugins neinos-plugins settings Settings
+    install -Dm644 "$source_dir/../fabric/examples/normalize-whitespace.json" \
+        "$experience/plugins/normalize-whitespace.json"
 fi
 if [ -f "$experience/design/launch.py" ]; then
     ln -sf neinos-experience "$root/bin/neinos-gallery"

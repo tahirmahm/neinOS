@@ -22,7 +22,8 @@ lib_dir="$stage/usr/lib/neinos/llama"
 LC_ALL=C readelf -h "$source_dir/llama-server" | awk '/Machine:/ { ok = $2 == "AArch64" } END { exit !ok }'
 install -Dm755 "$source_dir/llama-server" "$lib_dir/llama-server"
 cp -a -- "$source_dir"/libllama-server-impl.so "$source_dir"/libllama-common.so* \
-    "$source_dir"/libllama.so* "$source_dir"/libmtmd.so* "$source_dir"/libggml*.so* "$lib_dir/"
+    "$source_dir"/libllama.so* "$source_dir"/libmtmd.so* "$source_dir"/libggml.so* \
+    "$source_dir"/libggml-base.so* "$source_dir"/libggml-cpu-*.so "$lib_dir/"
 test -z "$(find "$lib_dir" -xtype l -print -quit)"
 install -Dm644 "$source_dir/LICENSE" "$stage/usr/share/doc/neinos/llama.cpp-LICENSE"
 cat > "$stage/usr/share/doc/neinos/llama.cpp-SOURCE" <<SOURCE

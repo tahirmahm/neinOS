@@ -1,5 +1,19 @@
 # Third-party release inputs
 
+## Sprint III desktop font and model runtime
+
+The installed Inter comes from the signed Debian package. IBM Plex Mono Regular
+is the unmodified Open Font License 1.1 font from Google Fonts revision
+`633f3200539c52ee0aba2dfd7f46921417a81877`. Its font SHA-256 is
+`6a3412f058c7d8dfd9170c41e85ade48e5156ecb89356110ca57a0a27734af46`.
+The IBM copyright and OFL text accompany the font under the installed
+neinOS documentation. [Pinned font and license](https://github.com/google/fonts/tree/633f3200539c52ee0aba2dfd7f46921417a81877/ofl/ibmplexmono)
+
+The image includes a pinned CPU-only llama.cpp server and its necessary shared
+libraries from release `b13077`. The stage verifies the vendor archive's
+SHA-256 and installs its license and source location. The optional Qwen weights
+are verified separately by the native Models installer. [Runtime source](https://github.com/ggml-org/llama.cpp/tree/b13077)
+
 ## Integrated daemon
 
 Generate the target-specific inventory from the source checkout used for the build.
