@@ -10,7 +10,7 @@ ApplicationWindow {
     color: "transparent"
     title: kern.page === "workspace" && kern.record.program ? kern.record.program.title + " — KERN" : "Searchlight"
     font.family: Optical.fontFamily
-    property bool expanded: ["workspace", "objects", "models"].includes(kern.page)
+    property bool expanded: ["workspace", "objects", "models", "mission"].includes(kern.page)
     readonly property real commandWidth: Math.min(850, Math.max(560, Math.round(Screen.width * 0.535)))
     readonly property real density: Math.max(0.86, Math.min(1.25, width / 680))
     width: Math.min(expanded ? Math.max(720, commandWidth) : commandWidth, Math.max(260, Screen.desktopAvailableWidth - 24))
@@ -23,7 +23,8 @@ ApplicationWindow {
         if (busy) return
         if (kern.page === "command") close()
         else if (kern.page === "workspace" && kern.record.preview) kern.discard()
-        else if (kern.page === "workspace") kern.go("objects")
+        else if (kern.page === "workspace" && kern.mission.target === kern.record.id) kern.go("mission")
+        else if (kern.page === "workspace" || kern.page === "mission") kern.go("objects")
         else if (kern.page === "models") kern.go(modelReturn)
         else kern.go("command")
     }
@@ -95,6 +96,7 @@ ApplicationWindow {
                     case "create": return createPage
                     case "workspace": return workspacePage
                     case "objects": return objectsPage
+                    case "mission": return missionPage
                     case "models": return modelsPage
                     default: return commandPage
                 }
@@ -124,5 +126,6 @@ ApplicationWindow {
     Component { id: createPage; CreatePage {} }
     Component { id: workspacePage; WorkspacePage {} }
     Component { id: objectsPage; ObjectsPage {} }
+    Component { id: missionPage; MissionPage {} }
     Component { id: modelsPage; ModelsPage {} }
 }
