@@ -1,0 +1,69 @@
+{
+  "status": "internal engineering verification",
+  "virtual_bytes": 17179869184,
+  "reference_source": "7a72e055dbd563a42ddcc5a93e1c68efe1db6dbb",
+  "images": [
+    {
+      "name": "core-graphics-internal.qcow2",
+      "bytes": 976420864,
+      "sha256": "44c9bdc437820d97f6e10bde6216d72d6af02915a1f01fff5edeca7df58496cb",
+      "guest_release": {
+        "name": "neinOS KERN",
+        "edition": "core",
+        "source_commit": "d8a97ab500813ec153803bdcfc8b56485996e2ae",
+        "model_id": "",
+        "base_sha256": "9eb294570c575ae66871d14a368c50917808766b00bacd2638025706323fb6b9"
+      }
+    },
+    {
+      "name": "complete-08-internal.qcow2",
+      "bytes": 1489305600,
+      "sha256": "d8169be5e2b52eac30ace2e4672dad0dd79037fb058f18ef16b5b98747625b08",
+      "guest_release": {
+        "name": "neinOS KERN",
+        "edition": "complete",
+        "source_commit": "ddd351fe2ff61c31ef0da0382cd7f2bb648bf42f",
+        "model_id": "qwen3.5-0.8b",
+        "base_sha256": "9eb294570c575ae66871d14a368c50917808766b00bacd2638025706323fb6b9"
+      }
+    },
+    {
+      "name": "complete-2b-internal.qcow2",
+      "bytes": 2229731328,
+      "sha256": "9325246f3f30bf9abac951558219fb95051fffa98c22e08d845cf9f156763bec",
+      "guest_release": {
+        "name": "neinOS KERN",
+        "edition": "complete",
+        "source_commit": "ddd351fe2ff61c31ef0da0382cd7f2bb648bf42f",
+        "model_id": "qwen3.5-2b",
+        "base_sha256": "9eb294570c575ae66871d14a368c50917808766b00bacd2638025706323fb6b9"
+      }
+    },
+    {
+      "name": "compact-08-internal.qcow2",
+      "bytes": 1491795968,
+      "sha256": "ffc731878cf2c83adceb7edb815e1e7a06bf9f43dad42a9526791d3a3839de42",
+      "guest_release": {
+        "name": "neinOS KERN",
+        "edition": "complete",
+        "source_commit": "076d62bb263dd4dc138baed1cad434e7f7c5113f",
+        "model_id": "qwen3.5-0.8b",
+        "synthesis_profile": "compact",
+        "base_sha256": "9eb294570c575ae66871d14a368c50917808766b00bacd2638025706323fb6b9"
+      }
+    },
+    {
+      "name": "compact-2b-internal.qcow2",
+      "bytes": 2230648832,
+      "sha256": "060a493f1a048fb0e02600ceda6be405b1762e362258c9a09ff9d8d264fcb8b2",
+      "guest_release": {
+        "name": "neinOS KERN",
+        "edition": "complete",
+        "source_commit": "076d62bb263dd4dc138baed1cad434e7f7c5113f",
+        "model_id": "qwen3.5-2b",
+        "synthesis_profile": "compact",
+        "base_sha256": "9eb294570c575ae66871d14a368c50917808766b00bacd2638025706323fb6b9"
+      }
+    }
+  ]
+}
