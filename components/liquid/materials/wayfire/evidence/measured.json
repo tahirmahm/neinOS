@@ -1,0 +1,51 @@
+{
+  "panel_geometry_xywh": [
+    500,
+    355,
+    440,
+    190
+  ],
+  "native_window_x_before_after": [
+    340,
+    357
+  ],
+  "rising_edge_span_10_to_90_pixels": {
+    "alpha": 1.5,
+    "frost": 20.75,
+    "refract": 20.75
+  },
+  "horizontal_crossing_displacement_refract_minus_frost_px": {
+    "330": 0.0,
+    "358": -2.21,
+    "360": -2.25,
+    "370": -0.25,
+    "400": 0.0,
+    "540": 2.12
+  },
+  "motion_inside_panel_px": {
+    "frost": 17.0,
+    "refract": 17.0
+  },
+  "changed_region_frost_to_refract_xyxy_exclusive": [
+    500,
+    355,
+    940,
+    545
+  ],
+  "top_left_corner_4x4_changed": false,
+  "solid_face_134x95_changed_after_move": false,
+  "solid_control_exterior_pixel_600_338": [
+    255,
+    16
+  ],
+  "middle_300x80_changed": false,
+  "raw_sha256": {
+    "alpha": "21ce6837d1fa47d5593190a3e5c390c14c0238eb8418b98ac373e75a6ce7ccc4",
+    "frost": "461acdbe4a3d2bf06612b038ad97376d0958d6e7bfae510d1776e8f0db0668dd",
+    "frost-moved": "b956318fe5b20783124e12ad519cd63a59b2a54c46a02d4c14d5aa4c22dee2eb",
+    "refract": "a21eb799a929d5f1a8c4c6750ce54b4e5b696035c8cef04cd8c0423d818be645",
+    "refract-moved": "74f31b4390e1ec4bbc3d71f0e10f0733ce27541bec7878908c87d29fff3f8701",
+    "solid": "2f6b80856a0bea48c553f7fd3f1a2759e378d834afc368b95886db9102b5d9a6",
+    "solid-moved": "e27e2088674c5bc5e331bf10b5634fc588e650b9700063b93a13d1a7681bee04"
+  }
+}
