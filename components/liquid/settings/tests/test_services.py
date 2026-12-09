@@ -115,6 +115,29 @@ class ServiceTests(unittest.TestCase):
         self.launch.side_effect = None
         self.assertIn("token", self.preview_service.start("DP-1", 1.25, ["watchdog"]))
 
+    def test_display_retry_distinguishes_query_failure_from_disconnect(self):
+        with patch.object(services.time, "sleep"), patch.object(services, "command",
+                side_effect=[services.ServiceError("timed out"), "[]"]):
+            self.assertEqual(services.display_outputs(), [])
+        with patch.object(services.time, "sleep"), patch.object(services, "command",
+                side_effect=services.ServiceError("timed out")):
+            with self.assertRaisesRegex(services.ServiceError, "did not return"):
+                services.display_outputs()
+
+    def test_restore_keeps_receipt_until_compositor_can_confirm(self):
+        output = self.preview()
+        state = self.preview_service.start("DP-1", 1.25, ["watchdog"])
+        self.devices.side_effect = services.ServiceError("display query failed")
+        with self.assertRaises(services.ServiceError):
+            self.preview_service.finish(state["token"], False)
+        _, receipt = self.preview_service._paths()
+        self.assertTrue(receipt.exists())
+        self.devices.side_effect = None
+        output["scale"] = 1.25
+        self.preview_service.finish(state["token"], False)
+        self.scale.assert_called_with("DP-1", 1.0)
+        self.assertFalse(receipt.exists())
+
     def test_sink_listing_distinguishes_current_and_excludes_dummy(self):
         status = """Audio
  ├─ Sinks:
