@@ -1,0 +1,13 @@
+anonymous-macos	Identify the macOS ARM64 host	2026-12-09T10:02:27.6699600Z ProductName:		macOS
+anonymous-macos	Identify the macOS ARM64 host	2026-12-09T10:02:27.6700490Z ProductVersion:		15.8.2
+anonymous-macos	Identify the macOS ARM64 host	2026-12-09T10:02:27.6700990Z BuildVersion:		24H232
+anonymous-macos	Identify the macOS ARM64 host	2026-12-09T10:02:27.6739990Z Darwin arm64
+anonymous-macos	Identify the macOS ARM64 host	2026-12-09T10:02:27.7026500Z hw.model: VirtualMac2,1
+anonymous-macos	Identify the macOS ARM64 host	2026-12-09T10:02:27.7029470Z hw.memsize: 7516192768
+anonymous-macos	Identify the macOS ARM64 host	2026-12-09T10:02:27.7031300Z machdep.cpu.brand_string: Apple M1 (Virtual)
+anonymous-macos	Identify the macOS ARM64 host	2026-12-09T10:02:27.7070630Z sysctl: unknown oid 'kern.hv_support'
+anonymous-macos	Download EC2 on macOS, reassemble it and verify all bytes	2026-12-09T10:03:06.5335500Z EC2-download-parts/neinos-0.4-kern-complete-arm64-ec2.qcow2.part-0000.partial: OK
+anonymous-macos	Download EC2 on macOS, reassemble it and verify all bytes	2026-12-09T10:03:10.9933220Z EC2-download-parts/neinos-0.4-kern-complete-arm64-ec2.qcow2.part-0001.partial: OK
+anonymous-macos	Download EC2 on macOS, reassemble it and verify all bytes	2026-12-09T10:03:22.5498980Z ./neinos-0.4-kern-complete-arm64-ec2.qcow2.4zSrf3Er: OK
+anonymous-macos	Download EC2 on macOS, reassemble it and verify all bytes	2026-12-09T10:03:22.5584170Z Ready: neinos-0.4-kern-complete-arm64-ec2.qcow2
+anonymous-macos	Download EC2 on macOS, reassemble it and verify all bytes	2026-12-09T10:03:35.7291740Z neinos-0.4-kern-complete-arm64-ec2.qcow2: OK
