@@ -1,0 +1,20 @@
+{
+  "directive_bytes": 50207,
+  "directive_sha256": "4b0d51d32faa276fe72ffd6d4c0ed1f4440f80cde15f5754a68ad013aaea209e",
+  "images_per_tree": 10,
+  "worktrees": [
+    "neinOS",
+    "kern-core-normal",
+    "kern-desktop",
+    "kern-execution",
+    "kern-image-qa",
+    "kern-isolation",
+    "kern-model",
+    "kern-optics",
+    "kern-qualify-2b",
+    "kern-review-two",
+    "kern-ui",
+    "kern-verification",
+    "pack-compact"
+  ]
+}
