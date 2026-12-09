@@ -1,0 +1,37 @@
+name: Qualify sealed KERN EC2 with VirtIO 3D
+on:
+  push:
+    branches: [verification/kern-ec2-optics]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: kern-ec2-virgl
+  cancel-in-progress: false
+jobs:
+  optical:
+    if: github.repository == 'tahirmahm/neinOS' && github.ref == 'refs/heads/verification/kern-ec2-optics'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 42
+    env:
+      DISPLAY: ':97'
+      LIBGL_ALWAYS_SOFTWARE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: components/verification/kern/hosted_optics
+      - name: Install distribution packages
+        run: |
+          sudo apt-get -qq update
+          sudo apt-get install -y --no-install-recommends qemu-system-arm qemu-system-gui qemu-efi-aarch64 qemu-utils xvfb x11-utils mesa-utils libgl1-mesa-dri xorriso imagemagick
+      - name: Verify the anonymous image and run its sealed desktop
+        run: OPTICAL_RUN="$RUNNER_TEMP/kern-ec2-optics" bash components/verification/kern/hosted_optics/host.sh
+      - name: Preserve native captures and diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ec2-hosted-virgl
+          path: ${{ runner.temp }}/kern-ec2-optics/evidence
+          if-no-files-found: warn
+          retention-days: 14
