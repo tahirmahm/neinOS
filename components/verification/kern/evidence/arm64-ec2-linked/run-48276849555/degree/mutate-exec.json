@@ -1,0 +1,32 @@
+{
+  "phase": "mutate",
+  "counts": {
+    "env": 1,
+    "chroot": 1,
+    "setpriv": 1,
+    "workflow.py": 1,
+    "_kern_worker.py": 1
+  },
+  "execs": [
+    {
+      "pid": 222,
+      "executable": "env"
+    },
+    {
+      "pid": 222,
+      "executable": "chroot"
+    },
+    {
+      "pid": 222,
+      "executable": "setpriv"
+    },
+    {
+      "pid": 222,
+      "executable": "workflow.py"
+    },
+    {
+      "pid": 231,
+      "executable": "_kern_worker.py"
+    }
+  ]
+}

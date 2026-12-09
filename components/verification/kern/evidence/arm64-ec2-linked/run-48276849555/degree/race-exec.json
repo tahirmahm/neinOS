@@ -1,0 +1,45 @@
+{
+  "phase": "race",
+  "counts": {
+    "env": 1,
+    "chroot": 1,
+    "setpriv": 1,
+    "workflow.py": 1,
+    "maintenance.py": 1,
+    "_kern_worker.py": 3
+  },
+  "execs": [
+    {
+      "pid": 260,
+      "executable": "env"
+    },
+    {
+      "pid": 260,
+      "executable": "chroot"
+    },
+    {
+      "pid": 260,
+      "executable": "setpriv"
+    },
+    {
+      "pid": 260,
+      "executable": "workflow.py"
+    },
+    {
+      "pid": 269,
+      "executable": "maintenance.py"
+    },
+    {
+      "pid": 270,
+      "executable": "_kern_worker.py"
+    },
+    {
+      "pid": 275,
+      "executable": "_kern_worker.py"
+    },
+    {
+      "pid": 276,
+      "executable": "_kern_worker.py"
+    }
+  ]
+}

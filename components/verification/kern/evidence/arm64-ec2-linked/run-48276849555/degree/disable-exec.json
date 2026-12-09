@@ -1,0 +1,27 @@
+{
+  "phase": "disable",
+  "counts": {
+    "env": 1,
+    "chroot": 1,
+    "setpriv": 1,
+    "workflow.py": 1
+  },
+  "execs": [
+    {
+      "pid": 133,
+      "executable": "env"
+    },
+    {
+      "pid": 133,
+      "executable": "chroot"
+    },
+    {
+      "pid": 133,
+      "executable": "setpriv"
+    },
+    {
+      "pid": 133,
+      "executable": "workflow.py"
+    }
+  ]
+}
