@@ -186,6 +186,15 @@ class MaintenanceTests(unittest.TestCase):
         self.service.revoke(first[0][0]["id"])
         self.assertEqual(len(other._claim()), 1)
 
+    def test_evaluator_change_invalidates_reviewed_program(self):
+        self.authorize()
+        with mock.patch.object(maintenance.vektor, "EVALUATOR", "test-new-semantics"):
+            self.assertEqual(self.service.run_once(), [])
+            self.assertEqual(self.service.status(self.target["id"])["state"], "suspended")
+            with self.assertRaisesRegex(ValueError, "current evaluator"):
+                self.authorize()
+        self.assertEqual(self.store.get(self.target["id"]), self.target)
+
     def test_live_service_after_client_exit_reacts_to_committed_source_changes(self):
         self.authorize(min_interval=1)
         command = ["/usr/bin/python3", "-I", "-B", str(KERN / "maintenance.py"),
