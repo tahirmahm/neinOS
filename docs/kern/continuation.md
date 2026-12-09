@@ -1,0 +1,94 @@
+# Sprint IV engineering handover
+
+This handover accompanies a running integration branch and internal test images. The physical machine is an 8 GB M1 MacBook Air. Keep the sealed download and boot a separate writable disk. Start with the [M1 import instructions](utm-internal-candidate.md) and [acceptance ledger](../../evidence/sprint4/gates.md).
+
+## Recover a precise starting point
+
+| Item | Identifier |
+| --- | --- |
+| Official source branch | `sprint3/checkpoint` at `7a72e055dbd563a42ddcc5a93e1c68efe1db6dbb` |
+| Integration | `sprint4/integration` in `tahirmahm/neinOS` |
+| Sprint III installed donor | `neinos-0.3-sprint3-arm64.qcow2`, SHA-256 `9eb294570c575ae66871d14a368c50917808766b00bacd2638025706323fb6b9`, draft 474770892, asset 854078508 |
+| EC1 image source | `0d6a1390399cc992df5ab789cc74dd473b72788f` |
+| EC1 release delivery | [Authenticated draft 474904549](https://github.com/tahirmahm/neinOS/releases/tag/untagged-10889660943cfd06f705), [verified publishing run](https://github.com/tahirmahm/neinOS/actions/runs/48266594821) |
+| EC1 standalone disk | `neinos-0.4-kern-complete-arm64-ec1.qcow2`, 2,231,762,944 bytes, SHA-256 `f4e230d9105e2a14e74b5537d1bfbd41ed5142099230245e2e51dedbc8e5f221` |
+| EC1 hardware test | Exact UEFI boot, normal native Setup and Searchlight, 4 vCPU, 4096 MiB, ext4 and only loopback. Native seed-library request timed out. [Guest evidence](../../components/verification/kern/evidence/arm64-ec1/) |
+
+The donor was built at a different Sprint III revision. The Sprint IV source history starts at the official checkpoint. The builder checks the donor's full digest and installs the current checkpoint-derived shell and runtime over a writable child. Its final flattened disk has no external backing file. [Sprint III handover](../sprint3-handover.md) · [All sealed image identities](../../evidence/sprint4/distribution/internal-images.json)
+
+```sh
+git clone --branch sprint4/integration https://github.com/tahirmahm/neinOS.git
+cd neinOS
+git fetch origin sprint3/checkpoint sprint4/integration
+git merge-base --is-ancestor 7a72e055dbd563a42ddcc5a93e1c68efe1db6dbb HEAD
+git log -1 --format='%H %s'
+```
+
+In the shared Cloud workspace the repository is `/workspace/work/neinOS`. All specialist worktrees, guests and source model caches are under `/workspace/work`. Preserve the existing worktrees; a fresh clone only serves a new machine. The original directive, ten PNGs and SHA256SUMS are extracted under `docs/kern/neinOS-KERN-handoff/` in each relevant worktree. Restore that directory from the founder ZIP on a fresh machine, run `sha256sum --strict -c SHA256SUMS` inside it and keep the original boards out of the public branch. [Asset manifest, original names and hashes](design-references.md) · [Specialist file-access record](../../evidence/sprint4/design-reference-access.json)
+
+## Immutable engineering checkpoints
+
+| Commit | Implementation or evidence |
+| --- | --- |
+| `d01a023` | Integrated Searchlight, typed Objective execution and native shell |
+| `ef89e84` | Grant and evaluator version fencing |
+| `63757bb` | Actual neural extensions and native version/rollback evidence |
+| `9069219`, `d22ace6` | Selected ARM64 Wayfire graphics stack and reproducible private optical module |
+| `6d80be0` | Shared VEKTOR scheduling, real worker dispatch, deadline benchmark |
+| `3ac4272` | Matched KERNBench against a fused reusable library |
+| `d8c4a90`, `0ab012d`, `1e9addf` | Bounded numeric collections, native charts, independent real model and replay trials |
+| `b16b37a`, `1ed5005` | Native Mission Control with actual state, inline arithmetic |
+| `422771a`, `a6db382` | Display rollback recovery and tuned filtered native chrome |
+| `cfef760` | Compact compiler restricts result references and distinguishes interrupted generation |
+| `16ea2f9`, `76d926b`, `573c3bf` | Twelve native Wayfire frames, independent Core boot, exact EC1 timeout and cleanup |
+| `8cae0db` | Atomic, SHA-256-addressed immutable Objective revisions and native inspection |
+| `d7c75da`, `d1cd102` | Transitive managed-source validation, fresh-by deadlines, lease recovery, aging and transactional publication |
+| `bbdfad1` | Compact native Thunar and separate wide-screen placement for Files and Control Centre |
+
+The disk's release manifest identifies exactly which changes it contains. Commits after the disk source need their own sealed candidate. [Architecture](architecture.md) · [Contracts](../../contracts/sprint4.md) · [Security boundary](../../SECURITY.md)
+
+## Rebuild and verify from the shared environment
+
+Use new stage, image and build paths. Each output is private until checked. The donor, verified model files, hashed upstream Debian packages and byte-reproducible private Wayfire library are already present on this machine. For another host, acquire the donor from the Sprint III draft, the precise GGUF from the pinned catalog and the four packages and calibrated library from the EC1 build-inputs archive. The renderer can also be rebuilt from the pinned upstream sources. The root filesystem inherits the pinned ARM64 llama.cpp b13077 from the donor. [Model sources, licenses and SHA-256](../../components/kern/models/catalog.json) · [Wayfire build](../../components/liquid/materials/wayfire/README.md)
+
+```sh
+cd /workspace/work/neinOS
+source /workspace/work/guest/env
+dest=$(mktemp -d /workspace/work/images/kern-rebuild.XXXXXX)
+export NEINOS_WAYFIRE_DEBS=/workspace/work/optics/arm/archives
+export NEINOS_WAYFIRE_PRIVATE_BASE=/workspace/work/optics/final-package/libwayfire-blur-base.so
+export NEINOS_KERN_SYNTHESIS_PROFILE=compact
+packaging/stage-kern-runtime.sh complete "$dest/stage" qwen3.5-2b /workspace/work/model-cache/Qwen3.5-2B-Q4_K_M.gguf
+components/foundation/build-kern-arm64.sh /workspace/work/artifacts/sprint3.qcow2 "$dest/stage" "$dest/candidate.qcow2" "$dest/build"
+(cd "$dest" && sha256sum -c candidate.qcow2.sha256 && qemu-img check candidate.qcow2 && qemu-img info candidate.qcow2)
+qemu-img create -f qcow2 -F qcow2 -b "$dest/candidate.qcow2" "$dest/writable.qcow2"
+NEINOS_QA_NEON=1 components/foundation/run-delta-arm64-vm.sh "$dest/writable.qcow2" "$dest/first-boot"
+```
+
+Check out the EC1 source in a separate worktree for an EC1-equivalent rebuild. Filesystem metadata makes a new disk digest normal. For the newer builder, setting `NEINOS_KERN_COMPACT_BUILD=1` reduces temporary disk copies. The `compact` synthesis profile enforces 360 seconds. `tcg-evaluation` is a distinct progress-watched compact evaluation profile, capped at 1200 seconds. Always record the selected profile, the full image digest and the total observed wall time. The ordinary verification boot has no provisioning medium, shared folder, development relay or virtual NIC. The direct-kernel installer boot is separate.
+
+On a powered-off trial child, `components/verification/kern/image_readback.py DISK --work NEW_OR_EXISTING_TEMP_DIR` uses qemu-img and debugfs to inspect the partition and database. For comparisons use identical user prompts, independent default and edited results, selected model identity, real model call count, guest/worker RSS, clean shutdown and a second distinct boot ID. Use the same writable child for restart tests. See [native trials and guest observers](../../components/verification/kern/) and [published artifacts](../../evidence/sprint4/distribution/).
+
+## Regression and research commands
+
+```sh
+cd /workspace/work/neinOS
+PYTHONPATH=components/kern /usr/bin/python3 -W error::ResourceWarning -m unittest discover -s components/kern/tests -p 'test_*.py'
+for test in native_workspace draft_review remote_models number_series mission_control inline_calculator; do
+  QT_QPA_PLATFORM=offscreen QT_QUICK_BACKEND=software PYTHONPATH=/workspace/work/qt-host68 /usr/bin/python3 "components/kern/ui/tests/$test.py" || exit 1
+done
+/usr/bin/python3 -m unittest discover -s components/liquid/shell/tests
+/usr/bin/python3 -m unittest discover -s components/liquid/settings/tests
+(cd components/liquid/materials/wayfire && sha256sum --strict -c evidence/SHA256SUMS)
+(cd components/liquid/shell/tests/evidence/arm64-wayfire && sha256sum --strict -c SHA256SUMS)
+```
+
+The host Qt tests use Debian-compatible Qt 6.8 and PySide6. Host benchmark commands with their seeds and matching baselines are in [VEKTORBench](../../benchmarks/vektorbench/) and [KERNBench](../../benchmarks/kernbench/). The 36-trial VEKTOR workload verified 432 persisted revisions. With overlap, incremental sharing reduced FIFO worker launches from 36 to 18; the combined policy had higher p95. Fused KERN and the strong fused library both ran 60 workers for 90 correct transfer edits. The library had lower measured median latency. Transfer used one human correction to a model-proposed initial price. No general scientific advantage has been established. [Sprint III regression results](../../evidence/sprint4/checkpoint-regressions.json)
+
+## Remaining acceptance work
+
+1. **Offline generation and cold persistence.** EC1 reached 128 input tokens and zero output tokens on 4 GiB ARM64 TCG before its deadline. Record this as a failed exact-image trial. Verify a novel request, independent semantic values over multiple edits, a saved Objective, new cold boot ID and further native edits while synthesis is disabled. Preserve trials where the correct answer occurs only after operator changes. The model weights, a boot or a host-only generation do not close this gate.
+2. **Choose the model with evidence.** The 2B model has stronger matched host synthesis on the original three families (3/3 vs 0/3). Original 2B and 0.8B image pairs and the following compact trials have separate negative results. Compare memory, latency, throughput and accuracy consistently. EC1 selected 2B provisionally. [Model evidence](../../components/kern/evidence/) · [Prior ARM64 trials](../../components/verification/kern/evidence/arm64-internal/)
+3. **Display and real optical session.** The 150% confirmation buttons fitted an earlier packaged display, and one live probe showed 1.5. Prove Keep across reboot and Revert on the corrected image. Native guest moving-window measurements establish live blur and bounded edge displacement under software-backed VirGL. The target UTM GPU path, latency, visual parity, interaction and founder acceptance are open. Compare real rendered scenes to the exact ten originals using two independent reviewers. [Native optical measurements](../../components/verification/kern/evidence/arm64-optics/) · [Native interactions](../../components/liquid/shell/tests/evidence/arm64-wayfire/)
+4. **Flagship sequence and trust.** Trace A–J of the original directive, including real extension and transfer, background work shared by two Objectives, source mutation, stale or revoked work excluded at the commit, model-off replay. The native sandbox denies filesystem, process-creation and network syscalls for generated evaluators. The GUI, old broker, model launcher and same-UID applications have distinct boundaries. Limit claims to implemented SIS operations and authorized managed ports. External filesystem and HTTP effects do not gain SQLite transactions. [Maintenance policy](../../components/kern/MAINTENANCE.md) · [Limitations](../../KNOWN_LIMITATIONS.md)
+5. **Physical acceptance.** Preserve any negative M1 observations alongside the UTM and macOS versions, exact device model, display device, Retina mode, actual guest scale, disk hash and boot ID. The founder owns the decision on visual acceptance. Use the native display fallback if a GL device cannot deliver a usable image. No production release or visual acceptance has been declared.
