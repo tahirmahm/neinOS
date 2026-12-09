@@ -10,7 +10,9 @@ import sqlite3
 import stat
 import uuid
 
-from engine import Graph, MAX_LABEL_BYTES, MAX_NODES, bounded_text
+from engine import Graph, MAX_LABEL_BYTES, MAX_NODES, additions, bounded_text
+import composition
+import registry
 import vektor
 
 MAX_PROMPT_BYTES = 4096
@@ -47,12 +49,25 @@ class Store:
         finally:
             os.close(fd)
         with self._connect() as db:
+            db.execute("BEGIN IMMEDIATE")
             db.execute("""
                 CREATE TABLE IF NOT EXISTS objective (
                     id TEXT PRIMARY KEY, title TEXT NOT NULL, revision INTEGER NOT NULL,
                     updated_at TEXT NOT NULL, record BLOB NOT NULL, sha256 TEXT NOT NULL
                 )
             """)
+
+            db.execute("CREATE INDEX IF NOT EXISTS objective_updated ON objective(updated_at DESC,id)")
+            registry.install(db)
+            # Migrate Objectives saved before immutable definitions were introduced.
+            old = db.execute("""SELECT id FROM objective o WHERE NOT EXISTS
+                                (SELECT 1 FROM capability_version v WHERE v.owner=o.id)""").fetchall()
+            for (owner,) in old:
+                record = self._read(db, owner)
+                record["capability"] = registry.binding(owner, 1, record["program"])
+                registry.register(db, record)
+                db.execute("UPDATE objective SET title=?,revision=?,updated_at=?,record=?,sha256=? WHERE id=?",
+                           self._stored(record))
 
     @contextmanager
     def _connect(self):
@@ -91,16 +106,22 @@ class Store:
         return (record["program"]["title"], record["revision"], record["updated_at"],
                 blob, hashlib.sha256(blob).hexdigest(), record["id"])
 
-    @staticmethod
-    def _new(prompt, program, values, sources):
+    def _lookup_results(self, graph, values, names):
+        keys = registry.signatures(graph, values)
+        with self._connect() as db:
+            return registry.lookup_results(db, graph, {name: keys[name] for name in names})
+
+    def _new(self, prompt, program, values, sources, links=()):
         now = _timestamp()
         values = Graph(program).inputs(values)
-        results, stamps, trace = vektor.execute(program, values, 1)
+        results, stamps, trace = vektor.execute(program, values, 1, lookup=self._lookup_results)
+        owner = uuid.uuid4().hex
         return {
-            "id": uuid.uuid4().hex, "prompt": prompt, "program": program,
+            "id": owner, "prompt": prompt, "program": program,
             "created_at": now, "updated_at": now, "state": "ready", "revision": 1,
+            "capability": registry.binding(owner, 1, program),
             "values": values, "results": results, "evaluator": vektor.EVALUATOR,
-            "provenance": {"sources": sources, "nodes": stamps}, "trace": trace,
+            "provenance": {"sources": sources, "links": list(links), "nodes": stamps}, "trace": trace,
         }
 
     def _insert(self, record, sources=()):
@@ -114,14 +135,16 @@ class Store:
                 "INSERT INTO objective (title,revision,updated_at,record,sha256,id) VALUES (?,?,?,?,?,?)",
                 self._stored(record),
             )
+            registry.register(db, record)
+            registry.publish_results(db, record)
         return record
 
-    def create(self, prompt, program):
+    def create(self, prompt, program, values=None):
         _check_prompt(prompt)
         Graph(program)
         # Freeze the candidate before dispatching to an asynchronous child.
         program = json.loads(vektor.encode(program))
-        return self._insert(self._new(prompt, program, {}, []))
+        return self._insert(self._new(prompt, program, {} if values is None else values, []))
 
     def get(self, id):
         with self._connect() as db:
@@ -138,62 +161,156 @@ class Store:
             return [{"id": id, "title": title, "revision": revision, "updated_at": updated}
                     for id, title, revision, updated in rows]
 
-    def _update(self, record, patch):
+    def search(self, text, limit=8):
+        bounded_text(text, MAX_LABEL_BYTES)
+        if type(limit) is not int or not 1 <= limit <= MAX_NODES:
+            raise ValueError(f"search limit must be between 1 and {MAX_NODES}")
+        with self._connect() as db:
+            db.create_function("casefold", 1, str.casefold, deterministic=True)
+            rows = db.execute("""SELECT id,title,revision,updated_at FROM objective
+                                 WHERE instr(casefold(title),?)>0 ORDER BY updated_at DESC,id LIMIT ?""",
+                              (text.strip().casefold(), limit))
+            return [{"id": id, "title": title, "revision": revision, "updated_at": updated}
+                    for id, title, revision, updated in rows]
+
+    def _prepare_update(self, record, patch, *, dispatch=None, field_versions=None):
         graph = Graph(record["program"])
         graph.inputs(patch)
         values = {**record["values"], **patch}
-        if (record["evaluator"] == vektor.EVALUATOR
+        if (not field_versions and record["evaluator"] == vektor.EVALUATOR
                 and vektor.encode(values) == vektor.encode(record["values"])):
             return record
         revision = record["revision"] + 1
-        results, stamps, trace = vektor.execute(record["program"], values, revision, previous=record)
+        lookup = None if dispatch or field_versions or record.get("managed_sources") else self._lookup_results
+        results, stamps, trace = vektor.execute(record["program"], values, revision, previous=record,
+                                                dispatch=dispatch, lookup=lookup, field_versions=field_versions)
         updated = {**record, "revision": revision, "values": values, "results": results,
                    "updated_at": _timestamp(), "evaluator": vektor.EVALUATOR, "trace": trace,
                    "provenance": {**record["provenance"], "nodes": stamps}}
-        with self._connect() as db:
-            changed = db.execute("""
-                UPDATE objective SET title=?,revision=?,updated_at=?,record=?,sha256=?
-                WHERE id=? AND revision=?
-            """, self._stored(updated) + (record["revision"],))
-            if changed.rowcount != 1:
-                raise RevisionConflict("Objective changed during execution. Reload before editing.")
+        return updated
+
+    def _publish(self, db, updated, expected_revision):
+        if not db.in_transaction or updated["revision"] != expected_revision + 1:
+            raise ValueError("publication requires a transaction and a single revision advance")
+        changed = db.execute("""
+            UPDATE objective SET title=?,revision=?,updated_at=?,record=?,sha256=?
+            WHERE id=? AND revision=?
+        """, self._stored(updated) + (expected_revision,))
+        if changed.rowcount != 1:
+            raise RevisionConflict("Objective changed during execution. Reload before editing.")
+        registry.register(db, updated)
+        registry.publish_results(db, updated)
+
+    def _update(self, record, patch):
+        updated = self._prepare_update(record, patch)
+        if updated is not record:
+            with self._connect() as db:
+                db.execute("BEGIN IMMEDIATE")
+                self._publish(db, updated, record["revision"])
         return updated
 
     def update(self, id, values, revision):
         with self._connect() as db:
-            record = self._read(db, id)
-        if type(revision) is not int or revision != record["revision"]:
-            raise RevisionConflict("Objective revision changed. Reload before editing.")
+            record = self._expect(db, id, revision)
         return self._update(record, values)
 
-    def compose(self, title, objective_ids):
+    def compose(self, title, objective_ids, links=None):
         bounded_text(title, MAX_LABEL_BYTES, label=True)
         if (type(objective_ids) not in (list, tuple) or not 2 <= len(objective_ids) <= MAX_NODES // 2
                 or any(type(id) is not str for id in objective_ids)
                 or len(set(objective_ids)) != len(objective_ids)):
             raise ValueError("choose two or more distinct source Objectives within the node budget")
-
-        sources = []
-        program = {"version": 1, "title": title, "fields": [], "outputs": []}
+        links = [] if links is None else links
         with self._connect() as db:
             db.execute("BEGIN")
-            for index, objective_id in enumerate(objective_ids, 1):
-                source = self._read(db, objective_id)
-                original = source["program"]
-                nodes = original["fields"] + original["outputs"]
-                if len(program["fields"]) + len(program["outputs"]) + len(nodes) > MAX_NODES:
-                    raise ValueError("composed program exceeds the node budget")
-                # The ordinal prefixes stay unique even when source names are 32 bytes long.
-                names = {node["id"]: f"s{index}_n{i}_{node['id']}"[:32]
-                         for i, node in enumerate(nodes, 1)}
-                for field in original["fields"]:
-                    name = field["id"]
-                    program["fields"].append({**field, "id": names[name],
-                                              "default": source["values"][name]})
-                for output in original["outputs"]:
-                    program["outputs"].append({**output, "id": names[output["id"]],
-                                               "args": [names[arg] for arg in output["args"]]})
-                sources.append({"id": objective_id, "revision": source["revision"], "title": original["title"],
-                                "snapshot_sha256": vektor.digest(source), "nodes": names})
-        record = self._new(title, program, {}, sources)
+            records = [self._read(db, id) for id in objective_ids]
+        program, sources = composition.compile_sources(title, records, links)
+        record = self._new(title, program, {}, sources, links)
         return self._insert(record, sources)
+
+    def versions(self, id):
+        with self._connect() as db:
+            self._read(db, id)
+            rows = db.execute("""SELECT version,created_at,program_sha256 FROM capability_version
+                                 WHERE owner=? ORDER BY version DESC""", (id,))
+            return [{"version": v, "created_at": date, "program_sha256": sha} for v, date, sha in rows]
+
+    def lookup(self, input_kind=None, output_kind=None):
+        for kind in (input_kind, output_kind):
+            if kind not in (None, "number", "text", "boolean"):
+                raise ValueError("unknown capability port type")
+        matches = []
+        with self._connect() as db:
+            db.execute("BEGIN")
+            for (owner,) in db.execute("SELECT id FROM objective ORDER BY title,id"):
+                record = self._read(db, owner)
+                if record.get("managed_sources"):
+                    continue
+                graph = Graph(record["program"])
+                inputs = {name: graph.kinds[name] for name in graph.fields}
+                outputs = {name: graph.kinds[name] for name in graph.outputs}
+                if ((input_kind is None or input_kind in inputs.values())
+                        and (output_kind is None or output_kind in outputs.values())):
+                    matches.append({**record["capability"], "title": record["program"]["title"],
+                                    "inputs": inputs, "outputs": outputs})
+        return matches
+
+    @staticmethod
+    def _expect(db, id, revision):
+        record = Store._read(db, id)
+        if type(revision) is not int or record["revision"] != revision:
+            raise RevisionConflict("Objective revision changed. Reload before editing.")
+        return record
+
+    def _replace_definition(self, record, program, version, values, deps):
+        rev = record["revision"] + 1
+        values = Graph(program).inputs(values)
+        lookup = None if record.get("managed_sources") else self._lookup_results
+        results, stamps, trace = vektor.execute(program, values, rev, lookup=lookup,
+                                                field_versions=deps.get("managed_inputs"))
+        updated = {**record, "program": program, "capability": registry.binding(record["id"], version, program),
+                   "revision": rev, "values": values, "results": results, "updated_at": _timestamp(),
+                   "evaluator": vektor.EVALUATOR, "trace": trace, "provenance": {**deps, "nodes": stamps}}
+        with self._connect() as db:
+            db.execute("BEGIN IMMEDIATE")
+            self._publish(db, updated, record["revision"])
+        return updated
+
+    def apply_patch(self, id, patch, revision, values=None):
+        with self._connect() as db:
+            db.execute("BEGIN")
+            record = self._expect(db, id, revision)
+            (version,) = db.execute("SELECT MAX(version)+1 FROM capability_version WHERE owner=?", (id,)).fetchone()
+        program = json.loads(vektor.encode(additions(record["program"], patch)))
+        edits = {} if values is None else values
+        Graph(program).inputs(edits)
+        return self._replace_definition(record, program, version, {**record["values"], **edits},
+                                        record["provenance"])
+
+    def rollback(self, id, version, revision):
+        if type(version) is not int or version < 1:
+            raise ValueError("invalid capability version")
+        with self._connect() as db:
+            db.execute("BEGIN")
+            record = self._expect(db, id, revision)
+            if version == record["capability"]["version"]:
+                return record
+            program, deps, state = registry.version(db, id, version)
+            values = state["values"]
+        # Keep visible edited values where ports are compatible. Restore fields
+        # absent from the current definition using the target version's saved data.
+        graph = Graph(record["program"])
+        for field in program["fields"]:
+            name = field["id"]
+            if graph.fields.get(name) == field:
+                values[name] = record["values"][name]
+                for key in ("managed_inputs", "maintenance_grants"):
+                    current = record["provenance"].get(key, {})
+                    if name in current:
+                        state[key][name] = current[name]
+                    else:
+                        state[key].pop(name, None)
+        if record.get("managed_sources"):
+            for key in ("managed_inputs", "maintenance_grants"):
+                deps[key] = state[key]
+        return self._replace_definition(record, program, version, values, deps)

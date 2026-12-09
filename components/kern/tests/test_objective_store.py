@@ -53,7 +53,8 @@ class ObjectiveTests(unittest.TestCase):
         edited = self.store.update(saved["id"], {"minutes": 5}, 1)
         self.assertEqual(saved["results"], edited["results"])
         self.assertEqual(edited["trace"], {"changed_fields": ["minutes"],
-                                          "recomputed": ["unchanged", "tail"], "reused": ["other"]})
+                                          "recomputed": ["unchanged", "tail"], "reused": ["other"],
+                                          "shared": {}, "dispatches": 1})
         old, new = (entry["provenance"]["nodes"]["tail"] for entry in (saved, edited))
         self.assertEqual(old["value_sha256"], new["value_sha256"])
         self.assertNotEqual(old["validity_sha256"], new["validity_sha256"])
@@ -100,7 +101,7 @@ print(json.dumps([r,listing,edited]))
             with self.assertRaises(ValueError):
                 self.store.update(saved["id"], {"minutes": 1}, 1)
             with self.assertRaises(ValueError):
-                self.store.create("Another calculation", p)
+                self.store.create("Another calculation", p, {"minutes": 77})
         self.assertEqual(self.store.get(saved["id"]), saved)
         self.assertEqual(len(self.store.list()), 1)
         p["outputs"][0]["op"] = "invalid"
@@ -181,15 +182,13 @@ print(json.dumps([r,listing,edited]))
     def test_source_edit_during_composition_fences_publication(self):
         left = self.store.create("First", stage_program())
         right = self.store.create("Second", stage_program())
-        real_run = sandbox.run
+        real_insert = self.store._insert
 
-        def intervene(program, values):
-            results = real_run(program, values)
-            if program["title"] == "Pair":
-                Store(self.path).update(right["id"], {"minutes": 2}, 1)
-            return results
+        def intervene(record, sources):
+            Store(self.path).update(right["id"], {"minutes": 2}, 1)
+            return real_insert(record, sources)
 
-        with patch.object(sandbox, "run", side_effect=intervene), self.assertRaises(RevisionConflict):
+        with patch.object(self.store, "_insert", side_effect=intervene), self.assertRaises(RevisionConflict):
             self.store.compose("Pair", [left["id"], right["id"]])
         self.assertEqual(len(self.store.list()), 2)
         self.assertEqual(self.store.get(right["id"])["revision"], 2)

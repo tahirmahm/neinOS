@@ -178,3 +178,16 @@ def evaluate(program, values):
         check_value(graph.kinds[name], value)
         memo[name] = value
     return {name: memo[name] for name in graph.outputs}
+
+
+def additions(program, patch):
+    """Compile a proposed append-only change. Existing declarations cannot be replaced."""
+    validate(program)
+    _keys(patch, {"fields", "outputs"})
+    fields, outputs = patch["fields"], patch["outputs"]
+    if type(fields) is not list or type(outputs) is not list or not outputs:
+        raise ValueError("an extension requires a fields list and at least one new output")
+    if len(fields) + len(outputs) + len(program["fields"]) + len(program["outputs"]) > MAX_NODES:
+        raise ValueError("extended program exceeds the node budget")
+    return validate({**program, "fields": program["fields"] + fields,
+                     "outputs": program["outputs"] + outputs})
