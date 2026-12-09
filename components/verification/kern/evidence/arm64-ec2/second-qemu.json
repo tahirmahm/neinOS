@@ -1,0 +1,177 @@
+{
+  "utc": "2026-12-09T10:10:30.377969+00:00",
+  "qemu_pid": 89747,
+  "argv": [
+    "qemu-system-aarch64",
+    "-machine",
+    "virt,gic-version=3",
+    "-accel",
+    "tcg,tb-size=512",
+    "-cpu",
+    "max,sve=off,sme=off",
+    "-smp",
+    "4",
+    "-m",
+    "4096",
+    "-bios",
+    "/workspace/work/pkg/root/usr/share/qemu-efi-aarch64/QEMU_EFI.fd",
+    "-nodefaults",
+    "-no-reboot",
+    "-device",
+    "virtio-gpu-pci",
+    "-display",
+    "none",
+    "-device",
+    "qemu-xhci",
+    "-device",
+    "usb-kbd",
+    "-device",
+    "usb-tablet",
+    "-drive",
+    "if=none,id=system,format=qcow2,file=/workspace/work/qa2b/ec2/persistent.qcow2",
+    "-device",
+    "virtio-blk-pci,drive=system,bootindex=0",
+    "-nic",
+    "none",
+    "-qmp",
+    "unix:/workspace/work/qa2b/ec2/second/qmp.sock,server=on,wait=off",
+    "-chardev",
+    "socket,id=serial,path=/workspace/work/qa2b/ec2/second/tty.sock,server=on,wait=off,logfile=/workspace/work/qa2b/ec2/second/serial.log",
+    "-serial",
+    "chardev:serial"
+  ],
+  "qmp": {
+    "status": {
+      "status": "running",
+      "running": true
+    },
+    "cpus": [
+      {
+        "thread-id": 89829,
+        "props": {
+          "core-id": 0,
+          "thread-id": 0,
+          "socket-id": 0,
+          "cluster-id": 0
+        },
+        "qom-path": "/machine/unattached/device[0]",
+        "cpu-index": 0,
+        "target": "aarch64"
+      },
+      {
+        "thread-id": 89830,
+        "props": {
+          "core-id": 1,
+          "thread-id": 0,
+          "socket-id": 0,
+          "cluster-id": 0
+        },
+        "qom-path": "/machine/unattached/device[1]",
+        "cpu-index": 1,
+        "target": "aarch64"
+      },
+      {
+        "thread-id": 89831,
+        "props": {
+          "core-id": 2,
+          "thread-id": 0,
+          "socket-id": 0,
+          "cluster-id": 0
+        },
+        "qom-path": "/machine/unattached/device[2]",
+        "cpu-index": 2,
+        "target": "aarch64"
+      },
+      {
+        "thread-id": 89832,
+        "props": {
+          "core-id": 3,
+          "thread-id": 0,
+          "socket-id": 0,
+          "cluster-id": 0
+        },
+        "qom-path": "/machine/unattached/device[3]",
+        "cpu-index": 3,
+        "target": "aarch64"
+      }
+    ],
+    "memory": {
+      "base-memory": 4294967296,
+      "plugged-memory": 0
+    },
+    "block": [
+      {
+        "io-status": "ok",
+        "device": "system",
+        "locked": false,
+        "removable": false,
+        "inserted": {
+          "iops_rd": 0,
+          "detect_zeroes": "off",
+          "active": true,
+          "image": {
+            "backing-image": {
+              "virtual-size": 17179869184,
+              "filename": "/workspace/work/images/neinos-0.4-kern-complete-arm64-ec2.qcow2",
+              "cluster-size": 65536,
+              "format": "qcow2",
+              "actual-size": 2233442304,
+              "format-specific": {
+                "type": "qcow2",
+                "data": {
+                  "compat": "1.1",
+                  "compression-type": "zlib",
+                  "lazy-refcounts": false,
+                  "refcount-bits": 16,
+                  "corrupt": false,
+                  "extended-l2": false
+                }
+              },
+              "dirty-flag": false
+            },
+            "backing-filename-format": "qcow2",
+            "virtual-size": 17179869184,
+            "filename": "/workspace/work/qa2b/ec2/persistent.qcow2",
+            "cluster-size": 65536,
+            "format": "qcow2",
+            "actual-size": 30679040,
+            "format-specific": {
+              "type": "qcow2",
+              "data": {
+                "compat": "1.1",
+                "compression-type": "zlib",
+                "lazy-refcounts": false,
+                "refcount-bits": 16,
+                "corrupt": false,
+                "extended-l2": false
+              }
+            },
+            "full-backing-filename": "/workspace/work/images/neinos-0.4-kern-complete-arm64-ec2.qcow2",
+            "backing-filename": "/workspace/work/images/neinos-0.4-kern-complete-arm64-ec2.qcow2",
+            "dirty-flag": false
+          },
+          "iops_wr": 0,
+          "ro": false,
+          "node-name": "#block127",
+          "backing_file_depth": 1,
+          "drv": "qcow2",
+          "iops": 0,
+          "bps_wr": 0,
+          "write_threshold": 0,
+          "backing_file": "/workspace/work/images/neinos-0.4-kern-complete-arm64-ec2.qcow2",
+          "encrypted": false,
+          "bps": 0,
+          "bps_rd": 0,
+          "cache": {
+            "no-flush": false,
+            "direct": false,
+            "writeback": true
+          },
+          "file": "/workspace/work/qa2b/ec2/persistent.qcow2"
+        },
+        "qdev": "/machine/peripheral-anon/device[4]/virtio-backend",
+        "type": "unknown"
+      }
+    ]
+  }
+}
