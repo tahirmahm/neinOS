@@ -52,6 +52,14 @@ class ModelManagerTests(unittest.TestCase):
             self.assertEqual(stream.read(), self.contents)
         self.assertFalse(any(self.manager.directory.glob(".install-*")))
 
+    def test_reading_weights_obeys_cancellation_and_deadline(self):
+        self.manager.install(self.id, self.source)
+        self.manager.select(self.id)
+        for limits, message in (({"cancelled": lambda: True}, "cancelled"), ({"deadline": 0}, "timed out")):
+            with self.subTest(message=message), self.assertRaisesRegex(ModelError, message):
+                with self.manager.verified(**limits):
+                    self.fail("weights opened after the operation had ended")
+
     def test_verified_rejects_same_size_corruption(self):
         self.manager.install(self.id, self.source)
         self.manager.select(self.id)

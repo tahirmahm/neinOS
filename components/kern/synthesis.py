@@ -202,7 +202,7 @@ def _generate(prompt, system, grammar, check, manager, metrics, cancelled):
     messages = [{"role": "system", "content": system}, {"role": "user", "content": prompt}]
     try:
         with lock(manager.config / "synthesis.lock", "Another Objective is being generated. Wait for it to finish."):
-            with manager.verified() as (model, stream):
+            with manager.verified(deadline=deadline, cancelled=cancelled) as (model, stream):
                 stats.update(model_id=model["id"], model_sha256=model["sha256"],
                              verify_seconds=round(time.monotonic() - start, 3))
                 admission(model)

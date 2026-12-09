@@ -73,7 +73,7 @@ class SynthesisTests(unittest.TestCase):
 
     def test_only_one_validation_retry(self):
         @contextmanager
-        def verified():
+        def verified(**limits):
             with tempfile.TemporaryFile() as stream:
                 yield {"id": "fixture", "sha256": "fixture"}, stream
 
