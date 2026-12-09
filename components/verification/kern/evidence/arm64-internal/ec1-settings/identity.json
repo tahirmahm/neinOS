@@ -1,0 +1,36 @@
+{
+  "image": "neinos-0.4-kern-complete-arm64-ec1.qcow2",
+  "bytes": 2231762944,
+  "virtual_bytes": 17179869184,
+  "sha256": "f4e230d9105e2a14e74b5537d1bfbd41ed5142099230245e2e51dedbc8e5f221",
+  "preboot_check": [
+    "No errors were found on the image.",
+    "60911/262144 = 23.24% allocated, 93.33% fragmented, 92.50% compressed clusters",
+    "Image end offset: 2231762944"
+  ],
+  "release": {
+    "name": "neinOS KERN",
+    "edition": "complete",
+    "source_commit": "0d6a1390399cc992df5ab789cc74dd473b72788f",
+    "model_id": "qwen3.5-2b",
+    "synthesis_profile": "compact",
+    "base_sha256": "9eb294570c575ae66871d14a368c50917808766b00bacd2638025706323fb6b9"
+  },
+  "packaged_files_sha256": {
+    "System.qml": "58c47061c181514c55bb3b7f8899074e9e9ee430c75c85a4b7e78f51200560ba",
+    "release.json": "9c2c2cf81f25d4de47b7e464ce504e3cf894d4bd4bc2e44c2585e274f690517a",
+    "services.py": "1cfc706fa2360062be92678737a30bc9d4faba94ddf9af1e30f341b0c596cf5a",
+    "shell.py": "6f78ba9f1d08ff3e84271f36537684f96bc59858844d24b0e51f12e93c8546fe"
+  },
+  "vm": {
+    "accelerator": "TCG",
+    "memory_mib": 4096,
+    "virtual_cpus": 4,
+    "cpu": "max,sve=off,sme=off",
+    "display_device": "virtio-gpu-pci",
+    "firmware": "normal ARM64 EFI",
+    "network_devices": 0,
+    "shared_directories": false,
+    "seed_media": false
+  }
+}
