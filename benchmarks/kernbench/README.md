@@ -21,7 +21,7 @@ The two workflow baselines use SQLite with full synchronization, WAL and a conne
 
 ## Measured transfer and edit costs
 
-The trial changed days, pages/day and price using seeds 173204 through 173208. Each seed produced 18 states with upstream, downstream, combined, unchanged, previously seen and fresh inputs. Across all seeds there were 59 distinct assignments. An independent arithmetic oracle checked both weekly pages and total cost at every state. The original intent pair and formula were shared throughout. These 90 state checks cover **one transfer task**. They are not 90 independently acquired capabilities.
+The trial changed days, pages/day and price using seeds 173204 through 173208. Each seed produced 18 states with upstream, downstream, combined, unchanged, previously seen and fresh inputs. Across all seeds there were 59 distinct assignments. An independent arithmetic oracle checked both weekly pages and total cost at every state. The original intent pair and formula were shared throughout. These 90 state checks cover **one transfer task**.
 
 | Strategy | Correct edits | Evaluator launches during edits | Median setup ms | Median cold reopen ms | Edit median / P95 ms |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -32,14 +32,14 @@ The trial changed days, pages/day and price using seeds 173204 through 173208. E
 
 Setup starts before creating a fresh interpreter, loading the captured programs, forming the workflow and storing the first correct result. It excludes historical language-model generation. The separate-app and KERN paths initialize the original Objectives and record the human edit as a distinct revision. The library paths bind the reviewed values directly. A second fresh interpreter rereads persisted state. The cold-reopen clock stops when it emits both saved results. This measures a cold application process with warm OS page cache. Each edit timer covers binding the values, completing any worker execution, reading the two results, and storing necessary state. A no-op costs less because no write is needed. The oracle and reporting run outside the edit timer. The P95 uses nearest rank over all 90 edits. Five cold observations per strategy are available in the raw results.
 
-Per changed upstream or combined edit, the two unlinked stages generally dispatched two workers. Both fused paths dispatched one. All four avoided a worker on the repeated assignments and the deliberate no-ops. The strong fused library had the same launch count as KERN and lower observed median setup, reopen and edit times on this run. KERN additionally retains inspectable source and capability versions and independently mutable source Objectives. The data support a batching benefit on this transfer. They do not establish an execution advantage over reusable compiled workflows.
+Per changed upstream or combined edit, the two unlinked stages generally dispatched two workers. Both fused paths dispatched one. All four avoided a worker on the repeated assignments and the deliberate no-ops. The strong fused library had the same launch count as KERN and lower observed median setup, reopen and edit times on this run. KERN additionally retains inspectable source and capability versions and independently mutable source Objectives. The data support a batching benefit on this transfer.
 
 ## Reproduction and limits
 
 Use Python 3 on Linux with the KERN runtime's seccomp support. From the repository root, the following repeats the measured five-seed run. Choose a new output directory. The network namespace contains only loopback, and the audit hook rejects imports of the model path, outbound socket calls and child processes other than the isolated evaluator.
 
 ```sh
-results=$(mktemp -d)
+results=$(mktemp -d "$PWD/kernbench-results.XXXXXX")
 bwrap --unshare-net --ro-bind / / --bind "$results" "$results" --tmpfs /tmp \
   --dev /dev --proc /proc nice -n 7 /usr/bin/python3 -B benchmarks/kernbench/run.py \
   --runtime "$PWD/components/kern" --seed 173204 --repetitions 5 \
@@ -48,4 +48,4 @@ bwrap --unshare-net --ro-bind / / --bind "$results" "$results" --tmpfs /tmp \
 
 The measured host used Debian x86-64, Python 3.13.5, an AMD EPYC 9V45 and a four-CPU-equivalent cgroup. ARM64 guest emulation was active on the shared machine. SQLite state was on the benchmark process's private tmpfs. The four strategies ran in seeded, shuffled order within each trial. The seven runtime file digests match integration snapshot `d01a023da839ff4ebdf7341e149dc22b2c0350d7`. These numbers exclude interactive rendering, physical-disk synchronization, language-model retrieval and cold machine boot.
 
-A broader benchmark still requires independent natural-language selection of reusable capabilities, more task families, fixed desktop tools, actual separate UI applications, full workflow replay and generation-from-scratch under matched model and token budgets. It also needs physical ARM64 storage and execution measurements, bounded-cache pressure, long-running maintenance costs, additional independent seeds and cases that require type conversion or nontrivial control flow. This slice does not establish general task coverage or scientific novelty.
+A broader benchmark still requires independent natural-language selection of reusable capabilities, more task families, fixed desktop tools, actual separate UI applications, full workflow replay and generation-from-scratch under matched model and token budgets. It also needs physical ARM64 storage and execution measurements, bounded-cache pressure, long-running maintenance costs, additional independent seeds and cases that require type conversion or nontrivial control flow. General task coverage and scientific novelty remain open.
