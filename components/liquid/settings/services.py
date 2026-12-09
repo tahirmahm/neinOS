@@ -121,9 +121,8 @@ def display_outputs():
     if not isinstance(outputs, list):
         return []
     result = []
-    for entry in outputs:
-        if not isinstance(entry, dict) or not entry.get("enabled") or not entry.get("name"):
-            continue
+    enabled = [entry for entry in outputs if isinstance(entry, dict) and entry.get("enabled") and entry.get("name")]
+    for entry in enabled:
         mode = next((mode for mode in entry.get("modes", []) if mode.get("current")), None)
         if mode is None:
             continue
@@ -134,7 +133,12 @@ def display_outputs():
         current = float(entry.get("scale", 1))
         if current not in supported:
             supported = sorted([*supported, current])
-        result.append({"name": entry["name"], "label": entry.get("description") or entry["name"],
+        name = entry["name"]
+        description = entry.get("description") or name
+        if name.lower().startswith(("virtual-", "headless-")) or "qemu" in description.lower():
+            suffix = f" · {name}" if len(enabled) > 1 else ""
+            description = "Virtual display" + suffix
+        result.append({"name": name, "label": description,
                        "scale": current, "options": [{"value": val, "label": f"{val:.0%}"}
                                                      for val in supported]})
     return result

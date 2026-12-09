@@ -21,3 +21,5 @@ PYTHONPATH=components/liquid/settings python3 -m unittest discover -s components
 ```
 
 The primary GUI journeys also require the native Wayland session and installed shared design module. Check Settings, Control Centre and setup at 100%, 125% and 150%. Confirm that changing theme updates open neinOS surfaces, then test both keeping and timing out a scale change. Check output volume, Wi-Fi and shutdown only on a test guest or isolated device graph with the corresponding service.
+
+The native interface, macOS interaction and Liquid Glass review guides apply to the Settings surfaces. Settings content is opaque. The Control Centre uses a compact original continuous-corner panel, content-driven height, a bounded scroll area and short controls. Keyboard Escape and window focus loss dismiss the panel. Setup keeps its footer outside the scroll view and reserves 86 logical pixels below its viewport after a live scale change.
