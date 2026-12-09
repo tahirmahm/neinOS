@@ -101,6 +101,9 @@ ApplicationWindow {
             }
             Loader {
                 id: page
+                Layout.alignment: Qt.AlignHCenter | Qt.AlignTop
+                Layout.maximumWidth: !win.floating && kern.page === "command" ? 680 : Number.POSITIVE_INFINITY
+                Layout.maximumHeight: !win.floating && kern.page === "command" ? 330 : Number.POSITIVE_INFINITY
                 Layout.fillWidth: true
                 Layout.fillHeight: true
                 activeFocusOnTab: false
@@ -113,6 +116,7 @@ ApplicationWindow {
                     default: return commandPage
                 }
             }
+            Item { visible: !win.floating && kern.page === "command"; Layout.fillHeight: true }
             Frame {
                 visible: kern.error.length > 0
                 Layout.fillWidth: true
