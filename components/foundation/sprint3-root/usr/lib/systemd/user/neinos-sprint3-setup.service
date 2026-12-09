@@ -1,0 +1,12 @@
+[Unit]
+Description=Open neinOS first-run Settings
+PartOf=neinos-delta-session.target
+After=neinosd.service
+ConditionPathExists=/usr/bin/neinos-system
+
+[Service]
+Type=exec
+ExecCondition=/usr/lib/neinos/sprint3-first-session
+ExecStart=/usr/bin/neinos-system setup
+NoNewPrivileges=yes
+UMask=0077

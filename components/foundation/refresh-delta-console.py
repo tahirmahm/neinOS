@@ -52,7 +52,7 @@ def main():
         for char in command.encode() + b"\r":
             connection.sendall(bytes([char]))
             time.sleep(0.008)
-        observe(connection, b"DELTA_RUNTIME_STAGE_PASS", 120)
+        observe(connection, b"DELTA_RUNTIME_STAGE_PASS", 300)
 
 
 if __name__ == "__main__":
