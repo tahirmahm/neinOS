@@ -1,0 +1,78 @@
+{
+  "seed": 7509243,
+  "model": "qwen3.5-2b",
+  "days": 5,
+  "rate": 28,
+  "price": 7,
+  "sources": [
+    {
+      "prompt": "Build a thesis reading planner with two editable numbers named Days and Pages per day. Set Days to 5, Pages per day to 28. Display their product under the label Weekly pages.",
+      "program": {
+        "version": 1,
+        "title": "Thesis Reading Planner",
+        "fields": [
+          {
+            "id": "in_days",
+            "label": "Days",
+            "kind": "number",
+            "default": 5
+          },
+          {
+            "id": "in_pages",
+            "label": "Pages per day",
+            "kind": "number",
+            "default": 28
+          }
+        ],
+        "outputs": [
+          {
+            "id": "out_weekly_pages",
+            "label": "Weekly pages",
+            "op": "multiply",
+            "args": [
+              "in_days",
+              "in_pages"
+            ]
+          }
+        ]
+      },
+      "id": "d9fde5cffef14b22bb710b8a9fd32ce4",
+      "revision": 1,
+      "output": "out_weekly_pages",
+      "value": 140
+    },
+    {
+      "prompt": "Build a photo exhibition budgeting workspace with editable Sheets (10) and Price per sheet (7). Display a result named Printing budget equal to Sheets times Price per sheet.",
+      "program": {
+        "version": 1,
+        "title": "Photo Exhibition Budgeting",
+        "fields": [
+          {
+            "id": "in_shares",
+            "label": "Sheets",
+            "kind": "number",
+            "default": 10
+          },
+          {
+            "id": "in_price",
+            "label": "Price per sheet",
+            "kind": "number",
+            "default": 0
+          }
+        ],
+        "outputs": [
+          {
+            "id": "out_budget",
+            "label": "Printing budget",
+            "op": "multiply",
+            "args": [
+              "in_shares",
+              "in_price"
+            ]
+          }
+        ]
+      },
+      "failure": "Printing budget displays 0; expected 70"
+    }
+  ]
+}
