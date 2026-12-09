@@ -72,6 +72,27 @@ def observe(disk, work):
     display = read_file(fs, '/home/neinos/first-display', optional=True)
     if display is not None:
         report['display_after_confirmation'] = display.decode().splitlines()
+    release = read_file(fs, '/usr/share/neinos-kern/release.json', optional=True)
+    if release is not None:
+        report['packaged_release'] = json.loads(release)
+    for phase in ('baseline', 'failed-preview', 'revert', 'keep', 'cold', 'edited'):
+        data = read_file(fs, f'/home/neinos/qa-{phase}.json', optional=True)
+        if data is not None:
+            report.setdefault('native_screen_probes', {})[phase] = json.loads(data)
+    for name in ('qa-times', 'qa-dryrun', 'qa-compositor', 'qa-prompt.sha'):
+        data = read_file(fs, '/home/neinos/' + name, optional=True)
+        if data is not None:
+            report.setdefault('guest_checks', {})[name] = data.decode().splitlines()
+    log = read_file(fs, '/home/neinos/qa-searchlight.log', optional=True)
+    if log is not None:
+        events = []
+        for line in log.decode().splitlines():
+            if line.startswith('KERN compact '):
+                event = line.removeprefix('KERN compact ')
+                final = event.startswith('outcome ')
+                events.append({'type': 'outcome' if final else 'progress',
+                               'data': json.loads(event.removeprefix('outcome '))})
+        report['compact_synthesis_events'] = events
     database = STATE + '/objectives.sqlite3'
     for suffix in ('-wal', '-journal'):
         if read_file(fs, database + suffix, optional=True):
