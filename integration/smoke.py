@@ -95,6 +95,18 @@ def run(command):
                 print("PASS workflow status survives daemon restart and can be replayed")
             finally:
                 process.terminate()
+        revoked = dict(environment, NEINOS_INDEX_ROOTS="", NEINOS_PROJECT_ROOT="")
+        with subprocess.Popen(command, env=revoked) as process:
+            try:
+                wait_for_daemon(path, process)
+                health = request(path, "system.health", {})["result"]
+                assert health["status"] == "ok", health
+                response = request(path, "memory.search", {"query": "glaciers", "limit": 5})
+                assert response["result"]["hits"] == [], response
+                assert request(path, "agents.list", {})["error"]["code"] == "method_unavailable"
+                print("PASS clearing project scope removes access and keeps the daemon healthy")
+            finally:
+                process.terminate()
 
 
 if __name__ == "__main__":
