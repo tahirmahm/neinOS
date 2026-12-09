@@ -1,0 +1,188 @@
+{
+  "observations": [
+    {
+      "phase": "cold",
+      "boot": "04ae73de-3ce4-4330-9ed0-d3a155752218",
+      "qt_geometry": [
+        0,
+        0,
+        853,
+        533
+      ],
+      "qt_available": [
+        0,
+        0,
+        853,
+        533
+      ],
+      "qt_device_pixel_ratio": 2.0,
+      "qt_platform": "wayland",
+      "compositor_outputs": [
+        {
+          "name": "Virtual-1",
+          "enabled": true,
+          "scale": 1.5,
+          "physical_mode": {
+            "width": 1280,
+            "height": 800,
+            "refresh": 74.994003,
+            "preferred": true,
+            "current": true
+          },
+          "transform": "normal"
+        }
+      ],
+      "wlr_query_seconds": 0.068,
+      "wlr_query_status": 0,
+      "wlr_error": "",
+      "preferences": {
+        "setupComplete": true,
+        "outputs": {
+          "Virtual-1": "1.5"
+        }
+      }
+    },
+    {
+      "phase": "revert",
+      "boot": "04ae73de-3ce4-4330-9ed0-d3a155752218",
+      "qt_geometry": [
+        0,
+        0,
+        853,
+        533
+      ],
+      "qt_available": [
+        0,
+        0,
+        853,
+        533
+      ],
+      "qt_device_pixel_ratio": 2.0,
+      "qt_platform": "wayland",
+      "compositor_outputs": [
+        {
+          "name": "Virtual-1",
+          "enabled": true,
+          "scale": 1.5,
+          "physical_mode": {
+            "width": 1280,
+            "height": 800,
+            "refresh": 74.994003,
+            "preferred": true,
+            "current": true
+          },
+          "transform": "normal"
+        }
+      ],
+      "wlr_query_seconds": 0.026,
+      "wlr_query_status": 0,
+      "wlr_error": "",
+      "preferences": {
+        "setupComplete": true,
+        "outputs": {
+          "Virtual-1": "1.5"
+        }
+      }
+    }
+  ],
+  "activation_events": [
+    {
+      "event": "launched",
+      "at": 1796808918.3833325,
+      "display": [
+        0,
+        0,
+        853,
+        533
+      ]
+    },
+    {
+      "event": "preview",
+      "at": 1796808954.709691,
+      "data": {
+        "expires": 140.63411598,
+        "old": 1.5,
+        "output": "Virtual-1",
+        "remaining": 15,
+        "target": 1.0,
+        "token": "d901a59851af46c69946d29d0ac75722"
+      }
+    },
+    {
+      "button": "Revert",
+      "position": [
+        368.0,
+        234.0
+      ],
+      "window": [
+        682,
+        394
+      ],
+      "screen": [
+        0,
+        0,
+        853,
+        533
+      ],
+      "dpr": 1.5,
+      "utc_unix": 1796808955.0551608
+    },
+    {
+      "event": "preview",
+      "at": 1796808958.795169,
+      "data": {
+        "expires": 140.63411598,
+        "old": 1.5,
+        "output": "Virtual-1",
+        "remaining": 11,
+        "target": 1.0,
+        "token": "d901a59851af46c69946d29d0ac75722"
+      }
+    },
+    {
+      "event": "preview",
+      "at": 1796808960.0185063,
+      "data": {
+        "expires": 140.63411598,
+        "old": 1.5,
+        "output": "Virtual-1",
+        "remaining": 10,
+        "target": 1.0,
+        "token": "d901a59851af46c69946d29d0ac75722"
+      }
+    },
+    {
+      "event": "preview",
+      "at": 1796808960.739458,
+      "data": {}
+    },
+    {
+      "event": "finished",
+      "at": 1796808960.7536814,
+      "kept": false
+    },
+    {
+      "event": "notice",
+      "at": 1796808960.8513775,
+      "data": {
+        "kind": "success",
+        "text": "Display scale restored."
+      }
+    },
+    {
+      "event": "notice",
+      "at": 1796808964.4053175,
+      "data": {}
+    }
+  ],
+  "preferences_after_clean_powerdown": {
+    "setupComplete": true,
+    "outputs": {
+      "Virtual-1": "1.5"
+    }
+  },
+  "started_host_utc": "2026-12-09T09:33:34.075Z",
+  "shutdown_requested_host_utc": "2026-12-09T09:37:15.735Z",
+  "powerdown_serial": "reboot: Power down",
+  "backing_sha256_recheck": "OK"
+}
