@@ -1,0 +1,9 @@
+# Native desktop shell
+
+labwc hosts the neinOS bar and centered dock as GTK layer-shell surfaces. The shell reads the shared design tokens and original icons at `/usr/share/neinos-sprint3/design`. The original Solid dock uses a superellipse tray rendered to a vector pixbuf. Source dependencies include `gir1.2-gtklayershell-0.1`, `python3-gi`, the SVG loader, `wlrctl`, `fuzzel`, `swaybg` and `mako`. A reduced Waybar fallback is used if native layer-shell startup fails.
+
+The dock defaults to Files, Browser, Terminal, Intelligence and Settings. A running application gets a single dot. Click to open or focus it. For several windows, choose the actual window from its menu. Right-click for running-window controls, pinning and directional reordering. Pin order, position and size use the shared `neinos-shell/settings.json` file. Drag a pinned tile onto another pinned position to reorder it. Changing a setting preserves unrelated preferences under `settings.lock`.
+
+The top bar offers the application launcher, actual window overview, workspace destinations and the Control Centre. Network, volume, battery and active agents show when their sources are available. Super+Space opens Intelligence, Super+A opens the launcher, Super+Tab opens labwc's window menu, and Super+1–3 switches workspaces. The original workspace menus act on labwc's default shortcuts. Native third-party client-side decorations remain app-controlled.
+
+The bar and dock use Solid on this compositor. Labwc does not provide backdrop blur for the shipped adapter. Auto-hide, a dedicated lock surface, and a live compositor-derived workspace selection mark are pending. The headless compositor test shapes the layout at 100%, 125% and 150% and launches real Wayland Foot and Thunar without a Core socket. Packaged device state and rendering are verified separately.

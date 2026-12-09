@@ -10,6 +10,6 @@
       <item label="Workspace 3"><action name="GoToDesktop" to="3"/></item>
     </menu>
     <separator/>
-    <item label="Control Center"><action name="Execute" command="neinos-shell settings"/></item>
+    <item label="Control Centre"><action name="Execute" command="neinos-shell control"/></item>
   </menu>
 </openbox_menu>
