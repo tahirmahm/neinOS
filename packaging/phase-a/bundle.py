@@ -31,6 +31,7 @@ if not entries:
 with tarfile.open(args.archive, "x:gz") as archive:
     for name, content in [("payload.json", json.dumps(entries, separators=(",", ":")).encode()),
                           ("update.py", Path(__file__).with_name("update.py").read_bytes()),
+                          ("phase-a.sh", Path(__file__).with_name("phase-a.sh").read_bytes()),
                           ("session-report.py", Path(__file__).with_name("session-report.py").read_bytes()),
                           ("renderer.py", Path(__file__).with_name("renderer.py").read_bytes())]:
         item = tarfile.TarInfo("kern-phase-a/" + name)
