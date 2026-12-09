@@ -250,8 +250,18 @@ def lock_session():
         fields = []
     if len(fields) < 2 or fields[1] != "P":
         message = "Set a local password using account setup on Ctrl+Alt+F2, then return with Ctrl+Alt+F1."
-        if shutil.which("notify-send"):
-            subprocess.run(["notify-send", "Screen lock needs a password", message], check=False)
+        try:
+            from gi.repository import Gio, GLib
+            bus = Gio.bus_get_sync(Gio.BusType.SESSION, None)
+            bus.call_sync("org.freedesktop.Notifications", "/org/freedesktop/Notifications",
+                          "org.freedesktop.Notifications", "Notify",
+                          GLib.Variant("(susssasa{sv}i)", ("neinOS", 0, "system-lock-screen",
+                                       "Screen lock needs a password", message, [], {}, 9000)),
+                          None, Gio.DBusCallFlags.NONE, 1500, None)
+        except (ImportError, RuntimeError):
+            pass
+        except Exception as error:
+            print(f"neinos-shell: lock notification unavailable ({error})", file=sys.stderr)
         raise OSError(message)
     surface = selected_wallpaper(load_settings())
     os.execvp("swaylock", ["swaylock", "--image", str(surface), "--scaling", "fill",
