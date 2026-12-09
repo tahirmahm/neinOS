@@ -6,7 +6,7 @@ The complete founder directive and original review images are available under `d
 
 ## Internal ARM64 candidates
 
-EC1 is available over anonymous HTTPS for physical M1 testing. The download script verifies both parts and the reconstructed 2,231,762,944-byte QCOW2. An external machine reproduced the disk SHA-256 `f4e230d9105e2a14e74b5537d1bfbd41ed5142099230245e2e51dedbc8e5f221`. Searchlight generated and reopened the seed workspace on constrained native ARM64 userspace. The same request timed out on a fully booted ARM64 guest using software CPU emulation. [Download EC1](https://github.com/tahirmahm/neinOS/tree/kern-ec1-download/downloads/EC1) · [UTM setup](docs/kern/utm-internal-candidate.md) · [External readback](https://github.com/tahirmahm/neinOS/actions/runs/48271297829) · [Native generation evidence](components/verification/kern/evidence/arm64-ec1-native/)
+Complete EC2 and Core EC2 are available over anonymous HTTPS for internal testing. Complete includes the verified 2B model. Its exact sealed disk generated a real worksheet offline, reopened the persisted Objective after a complete shutdown with the model disabled and correctly applied the next edit. EC1 remains available for comparison. [Downloads, checksums and UTM setup](docs/kern/utm-internal-candidate.md) · [Cold-boot evidence](components/verification/kern/evidence/arm64-ec2/) · [Core model manager](components/verification/kern/evidence/arm64-core-ec2/)
 
 Use a fresh destination for each stage, build and VM run. The donor is the Sprint III revision 2 disk at SHA-256 `9eb294570c575ae66871d14a368c50917808766b00bacd2638025706323fb6b9`. Its installed ARM64 runtime is verified again during refresh. The KERN stage reinstalls the checkpoint's current native applications and user service.
 

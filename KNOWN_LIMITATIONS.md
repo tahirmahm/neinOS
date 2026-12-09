@@ -2,6 +2,10 @@
 
 The first version of SIS supports typed scalars, bounded numeric collections and composition. The daemon watches managed Objective bindings. Outstanding image, graphics, hardware, expressiveness and research findings are recorded in the [gate ledger](evidence/sprint4/gates.md).
 
+- The 2B model compiled 12 of 14 preregistered requests correctly on the installed ARM64 userspace. The darkroom case failed type validation and the kiln case named an undefined input. Five 0.8B outputs passed validation but returned incorrect values. Users can inspect the formula and edit actual inputs before relying on a calculation. [Matched cases](components/verification/kern/evidence/arm64-ec2-paired/)
+- Managed transactions fence version, authorization and expiry for Objective-port publications. The desktop, model manager, SQLite owner and other same-UID applications share a trust boundary. The evaluator's separate process and syscall restrictions apply to generated computations. [Boundary](SECURITY.md)
+- The full offline guest proof used x86-to-ARM software emulation. Native ARM64 userspace timings used the runner kernel. The Files application uses Thunar. Visual fit, real GPU behavior, frame pacing and battery cost on the founder’s Mac remain open. [UTM setup and display options](docs/kern/utm-internal-candidate.md)
+
 # Known limitations
 
 ## Sprint III
