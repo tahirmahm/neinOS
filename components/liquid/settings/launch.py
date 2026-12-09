@@ -12,17 +12,19 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from services import (DisplayPreview, Preferences, ServiceError, SINK, application_links, command,
-                      display_outputs, fallback_materials, materials, network, product_version, sound)
+                      can_power_off, display_outputs, fallback_materials, materials, network,
+                      notifications, product_version, sound)
 
 
 def run_ui(mode, section):
     from PySide6.QtCore import QFileSystemWatcher, QObject, Property, QTimer, QUrl, Signal, Slot
-    from PySide6.QtGui import QGuiApplication
+    from PySide6.QtGui import QGuiApplication, QIcon
     from PySide6.QtQml import QQmlApplicationEngine
 
     app = QGuiApplication([sys.argv[0]])
     app.setApplicationName("neinOS")
     app.setOrganizationName("neinOS")
+    app.setWindowIcon(QIcon(str(Path(__file__).resolve().parents[1] / "design/icons/mark-dark.svg")))
     app.setDesktopFileName({"control": "org.neinos.ControlCentre", "setup": "org.neinos.Setup"}.get(
         mode, "org.neinos.Settings"))
 
@@ -31,6 +33,8 @@ def run_ui(mode, section):
         screensChanged = Signal()
         soundChanged = Signal()
         networkChanged = Signal()
+        notificationsChanged = Signal()
+        powerChanged = Signal()
         materialsChanged = Signal()
         previewChanged = Signal()
         noticeChanged = Signal()
@@ -47,6 +51,8 @@ def run_ui(mode, section):
             self._screens = []
             self._sound = {}
             self._network = {}
+            self._notifications = {}
+            self._power = False
             self._materials = fallback_materials()
             self._preview = {}
             self._notice = {}
@@ -142,12 +148,16 @@ def run_ui(mode, section):
                 self._supply("sound", sound, "_sound", self.soundChanged)
             if "network-write" not in self.jobs:
                 self._supply("network", network, "_network", self.networkChanged)
+            if mode == "control" and "notifications-write" not in self.jobs:
+                self._supply("notifications", notifications, "_notifications", self.notificationsChanged)
 
         @Slot()
         def refresh(self):
             self.refreshStatus()
             self._refresh_displays()
             self._refresh_materials()
+            if mode == "control":
+                self._supply("power", can_power_off, "_power", self.powerChanged)
 
         @Property("QVariantMap", notify=prefsChanged)
         def prefs(self):
@@ -164,6 +174,14 @@ def run_ui(mode, section):
         @Property("QVariantMap", notify=networkChanged)
         def connectivity(self):
             return self._network
+
+        @Property("QVariantMap", notify=notificationsChanged)
+        def notifications(self):
+            return self._notifications
+
+        @Property(bool, notify=powerChanged)
+        def powerAvailable(self):
+            return self._power
 
         @Property("QVariantMap", notify=materialsChanged)
         def materials(self):
@@ -304,6 +322,16 @@ def run_ui(mode, section):
         def setWifi(self, value):
             if self._network.get("wifiAvailable"):
                 self._system_change("network-write", ["nmcli", "radio", "wifi", "on" if value else "off"])
+
+        @Slot(bool)
+        def setQuiet(self, value):
+            if self._notifications.get("available"):
+                self._system_change("notifications-write", ["makoctl", "mode", "-a" if value else "-r", "do-not-disturb"])
+
+        @Slot()
+        def shutDown(self):
+            if self._power:
+                self._system_change("power-write", ["systemctl", "poweroff", "--no-wall"])
 
         @Slot(str)
         def openTarget(self, name):

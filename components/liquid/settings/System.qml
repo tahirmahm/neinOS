@@ -26,8 +26,11 @@ ApplicationWindow {
     })
     readonly property var category: categories.find(function(item) { return item.key === page }) || categories[0]
 
-    width: Math.min(compact ? 378 : welcome ? 680 : 960, Math.max(328, Screen.width - 44))
-    height: Math.min(compact ? 475 : welcome ? 560 : 635, Math.max(300, Screen.height - 98))
+    width: Math.min(compact ? 378 : welcome ? 680 : 960, Math.max(328, Screen.width * 0.80))
+    height: Math.min(compact ? 306 + (settings.audio.available ? 56 : 0)
+                     + ((settings.audio.outputs || []).length > 1 ? 46 : 0)
+                     + (settings.notifications.available || settings.powerAvailable ? 58 : 0)
+                     : welcome ? 560 : 635, Math.max(300, Screen.height * 0.74))
     minimumWidth: compact ? 318 : 590
     minimumHeight: compact ? 300 : 360
     flags: compact ? Qt.Window | Qt.FramelessWindowHint : Qt.Window
@@ -95,6 +98,48 @@ ApplicationWindow {
         Layout.fillWidth: true
         implicitHeight: 78
     }
+    component Picker: ComboBox {
+        id: picker
+        implicitHeight: Liquid.Tokens.controlHeight
+        leftPadding: 12
+        rightPadding: 32
+        hoverEnabled: true
+        indicator: Image {
+            x: picker.width - 24
+            y: (picker.height - height) / 2
+            width: 14; height: 14
+            source: Liquid.Tokens.icon("arrow-down")
+            fillMode: Image.PreserveAspectFit
+        }
+        contentItem: Label {
+            text: picker.displayText
+            color: Liquid.Tokens.text
+            font.family: Liquid.Tokens.fontFamily
+            font.pixelSize: 14
+            verticalAlignment: Text.AlignVCenter
+            elide: Text.ElideRight
+        }
+        background: Rectangle {
+            radius: 11
+            color: picker.pressed ? Liquid.Tokens.pressed : picker.hovered ? Liquid.Tokens.hover : Liquid.Tokens.surface
+            border.width: picker.visualFocus ? 2 : 1
+            border.color: picker.visualFocus ? Liquid.Tokens.focus : Liquid.Tokens.divider
+        }
+    }
+    component Confirmation: Dialog {
+        modal: true
+        anchors.centerIn: Overlay.overlay
+        width: Math.min(window.width - 32, 404)
+        standardButtons: Dialog.NoButton
+        background: Item {
+            Liquid.ContinuousSurface {
+                anchors.fill: parent
+                radius: 24
+                fillColor: Liquid.Tokens.surface
+                rimColor: Liquid.Tokens.divider
+            }
+        }
+    }
 
     Component {
         id: appearanceContent
@@ -144,22 +189,31 @@ ApplicationWindow {
             }
             Rule { }
             DisplayText { text: "Surface material"; font.weight: Font.DemiBold }
-            Repeater {
-                model: ["Auto", "Solid", "Frost", "Liquid"]
-                delegate: RowLayout {
-                    required property string modelData
-                    readonly property var profile: settings.materials.profiles[modelData]
-                    Layout.fillWidth: true
-                    Layout.alignment: Qt.AlignTop
-                    spacing: 12
-                    Liquid.ActionButton {
-                        Layout.preferredWidth: 94
-                        text: parent.modelData
-                        available: !!parent.profile.available
-                        primary: available && (settings.prefs.appearance || "Auto") === parent.modelData
-                        onClicked: settings.selectMaterial(parent.modelData)
+            RowLayout {
+                Layout.fillWidth: true
+                spacing: 8
+                Repeater {
+                    model: ["Auto", "Solid", "Frost", "Liquid"]
+                    delegate: Liquid.ActionButton {
+                        required property string modelData
+                        Layout.fillWidth: true
+                        text: modelData
+                        available: settings.materials.profiles[modelData].available
+                        primary: available && (settings.prefs.appearance || "Auto") === modelData
+                        onClicked: settings.selectMaterial(modelData)
                     }
-                    SubtleText { Layout.fillWidth: true; text: parent.profile.reason }
+                }
+            }
+            SubtleText {
+                Layout.fillWidth: true
+                text: {
+                    const profiles = settings.materials.profiles
+                    const unavailable = ["Frost", "Liquid"].filter(name => !profiles[name].available)
+                    if (unavailable.length === 2 && profiles.Frost.reason === profiles.Liquid.reason)
+                        return "Frost and Liquid are unavailable. " + profiles.Frost.reason
+                    if (unavailable.length)
+                        return unavailable.map(name => name + " is unavailable. " + profiles[name].reason).join(" ")
+                    return (profiles[settings.prefs.appearance] || profiles.Auto).reason
                 }
             }
             Rule { }
@@ -190,7 +244,7 @@ ApplicationWindow {
                     title: modelData.label
                     description: "Scale text and controls"
                     iconName: "display"
-                    control: ComboBox {
+                    control: Picker {
                         Accessible.name: "Display scale"
                         model: displayRow.modelData.options
                         textRole: "label"
@@ -275,7 +329,7 @@ ApplicationWindow {
                     border.color: volume.activeFocus ? Liquid.Tokens.focus : Liquid.Tokens.secondary
                 }
             }
-            ComboBox {
+            Picker {
                 Layout.fillWidth: true
                 visible: !!settings.audio.available && (settings.audio.outputs || []).length > 1
                 Accessible.name: "Sound output"
@@ -307,7 +361,8 @@ ApplicationWindow {
                     SubtleText {
                         Layout.fillWidth: true
                         text: settings.connectivity.available
-                            ? (settings.connectivity.connected ? settings.connectivity.name || "Connected" : "Disconnected")
+                            ? (settings.connectivity.name ? settings.connectivity.name + " · " : "")
+                              + settings.connectivity.stateLabel
                             : (settings.connectivity.reason || "Network status is being checked.")
                     }
                 }
@@ -536,6 +591,29 @@ ApplicationWindow {
                         }
                     }
                     SubtleText { Layout.fillWidth: true; text: (settings.materials.selected || "Solid") + " surfaces" }
+                    RowLayout {
+                        visible: !!settings.notifications.available || settings.powerAvailable
+                        Layout.fillWidth: true
+                        spacing: 10
+                        Liquid.ControlRow {
+                            visible: !!settings.notifications.available
+                            Layout.fillWidth: true
+                            title: "Do Not Disturb"
+                            iconName: "night"
+                            control: Switch {
+                                Accessible.name: "Do Not Disturb"
+                                checked: !!settings.notifications.quiet
+                                onToggled: settings.setQuiet(checked)
+                            }
+                        }
+                        Item { Layout.fillWidth: true; visible: !settings.notifications.available }
+                        Liquid.IconButton {
+                            visible: settings.powerAvailable
+                            text: "Shut down…"
+                            iconName: "power"
+                            onClicked: confirmPower.open()
+                        }
+                    }
                 }
             }
             Liquid.StatusLine {
@@ -618,14 +696,10 @@ ApplicationWindow {
         }
     }
 
-    Dialog {
+    Confirmation {
         id: confirmScale
-        modal: true
-        anchors.centerIn: Overlay.overlay
-        width: Math.min(window.width - 32, 404)
         title: "Keep this display scale?"
         closePolicy: Popup.NoAutoClose
-        standardButtons: Dialog.NoButton
         contentItem: ColumnLayout {
             spacing: 16
             DisplayText {
@@ -637,6 +711,25 @@ ApplicationWindow {
                 Item { Layout.fillWidth: true }
                 Liquid.ActionButton { text: "Revert"; onClicked: settings.finishScale(false) }
                 Liquid.ActionButton { text: "Keep changes"; primary: true; onClicked: settings.finishScale(true) }
+            }
+        }
+    }
+
+    Confirmation {
+        id: confirmPower
+        title: "Shut down neinOS?"
+        contentItem: ColumnLayout {
+            spacing: 16
+            DisplayText { Layout.fillWidth: true; text: "Save your open work before shutting down." }
+            RowLayout {
+                Layout.fillWidth: true
+                Item { Layout.fillWidth: true }
+                Liquid.ActionButton { text: "Cancel"; onClicked: confirmPower.close() }
+                Liquid.ActionButton {
+                    text: "Shut down"
+                    approval: true
+                    onClicked: { confirmPower.close(); settings.shutDown() }
+                }
             }
         }
     }
