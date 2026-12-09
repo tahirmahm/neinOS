@@ -6,6 +6,7 @@
     "kern-arm-oracle",
     "kern-bench-review",
     "kern-core-ec2-build",
+    "kern-core-ec2-desktop",
     "kern-core-ec2-download",
     "kern-core-ec2-transfer",
     "kern-core-normal",
@@ -14,13 +15,18 @@
     "kern-docs-ec1",
     "kern-ec1-download",
     "kern-ec2-download",
+    "kern-ec2-everyday",
+    "kern-ec2-everyday-evidence",
+    "kern-ec2-isolation",
     "kern-ec2-native-workflow",
     "kern-ec2-native-workflow-evidence",
     "kern-ec2-qa",
     "kern-execution",
+    "kern-ferry-uefi",
     "kern-image-qa",
     "kern-isolation",
     "kern-macos-download",
+    "kern-maintenance-build",
     "kern-model",
     "kern-native-arm64",
     "kern-native-evidence",
@@ -28,6 +34,7 @@
     "kern-qualify-2b",
     "kern-remote-optics",
     "kern-review-two",
+    "kern-settings-transaction",
     "kern-ui",
     "kern-verification",
     "neinOS",
@@ -37,7 +44,7 @@
   "shared_contracts": {
     "architecture.md": "009a99a4b0c61d8f9d2eabe488be91cbf4a567a7a6754afc734270a397c4e67c",
     "sprint4-contract.md": "7b716d06d638429127bc78b576bcb7553e713f1dabea38cde08915b26b45835b",
-    "research.md": "0903919b727df5925bc3bcc705c1555d82aeab43ddd114ae39a4a4d5ece18351"
+    "research.md": "bf6c9fa27203aed54d1a36011d13bf14b2b9cb98dfa7b7b2aa580b3adbb424da"
   },
   "shared_contract_directory": "docs/kern/neinOS-KERN-handoff/shared-engineering"
 }
