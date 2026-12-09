@@ -12,7 +12,7 @@ ApplicationWindow {
     property string feedbackState: "info"
     readonly property bool singleColumn: width < 858
     width: Math.min(1080, Math.max(580, Screen.desktopAvailableWidth - 64))
-    height: Math.min(712, Math.max(420, Screen.desktopAvailableHeight - 80))
+    height: Math.min(singleColumn ? 712 : 510, Math.max(420, Screen.desktopAvailableHeight - 80))
     minimumWidth: 560
     minimumHeight: 420
     title: qsTr("nein Liquid")
@@ -230,11 +230,17 @@ ApplicationWindow {
                             Layout.fillWidth: true
                             Headline { text: qsTr("Material study") }
                             Item { Layout.fillWidth: true }
+                            Caption {
+                                visible: !material.effectsAvailable
+                                text: qsTr("Solid")
+                            }
                             ComboBox {
-                                id: profile
+                                id: materialChoice
                                 objectName: "materialSelector"
                                 Accessible.name: qsTr("Sample material")
+                                visible: material.effectsAvailable
                                 model: material.effectsAvailable ? ["Solid", "Frost", "Liquid"] : ["Solid"]
+                                font.pixelSize: Liquid.Tokens.bodySize
                                 implicitWidth: 110
                                 implicitHeight: Liquid.Tokens.controlHeight
                             }
@@ -244,7 +250,7 @@ ApplicationWindow {
                             objectName: "materialPreview"
                             Layout.fillWidth: true
                             Layout.preferredHeight: 206
-                            profile: profile.currentText
+                            profile: materialChoice.currentText
                         }
                         Liquid.StatusLine {
                             Layout.fillWidth: true
