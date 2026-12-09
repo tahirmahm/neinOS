@@ -1,0 +1,51 @@
+libEGL warning: egl: failed to create dri2 screen
+libEGL warning: egl: failed to create dri2 screen
+KERN compact {"phase":"submitted","seconds":0.0,"prompt_processed":0,"predicted_tokens":0,"content_chunks":0}
+KERN compact {"phase":"prefill","seconds":282.12,"prompt_processed":128,"predicted_tokens":0,"content_chunks":0}
+KERN compact {"phase":"stream-interrupted","seconds":296.69,"prompt_processed":128,"predicted_tokens":0,"content_chunks":0}
+KERN compact outcome {"model_id":"qwen3.5-2b","verify_seconds":35.137,"start_seconds":29.354,"peak_model_rss_kib":1415600,"buffers_mib":{"model":1211.05,"output":0.95,"KV":24.0,"RS":19.27,"compute":7.25},"attempts":1,"child_reaped":true,"threads":3}
+ERROR:root:Searchlight generate failed
+Traceback (most recent call last):
+  File "/usr/share/neinos-kern/synthesis.py", line 191, in session
+    yield path
+  File "/usr/share/neinos-kern/synthesis.py", line 278, in _target
+    yield path, stream_reply if streaming else None, deadline
+  File "/usr/share/neinos-kern/synthesis.py", line 307, in _generate
+    return completion(path, messages, deadline, attempt, grammar, check,
+                      measurement if metrics is not None and not is_remote else None, send)
+  File "/usr/share/neinos-kern/synthesis.py", line 224, in completion
+    result = remote_send(body) if remote_send else request(path, "/v1/chat/completions", remaining, body)
+             ~~~~~~~~~~~^^^^^^
+  File "/usr/share/neinos-kern/synthesis.py", line 277, in stream_reply
+    return request(path, "/v1/chat/completions", max(0.01, deadline - time.monotonic()), settings, progress)
+  File "/usr/share/neinos-kern/synthesis.py", line 83, in request
+    return tcg_profile.read_stream(response, progress)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/usr/share/neinos-kern/tcg_profile.py", line 160, in read_stream
+    raise InterruptedStream("response ended before [DONE]")
+tcg_profile.InterruptedStream: response ended before [DONE]
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/share/neinos-kern/ui/launch.py", line 163, in run
+    result = fn()
+  File "/usr/share/neinos-kern/ui/launch.py", line 232, in generate_objective
+    program = synthesize(prompt, cancelled=self._cancel.is_set, collections=collections or None)
+  File "/usr/share/neinos-kern/synthesis.py", line 336, in synthesize
+    return _generate(prompt, SYSTEM, GRAMMAR, _lower_scalar, manager, metrics, cancelled)
+  File "/usr/share/neinos-kern/synthesis.py", line 292, in _generate
+    with _target(manager, stats, start, deadline, cancelled, metrics is not None) as (path, send, deadline):
+         ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/contextlib.py", line 162, in __exit__
+    self.gen.throw(value)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "/usr/share/neinos-kern/synthesis.py", line 272, in _target
+    with session(manager, stream.fileno(), stats, deadline, cancelled, diagnostics or streaming, experiment) as path:
+         ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/contextlib.py", line 162, in __exit__
+    self.gen.throw(value)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "/usr/share/neinos-kern/synthesis.py", line 210, in session
+    raise SynthesisError(DEADLINE_MESSAGE)
+synthesis.SynthesisError: The synthesis time limit expired before a worksheet was ready. Try a shorter request or choose another model.
