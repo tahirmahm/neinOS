@@ -13,9 +13,9 @@ mkdir -p "$root/sys/fs/cgroup"
 mount --bind "/sys/fs/cgroup$group" "$root/sys/fs/cgroup"
 mount -o remount,bind,ro "$root/sys/fs/cgroup"
 mount -t tmpfs -o mode=755,nosuid tmpfs "$root/dev"
-for name in null zero random urandom; do
-    touch "$root/dev/$name"
-    mount --bind "/dev/$name" "$root/dev/$name"
+for device_name in null zero random urandom; do
+    touch "$root/dev/$device_name"
+    mount --bind "/dev/$device_name" "$root/dev/$device_name"
 done
 mkdir -m 1777 "$root/dev/shm"
 mount -t tmpfs -o mode=1777,nodev,nosuid tmpfs "$root/tmp"
