@@ -1,0 +1,2085 @@
+{
+  "commit": "cfef7602c8c568f306c4a0007372c87666de326c",
+  "profile": "compact",
+  "hard_deadline_s": 360,
+  "host": "AMD EPYC 9V45, x86_64, taskset -c 4, nice 19, single inference thread",
+  "runtime": "ggml-org/llama.cpp b13077 x86_64",
+  "network_interfaces": [
+    "lo"
+  ],
+  "score_policy": "One returned graph, requested input and output count, typed defaults, expected defaults and two edits; a separate strict result also requires the quoted labels verbatim.",
+  "unsupported_control": "soundings: scalar min/max have two numeric operands. The worksheet request is a min/max reduction over an editable numeric list; SIS has no such operator.",
+  "models": {
+    "qwen3.5-0.8b": {
+      "sha256": "bd258782e35f7f458f8aced1adc053e6e92e89bc735ba3be89d38a06121dc517",
+      "metrics_supported": {
+        "n": 8,
+        "schema_valid": 8,
+        "semantic_3_point_pass": 0,
+        "strict_label_and_semantic_pass": 0,
+        "verified_points": 1,
+        "total_points": 24,
+        "median_total_s": 3.5385,
+        "range_s": [
+          3.084,
+          18.849
+        ],
+        "median_peak_worker_rss_kib": 716464.0,
+        "max_peak_worker_rss_kib": 717068,
+        "two_attempts": 2,
+        "all_workers_reaped": true
+      },
+      "unsupported_control_returned_program": true,
+      "cases": [
+        {
+          "case": "boothnoise",
+          "program_returned": true,
+          "semantic_pass": false,
+          "exact_labels_pass": false,
+          "scenarios": [],
+          "error": "expected 1 ports, got 2",
+          "compiled_program": {
+            "version": 1,
+            "title": "Cutting",
+            "fields": [
+              {
+                "id": "a",
+                "label": "Length",
+                "kind": "number",
+                "default": 8
+              },
+              {
+                "id": "b",
+                "label": "Offcut",
+                "kind": "number",
+                "default": 2
+              },
+              {
+                "id": "constant_1",
+                "label": "Constant 3",
+                "kind": "number",
+                "default": 3
+              }
+            ],
+            "outputs": [
+              {
+                "id": "step_1",
+                "label": "Third of remainder \u00b7 step 1",
+                "op": "subtract",
+                "args": [
+                  "a",
+                  "b"
+                ]
+              },
+              {
+                "id": "r1",
+                "label": "Third of remainder",
+                "op": "divide",
+                "args": [
+                  "step_1",
+                  "constant_1"
+                ]
+              }
+            ]
+          },
+          "measurements": {
+            "total_s": 3.308,
+            "verify_s": 0.442,
+            "load_s": 0.606,
+            "peak_worker_rss_kib": 716352,
+            "reaped": true,
+            "calls": [
+              {
+                "candidate": [
+                  "Cutting",
+                  [
+                    [
+                      "Length",
+                      8
+                    ],
+                    [
+                      "Offcut",
+                      2
+                    ]
+                  ],
+                  [
+                    [
+                      "Third of remainder",
+                      "(a-b)/3"
+                    ]
+                  ]
+                ],
+                "validation_error": null,
+                "inference_s": 2.142,
+                "usage": {
+                  "completion_tokens": 30,
+                  "prompt_tokens": 218,
+                  "total_tokens": 248,
+                  "prompt_tokens_details": {
+                    "cached_tokens": 0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "case": "custody",
+          "program_returned": true,
+          "semantic_pass": false,
+          "exact_labels_pass": false,
+          "scenarios": [
+            {
+              "actual": [
+                2.0
+              ],
+              "expected": [
+                45
+              ],
+              "pass": false
+            },
+            {
+              "actual": [
+                -4.0
+              ],
+              "expected": [
+                0
+              ],
+              "pass": false
+            },
+            {
+              "actual": [
+                2.3333333333333335
+              ],
+              "expected": [
+                7
+              ],
+              "pass": false
+            }
+          ],
+          "defaults_ok": false,
+          "labels_ok": false,
+          "compiled_program": {
+            "version": 1,
+            "title": "Cutting",
+            "fields": [
+              {
+                "id": "a",
+                "label": "Length",
+                "kind": "number",
+                "default": 8
+              },
+              {
+                "id": "b",
+                "label": "Offcut",
+                "kind": "number",
+                "default": 2
+              },
+              {
+                "id": "constant_1",
+                "label": "Constant 3",
+                "kind": "number",
+                "default": 3
+              }
+            ],
+            "outputs": [
+              {
+                "id": "step_1",
+                "label": "Third of remainder \u00b7 step 1",
+                "op": "subtract",
+                "args": [
+                  "a",
+                  "b"
+                ]
+              },
+              {
+                "id": "r1",
+                "label": "Third of remainder",
+                "op": "divide",
+                "args": [
+                  "step_1",
+                  "constant_1"
+                ]
+              }
+            ]
+          },
+          "measurements": {
+            "total_s": 18.175,
+            "verify_s": 0.622,
+            "load_s": 3.862,
+            "peak_worker_rss_kib": 717068,
+            "reaped": true,
+            "calls": [
+              {
+                "candidate": [
+                  "Cabinet capacity",
+                  [
+                    [
+                      "Capacity",
+                      82
+                    ],
+                    [
+                      "Occupied positions",
+                      37
+                    ]
+                  ],
+                  [
+                    [
+                      "Open positions",
+                      "(82-37)/3"
+                    ]
+                  ]
+                ],
+                "validation_error": "a bounded calculation must depend on a declared input or output",
+                "inference_s": 8.363,
+                "usage": {
+                  "completion_tokens": 36,
+                  "prompt_tokens": 185,
+                  "total_tokens": 221,
+                  "prompt_tokens_details": {
+                    "cached_tokens": 0
+                  }
+                }
+              },
+              {
+                "candidate": [
+                  "Cutting",
+                  [
+                    [
+                      "Length",
+                      8
+                    ],
+                    [
+                      "Offcut",
+                      2
+                    ]
+                  ],
+                  [
+                    [
+                      "Third of remainder",
+                      "(a-b)/3"
+                    ]
+                  ]
+                ],
+                "validation_error": null,
+                "inference_s": 5.153,
+                "usage": {
+                  "completion_tokens": 30,
+                  "prompt_tokens": 212,
+                  "total_tokens": 242,
+                  "prompt_tokens_details": {
+                    "cached_tokens": 0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "case": "drying",
+          "program_returned": true,
+          "semantic_pass": false,
+          "exact_labels_pass": false,
+          "scenarios": [],
+          "error": "expected 3 ports, got 4",
+          "compiled_program": {
+            "version": 1,
+            "title": "Trays",
+            "fields": [
+              {
+                "id": "a",
+                "label": "Length",
+                "kind": "number",
+                "default": 11
+              },
+              {
+                "id": "b",
+                "label": "Offcut",
+                "kind": "number",
+                "default": 14
+              },
+              {
+                "id": "c",
+                "label": "Reserved slots",
+                "kind": "number",
+                "default": 19
+              },
+              {
+                "id": "d",
+                "label": "Free slots",
+                "kind": "text",
+                "default": "All slots across every tray minus the reserved ones"
+              },
+              {
+                "id": "constant_1",
+                "label": "Constant 3",
+                "kind": "number",
+                "default": 3
+              }
+            ],
+            "outputs": [
+              {
+                "id": "step_1",
+                "label": "Third of remainder \u00b7 step 1",
+                "op": "subtract",
+                "args": [
+                  "a",
+                  "b"
+                ]
+              },
+              {
+                "id": "r1",
+                "label": "Third of remainder",
+                "op": "divide",
+                "args": [
+                  "step_1",
+                  "constant_1"
+                ]
+              }
+            ]
+          },
+          "measurements": {
+            "total_s": 3.54,
+            "verify_s": 0.321,
+            "load_s": 0.713,
+            "peak_worker_rss_kib": 716392,
+            "reaped": true,
+            "calls": [
+              {
+                "candidate": [
+                  "Trays",
+                  [
+                    [
+                      "Length",
+                      11
+                    ],
+                    [
+                      "Offcut",
+                      14
+                    ],
+                    [
+                      "Reserved slots",
+                      19
+                    ],
+                    [
+                      "Free slots",
+                      "All slots across every tray minus the reserved ones"
+                    ]
+                  ],
+                  [
+                    [
+                      "Third of remainder",
+                      "(a-b)/3"
+                    ]
+                  ]
+                ],
+                "validation_error": null,
+                "inference_s": 2.389,
+                "usage": {
+                  "completion_tokens": 58,
+                  "prompt_tokens": 175,
+                  "total_tokens": 233,
+                  "prompt_tokens_details": {
+                    "cached_tokens": 0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "case": "emulsion",
+          "program_returned": true,
+          "semantic_pass": false,
+          "exact_labels_pass": false,
+          "scenarios": [
+            {
+              "actual": [
+                2.0
+              ],
+              "expected": [
+                136
+              ],
+              "pass": false
+            },
+            {
+              "actual": [
+                1.6666666666666667
+              ],
+              "expected": [
+                126
+              ],
+              "pass": false
+            },
+            {
+              "actual": [
+                1.6666666666666667
+              ],
+              "expected": [
+                0
+              ],
+              "pass": false
+            }
+          ],
+          "defaults_ok": false,
+          "labels_ok": false,
+          "compiled_program": {
+            "version": 1,
+            "title": "Cutting",
+            "fields": [
+              {
+                "id": "a",
+                "label": "Length",
+                "kind": "number",
+                "default": 8
+              },
+              {
+                "id": "b",
+                "label": "Offcut",
+                "kind": "number",
+                "default": 2
+              },
+              {
+                "id": "constant_1",
+                "label": "Constant 3",
+                "kind": "number",
+                "default": 3
+              }
+            ],
+            "outputs": [
+              {
+                "id": "step_1",
+                "label": "Third of remainder \u00b7 step 1",
+                "op": "subtract",
+                "args": [
+                  "a",
+                  "b"
+                ]
+              },
+              {
+                "id": "r1",
+                "label": "Third of remainder",
+                "op": "divide",
+                "args": [
+                  "step_1",
+                  "constant_1"
+                ]
+              }
+            ]
+          },
+          "measurements": {
+            "total_s": 3.084,
+            "verify_s": 0.317,
+            "load_s": 0.897,
+            "peak_worker_rss_kib": 716748,
+            "reaped": true,
+            "calls": [
+              {
+                "candidate": [
+                  "Cutting",
+                  [
+                    [
+                      "Length",
+                      8
+                    ],
+                    [
+                      "Offcut",
+                      2
+                    ]
+                  ],
+                  [
+                    [
+                      "Third of remainder",
+                      "(a-b)/3"
+                    ]
+                  ]
+                ],
+                "validation_error": null,
+                "inference_s": 1.753,
+                "usage": {
+                  "completion_tokens": 30,
+                  "prompt_tokens": 168,
+                  "total_tokens": 198,
+                  "prompt_tokens_details": {
+                    "cached_tokens": 0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "case": "kiln",
+          "program_returned": true,
+          "semantic_pass": false,
+          "exact_labels_pass": false,
+          "scenarios": [],
+          "error": "expected 3 ports, got 2",
+          "compiled_program": {
+            "version": 1,
+            "title": "Cutting",
+            "fields": [
+              {
+                "id": "a",
+                "label": "Length",
+                "kind": "number",
+                "default": 8
+              },
+              {
+                "id": "b",
+                "label": "Offcut",
+                "kind": "number",
+                "default": 2
+              },
+              {
+                "id": "constant_1",
+                "label": "Constant 3",
+                "kind": "number",
+                "default": 3
+              }
+            ],
+            "outputs": [
+              {
+                "id": "step_1",
+                "label": "Third of remainder \u00b7 step 1",
+                "op": "subtract",
+                "args": [
+                  "a",
+                  "b"
+                ]
+              },
+              {
+                "id": "r1",
+                "label": "Third of remainder",
+                "op": "divide",
+                "args": [
+                  "step_1",
+                  "constant_1"
+                ]
+              }
+            ]
+          },
+          "measurements": {
+            "total_s": 18.849,
+            "verify_s": 0.784,
+            "load_s": 1.117,
+            "peak_worker_rss_kib": 716536,
+            "reaped": true,
+            "calls": [
+              {
+                "candidate": [
+                  "Cutting",
+                  [
+                    [
+                      "Hours",
+                      7
+                    ],
+                    [
+                      "Hourly charge",
+                      23
+                    ],
+                    [
+                      "Cleaning fee",
+                      16
+                    ]
+                  ],
+                  [
+                    [
+                      "Firing charge",
+                      "7*23"
+                    ],
+                    [
+                      "Total invoice",
+                      "7*23+16"
+                    ]
+                  ]
+                ],
+                "validation_error": "a bounded calculation must depend on a declared input or output",
+                "inference_s": 13.839,
+                "usage": {
+                  "completion_tokens": 52,
+                  "prompt_tokens": 186,
+                  "total_tokens": 238,
+                  "prompt_tokens_details": {
+                    "cached_tokens": 0
+                  }
+                }
+              },
+              {
+                "candidate": [
+                  "Cutting",
+                  [
+                    [
+                      "Length",
+                      8
+                    ],
+                    [
+                      "Offcut",
+                      2
+                    ]
+                  ],
+                  [
+                    [
+                      "Third of remainder",
+                      "(a-b)/3"
+                    ]
+                  ]
+                ],
+                "validation_error": null,
+                "inference_s": 2.991,
+                "usage": {
+                  "completion_tokens": 30,
+                  "prompt_tokens": 213,
+                  "total_tokens": 243,
+                  "prompt_tokens_details": {
+                    "cached_tokens": 0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "case": "plinth",
+          "program_returned": true,
+          "semantic_pass": false,
+          "exact_labels_pass": false,
+          "scenarios": [
+            {
+              "actual": [
+                2.0
+              ],
+              "expected": [
+                66
+              ],
+              "pass": false
+            },
+            {
+              "actual": [
+                -3.0
+              ],
+              "expected": [
+                -9
+              ],
+              "pass": false
+            },
+            {
+              "actual": [
+                0.0
+              ],
+              "expected": [
+                0
+              ],
+              "pass": true
+            }
+          ],
+          "defaults_ok": false,
+          "labels_ok": false,
+          "compiled_program": {
+            "version": 1,
+            "title": "Cutting",
+            "fields": [
+              {
+                "id": "a",
+                "label": "Length",
+                "kind": "number",
+                "default": 8
+              },
+              {
+                "id": "b",
+                "label": "Offcut",
+                "kind": "number",
+                "default": 2
+              },
+              {
+                "id": "constant_1",
+                "label": "Constant 3",
+                "kind": "number",
+                "default": 3
+              }
+            ],
+            "outputs": [
+              {
+                "id": "step_1",
+                "label": "Third of remainder \u00b7 step 1",
+                "op": "subtract",
+                "args": [
+                  "a",
+                  "b"
+                ]
+              },
+              {
+                "id": "r1",
+                "label": "Third of remainder",
+                "op": "divide",
+                "args": [
+                  "step_1",
+                  "constant_1"
+                ]
+              }
+            ]
+          },
+          "measurements": {
+            "total_s": 8.263,
+            "verify_s": 0.95,
+            "load_s": 1.878,
+            "peak_worker_rss_kib": 715664,
+            "reaped": true,
+            "calls": [
+              {
+                "candidate": [
+                  "Cutting",
+                  [
+                    [
+                      "Length",
+                      8
+                    ],
+                    [
+                      "Offcut",
+                      2
+                    ]
+                  ],
+                  [
+                    [
+                      "Third of remainder",
+                      "(a-b)/3"
+                    ]
+                  ]
+                ],
+                "validation_error": null,
+                "inference_s": 4.785,
+                "usage": {
+                  "completion_tokens": 30,
+                  "prompt_tokens": 167,
+                  "total_tokens": 197,
+                  "prompt_tokens_details": {
+                    "cached_tokens": 0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "case": "seedling",
+          "program_returned": true,
+          "semantic_pass": false,
+          "exact_labels_pass": false,
+          "scenarios": [
+            {
+              "actual": [
+                2.0
+              ],
+              "expected": [
+                24
+              ],
+              "pass": false
+            },
+            {
+              "actual": [
+                -14.0
+              ],
+              "expected": [
+                12
+              ],
+              "pass": false
+            },
+            {
+              "actual": [
+                0.0
+              ],
+              "expected": [
+                27
+              ],
+              "pass": false
+            }
+          ],
+          "defaults_ok": false,
+          "labels_ok": false,
+          "compiled_program": {
+            "version": 1,
+            "title": "Cutting",
+            "fields": [
+              {
+                "id": "a",
+                "label": "Length",
+                "kind": "number",
+                "default": 8
+              },
+              {
+                "id": "b",
+                "label": "Offcut",
+                "kind": "number",
+                "default": 2
+              },
+              {
+                "id": "constant_1",
+                "label": "Constant 3",
+                "kind": "number",
+                "default": 3
+              }
+            ],
+            "outputs": [
+              {
+                "id": "step_1",
+                "label": "Third of remainder \u00b7 step 1",
+                "op": "subtract",
+                "args": [
+                  "a",
+                  "b"
+                ]
+              },
+              {
+                "id": "r1",
+                "label": "Third of remainder",
+                "op": "divide",
+                "args": [
+                  "step_1",
+                  "constant_1"
+                ]
+              }
+            ]
+          },
+          "measurements": {
+            "total_s": 3.157,
+            "verify_s": 0.337,
+            "load_s": 0.826,
+            "peak_worker_rss_kib": 715384,
+            "reaped": true,
+            "calls": [
+              {
+                "candidate": [
+                  "Cutting",
+                  [
+                    [
+                      "Length",
+                      8
+                    ],
+                    [
+                      "Offcut",
+                      2
+                    ]
+                  ],
+                  [
+                    [
+                      "Third of remainder",
+                      "(a-b)/3"
+                    ]
+                  ]
+                ],
+                "validation_error": null,
+                "inference_s": 1.874,
+                "usage": {
+                  "completion_tokens": 30,
+                  "prompt_tokens": 169,
+                  "total_tokens": 199,
+                  "prompt_tokens_details": {
+                    "cached_tokens": 0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "case": "soundings",
+          "program_returned": true,
+          "semantic_pass": false,
+          "exact_labels_pass": false,
+          "scenarios": [],
+          "error": "expected 1 ports, got 2",
+          "compiled_program": {
+            "version": 1,
+            "title": "Cutting",
+            "fields": [
+              {
+                "id": "a",
+                "label": "Length",
+                "kind": "number",
+                "default": 8
+              },
+              {
+                "id": "b",
+                "label": "Offcut",
+                "kind": "number",
+                "default": 2
+              },
+              {
+                "id": "constant_1",
+                "label": "Constant 3",
+                "kind": "number",
+                "default": 3
+              }
+            ],
+            "outputs": [
+              {
+                "id": "step_1",
+                "label": "Third of remainder \u00b7 step 1",
+                "op": "subtract",
+                "args": [
+                  "a",
+                  "b"
+                ]
+              },
+              {
+                "id": "r1",
+                "label": "Third of remainder",
+                "op": "divide",
+                "args": [
+                  "step_1",
+                  "constant_1"
+                ]
+              }
+            ]
+          },
+          "measurements": {
+            "total_s": 28.562,
+            "verify_s": 1.639,
+            "load_s": 1.643,
+            "peak_worker_rss_kib": 717356,
+            "reaped": true,
+            "calls": [
+              {
+                "candidate": [
+                  "Depth readings",
+                  [
+                    [
+                      "Min",
+                      31
+                    ],
+                    [
+                      "Max",
+                      48
+                    ]
+                  ],
+                  [
+                    [
+                      "Shallowest",
+                      "(31) - (48)"
+                    ],
+                    [
+                      "Deepest",
+                      "(48) - (31)"
+                    ]
+                  ]
+                ],
+                "validation_error": "a bounded calculation must depend on a declared input or output",
+                "inference_s": 8.709,
+                "usage": {
+                  "completion_tokens": 52,
+                  "prompt_tokens": 219,
+                  "total_tokens": 271,
+                  "prompt_tokens_details": {
+                    "cached_tokens": 0
+                  }
+                }
+              },
+              {
+                "candidate": [
+                  "Cutting",
+                  [
+                    [
+                      "Length",
+                      8
+                    ],
+                    [
+                      "Offcut",
+                      2
+                    ]
+                  ],
+                  [
+                    [
+                      "Third of remainder",
+                      "(a-b)/3"
+                    ]
+                  ]
+                ],
+                "validation_error": null,
+                "inference_s": 15.53,
+                "usage": {
+                  "completion_tokens": 30,
+                  "prompt_tokens": 246,
+                  "total_tokens": 276,
+                  "prompt_tokens_details": {
+                    "cached_tokens": 0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "case": "weighing",
+          "program_returned": true,
+          "semantic_pass": false,
+          "exact_labels_pass": false,
+          "scenarios": [],
+          "error": "expected 1 ports, got 3",
+          "compiled_program": {
+            "version": 1,
+            "title": "Parcel weights",
+            "fields": [
+              {
+                "id": "a",
+                "label": "Sum",
+                "kind": "number",
+                "default": 18
+              },
+              {
+                "id": "b",
+                "label": "Sum",
+                "kind": "number",
+                "default": 7
+              },
+              {
+                "id": "c",
+                "label": "Sum",
+                "kind": "number",
+                "default": 42
+              }
+            ],
+            "outputs": [
+              {
+                "id": "step_1",
+                "label": "Total load \u00b7 step 1",
+                "op": "add",
+                "args": [
+                  "a",
+                  "b"
+                ]
+              },
+              {
+                "id": "r1",
+                "label": "Total load",
+                "op": "add",
+                "args": [
+                  "step_1",
+                  "c"
+                ]
+              }
+            ]
+          },
+          "measurements": {
+            "total_s": 3.537,
+            "verify_s": 0.338,
+            "load_s": 1.016,
+            "peak_worker_rss_kib": 716856,
+            "reaped": true,
+            "calls": [
+              {
+                "candidate": [
+                  "Parcel weights",
+                  [
+                    [
+                      "Sum",
+                      18
+                    ],
+                    [
+                      "Sum",
+                      7
+                    ],
+                    [
+                      "Sum",
+                      42
+                    ]
+                  ],
+                  [
+                    [
+                      "Total load",
+                      "(a+b+c)"
+                    ]
+                  ]
+                ],
+                "validation_error": null,
+                "inference_s": 2.115,
+                "usage": {
+                  "completion_tokens": 39,
+                  "prompt_tokens": 212,
+                  "total_tokens": 251,
+                  "prompt_tokens_details": {
+                    "cached_tokens": 0
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "qwen3.5-2b": {
+      "sha256": "aaf42c8b7c3cab2bf3d69c355048d4a0ee9973d48f16c731c0520ee914699223",
+      "metrics_supported": {
+        "n": 8,
+        "schema_valid": 6,
+        "semantic_3_point_pass": 2,
+        "strict_label_and_semantic_pass": 0,
+        "verified_points": 6,
+        "total_points": 24,
+        "median_total_s": 13.958,
+        "range_s": [
+          6.271,
+          36.185
+        ],
+        "median_peak_worker_rss_kib": 1448882.0,
+        "max_peak_worker_rss_kib": 1457316,
+        "two_attempts": 4,
+        "all_workers_reaped": true
+      },
+      "unsupported_control_returned_program": true,
+      "cases": [
+        {
+          "case": "boothnoise",
+          "program_returned": true,
+          "semantic_pass": true,
+          "exact_labels_pass": false,
+          "scenarios": [
+            {
+              "actual": [
+                41.0
+              ],
+              "expected": [
+                41.0
+              ],
+              "pass": true
+            },
+            {
+              "actual": [
+                17.0
+              ],
+              "expected": [
+                17.0
+              ],
+              "pass": true
+            },
+            {
+              "actual": [
+                6.5
+              ],
+              "expected": [
+                6.5
+              ],
+              "pass": true
+            }
+          ],
+          "defaults_ok": true,
+          "labels_ok": false,
+          "compiled_program": {
+            "version": 1,
+            "title": "Average noise",
+            "fields": [
+              {
+                "id": "a",
+                "label": "Noise readings",
+                "kind": "number_list",
+                "default": [
+                  22,
+                  38,
+                  45,
+                  59
+                ]
+              }
+            ],
+            "outputs": [
+              {
+                "id": "step_1",
+                "label": "Mean of list \u00b7 step 1",
+                "op": "sum",
+                "args": [
+                  "a"
+                ]
+              },
+              {
+                "id": "step_2",
+                "label": "Mean of list \u00b7 step 2",
+                "op": "count",
+                "args": [
+                  "a"
+                ]
+              },
+              {
+                "id": "r1",
+                "label": "Mean of list",
+                "op": "divide",
+                "args": [
+                  "step_1",
+                  "step_2"
+                ]
+              }
+            ]
+          },
+          "measurements": {
+            "total_s": 6.271,
+            "verify_s": 0.73,
+            "load_s": 0.713,
+            "peak_worker_rss_kib": 1412124,
+            "reaped": true,
+            "calls": [
+              {
+                "candidate": [
+                  "Average noise",
+                  [
+                    [
+                      "Noise readings",
+                      [
+                        22,
+                        38,
+                        45,
+                        59
+                      ]
+                    ]
+                  ],
+                  [
+                    [
+                      "Mean of list",
+                      "sum(a)/count(a)"
+                    ]
+                  ]
+                ],
+                "validation_error": null,
+                "inference_s": 4.71,
+                "usage": {
+                  "completion_tokens": 40,
+                  "prompt_tokens": 218,
+                  "total_tokens": 258,
+                  "prompt_tokens_details": {
+                    "cached_tokens": 0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "case": "custody",
+          "program_returned": true,
+          "semantic_pass": false,
+          "exact_labels_pass": false,
+          "scenarios": [],
+          "error": "expected 1 ports, got 2",
+          "compiled_program": {
+            "version": 1,
+            "title": "Safe Storage",
+            "fields": [
+              {
+                "id": "a",
+                "label": "Cabinet capacity",
+                "kind": "number",
+                "default": 82
+              },
+              {
+                "id": "b",
+                "label": "Occupied positions",
+                "kind": "number",
+                "default": 37
+              },
+              {
+                "id": "constant_1",
+                "label": "Constant 0",
+                "kind": "number",
+                "default": 0
+              }
+            ],
+            "outputs": [
+              {
+                "id": "r1",
+                "label": "Open positions",
+                "op": "subtract",
+                "args": [
+                  "a",
+                  "b"
+                ]
+              },
+              {
+                "id": "step_1",
+                "label": "Check Overflow \u00b7 step 1",
+                "op": "subtract",
+                "args": [
+                  "a",
+                  "b"
+                ]
+              },
+              {
+                "id": "r2",
+                "label": "Check Overflow",
+                "op": "equals",
+                "args": [
+                  "step_1",
+                  "constant_1"
+                ]
+              }
+            ]
+          },
+          "measurements": {
+            "total_s": 36.185,
+            "verify_s": 13.25,
+            "load_s": 5.6,
+            "peak_worker_rss_kib": 1448880,
+            "reaped": true,
+            "calls": [
+              {
+                "candidate": [
+                  "Safe Storage",
+                  [
+                    [
+                      "Cabinet capacity",
+                      82
+                    ],
+                    [
+                      "Occupied positions",
+                      37
+                    ]
+                  ],
+                  [
+                    [
+                      "Open positions",
+                      "82-37"
+                    ]
+                  ]
+                ],
+                "validation_error": "a bounded calculation must depend on a declared input or output",
+                "inference_s": 6.636,
+                "usage": {
+                  "completion_tokens": 34,
+                  "prompt_tokens": 185,
+                  "total_tokens": 219,
+                  "prompt_tokens_details": {
+                    "cached_tokens": 0
+                  }
+                }
+              },
+              {
+                "candidate": [
+                  "Safe Storage",
+                  [
+                    [
+                      "Cabinet capacity",
+                      82
+                    ],
+                    [
+                      "Occupied positions",
+                      37
+                    ]
+                  ],
+                  [
+                    [
+                      "Open positions",
+                      "(a-b)"
+                    ],
+                    [
+                      "Check Overflow",
+                      "(a-b) == 0"
+                    ]
+                  ]
+                ],
+                "validation_error": null,
+                "inference_s": 10.153,
+                "usage": {
+                  "completion_tokens": 45,
+                  "prompt_tokens": 212,
+                  "total_tokens": 257,
+                  "prompt_tokens_details": {
+                    "cached_tokens": 0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "case": "drying",
+          "program_returned": false,
+          "semantic_pass": false,
+          "exact_labels_pass": false,
+          "scenarios": [],
+          "error": "The selected model produced two invalid candidates. Simplify the calculation or choose another model.",
+          "compiled_program": null,
+          "measurements": {
+            "total_s": 13.874,
+            "verify_s": 0.712,
+            "load_s": 1.094,
+            "peak_worker_rss_kib": 1448884,
+            "reaped": true,
+            "calls": [
+              {
+                "candidate": [
+                  "Trays",
+                  [
+                    [
+                      "Trays",
+                      11
+                    ],
+                    [
+                      "Slots per tray",
+                      14
+                    ],
+                    [
+                      "Reserved slots",
+                      19
+                    ]
+                  ],
+                  [
+                    [
+                      "Free slots",
+                      "11 * 14 - 19"
+                    ]
+                  ]
+                ],
+                "validation_error": "a bounded calculation must depend on a declared input or output",
+                "inference_s": 4.674,
+                "usage": {
+                  "completion_tokens": 46,
+                  "prompt_tokens": 175,
+                  "total_tokens": 221,
+                  "prompt_tokens_details": {
+                    "cached_tokens": 0
+                  }
+                }
+              },
+              {
+                "candidate": [
+                  "Drying Rack Capacity",
+                  [
+                    [
+                      "Trays",
+                      11
+                    ],
+                    [
+                      "Slots per tray",
+                      14
+                    ],
+                    [
+                      "Reserved slots",
+                      19
+                    ],
+                    [
+                      "Free slots",
+                      "Trays * Slots per tray - Reserved slots"
+                    ]
+                  ],
+                  [
+                    [
+                      "Total capacity",
+                      "a * b"
+                    ],
+                    [
+                      "Total reserved",
+                      "c * d"
+                    ],
+                    [
+                      "Total free",
+                      "a * b - c * d"
+                    ]
+                  ]
+                ],
+                "validation_error": "multiply has incompatible operand types",
+                "inference_s": 7.273,
+                "usage": {
+                  "completion_tokens": 85,
+                  "prompt_tokens": 202,
+                  "total_tokens": 287,
+                  "prompt_tokens_details": {
+                    "cached_tokens": 0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "case": "emulsion",
+          "program_returned": false,
+          "semantic_pass": false,
+          "exact_labels_pass": false,
+          "scenarios": [],
+          "error": "The selected model produced two invalid candidates. Simplify the calculation or choose another model.",
+          "compiled_program": null,
+          "measurements": {
+            "total_s": 12.529,
+            "verify_s": 0.747,
+            "load_s": 1.154,
+            "peak_worker_rss_kib": 1457316,
+            "reaped": true,
+            "calls": [
+              {
+                "candidate": [
+                  "Bath volume",
+                  [
+                    [
+                      "Concentrate",
+                      17
+                    ],
+                    [
+                      "Factor",
+                      8
+                    ]
+                  ],
+                  [
+                    [
+                      "Formula",
+                      "(17 * 8)"
+                    ]
+                  ]
+                ],
+                "validation_error": "a bounded calculation must depend on a declared input or output",
+                "inference_s": 5.32,
+                "usage": {
+                  "completion_tokens": 33,
+                  "prompt_tokens": 168,
+                  "total_tokens": 201,
+                  "prompt_tokens_details": {
+                    "cached_tokens": 0
+                  }
+                }
+              },
+              {
+                "candidate": [
+                  "Bath Volume",
+                  [
+                    [
+                      "Concentrate",
+                      17
+                    ],
+                    [
+                      "Factor",
+                      8
+                    ]
+                  ],
+                  [
+                    [
+                      "Bath Volume",
+                      "17*8"
+                    ]
+                  ]
+                ],
+                "validation_error": "a bounded calculation must depend on a declared input or output",
+                "inference_s": 5.169,
+                "usage": {
+                  "completion_tokens": 32,
+                  "prompt_tokens": 195,
+                  "total_tokens": 227,
+                  "prompt_tokens_details": {
+                    "cached_tokens": 0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "case": "kiln",
+          "program_returned": true,
+          "semantic_pass": false,
+          "exact_labels_pass": false,
+          "scenarios": [],
+          "error": "expected 2 ports, got 1",
+          "compiled_program": {
+            "version": 1,
+            "title": "Firing charge",
+            "fields": [
+              {
+                "id": "a",
+                "label": "Hours",
+                "kind": "number",
+                "default": 7
+              },
+              {
+                "id": "b",
+                "label": "Hourly charge",
+                "kind": "number",
+                "default": 23
+              },
+              {
+                "id": "c",
+                "label": "Formula",
+                "kind": "number",
+                "default": 7
+              }
+            ],
+            "outputs": [
+              {
+                "id": "step_1",
+                "label": "Total invoice \u00b7 step 1",
+                "op": "multiply",
+                "args": [
+                  "a",
+                  "b"
+                ]
+              },
+              {
+                "id": "r1",
+                "label": "Total invoice",
+                "op": "add",
+                "args": [
+                  "step_1",
+                  "c"
+                ]
+              }
+            ]
+          },
+          "measurements": {
+            "total_s": 15.706,
+            "verify_s": 2.291,
+            "load_s": 2.898,
+            "peak_worker_rss_kib": 1449236,
+            "reaped": true,
+            "calls": [
+              {
+                "candidate": [
+                  "Firing charge",
+                  [
+                    [
+                      "Hours",
+                      7
+                    ],
+                    [
+                      "Hourly charge",
+                      23
+                    ],
+                    [
+                      "Formula",
+                      7
+                    ]
+                  ],
+                  [
+                    [
+                      "Total invoice",
+                      "((a*b)+c)"
+                    ]
+                  ]
+                ],
+                "validation_error": null,
+                "inference_s": 10.347,
+                "usage": {
+                  "completion_tokens": 39,
+                  "prompt_tokens": 186,
+                  "total_tokens": 225,
+                  "prompt_tokens_details": {
+                    "cached_tokens": 0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "case": "plinth",
+          "program_returned": true,
+          "semantic_pass": true,
+          "exact_labels_pass": false,
+          "scenarios": [
+            {
+              "actual": [
+                66
+              ],
+              "expected": [
+                66
+              ],
+              "pass": true
+            },
+            {
+              "actual": [
+                -9
+              ],
+              "expected": [
+                -9
+              ],
+              "pass": true
+            },
+            {
+              "actual": [
+                0
+              ],
+              "expected": [
+                0
+              ],
+              "pass": true
+            }
+          ],
+          "defaults_ok": true,
+          "labels_ok": false,
+          "compiled_program": {
+            "version": 1,
+            "title": "Pedestal gap",
+            "fields": [
+              {
+                "id": "a",
+                "label": "Plinth width",
+                "kind": "number",
+                "default": 109
+              },
+              {
+                "id": "b",
+                "label": "Sculpture width",
+                "kind": "number",
+                "default": 43
+              }
+            ],
+            "outputs": [
+              {
+                "id": "r1",
+                "label": "Difference",
+                "op": "subtract",
+                "args": [
+                  "a",
+                  "b"
+                ]
+              }
+            ]
+          },
+          "measurements": {
+            "total_s": 14.708,
+            "verify_s": 1.629,
+            "load_s": 2.484,
+            "peak_worker_rss_kib": 1448648,
+            "reaped": true,
+            "calls": [
+              {
+                "candidate": [
+                  "Pedestal gap",
+                  [
+                    [
+                      "Plinth width",
+                      109
+                    ],
+                    [
+                      "Sculpture width",
+                      43
+                    ]
+                  ],
+                  [
+                    [
+                      "Difference",
+                      "(a-b)"
+                    ]
+                  ]
+                ],
+                "validation_error": null,
+                "inference_s": 10.305,
+                "usage": {
+                  "completion_tokens": 36,
+                  "prompt_tokens": 167,
+                  "total_tokens": 203,
+                  "prompt_tokens_details": {
+                    "cached_tokens": 0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "case": "seedling",
+          "program_returned": true,
+          "semantic_pass": false,
+          "exact_labels_pass": false,
+          "scenarios": [],
+          "error": "expected 2 ports, got 3",
+          "compiled_program": {
+            "version": 1,
+            "title": "Seedling Shipment",
+            "fields": [
+              {
+                "id": "a",
+                "label": "Requested seedlings",
+                "kind": "number",
+                "default": 39
+              },
+              {
+                "id": "b",
+                "label": "Hardened seedlings",
+                "kind": "number",
+                "default": 24
+              },
+              {
+                "id": "c",
+                "label": "Ready to ship",
+                "kind": "text",
+                "default": "min(a,b)"
+              }
+            ],
+            "outputs": [
+              {
+                "id": "r1",
+                "label": "Cutting",
+                "op": "min",
+                "args": [
+                  "a",
+                  "b"
+                ]
+              },
+              {
+                "id": "r2",
+                "label": "Cutting",
+                "op": "min",
+                "args": [
+                  "a",
+                  "b"
+                ]
+              }
+            ]
+          },
+          "measurements": {
+            "total_s": 10.85,
+            "verify_s": 1.287,
+            "load_s": 1.028,
+            "peak_worker_rss_kib": 1448548,
+            "reaped": true,
+            "calls": [
+              {
+                "candidate": [
+                  "Seedling Shipment",
+                  [
+                    [
+                      "Requested seedlings",
+                      39
+                    ],
+                    [
+                      "Hardened seedlings",
+                      24
+                    ],
+                    [
+                      "Ready to ship",
+                      "min(a,b)"
+                    ]
+                  ],
+                  [
+                    [
+                      "Cutting",
+                      "min(a,b)"
+                    ],
+                    [
+                      "Cutting",
+                      "min(a,b)"
+                    ]
+                  ]
+                ],
+                "validation_error": null,
+                "inference_s": 8.414,
+                "usage": {
+                  "completion_tokens": 61,
+                  "prompt_tokens": 169,
+                  "total_tokens": 230,
+                  "prompt_tokens_details": {
+                    "cached_tokens": 0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "case": "soundings",
+          "program_returned": true,
+          "semantic_pass": false,
+          "exact_labels_pass": false,
+          "scenarios": [],
+          "error": "expected 1 ports, got 2",
+          "compiled_program": {
+            "version": 1,
+            "title": "Depth readings",
+            "fields": [
+              {
+                "id": "a",
+                "label": "Min",
+                "kind": "number",
+                "default": 31
+              },
+              {
+                "id": "b",
+                "label": "Max",
+                "kind": "number",
+                "default": 48
+              }
+            ],
+            "outputs": [
+              {
+                "id": "r1",
+                "label": "Shallowest",
+                "op": "min",
+                "args": [
+                  "a",
+                  "b"
+                ]
+              }
+            ]
+          },
+          "measurements": {
+            "total_s": 84.075,
+            "verify_s": 8.099,
+            "load_s": 26.497,
+            "peak_worker_rss_kib": 1449216,
+            "reaped": true,
+            "calls": [
+              {
+                "candidate": [
+                  "Depth readings",
+                  [
+                    [
+                      "Min",
+                      31
+                    ],
+                    [
+                      "Max",
+                      48
+                    ]
+                  ],
+                  [
+                    [
+                      "Shallowest",
+                      "min(a,b)"
+                    ]
+                  ]
+                ],
+                "validation_error": null,
+                "inference_s": 49.129,
+                "usage": {
+                  "completion_tokens": 30,
+                  "prompt_tokens": 219,
+                  "total_tokens": 249,
+                  "prompt_tokens_details": {
+                    "cached_tokens": 0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "case": "weighing",
+          "program_returned": true,
+          "semantic_pass": false,
+          "exact_labels_pass": false,
+          "scenarios": [],
+          "error": "expected 1 ports, got 3",
+          "compiled_program": {
+            "version": 1,
+            "title": "Parcel Weights",
+            "fields": [
+              {
+                "id": "a",
+                "label": "Weight",
+                "kind": "number",
+                "default": 18
+              },
+              {
+                "id": "b",
+                "label": "Weight",
+                "kind": "number",
+                "default": 7
+              },
+              {
+                "id": "c",
+                "label": "Weight",
+                "kind": "number",
+                "default": 42
+              }
+            ],
+            "outputs": [
+              {
+                "id": "step_1",
+                "label": "Total Load \u00b7 step 1",
+                "op": "add",
+                "args": [
+                  "a",
+                  "b"
+                ]
+              },
+              {
+                "id": "r1",
+                "label": "Total Load",
+                "op": "add",
+                "args": [
+                  "step_1",
+                  "c"
+                ]
+              }
+            ]
+          },
+          "measurements": {
+            "total_s": 14.042,
+            "verify_s": 1.295,
+            "load_s": 0.914,
+            "peak_worker_rss_kib": 1449744,
+            "reaped": true,
+            "calls": [
+              {
+                "candidate": [
+                  "Total load",
+                  [
+                    [
+                      "Parcel weights",
+                      [
+                        18,
+                        7,
+                        42
+                      ]
+                    ],
+                    [
+                      "Sum of weights",
+                      "sum(a)"
+                    ]
+                  ],
+                  [
+                    [
+                      "Parcel weights",
+                      "a+b+c"
+                    ],
+                    [
+                      "Sum of weights",
+                      "sum(a)"
+                    ]
+                  ]
+                ],
+                "validation_error": "c does not name a declared input or preceding output",
+                "inference_s": 6.099,
+                "usage": {
+                  "completion_tokens": 56,
+                  "prompt_tokens": 212,
+                  "total_tokens": 268,
+                  "prompt_tokens_details": {
+                    "cached_tokens": 0
+                  }
+                }
+              },
+              {
+                "candidate": [
+                  "Parcel Weights",
+                  [
+                    [
+                      "Weight",
+                      18
+                    ],
+                    [
+                      "Weight",
+                      7
+                    ],
+                    [
+                      "Weight",
+                      42
+                    ]
+                  ],
+                  [
+                    [
+                      "Total Load",
+                      "a+b+c"
+                    ]
+                  ]
+                ],
+                "validation_error": null,
+                "inference_s": 5.49,
+                "usage": {
+                  "completion_tokens": 47,
+                  "prompt_tokens": 238,
+                  "total_tokens": 285,
+                  "prompt_tokens_details": {
+                    "cached_tokens": 0
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}
