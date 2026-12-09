@@ -1,0 +1,286 @@
+{
+  "image": "core-graphics-internal.qcow2",
+  "base_sha256_after": "44c9bdc437820d97f6e10bde6216d72d6af02915a1f01fff5edeca7df58496cb",
+  "base_bytes": 976420864,
+  "image_source_commit": "d8a97ab500813ec153803bdcfc8b56485996e2ae",
+  "image_check": [
+    "No errors were found on the image.",
+    "41590/262144 = 15.87% allocated, 97.55% fragmented, 96.48% compressed clusters",
+    "Image end offset: 976420864"
+  ],
+  "trial_child_check": [
+    "No errors were found on the image.",
+    "448/262144 = 0.17% allocated, 36.83% fragmented, 0.00% compressed clusters",
+    "Image end offset: 30343168"
+  ],
+  "read_only_iso_sha256": "930af6cad423ea28ddd296cc14c8a7ada31f829185c99cceba4d10726cd74edd",
+  "read_only_iso_contents": {
+    "printing.json": "d3b67bde788383e76646537eb347cf39f898a2661066b79d71b39ddee9243704",
+    "bring.py": "186c15af245ec5b075ccfc719000884b6f93fd970a1f145298de1480854e3587"
+  },
+  "original_host_architecture": "x86_64",
+  "original_host_objective_id": "7f81b561cd034703a5c572e4d759e020",
+  "guest_architecture": "aarch64",
+  "guest_import_uid": 1000,
+  "guest_objective_id": "3a4d0e07b7b142ff821231a2423cd803",
+  "guest_evaluator": "vektor-sis1/1",
+  "guest_capability": {
+    "id": "3a4d0e07b7b142ff821231a2423cd803",
+    "version": 1,
+    "program_sha256": "897a2dbe9705ea4d73858b3cf2826369b4458c41ce887a183f30259ccfa482e0"
+  },
+  "offline_readback_snapshots": [
+    {
+      "revision": 1,
+      "updated_at": "2026-12-09T09:04:51.552088+00:00",
+      "values": {
+        "in_sheets": 15,
+        "in_copies": 31,
+        "in_spoilage": 22
+      },
+      "results": {
+        "step_1": 465,
+        "out_usable_impressions": 443
+      },
+      "trace": {
+        "changed_fields": [
+          "in_sheets",
+          "in_copies",
+          "in_spoilage"
+        ],
+        "recomputed": [
+          "step_1",
+          "out_usable_impressions"
+        ],
+        "reused": [],
+        "shared": {},
+        "dispatches": 1
+      }
+    },
+    {
+      "revision": 2,
+      "updated_at": "2026-12-09T09:12:37.190373+00:00",
+      "values": {
+        "in_copies": 31,
+        "in_sheets": 26.0,
+        "in_spoilage": 22
+      },
+      "results": {
+        "out_usable_impressions": 784.0,
+        "step_1": 806.0
+      },
+      "trace": {
+        "changed_fields": [
+          "in_sheets"
+        ],
+        "dispatches": 1,
+        "recomputed": [
+          "step_1",
+          "out_usable_impressions"
+        ],
+        "reused": [],
+        "shared": {}
+      }
+    },
+    {
+      "revision": 5,
+      "updated_at": "2026-12-09T09:22:28.092158+00:00",
+      "values": {
+        "in_copies": 34.0,
+        "in_sheets": 26.0,
+        "in_spoilage": 1.0
+      },
+      "results": {
+        "out_usable_impressions": 883.0,
+        "step_1": 884.0
+      },
+      "trace": {
+        "changed_fields": [
+          "in_copies",
+          "in_spoilage"
+        ],
+        "dispatches": 1,
+        "recomputed": [
+          "step_1",
+          "out_usable_impressions"
+        ],
+        "reused": [],
+        "shared": {}
+      }
+    }
+  ],
+  "guest_boot_ids": [
+    "4c04b012-b6bb-405a-9398-abc654d91afe",
+    "e54489ae-105e-44be-9086-94a8918f3ddf"
+  ],
+  "first_start_utc": "2026-12-09T08:58:52.579Z",
+  "first_powerdown_request_utc": "2026-12-09T09:12:53.721Z",
+  "second_start_utc": "2026-12-09T09:13:04.199Z",
+  "second_powerdown_request_utc": "2026-12-09T09:23:34.954Z",
+  "first_actual_argv": {
+    "qemu": "qemu-system-aarch64",
+    "arguments": [
+      "-machine",
+      "virt,gic-version=3",
+      "-accel",
+      "tcg,tb-size=512",
+      "-cpu",
+      "max,sve=off,sme=off",
+      "-smp",
+      "4",
+      "-m",
+      "4096",
+      "-bios",
+      "/workspace/work/pkg/root/usr/share/qemu-efi-aarch64/QEMU_EFI.fd",
+      "-nodefaults",
+      "-no-reboot",
+      "-device",
+      "virtio-gpu-pci",
+      "-display",
+      "none",
+      "-device",
+      "qemu-xhci",
+      "-device",
+      "usb-kbd",
+      "-device",
+      "usb-tablet",
+      "-drive",
+      "if=none,id=system,format=qcow2,file=/workspace/work/core-replay/child.qcow2",
+      "-device",
+      "virtio-blk-pci,drive=system,bootindex=0",
+      "-nic",
+      "none",
+      "-qmp",
+      "unix:/workspace/work/core-replay/first/qmp.sock,server=on,wait=off",
+      "-chardev",
+      "socket,id=serial,path=/workspace/work/core-replay/first/tty.sock,server=on,wait=off,logfile=/workspace/work/core-replay/first/serial.log",
+      "-serial",
+      "chardev:serial",
+      "-device",
+      "virtio-scsi-pci,id=qa_scsi",
+      "-drive",
+      "if=none,id=qa_cd,media=cdrom,format=raw,readonly=on,file=/workspace/work/core-replay/input.iso",
+      "-device",
+      "scsi-cd,bus=qa_scsi.0,drive=qa_cd"
+    ],
+    "host_nice": 19,
+    "source": "read actual running emulator argv from /proc",
+    "host_affinity": [
+      4
+    ]
+  },
+  "second_actual_argv": {
+    "qemu": "qemu-system-aarch64",
+    "arguments": [
+      "-machine",
+      "virt,gic-version=3",
+      "-accel",
+      "tcg,tb-size=512",
+      "-cpu",
+      "max,sve=off,sme=off",
+      "-smp",
+      "4",
+      "-m",
+      "4096",
+      "-bios",
+      "/workspace/work/pkg/root/usr/share/qemu-efi-aarch64/QEMU_EFI.fd",
+      "-nodefaults",
+      "-no-reboot",
+      "-device",
+      "virtio-gpu-pci",
+      "-display",
+      "none",
+      "-device",
+      "qemu-xhci",
+      "-device",
+      "usb-kbd",
+      "-device",
+      "usb-tablet",
+      "-drive",
+      "if=none,id=system,format=qcow2,file=/workspace/work/core-replay/child.qcow2",
+      "-device",
+      "virtio-blk-pci,drive=system,bootindex=0",
+      "-nic",
+      "none",
+      "-qmp",
+      "unix:/workspace/work/core-replay/second/qmp.sock,server=on,wait=off",
+      "-chardev",
+      "socket,id=serial,path=/workspace/work/core-replay/second/tty.sock,server=on,wait=off,logfile=/workspace/work/core-replay/second/serial.log",
+      "-serial",
+      "chardev:serial"
+    ],
+    "host_nice": 19,
+    "source": "read actual running emulator argv from /proc",
+    "host_affinity": [
+      1,
+      3
+    ]
+  },
+  "sqlite_readback_sha256": {
+    "boot1": "af62de5adc8cfed89cd90d4342b56e0917baabaab411eb07b8ada72e91475e2d",
+    "boot2": "469fdd858babb36787b23c0d2ff1e3d115330389e01b7b3e0819c4b8327da18b"
+  },
+  "sqlite_integrity_checks": [
+    "ok",
+    "ok"
+  ],
+  "model_selection_second_boot": {
+    "selected": "disabled",
+    "remote": {},
+    "runtime": true,
+    "models": [
+      {
+        "id": "qwen3.5-2b",
+        "name": "Qwen3.5 2B",
+        "filename": "Qwen3.5-2B-Q4_K_M.gguf",
+        "bytes": 1280835840,
+        "sha256": "aaf42c8b7c3cab2bf3d69c355048d4a0ee9973d48f16c731c0520ee914699223",
+        "repo": "unsloth/Qwen3.5-2B-GGUF",
+        "revision": "f6d5376be1edb4d416d56da11e5397a961aca8ae",
+        "base_repo": "Qwen/Qwen3.5-2B",
+        "base_revision": "15852e8c16360a2fea060d615a32b45270f8a8fc",
+        "quantization": "Q4_K_M",
+        "automatic": true,
+        "installed": false,
+        "bundled": false,
+        "selected": false
+      },
+      {
+        "id": "qwen3.5-0.8b",
+        "name": "Qwen3.5 0.8B",
+        "filename": "Qwen3.5-0.8B-Q4_K_M.gguf",
+        "bytes": 532517120,
+        "sha256": "bd258782e35f7f458f8aced1adc053e6e92e89bc735ba3be89d38a06121dc517",
+        "repo": "unsloth/Qwen3.5-0.8B-GGUF",
+        "revision": "6ab461498e2023f6e3c1baea90a8f0fe38ab64d0",
+        "base_repo": "Qwen/Qwen3.5-0.8B",
+        "base_revision": "2fc06364715b967f1860aea9cf38778875588b17",
+        "quantization": "Q4_K_M",
+        "automatic": true,
+        "installed": false,
+        "bundled": false,
+        "selected": false
+      },
+      {
+        "id": "qwen3.5-4b",
+        "name": "Qwen3.5 4B (larger machines)",
+        "filename": "Qwen3.5-4B-Q4_K_M.gguf",
+        "bytes": 2740937888,
+        "sha256": "00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4",
+        "repo": "unsloth/Qwen3.5-4B-GGUF",
+        "revision": "e87f176479d0855a907a41277aca2f8ee7a09523",
+        "base_repo": "Qwen/Qwen3.5-4B",
+        "base_revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+        "quantization": "Q4_K_M",
+        "automatic": false,
+        "installed": false,
+        "bundled": false,
+        "selected": false
+      }
+    ]
+  },
+  "guest_serial_powerdown_lines": {
+    "first": "  829.657680] reboot: Power down",
+    "second": "  654.017629] reboot: Power down"
+  }
+}
