@@ -71,7 +71,7 @@ ColumnLayout {
         visible: !view.searching
         Layout.fillWidth: true
         Layout.fillHeight: true
-        color: Optical.dark ? "#763b3c3e" : "#55ffffff"
+        color: Optical.dark ? "#763b3c3e" : surfaceMaterial.filtered ? "#30ffffff" : "#55ffffff"
         radius: 17
         ColumnLayout {
             anchors.fill: parent
