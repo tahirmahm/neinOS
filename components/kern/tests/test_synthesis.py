@@ -44,7 +44,7 @@ class SynthesisTests(unittest.TestCase):
             return {"choices": [{"finish_reason": "stop", "message": {"content": json.dumps(OK)}}]}
 
         with patch.object(synthesis, "request", side_effect=generate):
-            program, _ = synthesis.completion("socket", [], synthesis.time.monotonic() + 1, 1, synthesis.GRAMMAR, validate)
+            program = synthesis.completion("socket", [], synthesis.time.monotonic() + 1, 1, synthesis.GRAMMAR, validate)
         self.assertEqual(program, OK)
         bad = {**OK, "outputs": [{"id": "twice", "label": "Twice", "op": "add", "args": ["missing", "p"]}]}
         with patch.object(synthesis, "request", return_value={"choices": [

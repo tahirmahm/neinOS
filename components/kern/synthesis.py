@@ -166,7 +166,7 @@ def session(manager, model_fd, metrics, deadline, cancelled=None, diagnostics=Fa
                 raise SynthesisError("Model synthesis cancelled.")
 
 
-def completion(path, messages, deadline, attempt, grammar, check):
+def completion(path, messages, deadline, attempt, grammar, check, measurement=None):
     body = {"model": "kern", "messages": messages, "grammar": grammar,
             "chat_template_kwargs": {"enable_thinking": False}, "temperature": 0.0 if attempt == 1 else 0.2,
             "seed": 41 + attempt, "max_tokens": MAX_TOKENS, "stream": False}
@@ -175,12 +175,16 @@ def completion(path, messages, deadline, attempt, grammar, check):
         raise SynthesisError("Synthesis timed out. Try a smaller model or a shorter request.")
     result = request(path, "/v1/chat/completions", remaining, body)
     choice = result["choices"][0]
+    if measurement is not None:
+        measurement["tokens"] = result.get("usage", {})
     if choice["finish_reason"] != "stop":
         raise ValueError("the candidate exceeded the output token limit")
     candidate = json.loads(choice["message"]["content"])
+    if measurement is not None:
+        measurement["candidate"] = candidate
     if candidate is None:
         raise SynthesisError("This request is outside the worksheet instruction set. Describe editable inputs and a calculation.")
-    return check(candidate), result.get("usage", {})
+    return check(candidate)
 
 
 def _generate(prompt, system, grammar, check, manager, metrics, cancelled):
@@ -202,18 +206,24 @@ def _generate(prompt, system, grammar, check, manager, metrics, cancelled):
                 if cancelled and cancelled():
                     raise SynthesisError("Model synthesis cancelled.")
                 with session(manager, stream.fileno(), stats, deadline, cancelled, metrics is not None) as path:
+                    calls = stats["calls"] = []
                     for attempt in (1, 2):
                         stats["attempts"] = attempt
+                        measurement = {"attempt": attempt}
+                        calls.append(measurement)
+                        began = time.monotonic()
                         try:
-                            program, usage = completion(path, messages, deadline, attempt, grammar, check)
-                            stats["tokens"] = usage
-                            return program
+                            return completion(path, messages, deadline, attempt, grammar, check,
+                                              measurement if metrics is not None else None)
                         except (ValueError, KeyError, TypeError, IndexError, RecursionError) as exc:
+                            measurement["validation_error"] = str(exc)[:160]
                             if attempt == 2:
                                 raise SynthesisError("The local model produced two invalid candidates. Simplify the calculation or select a larger model.") from exc
                             # Only the validator's short error crosses back; never execute or trust model-proposed actions.
                             detail = str(exc)[:160]
                             messages.append({"role": "user", "content": f"Regenerate the whole worksheet. Fix this validation problem: {detail}"})
+                        finally:
+                            measurement["seconds"] = round(time.monotonic() - began, 3)
     except (ModelError, OSError, http.client.HTTPException) as exc:
         if isinstance(exc, ModelError):
             raise SynthesisError(str(exc)) from exc
