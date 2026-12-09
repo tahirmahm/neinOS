@@ -18,7 +18,7 @@ from neinos_ipc import RequestError, call
 HERE = Path(__file__).resolve().parent
 STATES = {"active": "Active", "inactive": "Inactive", "revoked": "Revoked"}
 RPC_ERRORS = {
-    "method_not_found": "Update neinOS to a version with the Fabric catalog.",
+    "method_unavailable": "Update neinOS to a version with the Fabric catalog.",
     "invalid_params": "The catalog rejected this request. Check the declaration and try again.",
     "invalid_manifest": "The catalog rejected this manifest.",
     "incompatible_plugin": "Choose a Fabric v1 manifest.",
@@ -33,6 +33,10 @@ RPC_ERRORS = {
     "plugin_output_too_large": "The result exceeded the plugin’s output limit. Try a shorter input.",
     "plugin_storage_unavailable": "The plugin catalog is unavailable. Try signing out and in again.",
     "denied": "The system denied this plugin action.",
+}
+STALE_CATALOG_ERRORS = {
+    "method_unavailable", "plugin_already_installed", "plugin_not_installed", "plugin_inactive",
+    "plugin_revoked", "plugin_storage_unavailable", "plugin_unavailable",
 }
 ACTION_NOTICES = {
     "install": "Plugin installed. Review its access to activate it.",
@@ -61,7 +65,7 @@ class PluginManager(QObject):
     changed = Signal()
     itemsChanged = Signal()
     appearanceChanged = Signal()
-    finished = Signal(str, object, str)
+    finished = Signal(str, object, str, bool)
 
     def __init__(self):
         super().__init__()
@@ -146,6 +150,7 @@ class PluginManager(QObject):
         future = self._pool.submit(call, method, params, timeout=5)
 
         def completed(job):
+            needs_refresh = False
             try:
                 result = job.result()
                 if not isinstance(result, dict):
@@ -153,20 +158,22 @@ class PluginManager(QObject):
                 error = ""
             except RequestError as failure:
                 result = None
+                needs_refresh = failure.code in STALE_CATALOG_ERRORS
                 error = RPC_ERRORS.get(failure.code, "The local service rejected this action. Refresh and try again.")
             except (OSError, ValueError, KeyError, RecursionError):
                 result = None
+                needs_refresh = True
                 error = "The plugin service did not respond. Refresh to check the current status."
             if not self._closing:
-                self.finished.emit(action, result, error)
+                self.finished.emit(action, result, error, needs_refresh)
 
         future.add_done_callback(completed)
 
-    @Slot(str, object, str)
-    def _receive(self, action, response, error):
+    @Slot(str, object, str, bool)
+    def _receive(self, action, response, error, needs_refresh):
         self._busy = False
         if error:
-            if action == "list":
+            if action == "list" or needs_refresh:
                 self._online = False
             self._announce(error, "error")
             return
@@ -179,9 +186,12 @@ class PluginManager(QObject):
             elif action == "invoke":
                 output = response["output"]
                 if output["kind"] == "text":
-                    self._output = {"text": output["text"] or "(empty result)"}
+                    text = output["text"]
+                elif output["kind"] == "statistics":
+                    text = "{words:,} words · {lines:,} lines · {bytes:,} bytes".format(**output)
                 else:
-                    self._output = {"text": "{words:,} words · {lines:,} lines · {bytes:,} bytes".format(**output)}
+                    raise ValueError("Unknown result kind")
+                self._output = {"ready": True, "text": text}
             elif action == "remove":
                 self._catalog.pop(response["id"], None)
             else:
@@ -263,6 +273,12 @@ class PluginManager(QObject):
             self._announce("The text is over 8 KiB. Shorten it and try again.", "error")
             return
         self._submit("invoke", "plugins.invoke", {"id": self._selected, "text": value})
+
+    @Slot()
+    def copyOutput(self):
+        if text := self._output.get("text"):
+            QGuiApplication.clipboard().setText(text)
+            self._announce("Result copied.", "success")
 
     @Slot()
     def close(self):
