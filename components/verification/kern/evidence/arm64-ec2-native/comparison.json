@@ -1,0 +1,66 @@
+{
+  "complete-2b": {
+    "seed": {
+      "model": "qwen3.5-2b",
+      "passed": true,
+      "generation_seconds": 18.248,
+      "import_and_selection_seconds": null,
+      "peak_model_rss_kib": 1457700,
+      "attempts": 1,
+      "rendered_and_stored_points": [
+        25.0,
+        28.0,
+        23.0
+      ],
+      "process_restart_model": "disabled",
+      "reopen_events": 0
+    },
+    "greenhouse": {
+      "model": "qwen3.5-2b",
+      "passed": true,
+      "generation_seconds": 15.981,
+      "import_and_selection_seconds": null,
+      "peak_model_rss_kib": 1457700,
+      "attempts": 1,
+      "rendered_and_stored_points": [
+        91.0,
+        104.0,
+        72.0
+      ],
+      "process_restart_model": "disabled",
+      "reopen_events": 0
+    }
+  },
+  "optional-08": {
+    "seed": {
+      "model": "qwen3.5-0.8b",
+      "passed": true,
+      "generation_seconds": 8.387,
+      "import_and_selection_seconds": 2.152,
+      "peak_model_rss_kib": 717588,
+      "attempts": 1,
+      "rendered_and_stored_points": [
+        25.0,
+        28.0,
+        23.0
+      ],
+      "process_restart_model": "disabled",
+      "reopen_events": 0
+    },
+    "greenhouse": {
+      "model": "qwen3.5-0.8b",
+      "passed": true,
+      "generation_seconds": 8.117,
+      "import_and_selection_seconds": 2.132,
+      "peak_model_rss_kib": 717592,
+      "attempts": 1,
+      "rendered_and_stored_points": [
+        91.0,
+        104.0,
+        72.0
+      ],
+      "process_restart_model": "disabled",
+      "reopen_events": 0
+    }
+  }
+}
