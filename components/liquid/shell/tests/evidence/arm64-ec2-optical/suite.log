@@ -1,0 +1,10 @@
+observe.py 0
+repeat.py 0
+preview2.py 0
+scenes.py 0
+Traceback (most recent call last):
+  File "/media/neinos/KERNTEST/scale.py", line 9, in <module>
+    from PySide6.QtTest import QTest
+ModuleNotFoundError: No module named 'PySide6.QtTest'
+scale.py 1
+retina.py 0

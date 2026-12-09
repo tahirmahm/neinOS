@@ -1,0 +1,603 @@
+{
+  "clean-desktop": {
+    "sha256": "e97c7c58a60a8d52efd1a71900191f47315a1a834b1ee3e969d495c142da2370",
+    "views": [
+      {
+        "app-id": "wallpaper",
+        "title": "layer-shell",
+        "geometry": {
+          "height": 900,
+          "width": 1440,
+          "x": 0,
+          "y": 0
+        },
+        "minimized": false,
+        "mapped": true
+      },
+      {
+        "app-id": "neinos-dock",
+        "title": "layer-shell",
+        "geometry": {
+          "height": 102,
+          "width": 620,
+          "x": 410,
+          "y": 786
+        },
+        "minimized": false,
+        "mapped": true
+      },
+      {
+        "app-id": "neinos-panel",
+        "title": "layer-shell",
+        "geometry": {
+          "height": 33,
+          "width": 1440,
+          "x": 0,
+          "y": 0
+        },
+        "minimized": false,
+        "mapped": true
+      },
+      {
+        "app-id": "org.neinos.Setup",
+        "title": "Setup",
+        "geometry": {
+          "height": 393,
+          "width": 686,
+          "x": 336,
+          "y": 222
+        },
+        "minimized": true,
+        "mapped": true
+      },
+      {
+        "app-id": "foot",
+        "title": "foot",
+        "geometry": {
+          "height": 526,
+          "width": 698,
+          "x": 326,
+          "y": 112
+        },
+        "minimized": true,
+        "mapped": true
+      },
+      {
+        "app-id": "thunar",
+        "title": "neinos - Thunar",
+        "geometry": {
+          "height": 598,
+          "width": 878,
+          "x": 169,
+          "y": 109
+        },
+        "minimized": true,
+        "mapped": true
+      },
+      {
+        "app-id": "thunar",
+        "title": "Pictures - Thunar",
+        "geometry": {
+          "height": 598,
+          "width": 878,
+          "x": 169,
+          "y": 109
+        },
+        "minimized": true,
+        "mapped": true
+      },
+      {
+        "app-id": "foot",
+        "title": "foot",
+        "geometry": {
+          "height": 526,
+          "width": 698,
+          "x": 371,
+          "y": 146
+        },
+        "minimized": true,
+        "mapped": true
+      }
+    ]
+  },
+  "clean-control": {
+    "sha256": "24d0c56afee4b2089871d02ff6435f6f3b298062566766570cf04bd6b74f056b",
+    "views": [
+      {
+        "app-id": "wallpaper",
+        "title": "layer-shell",
+        "geometry": {
+          "height": 900,
+          "width": 1440,
+          "x": 0,
+          "y": 0
+        },
+        "minimized": false,
+        "mapped": true
+      },
+      {
+        "app-id": "neinos-dock",
+        "title": "layer-shell",
+        "geometry": {
+          "height": 102,
+          "width": 620,
+          "x": 410,
+          "y": 786
+        },
+        "minimized": false,
+        "mapped": true
+      },
+      {
+        "app-id": "neinos-panel",
+        "title": "layer-shell",
+        "geometry": {
+          "height": 33,
+          "width": 1440,
+          "x": 0,
+          "y": 0
+        },
+        "minimized": false,
+        "mapped": true
+      },
+      {
+        "app-id": "org.neinos.Setup",
+        "title": "Setup",
+        "geometry": {
+          "height": 393,
+          "width": 686,
+          "x": 336,
+          "y": 222
+        },
+        "minimized": true,
+        "mapped": true
+      },
+      {
+        "app-id": "foot",
+        "title": "foot",
+        "geometry": {
+          "height": 526,
+          "width": 698,
+          "x": 326,
+          "y": 112
+        },
+        "minimized": true,
+        "mapped": true
+      },
+      {
+        "app-id": "thunar",
+        "title": "neinos - Thunar",
+        "geometry": {
+          "height": 598,
+          "width": 878,
+          "x": 169,
+          "y": 109
+        },
+        "minimized": true,
+        "mapped": true
+      },
+      {
+        "app-id": "thunar",
+        "title": "Pictures - Thunar",
+        "geometry": {
+          "height": 598,
+          "width": 878,
+          "x": 169,
+          "y": 109
+        },
+        "minimized": true,
+        "mapped": true
+      },
+      {
+        "app-id": "foot",
+        "title": "foot",
+        "geometry": {
+          "height": 526,
+          "width": 698,
+          "x": 371,
+          "y": 146
+        },
+        "minimized": true,
+        "mapped": true
+      },
+      {
+        "app-id": "org.neinos.ControlCentre",
+        "title": "Control Centre",
+        "geometry": {
+          "height": 372,
+          "width": 353,
+          "x": 1079,
+          "y": 41
+        },
+        "minimized": false,
+        "mapped": true
+      }
+    ]
+  },
+  "clean-searchlight": {
+    "sha256": "219cbff454bdbc92b1c403b9f11b769b15814e6248a0885047c7ce7a27b01243",
+    "views": [
+      {
+        "app-id": "wallpaper",
+        "title": "layer-shell",
+        "geometry": {
+          "height": 900,
+          "width": 1440,
+          "x": 0,
+          "y": 0
+        },
+        "minimized": false,
+        "mapped": true
+      },
+      {
+        "app-id": "neinos-dock",
+        "title": "layer-shell",
+        "geometry": {
+          "height": 102,
+          "width": 620,
+          "x": 410,
+          "y": 786
+        },
+        "minimized": false,
+        "mapped": true
+      },
+      {
+        "app-id": "neinos-panel",
+        "title": "layer-shell",
+        "geometry": {
+          "height": 33,
+          "width": 1440,
+          "x": 0,
+          "y": 0
+        },
+        "minimized": false,
+        "mapped": true
+      },
+      {
+        "app-id": "org.neinos.Setup",
+        "title": "Setup",
+        "geometry": {
+          "height": 393,
+          "width": 686,
+          "x": 336,
+          "y": 222
+        },
+        "minimized": true,
+        "mapped": true
+      },
+      {
+        "app-id": "foot",
+        "title": "foot",
+        "geometry": {
+          "height": 526,
+          "width": 698,
+          "x": 326,
+          "y": 112
+        },
+        "minimized": true,
+        "mapped": true
+      },
+      {
+        "app-id": "thunar",
+        "title": "neinos - Thunar",
+        "geometry": {
+          "height": 598,
+          "width": 878,
+          "x": 169,
+          "y": 109
+        },
+        "minimized": true,
+        "mapped": true
+      },
+      {
+        "app-id": "thunar",
+        "title": "Pictures - Thunar",
+        "geometry": {
+          "height": 598,
+          "width": 878,
+          "x": 169,
+          "y": 109
+        },
+        "minimized": true,
+        "mapped": true
+      },
+      {
+        "app-id": "foot",
+        "title": "foot",
+        "geometry": {
+          "height": 526,
+          "width": 698,
+          "x": 371,
+          "y": 146
+        },
+        "minimized": true,
+        "mapped": true
+      },
+      {
+        "app-id": "org.neinos.Searchlight",
+        "title": "Searchlight",
+        "geometry": {
+          "height": 425,
+          "width": 770,
+          "x": 335,
+          "y": 131
+        },
+        "minimized": false,
+        "mapped": true
+      }
+    ]
+  },
+  "clean-files-control": {
+    "sha256": "97ca7e93d8b1a31db3e9a4d9df0121ebf676c64fa1ad5d77c69d6000547be314",
+    "views": [
+      {
+        "app-id": "wallpaper",
+        "title": "layer-shell",
+        "geometry": {
+          "height": 900,
+          "width": 1440,
+          "x": 0,
+          "y": 0
+        },
+        "minimized": false,
+        "mapped": true
+      },
+      {
+        "app-id": "neinos-dock",
+        "title": "layer-shell",
+        "geometry": {
+          "height": 102,
+          "width": 620,
+          "x": 410,
+          "y": 786
+        },
+        "minimized": false,
+        "mapped": true
+      },
+      {
+        "app-id": "neinos-panel",
+        "title": "layer-shell",
+        "geometry": {
+          "height": 33,
+          "width": 1440,
+          "x": 0,
+          "y": 0
+        },
+        "minimized": false,
+        "mapped": true
+      },
+      {
+        "app-id": "org.neinos.Setup",
+        "title": "Setup",
+        "geometry": {
+          "height": 393,
+          "width": 686,
+          "x": 336,
+          "y": 222
+        },
+        "minimized": true,
+        "mapped": true
+      },
+      {
+        "app-id": "foot",
+        "title": "foot",
+        "geometry": {
+          "height": 526,
+          "width": 698,
+          "x": 326,
+          "y": 112
+        },
+        "minimized": true,
+        "mapped": true
+      },
+      {
+        "app-id": "thunar",
+        "title": "neinos - Thunar",
+        "geometry": {
+          "height": 598,
+          "width": 878,
+          "x": 169,
+          "y": 109
+        },
+        "minimized": true,
+        "mapped": true
+      },
+      {
+        "app-id": "thunar",
+        "title": "Pictures - Thunar",
+        "geometry": {
+          "height": 598,
+          "width": 878,
+          "x": 169,
+          "y": 109
+        },
+        "minimized": true,
+        "mapped": true
+      },
+      {
+        "app-id": "foot",
+        "title": "foot",
+        "geometry": {
+          "height": 526,
+          "width": 698,
+          "x": 371,
+          "y": 146
+        },
+        "minimized": true,
+        "mapped": true
+      },
+      {
+        "app-id": "thunar",
+        "title": "neinos - Thunar",
+        "geometry": {
+          "height": 598,
+          "width": 878,
+          "x": 170,
+          "y": 110
+        },
+        "minimized": false,
+        "mapped": true
+      },
+      {
+        "app-id": "thunar",
+        "title": "neinos - Thunar",
+        "geometry": {
+          "height": 598,
+          "width": 878,
+          "x": 170,
+          "y": 110
+        },
+        "minimized": false,
+        "mapped": true
+      },
+      {
+        "app-id": "org.neinos.ControlCentre",
+        "title": "Control Centre",
+        "geometry": {
+          "height": 372,
+          "width": 353,
+          "x": 1079,
+          "y": 41
+        },
+        "minimized": false,
+        "mapped": true
+      }
+    ]
+  },
+  "clean-settings": {
+    "sha256": "6c9b2a159d646b4b00138520dcddf1da55ddc0051d2a2503c80ac6baa3cfc28b",
+    "views": [
+      {
+        "app-id": "wallpaper",
+        "title": "layer-shell",
+        "geometry": {
+          "height": 900,
+          "width": 1440,
+          "x": 0,
+          "y": 0
+        },
+        "minimized": false,
+        "mapped": true
+      },
+      {
+        "app-id": "neinos-dock",
+        "title": "layer-shell",
+        "geometry": {
+          "height": 102,
+          "width": 620,
+          "x": 410,
+          "y": 786
+        },
+        "minimized": false,
+        "mapped": true
+      },
+      {
+        "app-id": "neinos-panel",
+        "title": "layer-shell",
+        "geometry": {
+          "height": 33,
+          "width": 1440,
+          "x": 0,
+          "y": 0
+        },
+        "minimized": false,
+        "mapped": true
+      },
+      {
+        "app-id": "org.neinos.Setup",
+        "title": "Setup",
+        "geometry": {
+          "height": 393,
+          "width": 686,
+          "x": 336,
+          "y": 222
+        },
+        "minimized": true,
+        "mapped": true
+      },
+      {
+        "app-id": "foot",
+        "title": "foot",
+        "geometry": {
+          "height": 526,
+          "width": 698,
+          "x": 326,
+          "y": 112
+        },
+        "minimized": true,
+        "mapped": true
+      },
+      {
+        "app-id": "thunar",
+        "title": "neinos - Thunar",
+        "geometry": {
+          "height": 598,
+          "width": 878,
+          "x": 169,
+          "y": 109
+        },
+        "minimized": true,
+        "mapped": true
+      },
+      {
+        "app-id": "thunar",
+        "title": "Pictures - Thunar",
+        "geometry": {
+          "height": 598,
+          "width": 878,
+          "x": 169,
+          "y": 109
+        },
+        "minimized": true,
+        "mapped": true
+      },
+      {
+        "app-id": "foot",
+        "title": "foot",
+        "geometry": {
+          "height": 526,
+          "width": 698,
+          "x": 371,
+          "y": 146
+        },
+        "minimized": true,
+        "mapped": true
+      },
+      {
+        "app-id": "thunar",
+        "title": "neinos - Thunar",
+        "geometry": {
+          "height": 598,
+          "width": 878,
+          "x": 170,
+          "y": 110
+        },
+        "minimized": true,
+        "mapped": true
+      },
+      {
+        "app-id": "thunar",
+        "title": "neinos - Thunar",
+        "geometry": {
+          "height": 598,
+          "width": 878,
+          "x": 170,
+          "y": 110
+        },
+        "minimized": true,
+        "mapped": true
+      },
+      {
+        "app-id": "org.neinos.Settings",
+        "title": "neinOS KERN \u2014 Settings",
+        "geometry": {
+          "height": 635,
+          "width": 960,
+          "x": 240,
+          "y": 92
+        },
+        "minimized": false,
+        "mapped": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "image_sha256": "1da66b9b6763cde3fabae72209efed745a1d7a99088669782e09732ebe5b4e45",
+  "prior": {
+    "/misc-image-preview-mode": [
+      1,
+      "",
+      "Property \"/misc-image-preview-mode\" does not exist on channel \"thunar\"."
+    ],
+    "/last-image-preview-visible": [
+      1,
+      "",
+      "Property \"/last-image-preview-visible\" does not exist on channel \"thunar\"."
+    ]
+  },
+  "after": {
+    "/misc-image-preview-mode": [
+      0,
+      "THUNAR_IMAGE_PREVIEW_MODE_STANDALONE",
+      ""
+    ],
+    "/last-image-preview-visible": [
+      0,
+      "true",
+      ""
+    ]
+  },
+  "show": [
+    0,
+    "method return time=1796811519.374984 sender=:1.161 -> destination=:1.171 serial=133 reply_serial=2",
+    ""
+  ],
+  "thumbnailer": [
+    0,
+    "install ok installed 4.20.0-1",
+    ""
+  ],
+  "presentation": {
+    "result": "ok"
+  },
+  "cache": {
+    "path": "/home/neinos/.cache/thumbnails/xx-large/5cd3a6c212e43657b31a4c0e6b04f365.png",
+    "exists": true,
+    "bytes": 866452
+  },
+  "views": [
+    [
+      "neinos - Thunar",
+      {
+        "height": 598,
+        "width": 878,
+        "x": 170,
+        "y": 110
+      }
+    ],
+    [
+      "Pictures - Thunar",
+      {
+        "height": 598,
+        "width": 878,
+        "x": 170,
+        "y": 110
+      }
+    ]
+  ],
+  "capture": [
+    0,
+    "",
+    ""
+  ],
+  "restored": {
+    "/misc-image-preview-mode": [
+      1,
+      "",
+      "Property \"/misc-image-preview-mode\" does not exist on channel \"thunar\"."
+    ],
+    "/last-image-preview-visible": [
+      1,
+      "",
+      "Property \"/last-image-preview-visible\" does not exist on channel \"thunar\"."
+    ]
+  }
+}

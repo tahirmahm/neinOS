@@ -1,0 +1,82 @@
+{
+  "calibration": {
+    "translucent": {
+      "y": 400,
+      "rising_edge_x": 621.157,
+      "lower_upper_threshold_luma": [
+        95,
+        233
+      ],
+      "span_px": 1.504,
+      "observed_motion_px_median": 17.0
+    },
+    "frost": {
+      "y": 400,
+      "rising_edge_x": 621.125,
+      "lower_upper_threshold_luma": [
+        95,
+        233
+      ],
+      "span_px": 20.65,
+      "observed_motion_px_median": 17.0
+    },
+    "liquid": {
+      "y": 400,
+      "rising_edge_x": 621.125,
+      "lower_upper_threshold_luma": [
+        95,
+        233
+      ],
+      "span_px": 20.65,
+      "observed_motion_px_median": 17.0
+    }
+  },
+  "liquid_minus_frost_crossing_px": {
+    "310": 0.0,
+    "317": -1.85,
+    "319": -2.11,
+    "328": -0.38,
+    "363": 0.0,
+    "418": 0.0,
+    "499": 1.89
+  },
+  "calibration_panel_geometry_xywh": [
+    500,
+    314,
+    440,
+    190
+  ],
+  "mode_diff_center_box": null,
+  "real-dock": {
+    "native_xywh": {
+      "height": 102,
+      "width": 620,
+      "x": 410,
+      "y": 786
+    },
+    "fixed_chrome_roi_xyxy": [
+      426,
+      826,
+      440,
+      852
+    ],
+    "mean_abs_luma_change": 14.37,
+    "fraction_changed_at_least_3_levels": 0.909
+  },
+  "settled-control": {
+    "native_xywh": {
+      "height": 372,
+      "width": 353,
+      "x": 1079,
+      "y": 41
+    },
+    "fixed_chrome_roi_xyxy": [
+      1089,
+      73,
+      1101,
+      86
+    ],
+    "mean_abs_luma_change": 13.77,
+    "fraction_changed_at_least_3_levels": 0.795
+  }
+}

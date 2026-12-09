@@ -1,0 +1,78 @@
+{
+  "before": {
+    "mode": {
+      "width": 1440,
+      "height": 900,
+      "refresh": 59.887001,
+      "preferred": false,
+      "current": true
+    },
+    "scale": 1.0
+  },
+  "advertised_2560_1600": null,
+  "output": "Virtual-1",
+  "request": [
+    "wlr-randr",
+    "--output",
+    "Virtual-1",
+    "--custom-mode",
+    "2560x1600@60Hz",
+    "--scale",
+    "2"
+  ],
+  "dry_run": {
+    "status": 0,
+    "out": "",
+    "err": ""
+  },
+  "apply": {
+    "status": 0,
+    "out": "",
+    "err": ""
+  },
+  "actual": {
+    "mode": {
+      "width": 2560,
+      "height": 1600,
+      "refresh": 60.0,
+      "preferred": false,
+      "current": true
+    },
+    "scale": 2.0
+  },
+  "window": {
+    "title": "Searchlight",
+    "app-id": "org.neinos.Searchlight",
+    "geometry": {
+      "height": 378,
+      "width": 685,
+      "x": 297,
+      "y": 119
+    }
+  },
+  "qt": {
+    "status": 0,
+    "out": "[[0, 0, 1280, 800], 2.0, \"wayland\"]\n",
+    "err": ""
+  },
+  "capture": {
+    "status": 0,
+    "out": "",
+    "err": ""
+  },
+  "restore": {
+    "status": 0,
+    "out": "",
+    "err": ""
+  },
+  "after": {
+    "mode": {
+      "width": 1440,
+      "height": 900,
+      "refresh": 59.887001,
+      "preferred": false,
+      "current": true
+    },
+    "scale": 1.0
+  }
+}
