@@ -7,7 +7,6 @@ Shape {
     property real rimWidth: 1
     property color fillColor: Tokens.surface
     property color rimColor: Tokens.divider
-    property alias gradient: contour.fillGradient
     antialiasing: true
 
     readonly property real inset: Math.min(rimWidth / 2, width / 2, height / 2)
@@ -23,7 +22,6 @@ Shape {
     readonly property real shoulder: curvature * 0.55
 
     ShapePath {
-        id: contour
         strokeWidth: face.rimWidth > 0 ? face.rimWidth : -1
         strokeColor: face.rimColor
         fillColor: face.fillColor
