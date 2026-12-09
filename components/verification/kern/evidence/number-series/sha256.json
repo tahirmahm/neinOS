@@ -1,0 +1,13 @@
+{
+  "engine.py": "4f2eadc6120c42919076075436f457e7c582365302ce6688a53aee2884b18ee9",
+  "synthesis.py": "db092b1a34f53cb79f2932d651d02c0d89bd14d6d69276ff726cde4f449eb29b",
+  "formula.py": "cfb9798cd3c13eb1a951ab714fa4081eaeca90b3e1892f2bfc1357e486bff190",
+  "store.py": "84bb08dc70e28bc7ac5e05a36bf46c3a894e641fb4bc8fc13a8dcae2e9aba144",
+  "_kern_worker.py": "cab96df4df8729dbf226be58a402ec1d942326e52996b5982d0c1bcce08eec0c",
+  "models/number-lists.gbnf": "6364f27d1277b53a4a9f034faae67fe6c1624c6c2f96b332a61870cf2822e2a0",
+  "ui/launch.py": "a132b8c44ba2aef97eafe63f9248f8efbca7c0f02ae2cacbcc82793a3cffa02e",
+  "ui/CreatePage.qml": "b195f214a9a7abf9e8a9fc8b584850825811f220067a4924a4d0933e84c347d8",
+  "ui/WorkspacePage.qml": "670b030cf18b59ef141969ff1bb25ec6f5093881f5cd2eabc6df52a532dd7bd5",
+  "ui/NumberSeries.qml": "48a6a4f2b53e2ca67dc8f75cb6fb93aab4b2accf5776119b371492065e4a1654",
+  "ui/SeriesChart.qml": "3504e83ff4f38ead5380ff4b8001d998384aeed04755a3a687832f69684969bf"
+}

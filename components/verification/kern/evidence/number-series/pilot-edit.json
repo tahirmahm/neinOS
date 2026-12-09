@@ -1,0 +1,297 @@
+{
+  "phase": "edit",
+  "outcome": "passed",
+  "preregistered_sha256": "9de3125e36d009443da6a4e8c86ec347e8dab31284a706577c1c9993f561b353",
+  "qt": "6.8.2",
+  "platform": "offscreen",
+  "cpu_affinity": [
+    0
+  ],
+  "nice": 19,
+  "model": "disabled",
+  "interfaces": [
+    "eth0",
+    "lo",
+    "eth1"
+  ],
+  "charts": [
+    {
+      "text": "4, -1, 2",
+      "zero_y": 42.0,
+      "bars": [
+        {
+          "value": 4.0,
+          "x": 0.0,
+          "y": 0.0,
+          "height": 42.0
+        },
+        {
+          "value": -1.0,
+          "x": 99.0,
+          "y": 42.0,
+          "height": 10.5
+        },
+        {
+          "value": 2.0,
+          "x": 198.0,
+          "y": 21.0,
+          "height": 21.0
+        }
+      ]
+    },
+    {
+      "text": "6, 4, -1, 2",
+      "zero_y": 42.0,
+      "bars": [
+        {
+          "value": 6.0,
+          "x": 0.0,
+          "y": 0.0,
+          "height": 42.0
+        },
+        {
+          "value": 4.0,
+          "x": 74.25,
+          "y": 14.0,
+          "height": 28.0
+        },
+        {
+          "value": -1.0,
+          "x": 148.5,
+          "y": 42.0,
+          "height": 7.0
+        },
+        {
+          "value": 2.0,
+          "x": 222.75,
+          "y": 28.0,
+          "height": 14.0
+        }
+      ]
+    },
+    {
+      "text": "6, 4",
+      "zero_y": 83.0,
+      "bars": [
+        {
+          "value": 6.0,
+          "x": 0.0,
+          "y": 0.0,
+          "height": 83.0
+        },
+        {
+          "value": 4.0,
+          "x": 148.5,
+          "y": 27.66666666666667,
+          "height": 55.33333333333333
+        }
+      ]
+    }
+  ],
+  "edits": [
+    {
+      "capability": {
+        "id": "d37e694ab83a46d099fb2b9f145fde6b",
+        "program_sha256": "7683d6144598c675c7f3413ada5e74e32d0d180de093fb3dbdb420ed68f1ebbe",
+        "version": 1
+      },
+      "created_at": "2026-12-09T08:39:37.954523+00:00",
+      "evaluator": "vektor-sis1/1",
+      "id": "d37e694ab83a46d099fb2b9f145fde6b",
+      "program": {
+        "fields": [
+          {
+            "default": [
+              -3,
+              4,
+              -1,
+              2
+            ],
+            "id": "in_offsets",
+            "kind": "number_list",
+            "label": "Offsets"
+          },
+          {
+            "default": -1,
+            "id": "in_cutoff",
+            "kind": "number",
+            "label": "Cutoff"
+          }
+        ],
+        "outputs": [
+          {
+            "args": [
+              "in_offsets",
+              "in_cutoff"
+            ],
+            "id": "out_retained_offsets",
+            "label": "Retained offsets",
+            "op": "filter_at_least"
+          }
+        ],
+        "title": "Print Registration Worksheet",
+        "version": 1
+      },
+      "prompt": "Build a print registration worksheet. Give me an editable numeric list named Offsets starting at [-3, 4, -1, 2] and an editable number named Cutoff starting at -1. Show a result named Retained offsets containing only those offsets greater than or equal to Cutoff, in their original order.",
+      "provenance": {
+        "links": [],
+        "nodes": {
+          "in_cutoff": {
+            "dependencies": [],
+            "evaluated_revision": 1,
+            "validity_sha256": "307ac429ff2c96aa36a8b3d38b725962cca02011bb2597464903e6ef6aa54561",
+            "value_sha256": "1bad6b8cf97131fceab8543e81f7757195fbb1d36b376ee994ad1cf17699c464"
+          },
+          "in_offsets": {
+            "dependencies": [],
+            "evaluated_revision": 2,
+            "validity_sha256": "4567591ec084a1a746248aa5a8da25a0d226868a35cef7dccbd3123567928b49",
+            "value_sha256": "a2287a72eebac9f5d19d0bfa77580e55de9094c58c6910913642f237944d0946"
+          },
+          "out_retained_offsets": {
+            "dependencies": [
+              "in_offsets",
+              "in_cutoff"
+            ],
+            "evaluated_revision": 2,
+            "validity_sha256": "75bfc296d335078b1c1faedb6da9137e73b30a24b5d4ed9a7ee0e00c78cd6b5b",
+            "value_sha256": "a2287a72eebac9f5d19d0bfa77580e55de9094c58c6910913642f237944d0946"
+          }
+        },
+        "sources": []
+      },
+      "results": {
+        "out_retained_offsets": [
+          6.0,
+          4.0,
+          -1.0,
+          2.0
+        ]
+      },
+      "revision": 2,
+      "state": "ready",
+      "trace": {
+        "changed_fields": [
+          "in_offsets"
+        ],
+        "dispatches": 1,
+        "recomputed": [
+          "out_retained_offsets"
+        ],
+        "reused": [],
+        "shared": {}
+      },
+      "updated_at": "2026-12-09T08:39:54.369859+00:00",
+      "values": {
+        "in_cutoff": -1,
+        "in_offsets": [
+          6.0,
+          4.0,
+          -1.0,
+          2.0
+        ]
+      }
+    },
+    {
+      "capability": {
+        "id": "d37e694ab83a46d099fb2b9f145fde6b",
+        "program_sha256": "7683d6144598c675c7f3413ada5e74e32d0d180de093fb3dbdb420ed68f1ebbe",
+        "version": 1
+      },
+      "created_at": "2026-12-09T08:39:37.954523+00:00",
+      "evaluator": "vektor-sis1/1",
+      "id": "d37e694ab83a46d099fb2b9f145fde6b",
+      "program": {
+        "fields": [
+          {
+            "default": [
+              -3,
+              4,
+              -1,
+              2
+            ],
+            "id": "in_offsets",
+            "kind": "number_list",
+            "label": "Offsets"
+          },
+          {
+            "default": -1,
+            "id": "in_cutoff",
+            "kind": "number",
+            "label": "Cutoff"
+          }
+        ],
+        "outputs": [
+          {
+            "args": [
+              "in_offsets",
+              "in_cutoff"
+            ],
+            "id": "out_retained_offsets",
+            "label": "Retained offsets",
+            "op": "filter_at_least"
+          }
+        ],
+        "title": "Print Registration Worksheet",
+        "version": 1
+      },
+      "prompt": "Build a print registration worksheet. Give me an editable numeric list named Offsets starting at [-3, 4, -1, 2] and an editable number named Cutoff starting at -1. Show a result named Retained offsets containing only those offsets greater than or equal to Cutoff, in their original order.",
+      "provenance": {
+        "links": [],
+        "nodes": {
+          "in_cutoff": {
+            "dependencies": [],
+            "evaluated_revision": 3,
+            "validity_sha256": "09ecb1aedc112f8b4ec0868eee20011f85eaf5e808aad2dabadfba2403c6ed14",
+            "value_sha256": "a416ea84421fa7e1351582da48235bac88380a337ec5cb5a9239dc7d57908b4b"
+          },
+          "in_offsets": {
+            "dependencies": [],
+            "evaluated_revision": 2,
+            "validity_sha256": "4567591ec084a1a746248aa5a8da25a0d226868a35cef7dccbd3123567928b49",
+            "value_sha256": "a2287a72eebac9f5d19d0bfa77580e55de9094c58c6910913642f237944d0946"
+          },
+          "out_retained_offsets": {
+            "dependencies": [
+              "in_offsets",
+              "in_cutoff"
+            ],
+            "evaluated_revision": 3,
+            "validity_sha256": "6294d155502b72603d141958153d4c8623cd14313edbf145afc6836e306f1c04",
+            "value_sha256": "f547e403c9c158ba5ad922ecec108cfa89a760ceb7a5e7ff73bdc1278a625f71"
+          }
+        },
+        "sources": []
+      },
+      "results": {
+        "out_retained_offsets": [
+          6.0,
+          4.0
+        ]
+      },
+      "revision": 3,
+      "state": "ready",
+      "trace": {
+        "changed_fields": [
+          "in_cutoff"
+        ],
+        "dispatches": 1,
+        "recomputed": [
+          "out_retained_offsets"
+        ],
+        "reused": [],
+        "shared": {}
+      },
+      "updated_at": "2026-12-09T08:39:55.010748+00:00",
+      "values": {
+        "in_cutoff": 3.0,
+        "in_offsets": [
+          6.0,
+          4.0,
+          -1.0,
+          2.0
+        ]
+      }
+    }
+  ]
+}
