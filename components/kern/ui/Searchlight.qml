@@ -8,11 +8,13 @@ ApplicationWindow {
     visible: true
     flags: Qt.Window | Qt.FramelessWindowHint
     color: "transparent"
-    title: kern.page === "workspace" && kern.record.program ? kern.record.program.title + " — KERN" : "KERN Command"
+    title: kern.page === "workspace" && kern.record.program ? kern.record.program.title + " — KERN" : "Searchlight"
     font.family: Optical.fontFamily
     property bool expanded: ["workspace", "objects", "models"].includes(kern.page)
-    width: Math.min(expanded ? 760 : 680, Math.max(260, Screen.desktopAvailableWidth - 24))
-    height: Math.min(expanded ? 540 : (kern.page === "command" && !kern.error ? 376 : 440),
+    readonly property real commandWidth: Math.min(850, Math.max(560, Math.round(Screen.width * 0.535)))
+    readonly property real density: Math.max(0.86, Math.min(1.25, width / 680))
+    width: Math.min(expanded ? Math.max(720, commandWidth) : commandWidth, Math.max(260, Screen.desktopAvailableWidth - 24))
+    height: Math.min(expanded ? 540 : (kern.page === "command" && !kern.error ? 376 * density : 440),
                      Math.max(230, Screen.desktopAvailableHeight - 80))
     readonly property bool busy: kern.working.length > 0
     property string modelReturn: "command"
@@ -20,6 +22,7 @@ ApplicationWindow {
     function back() {
         if (busy) return
         if (kern.page === "command") close()
+        else if (kern.page === "workspace" && kern.record.preview) kern.discard()
         else if (kern.page === "workspace") kern.go("objects")
         else if (kern.page === "models") kern.go(modelReturn)
         else kern.go("command")
@@ -32,7 +35,7 @@ ApplicationWindow {
     onClosing: function(event) {
         if (busy) {
             event.accepted = false
-            if (kern.working === "install") kern.cancelDownload()
+            if (["install", "generate", "patch"].includes(kern.working)) kern.cancelOperation()
         }
     }
 
@@ -49,22 +52,21 @@ ApplicationWindow {
         }
         ColumnLayout {
             anchors.fill: parent
-            anchors.margins: Math.min(24, Math.max(12, parent.width * 0.035))
-            spacing: 12
+            anchors.margins: Math.min(30, Math.max(12, parent.width * 0.035))
+            spacing: 12 * win.density
             RowLayout {
                 Layout.fillWidth: true
                 Layout.preferredHeight: 34
-                Layout.maximumHeight: 34
+                Layout.maximumHeight: 34 * win.density
                 spacing: 10
                 Image {
                     source: Optical.icon("mark")
-                    Layout.preferredWidth: 33; Layout.preferredHeight: 29
+                    Layout.preferredWidth: 33 * win.density; Layout.preferredHeight: 29 * win.density
                     fillMode: Image.PreserveAspectFit
                 }
                 RowLayout {
                     spacing: 5
-                    Copy { text: "KERN"; font.pixelSize: 22; font.weight: Font.Bold }
-                    Copy { text: "Command"; font.pixelSize: 22 }
+                    Copy { text: "Searchlight"; font.pixelSize: 22 * win.density; font.weight: Font.DemiBold }
                 }
                 Item {
                     Layout.fillWidth: true; Layout.fillHeight: true
@@ -111,10 +113,10 @@ ApplicationWindow {
                 Copy {
                     Layout.fillWidth: true
                     font.pixelSize: 14
-                    text: ({generate: "Generating your workspace…", install: "Installing model · " + kern.progress + "%",
+                    text: ({generate: "Generating a workspace draft…", patch: "Generating a proposed extension…", install: "Installing model · " + kern.progress + "%",
                             update: "Applying changes…", compose: "Combining workspaces…"})[kern.working] || "Loading…"
                 }
-                KButton { visible: kern.working === "install"; text: "Cancel"; onClicked: kern.cancelDownload() }
+                KButton { visible: ["install", "generate", "patch"].includes(kern.working); text: "Cancel"; onClicked: kern.cancelOperation() }
             }
         }
     }

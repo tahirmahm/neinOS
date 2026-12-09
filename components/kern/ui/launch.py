@@ -7,6 +7,8 @@ from pathlib import Path
 import sys
 import threading
 
+from local_search import LocalSearch
+
 from PySide6.QtCore import QObject, Property, QTimer, QUrl, Signal, Slot
 from PySide6.QtGui import QDesktopServices, QGuiApplication
 from PySide6.QtQml import QQmlApplicationEngine
@@ -31,6 +33,18 @@ def manager():
     return ModelManager()
 
 
+def preview(prompt, program, values=None):
+    """Run a real isolated draft. No Objective or model-authored code is installed."""
+    from sandbox import run
+    initial = {field["id"]: field["default"] for field in program["fields"]}
+    if values:
+        initial.update(values)
+    results = run(program, initial)
+    return {"id": "", "revision": 0, "prompt": prompt, "program": program,
+            "values": initial, "results": results, "preview": "new",
+            "trace": {"recomputed": list(results), "reused": []}, "provenance": {"sources": []}}
+
+
 class Searchlight(QObject):
     changed = Signal()
     pageChanged = Signal()
@@ -42,17 +56,33 @@ class Searchlight(QObject):
 
     def __init__(self):
         super().__init__()
+        self._search = LocalSearch(self)
+        self._search.navigate.connect(self.go)
+        self._search.failed.connect(self._search_error)
         self._page = "command"
         self._request = ""
         self._busy = ""
         self._progress = 0
         self._error = ""
         self._record = {}
+        self._before_patch = {}
+        self._versions = []
+        self._sources = []
+        self._maintenance = {}
         self._objects = []
         self._models = {}
         self._cancel = threading.Event()
         self.finished.connect(self._finish)
         self.downloadProgress.connect(self._download_progress)
+
+    @Property(QObject, constant=True)
+    def search(self):
+        return self._search
+
+    @Slot(str)
+    def _search_error(self, message):
+        self._error = message
+        self.changed.emit()
 
     @Property(str, notify=pageChanged)
     def page(self):
@@ -78,6 +108,18 @@ class Searchlight(QObject):
     def record(self):
         return self._record
 
+    @Property("QVariantList", notify=changed)
+    def versions(self):
+        return self._versions
+
+    @Property("QVariantList", notify=changed)
+    def sources(self):
+        return self._sources
+
+    @Property("QVariantMap", notify=changed)
+    def maintenance(self):
+        return self._maintenance
+
     @Property("QVariantList", notify=objectsChanged)
     def objects(self):
         return self._objects
@@ -92,6 +134,7 @@ class Searchlight(QObject):
 
     def _show(self, page):
         self._error = ""
+        self._search.search("", False)
         self._page = page
         self.pageChanged.emit()
         self.changed.emit()
@@ -121,11 +164,21 @@ class Searchlight(QObject):
         self._busy = ""
         if error:
             self._error = error
-        elif action in {"generate", "open", "update", "compose"}:
+        elif action in {"generate", "open", "update", "compose", "save", "patch", "rollback", "applyPatch"}:
             self._record = result
+            if action != "update":
+                self._versions = []
+                self._sources = []
+                self._maintenance = {}
             self.recordChanged.emit()
             if action != "update":
                 self._show("workspace")
+        elif action == "versions":
+            self._versions = result
+        elif action == "sources":
+            self._sources = result
+        elif action == "maintenance":
+            self._maintenance = result or {}
         elif action == "objects":
             self._objects = result
             self.objectsChanged.emit()
@@ -165,8 +218,8 @@ class Searchlight(QObject):
 
         def generate_objective():
             from synthesis import synthesize
-            program = synthesize(prompt)
-            return store().create(prompt, program)
+            program = synthesize(prompt, cancelled=self._cancel.is_set)
+            return preview(prompt, program)
 
         self._work("generate", generate_objective)
 
@@ -178,13 +231,101 @@ class Searchlight(QObject):
     def update(self, values):
         if self._page != "workspace" or self._busy or not self._record:
             return
-        identifier, revision = self._record["id"], self._record["revision"]
+        record = self._record
+        if record.get("preview"):
+            def run_trial():
+                updated = preview(record["prompt"], record["program"], {**record["values"], **values})
+                return {**record, "values": updated["values"], "results": updated["results"]}
+            self._work("update", run_trial)
+            return
+        identifier, revision = record["id"], record["revision"]
         self._work("update", lambda: store().update(identifier, values, revision))
 
-    @Slot(str, "QVariantList")
-    def compose(self, title, identifiers):
+    @Slot()
+    def save(self):
+        record = self._record
+        if record.get("preview") == "new":
+            self._work("save", lambda: store().create(record["prompt"], record["program"], record["values"]))
+        elif record.get("preview") == "extension":
+            base = self._before_patch
+            self._work("applyPatch", lambda: store().apply_patch(base["id"], record["patch"], base["revision"]))
+
+    @Slot(str)
+    def extend(self, prompt):
+        record = self._record
+        if not record.get("id") or not prompt.strip() or self._busy:
+            return
+        self._before_patch = record
+
+        def generate_patch():
+            from synthesis import synthesize_patch
+            from engine import additions
+            patch = synthesize_patch(prompt, record["program"], cancelled=self._cancel.is_set)
+            program = additions(record["program"], patch)
+            trial = preview(record["prompt"], program, record["values"])
+            return {**trial, "preview": "extension", "patch": patch, "revision": record["revision"]}
+
+        self._work("patch", generate_patch)
+
+    @Slot()
+    def discard(self):
+        if self._busy:
+            return
+        if self._record.get("preview") == "extension":
+            self._record = self._before_patch
+            self.recordChanged.emit()
+            self._show("workspace")
+        elif self._record.get("preview") == "new":
+            self._record = {}
+            self._show("create")
+
+    @Slot()
+    def history(self):
+        self._work("versions", lambda: store().versions(self._record["id"]))
+
+    @Slot(int)
+    def rollback(self, version):
+        record = self._record
+        self._work("rollback", lambda: store().rollback(record["id"], version, record["revision"]))
+
+    @Slot()
+    def listSources(self):
+        self._work("objects", lambda: store().list())
+
+    @Slot("QVariantList")
+    def loadSources(self, ids):
+        def read():
+            db = store()
+            return [db.get(key) for key in ids]
+        self._work("sources", read)
+
+    @Slot(str, "QVariantList", "QVariantList")
+    def compose(self, title, identifiers, links):
         if title.strip() and len(identifiers) >= 2:
-            self._work("compose", lambda: store().compose(title.strip(), identifiers))
+            self._work("compose", lambda: store().compose(title.strip(), identifiers, links or None))
+
+    @Slot(str, "QVariantMap")
+    def maintain(self, action, options):
+        record = self._record
+        if not record.get("id"):
+            return
+
+        def apply():
+            from maintenance import Maintenance
+            m = Maintenance()
+            key = record["id"]
+            if action == "authorize":
+                m.authorize(key, options["field"], options["source"], options["sourceKey"],
+                            target_revision=record["revision"], source_revision=options["sourceRevision"],
+                            max_runs=16, ttl_seconds=86400, min_interval=2)
+            elif action == "suspend":
+                m.suspend(key)
+            elif action == "revoke":
+                m.revoke(key)
+            elif action != "status":
+                raise ValueError("Unknown maintenance operation")
+            return m.status(key)
+        self._work("maintenance", apply)
 
     @Slot()
     def files(self):
@@ -215,7 +356,7 @@ class Searchlight(QObject):
         self._work(action, apply)
 
     @Slot()
-    def cancelDownload(self):
+    def cancelOperation(self):
         self._cancel.set()
 
 
@@ -238,7 +379,7 @@ def main():
     args = parser.parse_args()
     os.environ.setdefault("QT_QUICK_CONTROLS_STYLE", "Basic")
     app = QGuiApplication([sys.argv[0]])
-    app.setApplicationName("KERN Command")
+    app.setApplicationName("Searchlight")
     app.setDesktopFileName("org.neinos.Searchlight")
     engine, bridge = load(app, args.view)
     return app.exec()

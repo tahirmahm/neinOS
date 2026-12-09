@@ -6,6 +6,9 @@ ColumnLayout {
     id: view
     property bool selecting: false
     property var selected: []
+    property var links: []
+    property bool wiring: false
+    onSelectedChanged: { links = []; wiring = false }
     spacing: 12
     RowLayout {
         Layout.fillWidth: true
@@ -66,6 +69,62 @@ ColumnLayout {
             }
         }
     }
+    ColumnLayout {
+        Layout.fillWidth: true; visible: view.selecting && view.selected.length >= 2
+        KButton {
+            text: view.wiring ? "Hide connections" : "Connect outputs to inputs…"
+            enabled: !kern.working
+            onClicked: {
+                view.wiring = !view.wiring
+                if (view.wiring) kern.loadSources(view.selected)
+            }
+        }
+        GridLayout {
+            visible: view.wiring && kern.sources.length >= 2
+            Layout.fillWidth: true; columns: view.width < 600 ? 1 : 2
+            ComboBox {
+                id: from
+                Layout.fillWidth: true
+                model: kern.sources.map(r => ({"title": r.program.title, "id": r.id}))
+                textRole: "title"; valueRole: "id"; Accessible.name: "Source workspace"
+            }
+            ComboBox {
+                id: output
+                Layout.fillWidth: true
+                model: kern.sources.find(r => r.id === from.currentValue)?.program.outputs || []
+                textRole: "label"; valueRole: "id"; Accessible.name: "Source output"
+            }
+            ComboBox {
+                id: to
+                Layout.fillWidth: true
+                model: kern.sources.filter(r => r.id !== from.currentValue).map(r => ({"title": r.program.title, "id": r.id}))
+                textRole: "title"; valueRole: "id"; Accessible.name: "Receiving workspace"
+            }
+            ComboBox {
+                id: field
+                Layout.fillWidth: true
+                model: kern.sources.find(r => r.id === to.currentValue)?.program.fields || []
+                textRole: "label"; valueRole: "id"; Accessible.name: "Receiving input"
+            }
+            KButton {
+                text: "Connect"; enabled: !!output.currentValue && !!field.currentValue
+                onClicked: {
+                    const remaining = view.links.filter(e => e.to_objective !== to.currentValue || e.field !== field.currentValue)
+                    view.links = remaining.concat([{"from_objective": from.currentValue, "output": output.currentValue,
+                                                    "to_objective": to.currentValue, "field": field.currentValue}])
+                }
+            }
+        }
+        Repeater {
+            model: view.links
+            delegate: Copy {
+                required property var modelData
+                text: (kern.sources.find(r => r.id === modelData.from_objective)?.program.title || "") +
+                      "." + modelData.output + " → " +
+                      (kern.sources.find(r => r.id === modelData.to_objective)?.program.title || "") + "." + modelData.field
+            }
+        }
+    }
     RowLayout {
         visible: view.selecting
         Layout.fillWidth: true
@@ -74,7 +133,7 @@ ColumnLayout {
             text: "Combine (" + view.selected.length + ")"
             enabled: view.selected.length >= 2 && !!title.text.trim() && !kern.working
             primary: true
-            onClicked: kern.compose(title.text, view.selected)
+            onClicked: kern.compose(title.text, view.selected, view.links)
         }
     }
 }

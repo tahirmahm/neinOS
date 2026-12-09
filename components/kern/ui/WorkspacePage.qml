@@ -8,6 +8,9 @@ ColumnLayout {
     property var edits: ({})
     property var invalid: ({})
     property bool inspecting: false
+    readonly property bool draft: !!view.record.preview
+    property bool editing: false
+    property bool maintaining: false
     readonly property bool dirty: Object.keys(edits).length > 0
     readonly property bool valid: Object.keys(invalid).length === 0
     readonly property bool compact: width < 555
@@ -37,7 +40,7 @@ ColumnLayout {
                 font.pixelSize: 24; font.weight: Font.DemiBold
                 maximumLineCount: 2; elide: Text.ElideRight
             }
-            Copy { text: "Revision " + view.record.revision; font.pixelSize: 13; color: Optical.secondary }
+            Copy { text: view.draft ? (view.record.preview === "extension" ? "Extension preview · unsaved" : "Generated draft · check the calculations") : "Revision " + view.record.revision; font.pixelSize: 13; color: Optical.secondary }
         }
         KButton {
             text: view.inspecting ? "Workspace" : "Inspect"
@@ -45,9 +48,16 @@ ColumnLayout {
         }
         KButton {
             objectName: "applyButton"
-            text: "Apply"; primary: true
+            text: view.draft ? "Test inputs" : "Apply"; primary: !view.draft
             enabled: !kern.working && view.dirty && view.valid
             onClicked: kern.update(view.edits)
+        }
+        KButton {
+            objectName: "saveButton"
+            visible: view.draft
+            text: view.record.preview === "extension" ? "Apply extension" : "Save"
+            primary: true; enabled: !kern.working && !view.dirty
+            onClicked: kern.save()
         }
     }
     ScrollView {
@@ -86,6 +96,45 @@ ColumnLayout {
                         Layout.fillWidth: true
                         text: modelData.title + " · revision " + modelData.revision
                     }
+                }
+            }
+            ColumnLayout {
+                visible: view.inspecting && !view.draft
+                Layout.fillWidth: true
+                RowLayout {
+                    KButton { text: "Extend…"; onClicked: view.editing = !view.editing }
+                    KButton { text: "Versions"; enabled: !kern.working; onClicked: kern.history() }
+                    KButton {
+                        text: "Maintain…"; enabled: !kern.working
+                        onClicked: { view.maintaining = !view.maintaining; if (view.maintaining) kern.maintain("status", {}) }
+                    }
+                }
+                Entry {
+                    id: extension
+                    objectName: "extensionRequest"
+                    visible: view.editing; Layout.fillWidth: true; placeholderText: "Describe the capability to add…"
+                    onAccepted: if (text.trim() && !kern.working) kern.extend(text)
+                }
+                KButton {
+                    objectName: "previewExtension"
+                    visible: view.editing; text: "Preview extension"; enabled: !!extension.text.trim() && !kern.working
+                    onClicked: kern.extend(extension.text)
+                }
+                Repeater {
+                    model: kern.versions
+                    delegate: RowLayout {
+                        required property var modelData
+                        Layout.fillWidth: true
+                        Copy { text: "Version " + modelData.version; Layout.fillWidth: true }
+                        KButton {
+                            text: "Restore"; enabled: !kern.working && modelData.version !== view.record.capability?.version
+                            onClicked: { confirmRestore.version = modelData.version; confirmRestore.open() }
+                        }
+                    }
+                }
+                Loader {
+                    visible: view.maintaining; active: view.maintaining; Layout.fillWidth: true
+                    source: "MaintenancePane.qml"
                 }
             }
             GridLayout {
@@ -169,6 +218,27 @@ ColumnLayout {
                                     text: String(view.record.results[output.modelData.id])
                                     font.pixelSize: 22; font.weight: Font.DemiBold
                                 }
+                                Copy {
+                                    Layout.fillWidth: true; visible: view.draft
+                                    text: output.modelData.op + "(" + output.modelData.args.join(", ") + ")"
+                                    font.pixelSize: 12; color: Optical.secondary
+                                }
+                                Entry {
+                                    id: expected
+                                    Layout.fillWidth: true; visible: view.draft
+                                    placeholderText: "Expected result (optional)"
+                                    Accessible.name: output.modelData.label + " expected result"
+                                }
+                                Copy {
+                                    Layout.fillWidth: true; visible: view.draft && !!expected.text
+                                    text: {
+                                        const actual = view.record.results[output.modelData.id]
+                                        const match = typeof actual === "number" ?
+                                            !!expected.text.trim() && Number(expected.text) === actual : String(actual) === expected.text
+                                        return match ? "Matches this example" : "Differs from expected result"
+                                    }
+                                    font.pixelSize: 13; font.weight: Font.DemiBold
+                                }
                             }
                         }
                     }
@@ -186,6 +256,14 @@ ColumnLayout {
                 onClicked: kern.open(view.record.id)
             }
         }
+    }
+    Dialog {
+        id: confirmRestore
+        property int version
+        title: "Restore capability version " + version + "?"
+        modal: true; anchors.centerIn: Overlay.overlay
+        standardButtons: Dialog.Yes | Dialog.No
+        onAccepted: kern.rollback(version)
     }
     Shortcut {
         sequence: "Ctrl+S"
