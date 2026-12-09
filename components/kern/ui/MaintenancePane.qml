@@ -74,15 +74,49 @@ ColumnLayout {
         }
         Copy {
             Layout.fillWidth: true
-            text: "Allow the maintenance service to update this input after Searchlight closes. Limit: 16 updates over 24 hours, at least two seconds apart."
+            text: "Allow the maintenance service to update this input after Searchlight closes. Allow up to 16 attempts over 24 hours, at least two seconds apart."
             font.pixelSize: 13; color: Optical.secondary
+        }
+        CheckBox {
+            id: timing
+            objectName: "maintenanceTiming"
+            text: "Set update timing"
+            Accessible.name: text
+        }
+        GridLayout {
+            visible: timing.checked; columns: 2; columnSpacing: 8
+            Layout.fillWidth: true
+            Copy { text: "Update deadline"; font.pixelSize: 13 }
+            ComboBox {
+                id: deadline; objectName: "maintenanceDeadline"; Layout.fillWidth: true
+                model: ["No deadline", "10 seconds", "1 minute", "5 minutes"]
+                Accessible.name: "Update deadline from source change or authorization"
+            }
+            Copy { text: "Maximum source age"; font.pixelSize: 13 }
+            ComboBox {
+                id: freshness; objectName: "maintenanceFreshness"; Layout.fillWidth: true
+                model: ["Any age", "30 seconds", "5 minutes", "1 hour"]
+                Accessible.name: "Maximum source revision age"
+            }
+            CheckBox {
+                id: urgent; Layout.columnSpan: 2
+                text: "High priority when deadlines match"
+                Accessible.name: text
+            }
+        }
+        Copy {
+            visible: timing.checked; Layout.fillWidth: true; color: Optical.secondary; font.pixelSize: 13
+            text: "Count the deadline from the source change or your authorization, whichever came later. A missed window uses one attempt and keeps your current value."
         }
         KButton {
             objectName: "authorizeMaintenance"
             text: "Authorize updates"; primary: true
             enabled: !!value.currentValue && !!field.currentValue && !kern.working
             onClicked: kern.maintain("authorize", {"field": field.currentValue, "source": view.source.id,
-                "sourceKey": value.currentValue, "sourceRevision": view.source.revision})
+                "sourceKey": value.currentValue, "sourceRevision": view.source.revision,
+                "deadlineSeconds": timing.checked ? [0, 10, 60, 300][deadline.currentIndex] : 0,
+                "maxAgeSeconds": timing.checked ? [0, 30, 300, 3600][freshness.currentIndex] : 0,
+                "priority": timing.checked && urgent.checked ? 1 : 0})
         }
     }
 }

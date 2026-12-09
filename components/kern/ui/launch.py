@@ -340,7 +340,10 @@ class Searchlight(QObject):
             if action == "authorize":
                 m.authorize(key, options["field"], options["source"], options["sourceKey"],
                             target_revision=record["revision"], source_revision=options["sourceRevision"],
-                            max_runs=16, ttl_seconds=86400, min_interval=2)
+                            max_runs=16, ttl_seconds=86400, min_interval=2,
+                            deadline_seconds=options.get("deadlineSeconds") or None,
+                            max_age_seconds=options.get("maxAgeSeconds") or None,
+                            priority=options.get("priority", 0))
             elif action == "suspend":
                 m.suspend(key)
             elif action == "revoke":
