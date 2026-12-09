@@ -14,4 +14,10 @@
     <separator/>
     <item label="Control Centre"><action name="Execute" command="neinos-shell control"/></item>
   </menu>
+  <menu id="kern-window-actions" label="Window">
+    <item label="Maximise"><action name="Maximize"/></item>
+    <item label="Restore"><action name="UnSnap"/><action name="UnMaximize"/></item>
+    <item label="Tile left"><action name="SnapToEdge" direction="left"/></item>
+    <item label="Tile right"><action name="SnapToEdge" direction="right"/></item>
+  </menu>
 </openbox_menu>

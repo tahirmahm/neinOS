@@ -19,6 +19,7 @@
   <windowSwitcher show="yes" preview="no" outlines="yes" allWorkspaces="yes"/>
   <keyboard>
     <default/>
+    <keybind key="W-F11"><action name="ToggleFullscreen"/></keybind>
     <keybind key="W-space"><action name="Execute" command="neinos-shell activate searchlight"/></keybind>
     <keybind key="W-k"><action name="Execute" command="neinos-shell activate searchlight"/></keybind>
     <keybind key="W-a"><action name="Execute" command="neinos-shell launcher"/></keybind>
@@ -44,7 +45,13 @@
       <action name="MoveToEdge" direction="up" snapWindows="no"/>
     </windowRule>
   </windowRules>
-  <mouse><default/></mouse>
+  <mouse>
+    <default/>
+    <context name="Maximize">
+      <mousebind button="Left" action="Click"><action name="ToggleFullscreen"/></mousebind>
+      <mousebind button="Right" action="Click"><action name="ShowMenu" menu="kern-window-actions"/></mousebind>
+    </context>
+  </mouse>
   <libinput>
     <device category="touchpad"><naturalScroll>yes</naturalScroll><tap>yes</tap></device>
   </libinput>

@@ -1,6 +1,6 @@
 border.width: 1
 window.titlebar.padding.width: 10
-window.titlebar.padding.height: 8
+window.titlebar.padding.height: 5
 window.active.title.bg.color: #fbfaf7
 window.active.label.text.color: #181d20
 window.active.border.color: #c5ccc7
@@ -9,7 +9,7 @@ window.inactive.label.text.color: #525d63
 window.inactive.border.color: #d8dbd8
 window.label.text.justify: Center
 menu.items.padding.x: 13
-menu.items.padding.y: 9
+menu.items.padding.y: 5
 menu.items.bg.color: #fbfaf7
 menu.items.text.color: #181d20
 menu.items.active.bg.color: #eeefea
