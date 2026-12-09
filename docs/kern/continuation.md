@@ -74,11 +74,11 @@ On a powered-off trial child, `components/verification/kern/image_readback.py DI
 ```sh
 cd /workspace/work/neinOS
 PYTHONPATH=components/kern /usr/bin/python3 -W error::ResourceWarning -m unittest discover -s components/kern/tests -p 'test_*.py'
-for test in native_workspace draft_review remote_models number_series mission_control inline_calculator; do
+for test in native_workspace draft_review remote_models number_series mission_control inline_calculator synthesis_status; do
   QT_QPA_PLATFORM=offscreen QT_QUICK_BACKEND=software PYTHONPATH=/workspace/work/qt-host68 /usr/bin/python3 "components/kern/ui/tests/$test.py" || exit 1
 done
 /usr/bin/python3 -m unittest discover -s components/liquid/shell/tests
-/usr/bin/python3 -m unittest discover -s components/liquid/settings/tests
+PYTHONPATH=components/liquid/settings /usr/bin/python3 -m unittest discover -s components/liquid/settings/tests
 (cd components/liquid/materials/wayfire && sha256sum --strict -c evidence/SHA256SUMS)
 (cd components/liquid/shell/tests/evidence/arm64-wayfire && sha256sum --strict -c SHA256SUMS)
 ```
