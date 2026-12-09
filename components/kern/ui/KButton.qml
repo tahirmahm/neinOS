@@ -4,14 +4,14 @@ import QtQuick.Controls.Basic
 Button {
     id: control
     property bool primary: false
-    implicitHeight: 40
-    leftPadding: 16
-    rightPadding: 16
+    implicitHeight: 30
+    leftPadding: 12
+    rightPadding: 12
     hoverEnabled: true
     opacity: enabled ? 1 : 0.53
     contentItem: Copy {
         text: control.text
-        font.pixelSize: 14
+        font.pixelSize: 13
         font.weight: Font.DemiBold
         horizontalAlignment: Text.AlignHCenter
         verticalAlignment: Text.AlignVCenter

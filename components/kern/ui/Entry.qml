@@ -4,8 +4,8 @@ import QtQuick.Controls.Basic
 TextField {
     id: field
     font.family: Optical.fontFamily
-    font.pixelSize: 16
-    implicitHeight: 44
+    font.pixelSize: 13
+    implicitHeight: 30
     leftPadding: 14
     rightPadding: 14
     color: Optical.ink

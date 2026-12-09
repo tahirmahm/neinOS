@@ -26,7 +26,7 @@ AbstractButton {
     implicitWidth: Math.max(44, naturalWidth + leftPadding + rightPadding)
     implicitHeight: Math.max(Tokens.controlHeight, label.implicitHeight + 12, iconSize + 12)
     font.family: Tokens.fontFamily
-    font.pixelSize: 14
+    font.pixelSize: 13
     font.weight: Font.DemiBold
 
     Accessible.role: Accessible.Button
