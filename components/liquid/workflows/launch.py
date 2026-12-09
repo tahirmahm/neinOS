@@ -9,7 +9,7 @@ import sqlite3
 import sys
 from pathlib import Path
 
-from PySide6.QtCore import QObject, QProcess, Property, QTimer, QUrl, Signal, Slot
+from PySide6.QtCore import QFileSystemWatcher, QObject, QProcess, Property, QTimer, QUrl, Signal, Slot
 from PySide6.QtGui import QGuiApplication
 from PySide6.QtQml import QQmlApplicationEngine
 
@@ -48,10 +48,9 @@ TRACE_REASONS = {
 }
 
 
-def current_preferences():
-    folder = Path(os.environ.get("XDG_CONFIG_HOME") or Path.home() / ".config") / "neinos-shell"
+def current_preferences(path):
     try:
-        data = json.loads((folder / "settings.json").read_text(encoding="utf-8"))
+        data = json.loads(path.read_text(encoding="utf-8"))
         scheme = data.get("scheme", "system")
         return {
             "scheme": scheme if scheme in {"light", "dark", "system"} else "system",
@@ -102,16 +101,25 @@ def public_draft(payload):
     if not all(isinstance(value, str) and value for value in (path, body, seal)) or not re.fullmatch(r"[a-f0-9]{64}", seal):
         return {}
     sources = payload.get("sources", [])
-    return {"path": path, "body": body, "sources": sources if isinstance(sources, list) else []}
+    names = [entry["path"] for entry in sources if isinstance(entry, dict) and isinstance(entry.get("path"), str)] \
+        if isinstance(sources, list) else []
+    return {"path": path, "body": body, "sources": names}
 
 
 class Workspace(QObject):
     changed = Signal()
+    preferencesChanged = Signal()
 
     def __init__(self, mode="workflows"):
         super().__init__()
         self.mode = mode
-        self.prefs = current_preferences()
+        config = Path(os.environ.get("XDG_CONFIG_HOME") or Path.home() / ".config")
+        self.pref_path = config / "neinos-shell/settings.json"
+        self.prefs = current_preferences(self.pref_path)
+        self.pref_watch = QFileSystemWatcher(self)
+        self.pref_watch.directoryChanged.connect(self.update_preferences)
+        self.pref_watch.fileChanged.connect(self.update_preferences)
+        self.watch_preferences()
         self.rpc = LocalRpc(self)
         self.poll_rpc = LocalRpc(self)
         self.poll = QTimer(self)
@@ -143,9 +151,29 @@ class Workspace(QObject):
     def startMode(self):
         return self.mode
 
-    @Property("QVariantMap", constant=True)
+    @Property("QVariantMap", notify=preferencesChanged)
     def preferences(self):
         return self.prefs
+
+    def watch_preferences(self):
+        for path in (self.pref_path.parent.parent, self.pref_path.parent):
+            if path.is_dir() and str(path) not in self.pref_watch.directories():
+                self.pref_watch.addPath(str(path))
+        if self.pref_path.is_file() and str(self.pref_path) not in self.pref_watch.files():
+            self.pref_watch.addPath(str(self.pref_path))
+
+    def update_preferences(self, _path):
+        self.watch_preferences()
+        latest = current_preferences(self.pref_path)
+        if latest != self.prefs:
+            self.prefs = latest
+            self.preferencesChanged.emit()
+
+    @Slot()
+    def shutdown(self):
+        self.poll.stop()
+        self.poll_rpc.discard()
+        self.rpc.discard()
 
     @Property("QVariantMap", notify=changed)
     def view(self):
@@ -316,7 +344,7 @@ class Workspace(QObject):
 
     def refresh_run(self):
         run = self.selected_run()
-        if not run or self._tab != "workflows":
+        if not run or self._tab != "workflows" or self._busy:
             return
         method = "workflow.status" if run["engine"] == "workflow" else "agents.status"
         self.poll_rpc.invoke(method, {"id": run["remote"]},
@@ -496,8 +524,11 @@ class Workspace(QObject):
         changed = sum(row["reason"] == "observation_changed" for row in traces)
         summary = ""
         if traces:
-            summary = (f"Source changes: {changed}. Results kept: {kept}. Results updated: {len(traces) - kept}. "
-                       f"Model calls: {metrics.get('model_calls', 0)}.")
+            source_change = f"{changed} source {'file' if changed == 1 else 'files'} changed."
+            if all(row["reason"] == "no_previous_result" for row in traces):
+                source_change = "First project check."
+            summary = (f"{source_change} Kept {kept} results and calculated {len(traces) - kept}. "
+                       f"Used {metrics.get('model_calls', 0)} model calls.")
         self._project_info.update({"summary": summary, "hasRun": bool(traces), "trace": [
             {"label": TRACE_LABELS.get(row["node"], "Project step"),
              "detail": TRACE_REASONS.get(row["reason"], "Recalculated")}
@@ -564,6 +595,8 @@ def main():
     app.setDesktopFileName("org.neinos.Workflows")
     engine = QQmlApplicationEngine()
     workspace = Workspace(options.mode)
+    workspace.setParent(engine)
+    app.aboutToQuit.connect(workspace.shutdown)
     engine.rootContext().setContextProperty("controller", workspace)
     engine.load(QUrl.fromLocalFile(str(Path(__file__).with_name("Workspace.qml").resolve())))
     return app.exec() if engine.rootObjects() else 1
