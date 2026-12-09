@@ -1,0 +1,67 @@
+name: Build and verify KERN Core EC2
+on:
+  push:
+    branches: [distribution/kern-core-ec2]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    if: github.repository == 'tahirmahm/neinOS' && github.ref == 'refs/heads/distribution/kern-core-ec2'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      FROZEN_SOURCE: 957a189f2b1e60f70b5fa90a8569c97f2322ec46
+      CORE_IMAGE: neinos-0.4-kern-core-arm64-ec2.qcow2
+      GIT_LFS_SKIP_SMUDGE: '1'
+      GIT_TERMINAL_PROMPT: '0'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: builder
+          persist-credentials: false
+          sparse-checkout: packaging/core-ec2
+      - uses: actions/checkout@v4
+        with:
+          ref: 957a189f2b1e60f70b5fa90a8569c97f2322ec46
+          path: source
+          persist-credentials: false
+      - name: Install system emulator and disk tools
+        run: |
+          sudo apt-get -q update
+          sudo apt-get -qy install --no-install-recommends git-lfs qemu-system-arm qemu-efi-aarch64 qemu-utils e2fsprogs xorriso python3-pil
+      - name: Fetch and authenticate frozen inputs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash builder/packaging/core-ec2/inputs.sh
+      - name: Build the sealed Core on the official ARM64 installer path
+        run: |
+          set -euo pipefail
+          cd source
+          test "$(git rev-parse HEAD)" = "$FROZEN_SOURCE"
+          export NEINOS_WAYFIRE_PRIVATE_BASE="$RUNNER_TEMP/core/ec1-build-inputs/renderer/libwayfire-blur-base.so"
+          export NEINOS_WAYFIRE_DEBS="$RUNNER_TEMP/core/ec1-build-inputs/archives" NEINOS_KERN_SYNTHESIS_PROFILE=adaptive NEINOS_KERN_COMPACT_BUILD=1
+          packaging/stage-kern-runtime.sh core "$RUNNER_TEMP/core/stage"
+          components/foundation/build-kern-arm64.sh "$RUNNER_TEMP/core/donor.qcow2" "$RUNNER_TEMP/core/stage" "$RUNNER_TEMP/core/$CORE_IMAGE" "$RUNNER_TEMP/core/build" | tee "$RUNNER_TEMP/core/evidence/installer.log"
+      - name: Read back the entire sealed guest root without replaying its journal
+        run: sudo -E bash builder/packaging/core-ec2/audit.sh
+      - name: Boot a writable child by EFI with networking disabled
+        run: python3 builder/packaging/core-ec2/boot.py
+      - name: Preserve image for independently controlled publication
+        uses: actions/upload-artifact@v4
+        with:
+          name: kern-core-ec2-sealed
+          path: ${{ runner.temp }}/core/neinos-0.4-kern-core-arm64-ec2.qcow2
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 7
+      - name: Retain the audit, normal boot frame and QEMU checks
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kern-core-ec2-evidence
+          path: |
+            ${{ runner.temp }}/core/evidence/
+            ${{ runner.temp }}/core/build/guest/serial.log
+            ${{ runner.temp }}/core/normal/serial.log
+          retention-days: 30
