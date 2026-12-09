@@ -1,0 +1,168 @@
+{
+  "schema": 1,
+  "baseline_evidence": "16ea2f98c554957a1cb11bb883c59e9bf4664ceb",
+  "baseline_manifest_sha256": "e519648754a1938432a46366682de0c223eb9b1c3906f0c960c1d32408cbf544",
+  "core_stage": "8be12dcbfcedee4c3d1df46abb533f573775badd",
+  "environment": {
+    "os": "Debian 13 ARM64 optical qualification overlay",
+    "memory_mib": 1200,
+    "vcpus": 2,
+    "guest_network": "-nic none",
+    "gpu": "virtio-gpu-gl",
+    "host": "QEMU TCG under dedicated Xvfb; virgl (LLVMPIPE (LLVM 19.1.7, 256 bits))",
+    "wayfire": "0.9.0-5",
+    "output": "Virtual-1, 1440x900 @59.887 Hz, scale 1.0",
+    "profile": "Auto selects Frost; scoped stock blur enabled; neinos-optics/refraction false",
+    "wallpaper": "06-default-wallpaper.png"
+  },
+  "capture_policy": "Every image is a direct native scanout. The founder-supplied wallpaper is visible. No separate founder artwork or reference board is included.",
+  "scope": "Native Wayfire output generated inside the ARM64 qualification guest and captured with grim. Packaged 4 GiB image verification is tracked separately.",
+  "native_input_checks": [
+    "Ctrl+L entered /home/neinos/Documents. Wayfire reported the new title Documents - Thunar. Alt+Left returned to neinos - Thunar.",
+    "Two Ctrl+M key presses changed the Thunar Xfconf last-menubar-visible property to true and then false."
+  ],
+  "before_after": {
+    "method": "Direct full-frame grim PNGs on the same guest, output, wallpaper and Frost selection. Coordinates are physical output pixels.",
+    "files_and_controls": {
+      "before_x_width": {
+        "files": [
+          281,
+          878
+        ],
+        "control": [
+          1034,
+          398
+        ]
+      },
+      "after_x_width": {
+        "files": [
+          170,
+          878
+        ],
+        "control": [
+          1079,
+          353
+        ]
+      },
+      "gap_pixels_before_after": [
+        -125,
+        31
+      ],
+      "native_chrome": "The Files title bar, menu bar and editable path formerly occupied three rows above content. The new native header bar contains the menu button, navigation, breadcrumbs and search on one row."
+    },
+    "dock_mean_rgb_5x5": {
+      "secondary_tile_center_456_817": [
+        [
+          241.0,
+          241.0,
+          241.0
+        ],
+        [
+          226.6,
+          226.9,
+          228.3
+        ]
+      ],
+      "searchlight_tile_center_708_806": [
+        [
+          227.6,
+          227.6,
+          228.0
+        ],
+        [
+          235.8,
+          235.8,
+          235.8
+        ]
+      ]
+    },
+    "selected_documents_cell": {
+      "method": "Dominant flat cell fill inside (400,130)-(570,320), compared between the geometry update and final GTK named-color update. Color values are sRGB bytes from the real rendered surfaces.",
+      "active_before_after": [
+        [
+          53,
+          132,
+          228
+        ],
+        [
+          255,
+          210,
+          0
+        ]
+      ],
+      "backdrop_before_after": [
+        [
+          153,
+          193,
+          241
+        ],
+        [
+          234,
+          234,
+          235
+        ]
+      ]
+    }
+  },
+  "independent_review": [
+    "Two reviewers inspected the R2 native scenes and original boards independently of the implementer. They confirmed visibility of all four file columns, right-edge controls, dock hover and the full context menu.",
+    "Both reviewers independently confirmed that the final focused Documents and Home selections render yellow, inactive selections render gray, the tooltip no longer covers the sidebar and the 31 px gap remains visible."
+  ],
+  "observed_limits": [
+    "Thunar exposes the real home directory. The dedicated Documents heading, item descriptions and preview inspector from the concept artwork are absent.",
+    "The dock spans about 43% of this output width. The 07 reference is approximately 47%. The visible dock tooltip sits close to the lower output edge.",
+    "The qualification guest lacked a hardware backlight, Bluetooth adapter and audio output, as in the preserved baseline.",
+    "One Thunar process logged a GDK Wayland error during a live theme restage. Reopening Files and keyboard navigation succeeded before the final two frames were taken.",
+    "Optical motion, Apple Silicon UTM performance, final packaged-image execution and founder visual approval require their respective evidence."
+  ],
+  "frames": [
+    {
+      "file": "desktop.png",
+      "sha256": "afb0f19ab4cb1680fc8dd650dd6b285e2166726cdc84ac09a3ca8b96a2f15e45",
+      "bytes": 1351632,
+      "source": "bbdfad1f83720044238b27f7c6f4670c8f4af4a8",
+      "reference": "01/02/06/07",
+      "observation": "Resting seven-item dock over founder wallpaper 06."
+    },
+    {
+      "file": "dock-hover.png",
+      "sha256": "86e0ec9a1d9b485fa003fbc68c7234f58e98a03e9a9987129dc14a1f1d3362a7",
+      "bytes": 1351495,
+      "source": "bbdfad1f83720044238b27f7c6f4670c8f4af4a8",
+      "reference": "02/07",
+      "observation": "USB tablet hovering over Searchlight magnifies its glyph and displays its tooltip."
+    },
+    {
+      "file": "dock-menu.png",
+      "sha256": "d9632114f340f5667be1ce9d25add37642036ad18078f1133e485555bc3e866d",
+      "bytes": 1332486,
+      "source": "bbdfad1f83720044238b27f7c6f4670c8f4af4a8",
+      "reference": "02",
+      "observation": "USB right-click on the Searchlight dock tile opens its native action menu."
+    },
+    {
+      "file": "control.png",
+      "sha256": "f3fedf8805dc58f57d8ccefc7cd585de226129d9d437bdf6043b6b86d330d4a1",
+      "bytes": 1226237,
+      "source": "bbdfad1f83720044238b27f7c6f4670c8f4af4a8",
+      "reference": "03/09",
+      "observation": "Compact native controls with four shortcuts and accurate unavailable hardware status."
+    },
+    {
+      "file": "files.png",
+      "sha256": "410f279217f81f07342b672e16c2deccdc9c2b8010357133f2f444ba765f0ffc",
+      "bytes": 926810,
+      "source": "617e77846cf955ab29718bff59318136235944b8",
+      "reference": "05/10",
+      "observation": "Focused Thunar home view with the real Documents folder selected."
+    },
+    {
+      "file": "files-control.png",
+      "sha256": "83df7ad76f13ac9ac43f7f1ae9cb6c2a27b32f9246ffb6bdb895f07a05f07c74",
+      "bytes": 818505,
+      "source": "617e77846cf955ab29718bff59318136235944b8",
+      "reference": "03/05/10",
+      "observation": "Opening Control Centre beside Thunar clears the active Files selection accent."
+    }
+  ]
+}
