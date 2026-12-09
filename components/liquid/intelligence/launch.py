@@ -16,7 +16,7 @@ import uuid
 
 from PySide6.QtCore import QFileSystemWatcher, QObject, Property, QTimer, QUrl, Signal, Slot
 from PySide6.QtGui import QDesktopServices, QGuiApplication, QIcon
-from PySide6.QtQml import QQmlApplicationEngine
+from PySide6.QtQml import QQmlApplicationEngine, QQmlFileSelector
 
 from model_setup import ModelSetup, SetupError, secure_fd
 
@@ -562,6 +562,9 @@ def main():
     bridge = Intelligence(options.view)
     application.aboutToQuit.connect(bridge.stopInstallation)
     engine = QQmlApplicationEngine()
+    # Use Qt's palette-aware picker resources instead of Basic's white breadcrumb.
+    selector = QQmlFileSelector(engine)
+    selector.setExtraSelectors(["Fusion"])
     engine.rootContext().setContextProperty("intelligence", bridge)
     engine.load(QUrl.fromLocalFile(str(HERE / "Workspace.qml")))
     if not engine.rootObjects():

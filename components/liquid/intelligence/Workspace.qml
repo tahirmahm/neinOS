@@ -25,6 +25,9 @@ ApplicationWindow {
     palette.text: Liquid.Tokens.text
     palette.button: Liquid.Tokens.surface
     palette.buttonText: Liquid.Tokens.text
+    palette.light: Liquid.Tokens.surface
+    palette.mid: Liquid.Tokens.divider
+    palette.dark: Liquid.Tokens.secondary
     palette.highlight: Liquid.Tokens.focus
     palette.highlightedText: Liquid.Tokens.surface
 
