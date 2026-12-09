@@ -1,0 +1,37 @@
+{
+  "arm64_runtime": "/usr/lib/neinos/llama/llama-server",
+  "files": {
+    "/usr/lib/aarch64-linux-gnu/libwayfire-blur-base.so": {
+      "bytes": 133312,
+      "sha256": "3a036d71f14ff834de6530160872a18b56c45b192880231bddbfa799be1b6612"
+    },
+    "/usr/lib/aarch64-linux-gnu/wayfire/libblur.so": {
+      "bytes": 133344,
+      "sha256": "83f95c123fbe3a5020b5096fc08886135f5ea2ed1342b97ed1014ad4afa71339"
+    },
+    "/usr/lib/neinos/wayfire/refraction/libwayfire-blur-base.so": {
+      "bytes": 157792,
+      "sha256": "ef136117b845854455760387d23823937b154b0045cbae3a2454f4d383393dab"
+    },
+    "/usr/share/neinos-kern/models/LICENSE-Qwen3.5": {
+      "bytes": 11544,
+      "sha256": "bbedc3fda3305820b977265f01b8619d87570a6739de3a5582c3464840f1e57a"
+    },
+    "/usr/share/neinos-kern/models/Qwen3.5-2B-Q4_K_M.gguf": {
+      "bytes": 1280835840,
+      "sha256": "aaf42c8b7c3cab2bf3d69c355048d4a0ee9973d48f16c731c0520ee914699223"
+    },
+    "/usr/share/neinos-sprint3/design/kern-alpine.png": {
+      "bytes": 2248569,
+      "sha256": "1da66b9b6763cde3fabae72209efed745a1d7a99088669782e09732ebe5b4e45"
+    }
+  },
+  "release": {
+    "base_sha256": "9eb294570c575ae66871d14a368c50917808766b00bacd2638025706323fb6b9",
+    "edition": "complete",
+    "model_id": "qwen3.5-2b",
+    "name": "neinOS KERN",
+    "source_commit": "957a189f2b1e60f70b5fa90a8569c97f2322ec46",
+    "synthesis_profile": "adaptive"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "image-end-offset": 2239758336,
+  "compressed-clusters": 56755,
+  "total-clusters": 262144,
+  "check-errors": 0,
+  "allocated-clusters": 61318,
+  "filename": "/workspace/work/images/neinos-0.4-kern-complete-arm64-ec2.qcow2",
+  "format": "qcow2",
+  "fragmented-clusters": 57257
+}

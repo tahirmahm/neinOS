@@ -46,6 +46,10 @@ In the shared Cloud workspace the repository is `/workspace/work/neinOS`. All sp
 | `8cae0db` | Atomic, SHA-256-addressed immutable Objective revisions and native inspection |
 | `d7c75da`, `d1cd102` | Transitive managed-source validation, fresh-by deadlines, lease recovery, aging and transactional publication |
 | `bbdfad1` | Compact native Thunar and separate wide-screen placement for Files and Control Centre |
+| `0669306` | Process-shared deterministic execution with Linux OFD locks, crashed producer recovery and bounded waits |
+| `59e4919`, `d220013`, `c6a8726` | Selected standard typed synthesis with adaptive deadlines, numeric-list routing and matched model evidence |
+| `b08b997`, `9e37025`, `eb565c1` | Floating Settings scale correction, bounded material detection and native Tumbler file-preview service |
+| `957a189f2b1e60f70b5fa90a8569c97f2322ec46` | Frozen EC2 source, Qwen3.5 2B Q4_K_M, standard typed worksheet source and adaptive bounded generation |
 | `a669b41` | Sealed model-free Core booted twice from the same writable child. Native Searchlight reopened an imported real model-generated printing Objective and reached 883 after offline edits. |
 | `08f9347`, `551239f`, `183be38` | Managed-source fan-out, deadlines, freshness, fairness and p95 measured against matched shared incremental schedulers. |
 | `d220013`, `59e4919`, `28f0334` | Natural-language numeric-array routing, standard typed compiler selected with 2B for Complete, and matched held-out correctness and latency records. |
