@@ -25,15 +25,20 @@ ApplicationWindow {
     property var selected: view.workflows.find(item => item.id === view.activeWorkflow) || null
     property var project: view.projects.find(item => item.id === view.activeProject) || null
     property string workflowPage: "details"
+    property string selectedWorkflowId: view.activeWorkflow || ""
     property bool newProject: false
     property string editId: ""
     property string recipe: "offline"
     property var edits: [{kind: "search", query: "", limit: 12}]
 
-    Component.onCompleted: {
+    function applyPreferences() {
         Liquid.Tokens.scheme = controller.preferences.scheme
         Liquid.Tokens.reducedMotion = controller.preferences.reducedMotion
     }
+
+    Component.onCompleted: applyPreferences()
+    onSelectedWorkflowIdChanged: replacement.clear()
+    Connections { target: controller; function onPreferencesChanged() { applyPreferences() } }
 
     function setSection(value) {
         section = value
@@ -53,16 +58,23 @@ ApplicationWindow {
     }
 
     function updateStep(index, values) {
-        const changed = edits.slice()
+        const changed = editedSteps()
         changed[index] = Object.assign({}, changed[index], values)
         edits = changed
     }
 
     function moveStep(index, offset) {
-        const changed = edits.slice()
+        const changed = editedSteps()
         const item = changed.splice(index, 1)[0]
         changed.splice(index + offset, 0, item)
         edits = changed
+    }
+
+    function editedSteps() {
+        return edits.map((step, index) => {
+            const editor = stepEditors.itemAt(index)
+            return step.kind === "search" && editor ? Object.assign({}, step, {query: editor.query}) : step
+        })
     }
 
     component Headline: Label {
@@ -101,6 +113,36 @@ ApplicationWindow {
             color: Liquid.Tokens.surface
             border.width: field.activeFocus ? 2 : 1
             border.color: field.activeFocus ? Liquid.Tokens.focus : Liquid.Tokens.divider
+        }
+    }
+    component Picker: ComboBox {
+        id: picker
+        font.family: Liquid.Tokens.fontFamily
+        font.pixelSize: 14
+        leftPadding: 12
+        implicitHeight: Liquid.Tokens.controlHeight
+        contentItem: Label {
+            leftPadding: 0
+            rightPadding: picker.indicator.width + picker.spacing
+            text: picker.displayText
+            textFormat: Text.PlainText
+            font: picker.font
+            color: Liquid.Tokens.text
+            elide: Text.ElideRight
+            verticalAlignment: Text.AlignVCenter
+        }
+        indicator: Image {
+            width: 16
+            height: width
+            x: picker.width - width - 12
+            y: (picker.height - height) / 2
+            source: Liquid.Tokens.icon("chevron")
+        }
+        background: Rectangle {
+            radius: 11
+            color: picker.hovered ? Liquid.Tokens.hover : Liquid.Tokens.surface
+            border.width: picker.visualFocus ? 2 : 1
+            border.color: picker.visualFocus ? Liquid.Tokens.focus : Liquid.Tokens.divider
         }
     }
     component Choice: ItemDelegate {
@@ -152,7 +194,6 @@ ApplicationWindow {
     component Draft: ColumnLayout {
         id: draftPanel
         property var draft: ({})
-        signal requested()
         spacing: 10
         visible: draft.path !== undefined
         Subhead { Layout.fillWidth: true; text: "Review before saving" }
@@ -181,13 +222,6 @@ ApplicationWindow {
                 background: Rectangle { radius: 11; color: Liquid.Tokens.background }
             }
         }
-        Liquid.ActionButton {
-            text: "Approve and save new file"
-            iconName: "check"
-            approval: true
-            available: !view.busy
-            onClicked: draftPanel.requested()
-        }
     }
 
     RowLayout {
@@ -197,7 +231,8 @@ ApplicationWindow {
 
         ColumnLayout {
             Layout.preferredWidth: window.width < 840 ? 188 : 226
-            Layout.minimumWidth: 170
+            Layout.maximumWidth: Layout.preferredWidth
+            Layout.fillWidth: false
             Layout.fillHeight: true
             spacing: 8
 
@@ -216,6 +251,7 @@ ApplicationWindow {
             Choice {
                 Layout.fillWidth: true
                 text: "Saved workflows"
+                objectName: "saved-workflows-tab"
                 glyph: "workflow"
                 selected: section === "workflows"
                 enabled: !view.busy
@@ -224,6 +260,7 @@ ApplicationWindow {
             Choice {
                 Layout.fillWidth: true
                 text: "Live Projects"
+                objectName: "live-projects-tab"
                 glyph: "workspace"
                 selected: section === "live-projects"
                 enabled: !view.busy
@@ -235,17 +272,18 @@ ApplicationWindow {
                 Layout.fillHeight: true
                 clip: true
                 spacing: 2
-                model: section === "workflows" ? view.workflows : view.projects
+                model: window.section === "workflows" ? view.workflows : view.projects
                 ScrollBar.vertical: ScrollBar { }
                 delegate: Choice {
                     required property var modelData
+                    objectName: "library-row-" + modelData.id
                     width: ListView.view.width - 4
                     text: modelData.name
-                    selected: section === "workflows" ? modelData.id === view.activeWorkflow : modelData.id === view.activeProject
-                    glyph: section === "workflows" ? "workflow" : "document"
+                    selected: window.section === "workflows" ? modelData.id === view.activeWorkflow : modelData.id === view.activeProject
+                    glyph: window.section === "workflows" ? "workflow" : "document"
                     enabled: !view.busy
                     onClicked: {
-                        if (section === "workflows") {
+                        if (window.section === "workflows") {
                             controller.selectWorkflow(modelData.id)
                             workflowPage = "details"
                         } else {
@@ -287,11 +325,13 @@ ApplicationWindow {
                 spacing: 8
                 ScrollView {
                     id: host
+                    objectName: "workspace-scroll"
                     Layout.fillWidth: true
                     Layout.fillHeight: true
                     clip: true
                     contentWidth: availableWidth
                     ScrollBar.horizontal.policy: ScrollBar.AlwaysOff
+                    ScrollBar.vertical: ScrollBar { policy: ScrollBar.AsNeeded; active: true }
                     ColumnLayout {
                         width: host.availableWidth
                         spacing: 14
@@ -306,23 +346,25 @@ ApplicationWindow {
                                 Layout.fillWidth: true
                                 spacing: 8
                                 Liquid.ActionButton { text: "Offline steps"; primary: recipe === "offline"; onClicked: recipe = "offline" }
-                                Liquid.ActionButton { text: "Project report"; primary: recipe === "report"; onClicked: recipe = "report" }
+                                Liquid.ActionButton { objectName: "report-recipe"; text: "Project report"; primary: recipe === "report"; onClicked: recipe = "report" }
                             }
                             ColumnLayout {
                                 Layout.fillWidth: true
                                 visible: recipe === "offline"
                                 spacing: 8
                                 Repeater {
+                                    id: stepEditors
                                     model: edits
                                     ColumnLayout {
                                         id: stepRow
                                         required property var modelData
                                         required property int index
+                                        property alias query: queryField.text
                                         Layout.fillWidth: true
                                         spacing: 6
                                         RowLayout {
                                             Layout.fillWidth: true
-                                            ComboBox {
+                                            Picker {
                                                 Layout.fillWidth: true
                                                 model: ["Find project files", "Check system service"]
                                                 currentIndex: stepRow.modelData.kind === "check" ? 1 : 0
@@ -341,25 +383,22 @@ ApplicationWindow {
                                             }
                                             Liquid.IconButton {
                                                 text: "Remove step"; iconName: "trash"; available: edits.length > 1
-                                                onClicked: edits = edits.filter((_, index) => index !== stepRow.index)
+                                                onClicked: edits = editedSteps().filter((_, index) => index !== stepRow.index)
                                             }
                                         }
                                         Entry {
+                                            id: queryField
                                             Layout.fillWidth: true
                                             visible: stepRow.modelData.kind === "search"
                                             placeholderText: "Words to find"
+                                            objectName: "step-query-" + stepRow.index
                                             text: stepRow.modelData.query || ""
-                                            onEditingFinished: {
-                                                if (text !== (stepRow.modelData.query || ""))
-                                                    stepRow.modelData.query = text
-                                            }
-                                            onTextEdited: stepRow.modelData.query = text
                                         }
                                     }
                                 }
                                 Liquid.ActionButton {
                                     text: "Add action"; iconName: "plus"; available: edits.length < 16
-                                    onClicked: edits = edits.concat([{kind: "search", query: "", limit: 12}])
+                                    onClicked: edits = editedSteps().concat([{kind: "search", query: "", limit: 12}])
                                 }
                                 Copy {
                                     Layout.fillWidth: true
@@ -373,6 +412,7 @@ ApplicationWindow {
                                 Copy { Layout.fillWidth: true; text: "An authorized project folder and a connected local model are required." }
                                 TextArea {
                                     id: objective
+                                    objectName: "report-objective"
                                     Layout.fillWidth: true
                                     Layout.preferredHeight: 88
                                     placeholderText: "What should the report cover?"
@@ -382,7 +422,7 @@ ApplicationWindow {
                                     color: Liquid.Tokens.text
                                     background: Rectangle { radius: 11; color: Liquid.Tokens.background }
                                 }
-                                Entry { id: reportOutput; Layout.fillWidth: true; placeholderText: "Report filename" }
+                                Entry { id: reportOutput; objectName: "report-filename"; Layout.fillWidth: true; placeholderText: "Report filename" }
                                 Liquid.ActionButton { text: "Model and project access"; iconName: "model"; onClicked: controller.openProjectSettings() }
                             }
                             Flow {
@@ -392,7 +432,7 @@ ApplicationWindow {
                                     objectName: "save-workflow"
                                     text: "Save workflow"; primary: true; available: view.available && !view.busy
                                     onClicked: {
-                                        if (controller.saveWorkflow(editId, workflowName.text, recipe, edits, objective.text, reportOutput.text))
+                                        if (controller.saveWorkflow(editId, workflowName.text, recipe, editedSteps(), objective.text, reportOutput.text))
                                             workflowPage = "details"
                                     }
                                 }
@@ -453,7 +493,7 @@ ApplicationWindow {
                                 text: visible ? selected.objective : ""
                             }
                             Subhead { Layout.fillWidth: true; visible: view.runs.length > 0; text: "Run history" }
-                            ComboBox {
+                            Picker {
                                 id: history
                                 Layout.fillWidth: true
                                 visible: view.runs.length > 0
@@ -463,7 +503,6 @@ ApplicationWindow {
                                 Accessible.name: "Choose a saved run to inspect"
                                 onActivated: index => controller.selectRun(view.runs[index].key)
                             }
-                            Copy { Layout.fillWidth: true; visible: view.activeRun !== ""; text: view.runLabel }
                             Repeater {
                                 model: view.runLog
                                 Copy { required property string modelData; Layout.fillWidth: true; text: modelData }
@@ -472,9 +511,9 @@ ApplicationWindow {
                                 Layout.fillWidth: true
                                 spacing: 8
                                 visible: view.activeRun !== ""
-                                Liquid.ActionButton { text: "Cancel run"; iconName: "stop"; visible: view.canCancel; available: !view.busy; onClicked: controller.cancelRun() }
-                                Liquid.ActionButton { text: "Replay saved steps"; iconName: "refresh"; visible: view.canReplay; available: !view.busy; onClicked: controller.replayRun() }
-                                Liquid.ActionButton { text: "Show current matches"; iconName: "search"; visible: view.canShowMatches; available: !view.busy; onClicked: controller.currentMatches() }
+                                Liquid.ActionButton { objectName: "cancel-run"; text: "Cancel run"; iconName: "stop"; visible: view.canCancel; available: !view.busy; onClicked: controller.cancelRun() }
+                                Liquid.ActionButton { objectName: "replay-workflow"; text: "Replay saved steps"; iconName: "refresh"; visible: view.canReplay; available: !view.busy; onClicked: controller.replayRun() }
+                                Liquid.ActionButton { objectName: "current-matches"; text: "Show current matches"; iconName: "search"; visible: view.canShowMatches; available: !view.busy; onClicked: controller.currentMatches() }
                                 Liquid.IconButton { text: "Refresh selected run"; iconName: "refresh"; available: !view.busy; onClicked: controller.refreshSelectedRun() }
                             }
                             Repeater {
@@ -487,7 +526,7 @@ ApplicationWindow {
                                     Copy { Layout.fillWidth: true; text: modelData.paths.length ? modelData.paths.join("\n") : "No current matches." }
                                 }
                             }
-                            Draft { Layout.fillWidth: true; draft: view.runDraft; onRequested: controller.approveRun() }
+                            Draft { Layout.fillWidth: true; draft: view.runDraft }
                         }
 
                         ColumnLayout {
@@ -567,7 +606,7 @@ ApplicationWindow {
                                 objectName: "preview-live-project"
                                 onClicked: controller.previewProject(projectOutput.text)
                             }
-                            Draft { Layout.fillWidth: true; draft: view.projectDraft; onRequested: controller.approveProject() }
+                            Draft { Layout.fillWidth: true; draft: view.projectDraft }
                             Repeater {
                                 model: view.projectInfo.outputs || []
                                 Copy { required property string modelData; Layout.fillWidth: true; text: "Saved · " + modelData }
@@ -579,11 +618,30 @@ ApplicationWindow {
                         }
                     }
                 }
-                Liquid.StatusLine {
+                RowLayout {
                     Layout.fillWidth: true
-                    visible: view.message !== ""
-                    text: view.message
-                    kind: view.tone
+                    visible: view.message !== "" || (section === "live-projects" ? !!view.projectDraft.path : !!view.runDraft.path)
+                    spacing: 12
+                    Liquid.StatusLine {
+                        id: feedback
+                        Layout.fillWidth: true
+                        visible: view.message !== ""
+                        text: view.message
+                        kind: view.tone
+                    }
+                    Liquid.ActionButton {
+                        id: approvalAction
+                        objectName: section === "live-projects" ? "project-draft-approve" : "run-draft-approve"
+                        visible: section === "live-projects" ? !!view.projectDraft.path : !!view.runDraft.path
+                        text: "Approve and save"
+                        iconName: "check"
+                        approval: true
+                        available: !view.busy
+                        onClicked: {
+                            if (section === "live-projects") controller.approveProject()
+                            else controller.approveRun()
+                        }
+                    }
                 }
             }
         }
