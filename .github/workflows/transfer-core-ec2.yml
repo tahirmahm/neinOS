@@ -39,6 +39,20 @@ jobs:
           test "$size" -lt 2000000000
           sha256sum "$IMAGE" | tee "$RUNNER_TEMP/checksum"
           printf '%s bytes\n' "$size"
+      - name: Compare the sealed AArch64 server executable with Complete EC2
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get -q update
+          sudo apt-get -qy install --no-install-recommends qemu-utils e2fsprogs
+          cd "$RUNNER_TEMP/disk"
+          qemu-img check -f qcow2 "$IMAGE"
+          qemu-img convert -f qcow2 -O raw -S 4096 "$IMAGE" core.raw
+          offset=$(python3 -c 'import struct; f=open("core.raw","rb"); f.seek(1056); print(struct.unpack("<Q", f.read(8))[0] * 512)')
+          debugfs -R "dump /usr/lib/neinos/llama/llama-server llama-server" "core.raw?offset=$offset"
+          printf '%s  %s\n' 37f3ae5f2f9cf1e3711951f3c7438bed662b60043e372439fc7acfa62dd20559 llama-server | sha256sum --strict -c -
+          readelf -h llama-server | grep 'Machine:.*AArch64'
+          rm -- core.raw
       - name: Upload the already checked object without changing any refs
         shell: bash
         run: |
