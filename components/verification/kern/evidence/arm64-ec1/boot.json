@@ -1,0 +1,16 @@
+{
+  "file": "neinos-0.4-kern-complete-arm64-ec1.qcow2",
+  "bytes": 2231762944,
+  "sha256": "f4e230d9105e2a14e74b5537d1bfbd41ed5142099230245e2e51dedbc8e5f221",
+  "source_commit": "0d6a1390399cc992df5ab789cc74dd473b72788f",
+  "booted_disk": "fresh writable QCOW2 child of checked seal",
+  "firmware": "normal ARM64 EFI / GRUB",
+  "guest": "Debian 13 ARM64",
+  "vm_memory_mib": 4096,
+  "virtual_cpus": 4,
+  "network_devices": 0,
+  "graphics_device": "virtio-gpu-pci",
+  "host_accel": "tcg",
+  "guest_setup": "native desktop visible",
+  "first_frame_utc": "2026-12-09T08:59:46.533Z"
+}
