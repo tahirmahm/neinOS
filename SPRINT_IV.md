@@ -32,3 +32,16 @@ The experimental compositor and exact ARM64 image results determine the remainin
 The image stage fetches three checksum-pinned Debian ARM64 archives for Wayfire or uses a local cache specified by `NEINOS_WAYFIRE_DEBS`. The deferred private refractor is optional. For an engineering build, set `NEINOS_WAYFIRE_PRIVATE_BASE` to the calibrated ARM64 library built by the [compositor build procedure](components/liquid/materials/wayfire/). The guest installer verifies the component archives and registers them with Debian's package manager. In a usable VirtIO 3D session, Auto selects Frost. Selecting Liquid requires the calibrated private library. A software display uses labwc.
 
 To reproduce the Linux 3D guest test, make a writable qcow2 child, configure a host GTK OpenGL display and set `NEINOS_QA_VIRGL=1` for `components/foundation/run-delta-arm64-vm.sh`. With only the child and new run directory as arguments the guest gets four vCPUs, 4 GiB, EFI and no network or shared folder. The Linux runner uses TCG. The native Apple Silicon UTM trial requires its own observations. [Current gate ledger](evidence/sprint4/gates.md)
+
+## Split delivery for a large image
+
+A Complete image can exceed GitHub's 2 GiB limit for one release asset. Use `python3 packaging/split-kern-image.py IMAGE.qcow2 ORIGINAL_SHA256 NEW_PARTS_DIRECTORY` to produce 1,900 MiB parts, per-part checksums and the original whole-image checksum. Reassembly uses standard tools. From a new directory containing all downloaded assets, substitute the delivered basename below.
+
+```sh
+shasum -a 256 -c PARTS.sha256
+cat IMAGE.qcow2.part-* > IMAGE.qcow2
+shasum -a 256 -c IMAGE.qcow2.sha256
+qemu-img check IMAGE.qcow2
+```
+
+Check the published asset count, read back every downloaded part, verify the reassembled disk and keep the original as an immutable base for writable UTM copies. Final release delivery requires a specific image and founder visual approval.

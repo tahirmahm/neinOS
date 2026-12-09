@@ -1,0 +1,12 @@
+{
+  "scope": "local packaging rehearsal using the original internal 2B disk",
+  "image": "complete-2b-internal.qcow2",
+  "bytes": 2229731328,
+  "original_and_concatenated_stream_sha256": "9325246f3f30bf9abac951558219fb95051fffa98c22e08d845cf9f156763bec",
+  "parts": [
+    {"name": "complete-2b-internal.qcow2.part-0000", "bytes": 1992294400, "sha256": "cbc324e72761527f5327dd993c7ecfcd8eda881a0f664ac50ba26573cae35c42"},
+    {"name": "complete-2b-internal.qcow2.part-0001", "bytes": 237436928, "sha256": "637a4c90d519177df23dc240d45b7522f1ac5a7b76d362c2dfc2d21a33ae9e97"}
+  ],
+  "checks": ["sha256sum --strict -c PARTS.sha256", "cat complete-2b-internal.qcow2.part-* | sha256sum"],
+  "network_delivery_tested": false
+}

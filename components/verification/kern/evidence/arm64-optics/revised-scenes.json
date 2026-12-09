@@ -1,0 +1,58 @@
+[
+  {
+    "reference": "07-desktop-idle.png",
+    "reference_sha256": "ddc5f8c206d246eeb34b8d146fe81eba8a86285b683759ade27dae40bb6b6346",
+    "capture": "desktop.png",
+    "capture_sha256": "645f97ca37b3297d6a1064459e0e312eca05651ec888f294b2b3177c0dbff693",
+    "reference_size": [
+      1586,
+      992
+    ],
+    "capture_size": [
+      1440,
+      900
+    ]
+  },
+  {
+    "reference": "08-desktop-searchlight.png",
+    "reference_sha256": "2149ee86e82058f0accf3be289b9c07deb16c3dd0ab1bb4cb9653673427ec584",
+    "capture": "searchlight.png",
+    "capture_sha256": "07961b8e9a0d7b8f30062f49cf5b360d0e8aa9eafb6c898c2cca798939e32908",
+    "reference_size": [
+      1586,
+      992
+    ],
+    "capture_size": [
+      1440,
+      900
+    ]
+  },
+  {
+    "reference": "09-desktop-control-centre.png",
+    "reference_sha256": "f25b779308bcfc1bd12e23859fd31369f5d7873b90bdee254f0301e818c96d33",
+    "capture": "control.png",
+    "capture_sha256": "8bbf8752060cc8f998391c69e9ea90aded936537e8039b06478c3b1c608725f1",
+    "reference_size": [
+      1586,
+      992
+    ],
+    "capture_size": [
+      1440,
+      900
+    ]
+  },
+  {
+    "reference": "10-desktop-files-and-controls.png",
+    "reference_sha256": "f5bb52afb594558df3491cddf87d1114e910071adc4eb2061af49b8ff4740409",
+    "capture": "files-control.png",
+    "capture_sha256": "22c82da6a3cf380b7eab4f4e2d5d7203cf105b5b3dd6950292bf6f6b13927004",
+    "reference_size": [
+      1586,
+      992
+    ],
+    "capture_size": [
+      1440,
+      900
+    ]
+  }
+]

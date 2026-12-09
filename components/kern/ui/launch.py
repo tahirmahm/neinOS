@@ -220,7 +220,8 @@ class Searchlight(QObject):
             self._show("create")
 
     @Slot(str)
-    def generate(self, prompt):
+    @Slot(str, bool)
+    def generate(self, prompt, collections=False):
         prompt = prompt.strip()
         if not prompt or self._busy:
             return
@@ -228,7 +229,7 @@ class Searchlight(QObject):
 
         def generate_objective():
             from synthesis import synthesize
-            program = synthesize(prompt, cancelled=self._cancel.is_set)
+            program = synthesize(prompt, cancelled=self._cancel.is_set, collections=collections or None)
             return preview(prompt, program)
 
         self._work("generate", generate_objective)

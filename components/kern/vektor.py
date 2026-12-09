@@ -21,7 +21,7 @@ def digest(value):
 def _repair_program(program, graph, dirty, boundary):
     # A clean predecessor becomes a typed input at the boundary of the repair.
     # No extra graph instructions or access to the persisted store in the child.
-    neutral = {"number": 0, "text": "", "boolean": False}
+    neutral = {"number": 0, "text": "", "boolean": False, "number_list": []}
     return {
         "title": program["title"],
         "version": program["version"],

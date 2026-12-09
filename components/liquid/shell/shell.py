@@ -10,6 +10,7 @@ import subprocess
 import sys
 import tempfile
 
+from virtual_output import current_mode, mode_tuple, preferred_mode, remember
 from wayfire_session import record_startup, run as run_wayfire
 
 DATA = Path(__file__).resolve().parent
@@ -94,7 +95,7 @@ def command_for(app):
         variant = "KernFiles:dark" if load_settings().get("scheme") == "dark" else "KernFiles"
         directories = os.getenv("XDG_DATA_DIRS") or "/usr/local/share:/usr/share"
         return ("env", f"GTK_THEME={variant}",
-                f"XDG_DATA_DIRS={DATA / 'file-data'}:{DATA}:{directories}", *APPS[app][1])
+                f"XDG_DATA_DIRS={DATA / 'file-data'}:{DATA}:{directories}", sys.executable, str(DATA / "thunar_defaults.py"))
     if app == "palette" and not shutil.which("neinos-intelligence"):
         return ("neinos-liquid",)
     return APPS[app][1]
@@ -102,19 +103,29 @@ def command_for(app):
 
 def output_preferences(settings):
     preferences = settings.get("outputs")
-    if not isinstance(preferences, dict) or not preferences or not shutil.which("wlr-randr"):
+    preferences = preferences if isinstance(preferences, dict) else {}
+    if not shutil.which("wlr-randr"):
         return
     try:
         screens = json.loads(run_command(["wlr-randr", "--json"]))
         for screen in screens:
             name = screen.get("name")
+            target = preferred_mode(screen)
+            mode = current_mode(screen)
+            if target and target != mode:
+                width, height, hz = mode_tuple(target)
+                run_command(["wlr-randr", "--output", name, "--mode", f"{width}x{height}@{hz:g}"])
+                # Only remember this mode after wlroots has accepted the change.
+                for candidate in screen["modes"]:
+                    candidate["current"] = candidate is target
+                mode = target
+            remember(screen)
             try:
                 scale = f"{float(preferences.get(name)):g}"
             except (TypeError, ValueError):
                 continue
-            if not screen.get("enabled") or scale not in SCALES:
+            if not screen.get("enabled") or not mode or scale not in SCALES:
                 continue
-            mode = next((mode for mode in screen["modes"] if mode.get("current")), {})
             width, height = mode.get("width", 0), mode.get("height", 0)
             if screen.get("transform") in ("90", "270", "flipped-90", "flipped-270"):
                 width, height = height, width
@@ -230,10 +241,40 @@ def launcher_command():
     return command
 
 
+def lock_session():
+    if not shutil.which("swaylock"):
+        raise OSError("Install swaylock to lock this session.")
+    try:
+        fields = run_command(["passwd", "-S"]).split()
+    except (OSError, subprocess.SubprocessError):
+        fields = []
+    if len(fields) < 2 or fields[1] != "P":
+        message = "Set a local password using account setup on Ctrl+Alt+F2, then return with Ctrl+Alt+F1."
+        if shutil.which("notify-send"):
+            subprocess.run(["notify-send", "Screen lock needs a password", message], check=False)
+        raise OSError(message)
+    surface = selected_wallpaper(load_settings())
+    os.execvp("swaylock", ["swaylock", "--image", str(surface), "--scaling", "fill",
+                          "--indicator-idle-visible", "--indicator-radius", "48", "--indicator-thickness", "3",
+                          "--font", "Inter", "--inside-color", "f4f4f6ed", "--ring-color", "ffd200ff",
+                          "--text-color", "0b0b0bff", "--key-hl-color", "0b0b0bff", "--show-failed-attempts"])
+
+
+def overview():
+    if os.getenv("NEINOS_COMPOSITOR") == "wayfire":
+        from wayfire_ipc import request
+        try:
+            request("scale/toggle_all", {})
+            return
+        except (OSError, ValueError, EOFError, KeyError) as error:
+            record_startup(f"Opening the native window list because the Wayfire overview is unavailable ({error}).")
+    os.execvp(sys.executable, (sys.executable, str(DATA / "desktop.py"), "overview"))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="action", required=True)
-    for command in ("session", "autostart", "launcher", "settings", "control", "workspaces"):
+    for command in ("session", "autostart", "launcher", "settings", "control", "workspaces", "lock"):
         sub.add_parser(command)
     for action in ("open", "activate"):
         sub.add_parser(action).add_argument("app", choices=[*APPS, "workspaces"])
@@ -243,12 +284,14 @@ def main():
             return session()
         elif args.action == "autostart":
             autostart()
+        elif args.action == "lock":
+            lock_session()
         elif args.action == "launcher":
             os.execvp("fuzzel", launcher_command())
         elif args.action in ("settings", "control"):
             os.execvp("neinos-system", ("neinos-system", "control") if args.action == "control" else ("neinos-system",))
         elif args.action == "workspaces" or args.app == "workspaces":
-            os.execvp(sys.executable, (sys.executable, str(DATA / "desktop.py"), "overview"))
+            overview()
         elif args.action != "activate" or not focus_application(args.app):
             command = command_for(args.app)
             os.execvp(command[0], command)

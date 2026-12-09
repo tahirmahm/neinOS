@@ -10,7 +10,7 @@ import sqlite3
 import stat
 import uuid
 
-from engine import Graph, MAX_LABEL_BYTES, MAX_NODES, additions, bounded_text
+from engine import Graph, KINDS, MAX_LABEL_BYTES, MAX_NODES, additions, bounded_text
 import composition
 import registry
 import vektor
@@ -175,8 +175,7 @@ class Store:
 
     def _prepare_update(self, record, patch, *, dispatch=None, field_versions=None):
         graph = Graph(record["program"])
-        graph.inputs(patch)
-        values = {**record["values"], **patch}
+        values = graph.inputs(patch, base=record["values"])
         if (not field_versions and record["evaluator"] == vektor.EVALUATOR
                 and vektor.encode(values) == vektor.encode(record["values"])):
             return record
@@ -237,7 +236,7 @@ class Store:
 
     def lookup(self, input_kind=None, output_kind=None):
         for kind in (input_kind, output_kind):
-            if kind not in (None, "number", "text", "boolean"):
+            if kind is not None and kind not in KINDS:
                 raise ValueError("unknown capability port type")
         matches = []
         with self._connect() as db:

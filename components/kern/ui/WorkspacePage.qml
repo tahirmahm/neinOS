@@ -28,7 +28,7 @@ ColumnLayout {
         const errors = Object.assign({}, invalid)
         if (ok) delete errors[key]
         else errors[key] = true
-        if (ok && value === record.values[key]) delete updated[key]
+        if (ok && JSON.stringify(value) === JSON.stringify(record.values[key])) delete updated[key]
         else updated[key] = value
         invalid = errors
         edits = updated
@@ -170,7 +170,19 @@ ColumnLayout {
                                 Copy { Layout.fillWidth: true; text: field.modelData.label; font.pixelSize: 14; font.weight: Font.Medium }
                                 Loader {
                                     Layout.fillWidth: true
-                                    sourceComponent: field.modelData.kind === "boolean" ? boolField : textField
+                                    sourceComponent: field.modelData.kind === "number_list" ? listField :
+                                                     field.modelData.kind === "boolean" ? boolField : textField
+                                }
+                                Component {
+                                    id: listField
+                                    NumberSeries {
+                                        objectName: "workspaceInput_" + field.modelData.id
+                                        port: field.modelData.id
+                                        label: field.modelData.label
+                                        values: view.record.values[port]
+                                        enabled: !kern.working
+                                        onEdited: (numbers, valid) => view.edit(port, numbers, valid)
+                                    }
                                 }
                                 Component {
                                     id: boolField
@@ -221,10 +233,22 @@ ColumnLayout {
                                 required property var modelData
                                 Layout.fillWidth: true; spacing: 3
                                 Copy { Layout.fillWidth: true; text: output.modelData.label; color: Optical.secondary; font.pixelSize: 14 }
+                                readonly property var resultValue: view.record.results[modelData.id]
+                                readonly property bool series: resultValue !== null &&
+                                    typeof resultValue === "object" && typeof resultValue.length === "number"
+                                Loader {
+                                    Layout.fillWidth: true
+                                    active: output.series && output.resultValue.length > 0
+                                    visible: active
+                                    sourceComponent: SeriesChart {
+                                        values: Array.from(output.resultValue)
+                                        label: output.modelData.label
+                                    }
+                                }
                                 Copy {
                                     objectName: "workspaceResult_" + output.modelData.id
                                     Layout.fillWidth: true
-                                    text: String(view.record.results[output.modelData.id])
+                                    text: output.series ? (output.resultValue.length ? Array.from(output.resultValue).join(", ") : "No values") : String(output.resultValue)
                                     font.pixelSize: 22; font.weight: Font.DemiBold
                                 }
                                 Copy {

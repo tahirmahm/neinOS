@@ -1,3 +1,4 @@
+from contextlib import closing
 from pathlib import Path
 import sqlite3
 import tempfile
@@ -163,7 +164,7 @@ class CapabilityTests(unittest.TestCase):
 
     def test_corrupt_shared_result_fails_before_publication(self):
         first = self.store.create("Existing", self.sheet)
-        with sqlite3.connect(self.path) as db:
+        with closing(sqlite3.connect(self.path)) as db, db:
             db.execute("UPDATE literal_node_result SET value=?", (b"99",))
         with self.assertRaisesRegex(ValueError, "shared result checksum"):
             self.store.create("Second", self.sheet)

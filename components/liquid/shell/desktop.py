@@ -276,7 +276,7 @@ class Desktop:
         self.dock.connect("enter-notify-event", self.on_dock_enter)
         self.dock.connect("leave-notify-event", self.on_dock_leave)
         self.apply_preferences(force=True)
-        self.bar.get_screen().connect("size-changed", lambda _screen: self.apply_preferences(force=True))
+        self.bar.get_screen().connect("size-changed", self.screen_changed)
         self.bar.show()
         self.dock.show()
         config = config_directory()
@@ -301,6 +301,18 @@ class Desktop:
         if marker:
             Path(marker).touch(mode=0o600)
         return GLib.SOURCE_REMOVE
+
+    def screen_changed(self, _screen):
+        self.apply_preferences(force=True)
+        def save_modes(output):
+            from virtual_output import remember
+            try:
+                for screen in json.loads(output):
+                    remember(screen)
+            except (TypeError, ValueError, KeyError):
+                return
+        if shutil.which("wlr-randr"):
+            query(("wlr-randr", "--json"), save_modes)
 
     def on_config_changed(self, _watch, old, new, _event):
         if any(path and path.get_basename() == "settings.json" for path in (old, new)):
@@ -528,12 +540,16 @@ class Desktop:
         if shutil.which("neinos-system"):
             entries.extend(((None, None), ("System Settings", lambda: start(command_for("settings"))),
                             ("Control Centre", lambda: start(("neinos-system", "control")))))
+        if shutil.which("swaylock"):
+            entries.append(("Lock Screen", lambda: start(("neinos-shell", "lock"))))
         if shutil.which("neinos-workflows"):
             entries.append(("Workflows", lambda: start(command_for("workflows"))))
         self.menu = menu_for(button, entries)
 
     def open_overview(self, button):
         entries = workspace_options()
+        if self.wayfire:
+            entries.insert(0, ("Window Overview", lambda: start(("neinos-shell", "workspaces"))))
         if self.windows:
             entries.append((None, None))
             entries.extend((display_label(window), lambda selected=window: select_window(selected)) for window in self.windows[:13])
