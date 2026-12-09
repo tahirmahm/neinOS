@@ -391,7 +391,9 @@ class Desktop:
         duration = f"{0 if self.quiet else hover_ms}ms"
         surface = c["surface"]
         edge = c["edge"]
-        tile = f"alpha({surface}, .74)" if self.filtered else surface
+        tile_fill = surface if self.dark else "#f5f5f7"
+        tile = f"alpha({tile_fill}, .60)" if self.filtered else surface
+        primary_tile = f"alpha({surface}, .82)" if self.filtered else surface
         dock_edge = f"alpha({surface}, .52)" if self.filtered else edge
         menu_alpha = .72 if self.filtered else .86 if self.chrome_alpha else 1
         css = f'''
@@ -407,9 +409,9 @@ class Desktop:
         .menu-bar button:focus, .dock-strip button:focus {{ box-shadow: inset 0 0 0 2px {c["focus"]}; }}
         .menu-bar button:disabled, .dock-strip button:disabled {{ opacity: .46; }}
         .menu-bar .menu-title {{ padding: 0 7px; font-size: 13px; }}
-        .dock-strip button {{ border-radius: 14px; background-color: {tile};
+        .dock-strip button {{ border-radius: {18 if self.filtered else 14}px; background-color: {tile};
             border: 1px solid {dock_edge}; box-shadow: inset 0 1px alpha(white, {0.24 if self.filtered else 0.42}); }}
-        .dock-strip button.command-tile {{ background-color: {tile}; border-color: {dock_edge}; }}
+        .dock-strip button.command-tile {{ background-color: {primary_tile}; border-color: {dock_edge}; }}
         .dock-strip button.command-tile:hover {{ background-color: {c["hover"]}; }}
         .dock-strip button.command-tile:active {{ background-color: #E8BF00; }}
         .brand {{ font-size: 15px; font-weight: 700; color: {c["ink"]}; }}
@@ -627,7 +629,7 @@ class Desktop:
         display_width = display.width
         gap = self.gap if len(apps) * (self.size + self.gap) + 60 <= display_width else 4
         size = min(self.size, max(32, (display_width - 56 - gap * (len(apps) - 1)) // len(apps)))
-        emphasis = 12 if "searchlight" in apps else 0
+        emphasis = (max(12, round(size * .24)) if self.filtered else 12) if "searchlight" in apps else 0
         height = size + emphasis + 18
         width = 32 + size * len(apps) + emphasis + gap * (len(apps) - 1)
         self.dock_width = width

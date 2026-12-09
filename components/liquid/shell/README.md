@@ -4,7 +4,7 @@ The native GTK menu bar, floating dock, Searchlight and Control Centre share one
 
 The dock sizes itself to the logical output. Desktop & Dock preferences control its size, spacing, alignment, magnification and auto-hide. The bottom-edge strip reveals the hidden dock. Right-click a running icon to focus or minimize it, pin or unpin it, or move its position. Drag a pinned tile onto another to reorder. Running dots use compositor toplevels. Reduced motion suppresses glyph magnification. Existing settings and pin order survive upgrades.
 
-Thunar supplies file operations. A scoped GTK theme and monochrome places and device icons adapt its file view. At first launch the shell seeds the ordinary Thunar window-size preferences from the logical output size. When the user already has a saved geometry, Thunar restores it. [Upstream comparison](REFERENCES.md)
+Thunar supplies file operations. A scoped GTK theme and monochrome places and device icons adapt its file view. On first use the shell sets Thunar’s native header bar and breadcrumb controls and seeds the window size from the logical output. Existing preferences take precedence. Ctrl+L edits the path, F10 opens the file menu and Ctrl+M toggles the full menu bar. On wide Wayfire outputs a newly opened, floating Files window leaves room for compact Control Centre when its saved width permits. The user can freely move, resize and tile it. [Upstream comparison](REFERENCES.md)
 
 ## Compositor and materials
 

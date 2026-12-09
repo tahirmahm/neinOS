@@ -46,7 +46,7 @@ ApplicationWindow {
     Binding on width {
         when: window.usePreferredSize
         restoreMode: Binding.RestoreNone
-        value: Math.min(window.compact ? (settings.controlLayout.wide ? 450 : 398) : window.welcome ? Math.min(680, Math.max(420, window.Screen.width - window.setupLaunchOffsetX - 18)) : 960,
+        value: Math.min(window.compact ? (settings.controlLayout.wide ? 450 : Math.max(334, Math.min(398, Math.round(Screen.width * .245)))) : window.welcome ? Math.min(680, Math.max(420, window.Screen.width - window.setupLaunchOffsetX - 18)) : 960,
                         Math.max(328, window.Screen.width * 0.80))
     }
     Binding on height {

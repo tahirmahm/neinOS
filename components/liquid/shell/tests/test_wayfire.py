@@ -30,7 +30,16 @@ class WindowRules(unittest.TestCase):
                          dict(x=335, y=130, width=770, height=417))
         self.assertEqual(ipc.place_geometry(ipc.SEARCH, dict(width=700, height=530),
                                             dict(x=0, y=32, width=640, height=480))["y"], 32)
-        self.assertIsNone(ipc.place_geometry("thunar", client, work))
+        self.assertIsNone(ipc.place_geometry("foot", client, work))
+
+    def test_wide_files_window_and_compact_control_have_a_gap(self):
+        work = dict(x=0, y=33, width=1440, height=757)
+        folder = ipc.place_geometry("thunar", dict(width=878, height=586), work)
+        control = ipc.place_geometry(ipc.CONTROL, dict(width=353, height=372), work)
+        self.assertGreaterEqual(control["x"] - folder["x"] - folder["width"], 24)
+        self.assertIsNone(ipc.place_geometry("thunar", dict(width=1300, height=620), work))
+        self.assertIsNone(ipc.place_geometry("thunar", dict(width=640, height=450),
+                                            dict(x=0, y=20, width=1000, height=700)))
 
     def test_frame_reads_split_messages_and_rejects_truncation(self):
         client, server = socket.socketpair()

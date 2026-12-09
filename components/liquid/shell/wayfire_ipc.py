@@ -16,6 +16,7 @@ from wayfire_session import record_startup
 
 CONTROL = "org.neinos.ControlCentre"
 SEARCH = "org.neinos.Searchlight"
+FILES = {"thunar", "org.xfce.Thunar"}
 EVENTS = ["view-mapped", "view-unmapped", "view-set-output", "view-geometry-changed", "view-app-id-changed"]
 HEADER = struct.Struct("=I")
 MAX_MESSAGE = 2 * 1024 * 1024
@@ -77,6 +78,14 @@ def place_geometry(app, view, work):
     elif app == SEARCH:
         x += spare_width // 2
         y += min(round(work["height"] * .13), spare_height)
+    elif app in FILES:
+        # Keep room for the compact Control Centre on a wide output. A normal
+        # floating Files window can still be moved, resized, tiled or maximized.
+        reserve = max(350, min(430, round(work["width"] * .25) + 32))
+        if work["width"] < 1200 or width < 480 or spare_width < reserve:
+            return None
+        x += min(round(spare_width * .375), spare_width - reserve)
+        y += spare_height // 2
     else:
         return None
     return dict(x=x, y=y, width=width, height=height)
@@ -85,18 +94,23 @@ def place_geometry(app, view, work):
 def watch_windows():
     known = {}
 
-    def place(view):
+    def place(view, initial_scan=False):
         app = view.get("app-id")
-        if app not in (SEARCH, CONTROL) or not view.get("mapped") or view.get("fullscreen") or view.get("tiled-edges"):
+        if app not in (SEARCH, CONTROL) and app not in FILES:
+            return
+        if not view.get("mapped") or view.get("fullscreen") or view.get("tiled-edges") or view.get("parent", -1) != -1:
             return
         geo = view["geometry"]
         output = view["output-id"]
         key = (app, output, geo["width"], geo["height"])
+        if app in FILES and (initial_scan or view["id"] in known):
+            known[view["id"]] = key
+            return
         if output < 0 or min(geo["width"], geo["height"]) <= 0 or known.get(view["id"]) == key:
             return
         work = request("window-rules/output-info", {"id": output}, timeout=4)["workarea"]
         target = place_geometry(app, geo, work)
-        if geo != target:
+        if target and geo != target:
             request("window-rules/configure-view", {"id": view["id"], "geometry": target}, timeout=4)
         known[view["id"]] = key
 
@@ -104,7 +118,7 @@ def watch_windows():
         exchange(channel, reader, "window-rules/events/watch", {"events": EVENTS})
         channel.settimeout(None)
         for view in request("window-rules/list-views", {}, timeout=4):
-            place(view)
+            place(view, initial_scan=True)
         while True:
             event = read_message(reader)
             view = event.get("view") or {}
