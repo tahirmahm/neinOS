@@ -1,0 +1,13 @@
+{
+  "commit": "6a0c8a64a578acb1b639783c25f23b819d1a60ed",
+  "tag": "kern-ec2-download",
+  "run_url": "https://github.com/tahirmahm/neinOS/actions/runs/48274942129",
+  "run_id": 48274942129,
+  "conclusion": "success",
+  "assembled_sha256": "aca19c8e9f292f942658536cfbf57bb3c433b8c8fe70417d503623bd217eea59",
+  "assembled_bytes": 2239758336,
+  "part_digests": [
+    "ff2febf0df4b2b9fd9436d2b0b8cb412dc0fa400b7fd608b795e2e76cde49bb6",
+    "a520e6319f35ff41852124521036f8ad992f38427b4715bd2dfcb9d151f7ab39"
+  ]
+}

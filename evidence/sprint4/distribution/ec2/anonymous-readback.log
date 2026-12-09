@@ -1,0 +1,116 @@
+anonymous-download	Set up job	﻿2026-12-09T09:50:46.0117424Z Current runner version: '2.338.2'
+anonymous-download	Set up job	2026-12-09T09:50:46.0146565Z ##[group]Runner Image Provisioner
+anonymous-download	Set up job	2026-12-09T09:50:46.0147545Z Hosted Compute Agent
+anonymous-download	Set up job	2026-12-09T09:50:46.0148126Z Version: 20261111.635
+anonymous-download	Set up job	2026-12-09T09:50:46.0148907Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+anonymous-download	Set up job	2026-12-09T09:50:46.0149642Z Build Date: 2026-11-11T01:49:01Z
+anonymous-download	Set up job	2026-12-09T09:50:46.0150417Z Worker ID: {1a3ccfb9-726b-4457-aa49-fb953af818a4}
+anonymous-download	Set up job	2026-12-09T09:50:46.0151155Z Region: westus
+anonymous-download	Set up job	2026-12-09T09:50:46.0151712Z Cloud: Azure
+anonymous-download	Set up job	2026-12-09T09:50:46.0152360Z ##[endgroup]
+anonymous-download	Set up job	2026-12-09T09:50:46.0153859Z ##[group]Operating System
+anonymous-download	Set up job	2026-12-09T09:50:46.0155019Z Ubuntu
+anonymous-download	Set up job	2026-12-09T09:50:46.0155626Z 26.04.1
+anonymous-download	Set up job	2026-12-09T09:50:46.0156183Z LTS
+anonymous-download	Set up job	2026-12-09T09:50:46.0156818Z ##[endgroup]
+anonymous-download	Set up job	2026-12-09T09:50:46.0157381Z ##[group]Runner Image
+anonymous-download	Set up job	2026-12-09T09:50:46.0157968Z Image: ubuntu-26.04
+anonymous-download	Set up job	2026-12-09T09:50:46.0158621Z Version: 20261129.15.1
+anonymous-download	Set up job	2026-12-09T09:50:46.0159749Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+anonymous-download	Set up job	2026-12-09T09:50:46.0161625Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+anonymous-download	Set up job	2026-12-09T09:50:46.0162578Z ##[endgroup]
+anonymous-download	Set up job	2026-12-09T09:50:46.0163675Z ##[group]GITHUB_TOKEN Permissions
+anonymous-download	Set up job	2026-12-09T09:50:46.0166300Z Metadata: read
+anonymous-download	Set up job	2026-12-09T09:50:46.0166973Z ##[endgroup]
+anonymous-download	Set up job	2026-12-09T09:50:46.0169179Z Secret source: Actions
+anonymous-download	Set up job	2026-12-09T09:50:46.0170339Z Cache mode: write
+anonymous-download	Set up job	2026-12-09T09:50:46.0171062Z Prepare workflow directory
+anonymous-download	Set up job	2026-12-09T09:50:46.0585899Z Prepare all required actions
+anonymous-download	Set up job	2026-12-09T09:50:46.0728417Z Complete job name: anonymous-download
+anonymous-download	Fetch and verify the assembled QCOW2 without credentials	﻿2026-12-09T09:50:46.1886206Z ##[group]Run set -euo pipefail
+anonymous-download	Fetch and verify the assembled QCOW2 without credentials	2026-12-09T09:50:46.1887226Z [36;1mset -euo pipefail[0m
+anonymous-download	Fetch and verify the assembled QCOW2 without credentials	2026-12-09T09:50:46.1888099Z [36;1mrun_dir=$(mktemp -d "$RUNNER_TEMP/anonymous-ec2.XXXXXXXX")[0m
+anonymous-download	Fetch and verify the assembled QCOW2 without credentials	2026-12-09T09:50:46.1889024Z [36;1mcd "$run_dir"[0m
+anonymous-download	Fetch and verify the assembled QCOW2 without credentials	2026-12-09T09:50:46.1889813Z [36;1mmkdir empty-home[0m
+anonymous-download	Fetch and verify the assembled QCOW2 without credentials	2026-12-09T09:50:46.1890731Z [36;1menv -i HOME="$PWD/empty-home" PATH=/usr/bin:/bin /bin/bash -eu -o pipefail <<'ANONYMOUS'[0m
+anonymous-download	Fetch and verify the assembled QCOW2 without credentials	2026-12-09T09:50:46.1892862Z [36;1mcurl -q --proto '=https' --proto-redir '=https' --fail --location --retry 6 --retry-all-errors --output download-ec2.sh https://raw.githubusercontent.com/tahirmahm/neinOS/kern-ec2-download/downloads/EC2/download-ec2.sh[0m
+anonymous-download	Fetch and verify the assembled QCOW2 without credentials	2026-12-09T09:50:46.1895508Z [36;1mprintf '%s  %s\n' 103d373c760a9dcb33c827f2295ca62f98d97d4c4411bfeeaf1baeea9e6f3916 download-ec2.sh | sha256sum --check[0m
+anonymous-download	Fetch and verify the assembled QCOW2 without credentials	2026-12-09T09:50:46.1896761Z [36;1msh download-ec2.sh[0m
+anonymous-download	Fetch and verify the assembled QCOW2 without credentials	2026-12-09T09:50:46.1897616Z [36;1mtest "$(stat -c '%s' neinos-0.4-kern-complete-arm64-ec2.qcow2)" = '2239758336'[0m
+anonymous-download	Fetch and verify the assembled QCOW2 without credentials	2026-12-09T09:50:46.1899354Z [36;1mprintf '%s  %s\n' aca19c8e9f292f942658536cfbf57bb3c433b8c8fe70417d503623bd217eea59 neinos-0.4-kern-complete-arm64-ec2.qcow2 | sha256sum --check[0m
+anonymous-download	Fetch and verify the assembled QCOW2 without credentials	2026-12-09T09:50:46.1900763Z [36;1msha256sum neinos-0.4-kern-complete-arm64-ec2.qcow2[0m
+anonymous-download	Fetch and verify the assembled QCOW2 without credentials	2026-12-09T09:50:46.1901777Z [36;1mstat -c '%s bytes' neinos-0.4-kern-complete-arm64-ec2.qcow2[0m
+anonymous-download	Fetch and verify the assembled QCOW2 without credentials	2026-12-09T09:50:46.1902617Z [36;1mANONYMOUS[0m
+anonymous-download	Fetch and verify the assembled QCOW2 without credentials	2026-12-09T09:50:46.2553286Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+anonymous-download	Fetch and verify the assembled QCOW2 without credentials	2026-12-09T09:50:46.2555059Z ##[endgroup]
+anonymous-download	Fetch and verify the assembled QCOW2 without credentials	2026-12-09T09:50:46.3436010Z   % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+anonymous-download	Fetch and verify the assembled QCOW2 without credentials	2026-12-09T09:50:46.3437978Z                                  Dload  Upload  Total   Spent   Left   Speed
+anonymous-download	Fetch and verify the assembled QCOW2 without credentials	2026-12-09T09:50:46.3439129Z 
+anonymous-download	Fetch and verify the assembled QCOW2 without credentials	2026-12-09T09:50:46.5246370Z   0      0   0      0   0      0      0      0                              0
+anonymous-download	Fetch and verify the assembled QCOW2 without credentials	2026-12-09T09:50:46.5247340Z 100   1484 100   1484   0      0   8016      0                              0
+anonymous-download	Fetch and verify the assembled QCOW2 without credentials	2026-12-09T09:50:46.5248231Z 100   1484 100   1484   0      0   8014      0                              0
+anonymous-download	Fetch and verify the assembled QCOW2 without credentials	2026-12-09T09:50:46.5249080Z 100   1484 100   1484   0      0   8010      0                              0
+anonymous-download	Fetch and verify the assembled QCOW2 without credentials	2026-12-09T09:50:46.5303116Z download-ec2.sh: OK
+anonymous-download	Fetch and verify the assembled QCOW2 without credentials	2026-12-09T09:50:46.5393496Z   % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+anonymous-download	Fetch and verify the assembled QCOW2 without credentials	2026-12-09T09:50:46.5395662Z                                  Dload  Upload  Total   Spent   Left   Speed
+anonymous-download	Fetch and verify the assembled QCOW2 without credentials	2026-12-09T09:50:46.5396320Z 
+anonymous-download	Fetch and verify the assembled QCOW2 without credentials	2026-12-09T09:50:47.5421048Z   0      0   0      0   0      0      0      0                              0
+anonymous-download	Fetch and verify the assembled QCOW2 without credentials	2026-12-09T09:50:48.5411597Z   1  1.85G   1 23.89M   0      0 23.83M      0   01:19   00:01   01:18 23.84M
+anonymous-download	Fetch and verify the assembled QCOW2 without credentials	2026-12-09T09:50:49.5406332Z   5  1.85G   5 107.4M   0      0 53.65M      0   00:35   00:02   00:33 53.67M
+anonymous-download	Fetch and verify the assembled QCOW2 without credentials	2026-12-09T09:50:50.5396252Z   9  1.85G   9 182.2M   0      0 60.73M      0   00:31   00:03   00:28 60.74M
+anonymous-download	Fetch and verify the assembled QCOW2 without credentials	2026-12-09T09:50:51.5889423Z  14  1.85G  14 270.6M   0      0 67.64M      0   00:28   00:04   00:24 67.65M
+anonymous-download	Fetch and verify the assembled QCOW2 without credentials	2026-12-09T09:50:52.5881163Z  17  1.85G  17 334.2M   0      0 66.18M      0   00:28   00:05   00:23 66.19M
+anonymous-download	Fetch and verify the assembled QCOW2 without credentials	2026-12-09T09:50:53.5924904Z  21  1.85G  21 403.6M   0      0 66.72M      0   00:28   00:06   00:22 75.25M
+anonymous-download	Fetch and verify the assembled QCOW2 without credentials	2026-12-09T09:50:54.5916901Z  25  1.85G  25 478.1M   0      0 67.79M      0   00:28   00:07   00:21 73.40M
+anonymous-download	Fetch and verify the assembled QCOW2 without credentials	2026-12-09T09:50:55.5907597Z  29  1.85G  29 561.0M   0      0 69.66M      0   00:27   00:08   00:19 74.97M
+anonymous-download	Fetch and verify the assembled QCOW2 without credentials	2026-12-09T09:50:56.5934897Z  33  1.85G  33 635.8M   0      0 70.24M      0   00:27   00:09   00:18 72.31M
+anonymous-download	Fetch and verify the assembled QCOW2 without credentials	2026-12-09T09:50:57.5929769Z  36  1.85G  36 698.4M   0      0 69.46M      0   00:27   00:10   00:17 72.78M
+anonymous-download	Fetch and verify the assembled QCOW2 without credentials	2026-12-09T09:50:58.5982076Z  40  1.85G  40 764.5M   0      0 69.16M      0   00:27   00:11   00:16 72.12M
+anonymous-download	Fetch and verify the assembled QCOW2 without credentials	2026-12-09T09:50:59.5976109Z  43  1.85G  43 817.9M   0      0 67.82M      0   00:28   00:12   00:16 67.88M
+anonymous-download	Fetch and verify the assembled QCOW2 without credentials	2026-12-09T09:51:00.5972071Z  45  1.85G  45 869.1M   0      0 66.55M      0   00:28   00:13   00:15 61.55M
+anonymous-download	Fetch and verify the assembled QCOW2 without credentials	2026-12-09T09:51:01.5988303Z  48  1.85G  48 922.6M   0      0 65.62M      0   00:28   00:14   00:14 57.29M
+anonymous-download	Fetch and verify the assembled QCOW2 without credentials	2026-12-09T09:51:02.6003647Z  51  1.85G  51 974.0M   0      0 64.68M      0   00:29   00:15   00:14 55.07M
+anonymous-download	Fetch and verify the assembled QCOW2 without credentials	2026-12-09T09:51:03.5989354Z  53  1.85G  53  0.98G   0      0 62.75M      0   00:30   00:16   00:14 48.58M
+anonymous-download	Fetch and verify the assembled QCOW2 without credentials	2026-12-09T09:51:04.6001255Z  54  1.85G  54  1.01G   0      0 60.89M      0   00:31   00:17   00:14 44.17M
+anonymous-download	Fetch and verify the assembled QCOW2 without credentials	2026-12-09T09:51:05.6005781Z  56  1.85G  56  1.04G   0      0 59.28M      0   00:32   00:18   00:14 40.32M
+anonymous-download	Fetch and verify the assembled QCOW2 without credentials	2026-12-09T09:51:06.6022505Z  58  1.85G  58  1.07G   0      0 57.93M      0   00:32   00:19   00:13 36.33M
+anonymous-download	Fetch and verify the assembled QCOW2 without credentials	2026-12-09T09:51:07.6049085Z  59  1.85G  59  1.11G   0      0 56.73M      0   00:33   00:20   00:13 32.81M
+anonymous-download	Fetch and verify the assembled QCOW2 without credentials	2026-12-09T09:51:08.6046851Z  61  1.85G  61  1.14G   0      0 55.65M      0   00:34   00:21   00:13 32.87M
+anonymous-download	Fetch and verify the assembled QCOW2 without credentials	2026-12-09T09:51:09.6081965Z  63  1.85G  63  1.17G   0      0 54.69M      0   00:34   00:22   00:12 33.56M
+anonymous-download	Fetch and verify the assembled QCOW2 without credentials	2026-12-09T09:51:10.6075193Z  65  1.85G  65  1.21G   0      0 53.81M      0   00:35   00:23   00:12 34.07M
+anonymous-download	Fetch and verify the assembled QCOW2 without credentials	2026-12-09T09:51:11.6089054Z  67  1.85G  67  1.24G   0      0 53.00M      0   00:35   00:24   00:11 34.25M
+anonymous-download	Fetch and verify the assembled QCOW2 without credentials	2026-12-09T09:51:12.6128764Z  68  1.85G  68  1.27G   0      0 52.26M      0   00:36   00:25   00:11 34.37M
+anonymous-download	Fetch and verify the assembled QCOW2 without credentials	2026-12-09T09:51:13.6125041Z  70  1.85G  70  1.31G   0      0 51.58M      0   00:36   00:26   00:10 34.46M
+anonymous-download	Fetch and verify the assembled QCOW2 without credentials	2026-12-09T09:51:14.6116196Z  72  1.85G  72  1.34G   0      0 50.97M      0   00:37   00:27   00:10 34.57M
+anonymous-download	Fetch and verify the assembled QCOW2 without credentials	2026-12-09T09:51:15.6109001Z  74  1.85G  74  1.38G   0      0 50.43M      0   00:37   00:28   00:09 34.85M
+anonymous-download	Fetch and verify the assembled QCOW2 without credentials	2026-12-09T09:51:16.6102211Z  76  1.85G  76  1.41G   0      0 49.95M      0   00:38   00:29   00:09 35.28M
+anonymous-download	Fetch and verify the assembled QCOW2 without credentials	2026-12-09T09:51:17.6094144Z  78  1.85G  78  1.45G   0      0 49.56M      0   00:38   00:30   00:08 36.04M
+anonymous-download	Fetch and verify the assembled QCOW2 without credentials	2026-12-09T09:51:18.6088202Z  80  1.85G  80  1.49G   0      0 49.27M      0   00:38   00:31   00:07 37.21M
+anonymous-download	Fetch and verify the assembled QCOW2 without credentials	2026-12-09T09:51:19.6118895Z  82  1.85G  82  1.53G   0      0 49.07M      0   00:38   00:32   00:06 38.78M
+anonymous-download	Fetch and verify the assembled QCOW2 without credentials	2026-12-09T09:51:20.6110416Z  85  1.85G  85  1.58G   0      0 48.98M      0   00:38   00:33   00:05 40.83M
+anonymous-download	Fetch and verify the assembled QCOW2 without credentials	2026-12-09T09:51:21.6102434Z  87  1.85G  87  1.62G   0      0 49.01M      0   00:38   00:34   00:04 43.50M
+anonymous-download	Fetch and verify the assembled QCOW2 without credentials	2026-12-09T09:51:22.6092714Z  90  1.85G  90  1.68G   0      0 49.20M      0   00:38   00:35   00:03 47.01M
+anonymous-download	Fetch and verify the assembled QCOW2 without credentials	2026-12-09T09:51:23.6105493Z  94  1.85G  94  1.74G   0      0 49.54M      0   00:38   00:36   00:02 51.21M
+anonymous-download	Fetch and verify the assembled QCOW2 without credentials	2026-12-09T09:51:24.2383913Z  97  1.85G  97  1.81G   0      0 50.03M      0   00:37   00:37         56.23M
+anonymous-download	Fetch and verify the assembled QCOW2 without credentials	2026-12-09T09:51:24.2385390Z 100  1.85G 100  1.85G   0      0 50.39M      0   00:37   00:37         56.23M
+anonymous-download	Fetch and verify the assembled QCOW2 without credentials	2026-12-09T09:51:24.2386357Z 100  1.85G 100  1.85G   0      0 50.39M      0   00:37   00:37         56.23M
+anonymous-download	Fetch and verify the assembled QCOW2 without credentials	2026-12-09T09:51:24.2387070Z 100  1.85G 100  1.85G   0      0 50.39M      0   00:37   00:37         56.23M
+anonymous-download	Fetch and verify the assembled QCOW2 without credentials	2026-12-09T09:51:30.9008268Z EC2-download-parts/neinos-0.4-kern-complete-arm64-ec2.qcow2.part-0000.partial: OK
+anonymous-download	Fetch and verify the assembled QCOW2 without credentials	2026-12-09T09:51:30.9081856Z   % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+anonymous-download	Fetch and verify the assembled QCOW2 without credentials	2026-12-09T09:51:30.9083044Z                                  Dload  Upload  Total   Spent   Left   Speed
+anonymous-download	Fetch and verify the assembled QCOW2 without credentials	2026-12-09T09:51:30.9083588Z 
+anonymous-download	Fetch and verify the assembled QCOW2 without credentials	2026-12-09T09:51:31.9072230Z   0      0   0      0   0      0      0      0                              0
+anonymous-download	Fetch and verify the assembled QCOW2 without credentials	2026-12-09T09:51:32.9067341Z  11 236.0M  11 27.98M   0      0 28.00M      0   00:08           00:08 27.98M
+anonymous-download	Fetch and verify the assembled QCOW2 without credentials	2026-12-09T09:51:33.9431078Z  31 236.0M  31 73.94M   0      0 36.99M      0   00:06   00:01   00:05 36.98M
+anonymous-download	Fetch and verify the assembled QCOW2 without credentials	2026-12-09T09:51:34.9836904Z  49 236.0M  49 116.9M   0      0 38.53M      0   00:06   00:03   00:03 38.54M
+anonymous-download	Fetch and verify the assembled QCOW2 without credentials	2026-12-09T09:51:35.8947142Z  71 236.0M  71 167.8M   0      0 41.17M      0   00:05   00:04   00:01 41.18M
+anonymous-download	Fetch and verify the assembled QCOW2 without credentials	2026-12-09T09:51:35.8948161Z 100 236.0M 100 236.0M   0      0 47.32M      0   00:04   00:04         41.18M
+anonymous-download	Fetch and verify the assembled QCOW2 without credentials	2026-12-09T09:51:35.8949144Z 100 236.0M 100 236.0M   0      0 47.32M      0   00:04   00:04         41.18M
+anonymous-download	Fetch and verify the assembled QCOW2 without credentials	2026-12-09T09:51:35.8950047Z 100 236.0M 100 236.0M   0      0 47.32M      0   00:04   00:04         41.18M
+anonymous-download	Fetch and verify the assembled QCOW2 without credentials	2026-12-09T09:51:36.6977340Z EC2-download-parts/neinos-0.4-kern-complete-arm64-ec2.qcow2.part-0001.partial: OK
+anonymous-download	Fetch and verify the assembled QCOW2 without credentials	2026-12-09T09:51:51.1239307Z ./neinos-0.4-kern-complete-arm64-ec2.qcow2.MwfPE4tS: OK
+anonymous-download	Fetch and verify the assembled QCOW2 without credentials	2026-12-09T09:51:51.1276582Z Ready: neinos-0.4-kern-complete-arm64-ec2.qcow2
+anonymous-download	Fetch and verify the assembled QCOW2 without credentials	2026-12-09T09:51:52.8658606Z neinos-0.4-kern-complete-arm64-ec2.qcow2: OK
+anonymous-download	Fetch and verify the assembled QCOW2 without credentials	2026-12-09T09:51:54.4671345Z aca19c8e9f292f942658536cfbf57bb3c433b8c8fe70417d503623bd217eea59  neinos-0.4-kern-complete-arm64-ec2.qcow2
+anonymous-download	Fetch and verify the assembled QCOW2 without credentials	2026-12-09T09:51:54.4703794Z 2239758336 bytes
+anonymous-download	Complete job	﻿2026-12-09T09:51:54.4883227Z Cleaning up orphan processes

@@ -15,6 +15,15 @@ Look for three `OK` lines and `Ready: neinos-0.4-kern-complete-arm64-ec1.qcow2` 
 
 Duplicate the verified QCOW2 in Finder and name the duplicate `KERN-working.qcow2`. Store the verified original separately. The guest sees a 16 GiB virtual disk. Reserve space on the Mac for the download, working disk and guest writes as it grows. [EC1 disk metadata](../../evidence/sprint4/distribution/ec1/image-info.json)
 
+### EC2 download
+
+Use a separate folder for EC2. Its filename ends in `ec2.qcow2`. The external download test verified 2,239,758,336 bytes with SHA-256 `aca19c8e9f292f942658536cfbf57bb3c433b8c8fe70417d503623bd217eea59`. It includes the standard worksheet compiler, preinstalled Qwen3.5 2B Q4_K_M and bounded progress monitoring. The VM configuration below applies to both EC1 and EC2. [EC2 download page](https://github.com/tahirmahm/neinOS/tree/kern-ec2-download/downloads/EC2) · [Independent download](https://github.com/tahirmahm/neinOS/actions/runs/48274942129)
+
+```sh
+curl -fLO https://raw.githubusercontent.com/tahirmahm/neinOS/kern-ec2-download/downloads/EC2/download-ec2.sh
+sh download-ec2.sh
+```
+
 ## 2. Create and configure the VM
 
 1. In UTM on macOS, choose **Create a New Virtual Machine → Virtualize → Linux**. Use **QEMU** with Apple Silicon hardware virtualization enabled. Leave “Use Apple Virtualization” off if the Linux wizard presents that choice. Set the architecture to **ARM64 / aarch64** and the machine to ARM **virt**. Keep the virtual CPU at the host/default setting.
