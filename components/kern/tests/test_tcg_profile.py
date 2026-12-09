@@ -65,6 +65,30 @@ class CompactTests(unittest.TestCase):
                 with self.subTest(length=len(raw)), self.assertRaises(ValueError):
                     tcg.read_stream(io.BytesIO(raw), progress)
 
+    def test_interrupted_stream_is_distinct_from_token_limit(self):
+        stop = b'data: {"choices":[{"finish_reason":"stop","delta":{"content":"null"}}]}\n'
+        done = b"data: [DONE]\n"
+        with redirect_stderr(io.StringIO()):
+            for raw in (b"", stop, done):
+                with self.subTest(raw=raw), self.assertRaises(tcg.InterruptedStream):
+                    tcg.read_stream(io.BytesIO(raw), tcg.Progress({}))
+            packet = tcg.read_stream(io.BytesIO(stop.replace(b'"stop"', b'"length"') + done), tcg.Progress({}))
+            self.assertEqual(packet["choices"][0]["finish_reason"], "length")
+
+    def test_sampler_reference_scopes_and_required_operation(self):
+        for whole, lists in ((synthesis.GRAMMAR, False), (synthesis.LIST_GRAMMAR, True)):
+            grammar = tcg.grammar(whole, collections=lists)
+            rules = dict(line.split(" ::= ", 1) for line in grammar.splitlines() if line)
+            for i in range(1, 17):
+                expected = ["[a-p]"] + [f'"r{prior}"' for prior in range(1, i)]
+                self.assertEqual(rules[f"ref-{i}"].split(" | "), expected)
+                self.assertIn(f"operation-{i}", rules[f"result-{i}"])
+                self.assertNotEqual(rules[f"operation-{i}"], f"calc-{i}")
+            if lists:
+                self.assertIn('"sum"', rules["list-call-1"])
+                self.assertIn("calc-1", rules["list-call-1"])
+                self.assertIn("number-list", rules["field"])
+
     def test_heartbeats_do_not_extend_stall_bound(self):
         with patch("tcg_profile.time.monotonic", return_value=0), redirect_stderr(io.StringIO()):
             progress = tcg.Progress({})

@@ -1,0 +1,224 @@
+{
+  "host": "x86_64 Linux, single allowed CPU (taskset -c 4), nice 19",
+  "runtime": "llama.cpp b13077 x86_64",
+  "model": "Qwen3.5-2B-Q4_K_M.gguf",
+  "model_sha256": "aaf42c8b7c3cab2bf3d69c355048d4a0ee9973d48f16c731c0520ee914699223",
+  "profile": "packaged compact, 360 s",
+  "wire": "In each recorded completion the server sent finish_reason=stop, a usage event and [DONE].",
+  "cases": [
+    {
+      "name": "seed",
+      "prompt": "I run a seed library. Make me a worksheet that adds returned packets and donated packets so I can see how many packets arrived. Start with 17 returned packets and 8 donated packets.",
+      "baseline": [
+        {
+          "candidate": [
+            "Packet count",
+            [
+              [
+                "Returned packets",
+                17
+              ],
+              [
+                "Donated packets",
+                8
+              ]
+            ],
+            [
+              [
+                "Total packets",
+                "r1 + r2"
+              ]
+            ]
+          ],
+          "prompt_tokens": 149,
+          "completion_tokens": 33,
+          "seconds": 6.019,
+          "finish_reason": "stop",
+          "validation": "a bounded calculation must depend on a declared input or output"
+        },
+        {
+          "candidate": [
+            "Packet Summary",
+            [
+              [
+                "Returned Packets",
+                17
+              ],
+              [
+                "Donated Packets",
+                8
+              ]
+            ],
+            [
+              [
+                "Total Packets",
+                "a+b"
+              ]
+            ]
+          ],
+          "prompt_tokens": 176,
+          "completion_tokens": 42,
+          "seconds": 6.06,
+          "finish_reason": "stop",
+          "validation": "accepted"
+        }
+      ],
+      "corrected": [
+        {
+          "candidate": [
+            "Total Packets",
+            [
+              [
+                "Returned",
+                17
+              ],
+              [
+                "Donated",
+                8
+              ]
+            ],
+            [
+              [
+                "Sum of packets",
+                "a+b"
+              ]
+            ]
+          ],
+          "prompt_tokens": 164,
+          "completion_tokens": 29,
+          "seconds": 5.807,
+          "finish_reason": "stop",
+          "validation": "accepted"
+        }
+      ],
+      "corrected_total_seconds": 11.162,
+      "corrected_peak_model_rss_kib": 1448080,
+      "corrected_child_reaped": true,
+      "oracle": [
+        {
+          "edits": {},
+          "expected": 25,
+          "observed": 25
+        },
+        {
+          "edits": {
+            "a": 20
+          },
+          "expected": 28,
+          "observed": 28
+        },
+        {
+          "edits": {
+            "a": 20,
+            "b": 3
+          },
+          "expected": 23,
+          "observed": 23
+        }
+      ]
+    },
+    {
+      "name": "porch",
+      "prompt": "For my porch herb trays, double the editable number of trays. Start at 6.",
+      "baseline": [
+        {
+          "candidate": [
+            "Double number of trays",
+            [
+              [
+                "Current trays",
+                6
+              ]
+            ],
+            [
+              [
+                "New trays",
+                "a"
+              ]
+            ]
+          ],
+          "prompt_tokens": 128,
+          "completion_tokens": 22,
+          "seconds": 3.722,
+          "finish_reason": "stop",
+          "validation": "a calculated result needs an operation on its inputs"
+        },
+        {
+          "candidate": [
+            "Double the number of trays",
+            [
+              [
+                "Trays",
+                6
+              ],
+              [
+                "Result",
+                "a"
+              ]
+            ],
+            [
+              [
+                "Trays",
+                "a"
+              ]
+            ]
+          ],
+          "prompt_tokens": 153,
+          "completion_tokens": 40,
+          "seconds": 6.106,
+          "finish_reason": "stop",
+          "validation": "a calculated result needs an operation on its inputs"
+        }
+      ],
+      "corrected": [
+        {
+          "candidate": [
+            "Double the number of trays",
+            [
+              [
+                "Number of trays",
+                6
+              ]
+            ],
+            [
+              [
+                "Total trays",
+                "2 * (a)"
+              ]
+            ]
+          ],
+          "prompt_tokens": 143,
+          "completion_tokens": 29,
+          "seconds": 4.871,
+          "finish_reason": "stop",
+          "validation": "accepted"
+        }
+      ],
+      "corrected_total_seconds": 16.878,
+      "corrected_peak_model_rss_kib": 1448236,
+      "corrected_child_reaped": true,
+      "oracle": [
+        {
+          "edits": {},
+          "expected": 12,
+          "observed": 12
+        },
+        {
+          "edits": {
+            "a": 9
+          },
+          "expected": 18,
+          "observed": 18
+        },
+        {
+          "edits": {
+            "a": 4
+          },
+          "expected": 8,
+          "observed": 8
+        }
+      ]
+    }
+  ],
+  "scope": "Host diagnostic reproducing known guest prompts. All before/after requests started fresh workers. Different schedules and warm file cache affect timings. Guest accuracy and interactive latency require separate measurements."
+}
