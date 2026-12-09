@@ -179,7 +179,7 @@ def base_window(namespace, edge, layer=Layer.Layer.TOP):
     return window
 
 
-def tray_art(width, height, palette, translucent):
+def tray_art(width, height, palette, translucent, filtered, dark):
     inset = 1
     radius = min(36, min(width, height) / 2 - 2)
     centers = ((width - radius - inset, radius + inset), (width - radius - inset, height - radius - inset),
@@ -193,12 +193,17 @@ def tray_art(width, height, palette, translucent):
         for step in range(25):
             angle = (corner - 1 + step / 24) * math.pi / 2
             points.append(f"{x + curve(math.cos(angle)):.3f},{y + curve(math.sin(angle)):.3f}")
+    top, bottom = palette["surface"], palette["pressed"]
+    top_alpha, bottom_alpha, rim_alpha = (.84, .75, 1) if translucent else (1, 1, 1)
+    if filtered:
+        top, bottom = ("#303034", "#151517") if dark else ("#d5d6d8", "#a9aaad")
+        top_alpha, bottom_alpha, rim_alpha = (.72, .68, .25) if dark else (.55, .50, .58)
     data = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}">'
             f'<defs><linearGradient id="tray" x2="0" y2="1" gradientUnits="objectBoundingBox">'
-            f'<stop stop-color="{palette["surface"]}" stop-opacity="{0.84 if translucent else 1}"/>'
-            f'<stop offset="1" stop-color="{palette["pressed"]}" stop-opacity="{0.75 if translucent else 1}"/>'
+            f'<stop stop-color="{top}" stop-opacity="{top_alpha}"/>'
+            f'<stop offset="1" stop-color="{bottom}" stop-opacity="{bottom_alpha}"/>'
             '</linearGradient></defs>'
-            f'<polygon points="{" ".join(points)}" fill="url(#tray)" stroke="{palette["surface"]}"/>'
+            f'<polygon points="{" ".join(points)}" fill="url(#tray)" stroke="{palette["surface"]}" stroke-opacity="{rim_alpha}"/>'
             '</svg>')
     try:
         loader = GdkPixbuf.PixbufLoader.new_with_type("svg")
@@ -260,9 +265,10 @@ class Desktop:
         self.preferences = {}
         self.wayfire = os.getenv("NEINOS_COMPOSITOR") == "wayfire" and bool(os.getenv("WAYFIRE_SOCKET"))
         self.material = None
+        self.filtered = False
         if self.wayfire:
             from wayfire_ipc import MaterialController
-            self.material_controller = MaterialController()
+            self.material_controller = MaterialController(lambda profile, active: GLib.idle_add(self.apply_filter, profile, active))
         self.buttons = {}
         self.status = {}
         self.active_query = False
@@ -314,6 +320,14 @@ class Desktop:
         if shutil.which("wlr-randr"):
             query(("wlr-randr", "--json"), save_modes)
 
+    def apply_filter(self, profile, active):
+        if self.material == profile and self.filtered != active:
+            self.filtered = active
+            from wayfire_session import record_startup
+            record_startup(f"Native shell filtered tint {'enabled' if active else 'disabled'} for {profile}.")
+            self.apply_preferences(force=True)
+        return GLib.SOURCE_REMOVE
+
     def on_config_changed(self, _watch, old, new, _event):
         if any(path and path.get_basename() == "settings.json" for path in (old, new)):
             self.apply_preferences()
@@ -339,8 +353,9 @@ class Desktop:
         dark = scheme == "dark" or (scheme == "system" and system_dark)
         profile = settings.get("appearance", "Auto")
         if self.wayfire and self.material != profile:
-            self.material_controller.select(profile)
+            self.filtered = False
             self.material = profile
+            self.material_controller.select(profile)
         chrome_alpha = profile in ("Auto", "Translucent") or (self.wayfire and profile in ("Frost", "Liquid"))
         current = (pins, size, gap, position, dark, bool(settings.get("reducedMotion")), chrome_alpha,
                    dock.get("magnify") is not False, dock.get("autoHide") is True)
@@ -374,9 +389,14 @@ class Desktop:
         hover_ms = TOKENS.get("hoverDurationMs", 100)
         hover_ms = min(180, max(0, hover_ms)) if type(hover_ms) is int else 100
         duration = f"{0 if self.quiet else hover_ms}ms"
+        surface = c["surface"]
+        edge = c["edge"]
+        tile = f"alpha({surface}, .74)" if self.filtered else surface
+        dock_edge = f"alpha({surface}, .52)" if self.filtered else edge
+        menu_alpha = .72 if self.filtered else .86 if self.chrome_alpha else 1
         css = f'''
         .shell {{ background-color: transparent; color: {c["ink"]}; font-family: Inter, "DejaVu Sans", sans-serif; }}
-        .menu-bar {{ background-color: alpha({c["surface"]}, {0.86 if self.chrome_alpha else 1}); border-bottom: 1px solid {c["edge"]}; }}
+        .menu-bar {{ background-color: alpha({c["surface"]}, {menu_alpha}); border-bottom: 1px solid {c["edge"]}; }}
         .menu-bar button, .dock-strip button {{
             background: transparent; border: 0; border-radius: 10px; color: {c["ink"]};
             padding: 0; min-height: 0; min-width: 0; box-shadow: none; text-shadow: none;
@@ -387,9 +407,9 @@ class Desktop:
         .menu-bar button:focus, .dock-strip button:focus {{ box-shadow: inset 0 0 0 2px {c["focus"]}; }}
         .menu-bar button:disabled, .dock-strip button:disabled {{ opacity: .46; }}
         .menu-bar .menu-title {{ padding: 0 7px; font-size: 13px; }}
-        .dock-strip button {{ border-radius: 14px; background-color: {c["surface"]};
-            border: 1px solid {c["edge"]}; box-shadow: inset 0 1px alpha(white, .42); }}
-        .dock-strip button.command-tile {{ background-color: {c["surface"]}; border-color: {c["edge"]}; }}
+        .dock-strip button {{ border-radius: 14px; background-color: {tile};
+            border: 1px solid {dock_edge}; box-shadow: inset 0 1px alpha(white, {0.24 if self.filtered else 0.42}); }}
+        .dock-strip button.command-tile {{ background-color: {tile}; border-color: {dock_edge}; }}
         .dock-strip button.command-tile:hover {{ background-color: {c["hover"]}; }}
         .dock-strip button.command-tile:active {{ background-color: #E8BF00; }}
         .brand {{ font-size: 15px; font-weight: 700; color: {c["ink"]}; }}
@@ -616,7 +636,7 @@ class Desktop:
         Layer.set_margin(self.dock, Layer.Edge.BOTTOM, 12)
 
         overlay = Gtk.Overlay()
-        overlay.add(tray_art(width, height, self.palette, self.chrome_alpha))
+        overlay.add(tray_art(width, height, self.palette, self.chrome_alpha, self.filtered, self.dark))
         strip = Gtk.Box(spacing=gap, margin_start=16, margin_end=16, margin_top=7, margin_bottom=5)
         strip.get_style_context().add_class("dock-strip")
         overlay.add_overlay(strip)

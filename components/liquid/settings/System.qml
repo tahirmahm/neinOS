@@ -12,6 +12,8 @@ ApplicationWindow {
     property string query: ""
     property bool hadControlFocus: false
     readonly property bool translucentChrome: ["Translucent", "Frost", "Liquid"].indexOf(settings.materials.selected) >= 0
+    readonly property bool filteredChrome: compact && ["Frost", "Liquid"].indexOf(settings.materials.active) >= 0
+    readonly property color filteredTile: Qt.alpha(Liquid.Tokens.surface, Liquid.Tokens.dark ? .46 : .47)
     property bool customizing: false
     readonly property var moduleTitles: ({ connections: "Connections", brightness: "Brightness", sound: "Sound", actions: "Quick actions" })
     function showModule(key) { return !settings.controlLayout.hidden.includes(key) }
@@ -158,7 +160,7 @@ ApplicationWindow {
     }
     component Tile: Rectangle {
         radius: 16
-        color: Liquid.Tokens.surface
+        color: window.filteredChrome ? window.filteredTile : Liquid.Tokens.surface
         border.width: 1
         border.color: Liquid.Tokens.divider
         Layout.fillWidth: true
@@ -192,6 +194,9 @@ ApplicationWindow {
             border.color: picker.visualFocus ? Liquid.Tokens.focus : Liquid.Tokens.divider
         }
     }
+    component ChromeIcon: Liquid.IconButton {
+        background.opacity: window.filteredChrome && !hovered && !down && !visualFocus ? .6 : 1
+    }
     component QuickTile: AbstractButton {
         id: quick
         required property string detail
@@ -206,6 +211,7 @@ ApplicationWindow {
         background: Rectangle {
             radius: 19
             color: quick.down ? Liquid.Tokens.pressed : quick.hovered ? Liquid.Tokens.hover
+                                : window.filteredChrome ? window.filteredTile
                                 : window.compact && window.translucentChrome ? Qt.alpha(Liquid.Tokens.surface, .91) : Liquid.Tokens.surface
             border.width: quick.visualFocus ? 2 : 1
             border.color: quick.visualFocus ? Liquid.Tokens.focus : Liquid.Tokens.divider
@@ -861,9 +867,10 @@ ApplicationWindow {
         anchors.margins: 2
         padding: 16
         radius: 36
-        backgroundColor: window.translucentChrome
+        backgroundColor: window.filteredChrome ? Qt.alpha(Liquid.Tokens.dark ? "#1a1a1c" : "#e4e4e7", Liquid.Tokens.dark ? .68 : .63)
+                         : window.translucentChrome
                          ? Qt.alpha(Liquid.Tokens.background, 0.85) : Liquid.Tokens.background
-        rimColor: Liquid.Tokens.surface
+        rimColor: window.filteredChrome ? Qt.alpha(Liquid.Tokens.surface, .65) : Liquid.Tokens.surface
         ColumnLayout {
             anchors.fill: parent
             spacing: 12
@@ -880,8 +887,8 @@ ApplicationWindow {
                     font.pixelSize: Liquid.Tokens.headingSize
                     font.weight: Font.DemiBold
                 }
-                Liquid.IconButton { text: window.customizing ? "Done" : "Customize modules"; iconName: window.customizing ? "check" : "settings"; onClicked: window.customizing = !window.customizing }
-                Liquid.IconButton { text: "Close"; iconName: "close"; onClicked: window.close() }
+                ChromeIcon { text: window.customizing ? "Done" : "Customize modules"; iconName: window.customizing ? "check" : "settings"; onClicked: window.customizing = !window.customizing }
+                ChromeIcon { text: "Close"; iconName: "close"; onClicked: window.close() }
             }
             Rule { }
             ScrollView {
@@ -909,8 +916,8 @@ ApplicationWindow {
                                 checked: window.showModule(parent.modelData)
                                 onClicked: settings.changeModule(parent.modelData, "toggle")
                             }
-                            Liquid.IconButton { text: "Move " + window.moduleTitles[parent.modelData] + " up"; iconName: "arrow-up"; available: parent.index > 0; onClicked: settings.changeModule(parent.modelData, "up") }
-                            Liquid.IconButton { text: "Move " + window.moduleTitles[parent.modelData] + " down"; iconName: "arrow-down"; available: parent.index < settings.controlLayout.order.length - 1; onClicked: settings.changeModule(parent.modelData, "down") }
+                            ChromeIcon { text: "Move " + window.moduleTitles[parent.modelData] + " up"; iconName: "arrow-up"; available: parent.index > 0; onClicked: settings.changeModule(parent.modelData, "up") }
+                            ChromeIcon { text: "Move " + window.moduleTitles[parent.modelData] + " down"; iconName: "arrow-down"; available: parent.index < settings.controlLayout.order.length - 1; onClicked: settings.changeModule(parent.modelData, "down") }
                         }
                     }
                     CheckBox { text: "Keep panel open"; checked: !!settings.controlLayout.pinned; onClicked: settings.changeModule("pinned", "toggle") }
@@ -987,11 +994,11 @@ ApplicationWindow {
                         Layout.row: window.moduleRow("actions")
                         visible: window.showModule("actions")
                         Layout.fillWidth: true; spacing: 8
-                        Liquid.IconButton { Layout.fillWidth: true; text: "Display settings"; iconName: "display"; onClicked: settings.openTarget("display") }
-                        Liquid.IconButton { Layout.fillWidth: true; text: "Sound output"; available: !!settings.audio.available; iconName: "audio"; onClicked: settings.openTarget("sound") }
-                        Liquid.IconButton { Layout.fillWidth: true; text: "Searchlight"; iconName: "mark"; available: !!settings.links.searchlight; onClicked: settings.openTarget("command") }
-                        Liquid.IconButton { Layout.fillWidth: true; text: "Settings"; iconName: "settings"; onClicked: settings.openTarget("settings") }
-                        Liquid.IconButton { Layout.fillWidth: true; visible: settings.powerAvailable; text: "Shut down…"; iconName: "power"; onClicked: confirmPower.open() }
+                        ChromeIcon { Layout.fillWidth: true; text: "Display settings"; iconName: "display"; onClicked: settings.openTarget("display") }
+                        ChromeIcon { Layout.fillWidth: true; text: "Sound output"; available: !!settings.audio.available; iconName: "audio"; onClicked: settings.openTarget("sound") }
+                        ChromeIcon { Layout.fillWidth: true; text: "Searchlight"; iconName: "mark"; available: !!settings.links.searchlight; onClicked: settings.openTarget("command") }
+                        ChromeIcon { Layout.fillWidth: true; text: "Settings"; iconName: "settings"; onClicked: settings.openTarget("settings") }
+                        ChromeIcon { Layout.fillWidth: true; visible: settings.powerAvailable; text: "Shut down…"; iconName: "power"; onClicked: confirmPower.open() }
                     }
                 }
                 }
