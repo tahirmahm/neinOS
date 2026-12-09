@@ -1,4 +1,4 @@
-"""Version 1 of the KERN semantic instruction set. Only JSON primitives flow through it."""
+"""Version 1 of the KERN semantic instruction set. Values are typed JSON data."""
 
 import math
 import operator
@@ -7,6 +7,8 @@ import re
 MAX_NODES = 64
 MAX_LABEL_BYTES = 128
 MAX_TEXT_BYTES = 1024
+MAX_LIST_ITEMS = 32
+KINDS = ("number", "text", "boolean", "number_list")
 MAX_INTEGER = (1 << 53) - 1
 IDENTIFIER = re.compile(r"[a-z][a-z0-9_]{0,31}")
 NUMERIC = {
@@ -17,8 +19,39 @@ NUMERIC = {
     "min": min,
     "max": max,
 }
+# Every finite binary64 denominator is a power of two. Use its integer
+# numerator and the largest denominator to accumulate at most 32 operands.
+# This rounds the final float once and allows e.g. mean([1e308, 1e308]).
+def _ratio_total(values, divisor):
+    ratios = [value.as_integer_ratio() for value in values]
+    denominator = max(d for _, d in ratios)
+    numerator = sum(n * (denominator // d) for n, d in ratios)
+    return numerator / (denominator * divisor)
+
+
+def _sum(values):
+    if all(type(value) is int for value in values):
+        return sum(values)
+    return _ratio_total(values, 1)
+
+
+def _mean(values):
+    if not values:
+        raise ValueError("the mean needs at least one number")
+    return _ratio_total(values, len(values))
+
+
+LIST_OPERATIONS = {
+    "sum": _sum,
+    "mean": _mean,
+    "count": len,
+    "scale": lambda values, factor: [value * factor for value in values],
+    "filter_at_least": lambda values, floor: [value for value in values if value >= floor],
+}
+ARITY = {"select": 3, "sum": 1, "mean": 1, "count": 1}
 OPERATIONS = {
     **NUMERIC,
+    **LIST_OPERATIONS,
     "concat": operator.add,
     "equals": operator.eq,
     "select": lambda condition, yes, no: yes if condition else no,
@@ -46,6 +79,11 @@ def check_value(kind, value):
             return
         if type(value) is not float or not math.isfinite(value):
             raise ValueError("numbers must be finite, with integers in the exact 53-bit range")
+    elif kind == "number_list":
+        if type(value) is not list or len(value) > MAX_LIST_ITEMS:
+            raise ValueError(f"expected a list of at most {MAX_LIST_ITEMS} numbers")
+        for item in value:
+            check_value("number", item)
     elif kind == "boolean":
         if type(value) is not bool:
             raise ValueError("expected a boolean")
@@ -66,6 +104,10 @@ def _identifier(name):
 def _output_kind(op, args):
     if op in NUMERIC and args == ["number", "number"]:
         return "number"
+    if op in ("sum", "mean", "count") and args == ["number_list"]:
+        return "number"
+    if op in ("scale", "filter_at_least") and args == ["number_list", "number"]:
+        return "number_list"
     if op == "concat" and args == ["text", "text"]:
         return "text"
     if op == "equals" and args[0] == args[1]:
@@ -97,7 +139,7 @@ class Graph:
             _keys(field, {"id", "label", "kind", "default"})
             name = self._node(field)
             kind = field["kind"]
-            if type(kind) is not str or kind not in ("number", "text", "boolean"):
+            if type(kind) is not str or kind not in KINDS:
                 raise ValueError("unknown field type")
             check_value(kind, field["default"])
             self.fields[name] = field
@@ -108,7 +150,7 @@ class Graph:
             op, args = output["op"], output["args"]
             if type(op) is not str or op not in OPERATIONS:
                 raise ValueError("unknown semantic operation")
-            if type(args) is not list or len(args) != (3 if op == "select" else 2):
+            if type(args) is not list or len(args) != ARITY.get(op, 2):
                 raise ValueError(f"{op} has incorrect arity")
             for arg in args:
                 _identifier(arg)
@@ -142,14 +184,20 @@ class Graph:
             raise ValueError(f"duplicate identifier {name}")
         return name
 
-    def inputs(self, values):
+    def inputs(self, values, *, base=None):
         if type(values) is not dict or len(values) > len(self.fields):
             raise ValueError("expected a map of known input fields")
-        for name, value in values.items():
-            if name not in self.fields:
-                raise ValueError("unrecognized input field")
+        if not values.keys() <= self.fields.keys():
+            raise ValueError("unrecognized input field")
+        snapshot = {}
+        for name, field in self.fields.items():
+            value = values.get(name, field["default"] if base is None else base[name])
+            if type(value) is list and len(value) <= MAX_LIST_ITEMS:
+                # The caller may edit its list while the isolated worker runs.
+                value = value.copy()
             check_value(self.kinds[name], value)
-        return {name: values.get(name, field["default"]) for name, field in self.fields.items()}
+            snapshot[name] = value
+        return snapshot
 
     def check_results(self, results):
         if type(results) is not dict or results.keys() != self.outputs.keys():

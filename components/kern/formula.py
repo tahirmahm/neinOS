@@ -3,15 +3,16 @@
 import ast
 from collections import Counter
 
-from engine import MAX_NODES, additions, validate
+from engine import ARITY, LIST_OPERATIONS, MAX_NODES, additions, validate
 
 
 BINARY = {ast.Add: "add", ast.Sub: "subtract", ast.Mult: "multiply", ast.Div: "divide"}
 FUNCTIONS = {"min": 2, "max": 2, "concat": 2, "equals": 2, "select": 3,
-             "add": 2, "subtract": 2, "multiply": 2, "divide": 2}
+             "add": 2, "subtract": 2, "multiply": 2, "divide": 2,
+             **{name: ARITY.get(name, 2) for name in LIST_OPERATIONS}}
 
 
-def lower(candidate, base=None):
+def lower(candidate, base=None, *, collections=True):
     """Compile the proposed definitions, validate with the runtime, and return just the additions for a patch."""
     keys = {"fields", "outputs"} if base is not None else {"version", "title", "fields", "outputs"}
     if type(candidate) is not dict or set(candidate) != keys:
@@ -20,6 +21,8 @@ def lower(candidate, base=None):
     if (type(fields) is not list or type(formulas) is not list or not formulas
             or len(fields) + len(formulas) > MAX_NODES):
         raise ValueError("expected editable fields and at least one result")
+    if not collections and any(type(field) is dict and field.get("kind") == "number_list" for field in fields):
+        raise ValueError("numeric collections require a number-list worksheet")
     original = base or {"fields": [], "outputs": []}
     reserved = set()
     for node in [*original["fields"], *original["outputs"], *fields, *formulas]:
@@ -68,6 +71,8 @@ def lower(candidate, base=None):
             operation, args = node.func.id, node.args
         else:
             raise ValueError("the formula contains an unsupported expression or function arity")
+        if not collections and operation in LIST_OPERATIONS:
+            raise ValueError("numeric collection operations require a number-list worksheet")
         refs = [operand(arg, label) for arg in args]
         name = destination or fresh("step")
         outputs.append({"id": name, "label": label if destination else f"{label} · step {counters['step']}",
