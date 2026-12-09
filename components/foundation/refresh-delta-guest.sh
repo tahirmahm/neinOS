@@ -19,6 +19,7 @@ if [ -f "$seed/kern" ]; then
     test -x /usr/lib/neinos/llama/llama-server
     test -r /usr/share/neinos-kern/release.json
     /usr/bin/python3 -I -c 'import ctypes, sqlite3; ctypes.CDLL("libseccomp.so.2")'
+    /usr/bin/python3 -I -B /usr/share/neinos/qa/kern-installed-files.py
 fi
 if [ -f "$seed/sprint3" ]; then
     test -x /usr/bin/neinos-system

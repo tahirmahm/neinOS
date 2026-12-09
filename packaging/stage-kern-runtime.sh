@@ -49,6 +49,7 @@ Terminal=false
 StartupWMClass=org.neinos.Searchlight
 APP
 install -Dm644 "$repo/components/verification/kern/acceptance.py" "$stage/usr/share/neinos/qa/kern-acceptance.py"
+install -Dm644 "$repo/components/verification/kern/installed_files.py" "$stage/usr/share/neinos/qa/kern-installed-files.py"
 unit=neinos-kern-maintenance.service
 install -Dm644 "$repo/packaging/$unit" "$stage/usr/lib/systemd/user/$unit"
 install -d "$stage/usr/lib/systemd/user/neinos-delta-session.target.wants"
