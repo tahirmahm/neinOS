@@ -14,12 +14,28 @@ run=$(realpath -e -- "$2")
 media=()
 boot=()
 network=(-nic none)
+audio=()
 if [[ $# == 3 ]]; then
     seed=$(realpath -e -- "$3")
     [[ "$seed" != *,* ]]
     media+=(-drive "if=none,id=seed,format=raw,readonly=on,file=$seed"
             -device virtio-blk-pci,drive=seed)
     network=(-netdev user,id=provision,restrict=on -device virtio-net-pci,netdev=provision,romfile=)
+fi
+if [[ ${NEINOS_QA_AUDIO:-0} == 1 ]]; then
+    audio=(-audiodev none,id=qa -device virtio-sound-pci,audiodev=qa)
+fi
+if [[ -n ${NEINOS_QA_READ_ONLY_CDROM:-} ]]; then
+    [[ $# == 2 && -f "$NEINOS_QA_READ_ONLY_CDROM" ]]
+    cdrom=$(realpath -e -- "$NEINOS_QA_READ_ONLY_CDROM")
+    [[ "$cdrom" != *,* ]]
+    media+=(-device virtio-scsi-pci,id=qa_scsi
+            -drive "if=none,id=qa_cd,media=cdrom,format=raw,readonly=on,file=$cdrom"
+            -device scsi-cd,bus=qa_scsi.0,drive=qa_cd)
+fi
+if [[ ${NEINOS_QA_NETWORK:-0} == 1 ]]; then
+    [[ $# == 2 ]]
+    network=(-netdev user,id=qa -device virtio-net-pci,netdev=qa,romfile=)
 fi
 if [[ -n ${NEINOS_DELTA_REFRESH_KERNEL:-} ]]; then
     [[ $# == 3 && -r "$NEINOS_DELTA_REFRESH_KERNEL" && -r "$NEINOS_DELTA_REFRESH_INITRD" ]]
@@ -34,7 +50,7 @@ exec "$qemu" \
     -device virtio-gpu-pci -device qemu-xhci -device usb-kbd -device usb-tablet \
     -drive "if=none,id=system,format=qcow2,file=$disk" \
     -device virtio-blk-pci,drive=system,bootindex=0 \
-    -display none "${network[@]}" \
+    -display none "${network[@]}" "${audio[@]}" \
     -qmp "unix:$run/qmp.sock,server=on,wait=off" \
     -chardev "socket,id=serial,path=$run/tty.sock,server=on,wait=off,logfile=$run/serial.log" \
     -serial chardev:serial "${media[@]}" "${boot[@]}"

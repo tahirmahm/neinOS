@@ -1,0 +1,17 @@
+#!/usr/bin/python3
+"""Check whether this user still wants the first-run Settings window."""
+
+import json
+import os
+from pathlib import Path
+import sys
+
+config = os.environ.get("XDG_CONFIG_HOME")
+if not config or not Path(config).is_absolute():
+    config = Path.home() / ".config"
+try:
+    with (Path(config) / "neinos-shell" / "settings.json").open("rb") as stream:
+        settings = json.loads(stream.read(65536))
+except (OSError, ValueError, UnicodeError):
+    settings = None
+sys.exit(int(isinstance(settings, dict) and settings.get("setupComplete") is True))
