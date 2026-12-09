@@ -1,0 +1,30 @@
+name: Verify KERN download on Apple Silicon
+on:
+  push:
+    branches: [verification/kern-macos-download]
+  workflow_dispatch:
+permissions: {}
+jobs:
+  anonymous-macos:
+    runs-on: macos-15
+    timeout-minutes: 25
+    steps:
+      - name: Identify the macOS ARM64 host
+        run: |
+          set -eu
+          sw_vers
+          uname -sm
+          test "$(uname -m)" = arm64
+          sysctl hw.model hw.memsize machdep.cpu.brand_string
+          sysctl kern.hv_support || true
+      - name: Download EC1 on macOS, reassemble it and verify all bytes
+        run: |
+          set -eu
+          dir="$RUNNER_TEMP/ec1"
+          mkdir -p "$dir/anonymous-home"
+          cd "$dir"
+          curl -q --fail --location --retry 4 -o download-ec1.sh https://raw.githubusercontent.com/tahirmahm/neinOS/kern-ec1-download/downloads/EC1/download-ec1.sh
+          env -i HOME="$dir/anonymous-home" PATH=/usr/bin:/bin:/usr/sbin:/sbin sh download-ec1.sh
+          image=neinos-0.4-kern-complete-arm64-ec1.qcow2
+          test "$(stat -f'%z' "$image")" = 2231762944
+          printf 'f4e230d9105e2a14e74b5537d1bfbd41ed5142099230245e2e51dedbc8e5f221  %s\n' "$image" | shasum -a 256 -c -
