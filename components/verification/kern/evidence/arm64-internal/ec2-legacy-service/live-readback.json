@@ -1,0 +1,101 @@
+{
+  "guest": {
+    "boot": "084a19ef-fabd-4b0d-bae5-9c719b2fc0f9",
+    "interfaces": [
+      "lo"
+    ],
+    "memory": "MemTotal:        4004948 kB",
+    "cpu_count": 4
+  },
+  "source_unit_sha256": "cf9b56349875ecb18af7537880ca641c4f710f8dbefc0af264cdf1414ab8c92b",
+  "media": "/dev/sr0 iso9660 ro,nosuid,nodev,relatime,nojoliet,check=s,map=n,blocksize=2048,uid=1000,gid=1000,dmode=500,fmode=400,iocharset=utf8",
+  "expected_model_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+  "events": [
+    {
+      "event": "begin",
+      "seconds": 0.002,
+      "packaged_model": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+      "model_bytes": 491400032
+    },
+    {
+      "event": "manager-import",
+      "seconds": 11.821,
+      "installed": true,
+      "bytes": 491400032
+    },
+    {
+      "event": "manager-marker",
+      "seconds": 16.39,
+      "inherited_by_control_service": true
+    },
+    {
+      "event": "manager-start",
+      "seconds": 33.484,
+      "ready": true
+    },
+    {
+      "event": "unit-after-start",
+      "seconds": 33.756,
+      "state": {
+        "MainPID": "1237",
+        "Result": "success",
+        "ExecMainStatus": "0",
+        "UnsetEnvironment": "GGML_BACKEND_PATH",
+        "WorkingDirectory": "/usr/lib/neinos/llama",
+        "NoNewPrivileges": "yes",
+        "ActiveState": "active",
+        "SubState": "running",
+        "FragmentPath": "/usr/lib/systemd/user/neinos-model.service"
+      }
+    },
+    {
+      "event": "live-process",
+      "seconds": 33.791,
+      "pid": 1237,
+      "cwd": "/usr/lib/neinos/llama",
+      "exe": "/usr/lib/neinos/llama/llama-server",
+      "backend_env_present": false,
+      "unit_cgroup": [
+        "0::/user.slice/user-1000.slice/user@1000.service/app.slice/neinos-model.service"
+      ],
+      "no_new_privs": "NoNewPrivs:\t1"
+    },
+    {
+      "event": "provider-ready",
+      "seconds": 34.504,
+      "alias": "qwen2.5",
+      "listeners": [
+        "LISTEN 0      512    127.0.0.1:11434 0.0.0.0:* users:((\"llama-server\",pid=1237,fd=3))"
+      ]
+    },
+    {
+      "event": "stopped",
+      "seconds": 35.857,
+      "stop_returncode": 0,
+      "state": {
+        "MainPID": "0",
+        "Result": "success",
+        "ExecMainStatus": "0",
+        "UnsetEnvironment": "GGML_BACKEND_PATH",
+        "WorkingDirectory": "/usr/lib/neinos/llama",
+        "NoNewPrivileges": "yes",
+        "ActiveState": "inactive",
+        "SubState": "dead",
+        "FragmentPath": "/usr/lib/systemd/user/neinos-model.service"
+      },
+      "pid_still_present": false,
+      "listeners": []
+    }
+  ],
+  "unit_before": {
+    "MainPID": "0",
+    "Result": "success",
+    "ExecMainStatus": "0",
+    "UnsetEnvironment": "GGML_BACKEND_PATH",
+    "WorkingDirectory": "/usr/lib/neinos/llama",
+    "NoNewPrivileges": "yes",
+    "ActiveState": "inactive",
+    "SubState": "dead",
+    "FragmentPath": "/usr/lib/systemd/user/neinos-model.service"
+  }
+}
