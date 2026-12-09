@@ -17,7 +17,7 @@ qemu-img create -f qcow2 -F qcow2 -b "$(realpath "$image")" build/sprint3-trial.
 "$f/run-delta-arm64-vm.sh" build/sprint3-trial.qcow2 build/sprint3-trial
 ```
 
-The `sprint3-packages.sha256` manifest pins the exact additions selected by APT against Delta V5's installed package status. The source is Debian's `20261208T155000Z` Trixie snapshot. Sequoia verified the signed InRelease records, and the uncompressed ARM64 Packages hashes matched those signatures before the manifest was generated. The 34 packages total 5,029,912 download bytes. They add the GtkLayerShell introspection adapter, Qt Quick Dialogs and the GVfs and UDisks paths used by removable media. The builder checks every archive against the manifest and leaves unrelated files out of the seed.
+The `sprint3-packages.sha256` manifest pins the exact additions selected by APT against Delta V5's installed package status. The source is Debian's `20261208T155000Z` Trixie snapshot. Sequoia verified the signed InRelease records, and the uncompressed ARM64 Packages hashes matched those signatures before the manifest was generated. The 35 packages total 5,061,792 download bytes. They add the GtkLayerShell introspection adapter, Qt Quick Dialogs, Qt SVG image loaders, and the GVfs and UDisks paths used by removable media. The builder checks every archive against the manifest and leaves unrelated files out of the seed.
 
 The builder grows the disposable disk to 16 GiB and verifies ext4 capacity before sealing it. Its graphical session uses a private umask for newly created files. First-run Settings appears from the normal unprivileged user session until the user completes it. Console account recovery remains available as documented in [Delta foundation](DELTA.md).
 
