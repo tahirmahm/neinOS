@@ -119,8 +119,15 @@ class CompactTests(unittest.TestCase):
 
                 def send(path, route, timeout, body, progress):
                     self.assertTrue(body["stream"] and body["return_progress"])
-                    self.assertIn("root ::= sheet", body["grammar"])
-                    content = json.dumps(["Count", [["Birds", 3]], [["Double", "a+a"]]])
+                    if profile == "adaptive":
+                        self.assertIn("root ::= program", body["grammar"])
+                        source = {"version": 1, "title": "Count",
+                                  "fields": [{"id": "in_birds", "label": "Birds", "kind": "number", "default": 3}],
+                                  "outputs": [{"id": "out_double", "label": "Double", "formula": "in_birds+in_birds"}]}
+                    else:
+                        self.assertIn("root ::= sheet", body["grammar"])
+                        source = ["Count", [["Birds", 3]], [["Double", "a+a"]]]
+                    content = json.dumps(source)
                     return {"choices": [{"finish_reason": "stop", "message": {"content": content}}]}
 
                 start = synthesis.time.monotonic()
@@ -128,4 +135,4 @@ class CompactTests(unittest.TestCase):
                         patch.object(synthesis, "session", session), patch.object(synthesis, "admission"), \
                         patch.object(synthesis, "request", send), redirect_stderr(io.StringIO()):
                     result = synthesis.synthesize("Double my bird count", manager=manager)
-                self.assertEqual(evaluate(result, {}), {"r1": 6})
+                self.assertEqual(evaluate(result, {}), {"out_double" if profile == "adaptive" else "r1": 6})

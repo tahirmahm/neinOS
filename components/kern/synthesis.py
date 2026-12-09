@@ -321,7 +321,7 @@ def _generate(prompt, system, grammar, check, manager, metrics, cancelled, progr
     try:
         with lock(manager.config / "synthesis.lock", "Another Objective is being generated. Wait for it to finish."):
             with _target(manager, stats, start, deadline, cancelled, metrics is not None, report) as (path, send, deadline):
-                if stats.get("profile") in ("adaptive", "compact", "tcg-evaluation") and check in (lower, _lower_scalar):
+                if stats.get("profile") in ("compact", "tcg-evaluation") and check in (lower, _lower_scalar):
                     lists = check is lower
                     system = tcg_profile.SYSTEM + (tcg_profile.LIST_INSTRUCTIONS if lists else "")
                     grammar = tcg_profile.grammar(grammar, collections=lists)
