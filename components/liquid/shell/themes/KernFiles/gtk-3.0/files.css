@@ -29,3 +29,11 @@
     background-color: #ffd200;
     border-radius: 7px;
 }
+.thunar .view:selected:focus, .thunar .view.cell:selected {
+    color: @theme_selected_fg_color;
+    background-color: @theme_selected_bg_color;
+}
+.thunar:backdrop .sidebar .view:selected, .thunar .view:selected:backdrop {
+    color: @theme_unfocused_selected_fg_color;
+    background-color: @theme_unfocused_selected_bg_color;
+}

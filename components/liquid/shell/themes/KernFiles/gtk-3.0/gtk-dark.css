@@ -4,4 +4,8 @@
 @define-color kern_rail #222224;
 @define-color kern_text #ffffff;
 @define-color kern_rule #49494d;
+@define-color theme_selected_bg_color #ffd200;
+@define-color theme_selected_fg_color #0b0b0b;
+@define-color theme_unfocused_selected_bg_color #49494d;
+@define-color theme_unfocused_selected_fg_color @kern_text;
 @import url("files.css");
