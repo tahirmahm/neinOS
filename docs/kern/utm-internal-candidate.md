@@ -42,6 +42,12 @@ The EFI/GRUB disk boots into the local **neinos** graphical session. On a fresh 
 
 Use **Super+Space** with the guest keyboard focused, or select Searchlight from the top bar. Choose **Create a workspace**, enter a calculation, then choose **Generate workspace**. A Complete image should select its bundled model on demand. A visible model name proves installation only. A successful trial also needs a generated draft with correct results when an input changes. Use **Test inputs**, then **Save**, and shut the guest down cleanly. Boot the same writable VM, open **Manage objectives**, and check the saved inputs and result. Model-independent execution can be checked by choosing **Models → Disable synthesis**, reopening the Objective, editing another input and selecting **Apply**.
 
+For a short EC2 comparison, the following request has an independently verified result at each edit. It ran from the sealed image’s installed native userspace on a 4 GiB ARM64 runner. Use it to compare the physical Mac boot with the recorded calculation. [Native frames and scores](../../components/verification/kern/evidence/arm64-ec2-native/complete-2b/seed/)
+
+> I run a seed library. Make me a worksheet that adds returned packets and donated packets so I can see how many packets arrived. Start with 17 returned packets and 8 donated packets.
+
+The initial result should be **25**. Change the returned count to **20**, check that the result becomes **28**, then save. Disable synthesis in Models, shut the guest down, and boot the same writable disk. Reopen the Objective, leave returned at **20**, and change donated to **3**. The result should become **23** without starting the model. Record the displayed results, elapsed generation time and both guest boot IDs. [Saved revision and second-process results](../../components/verification/kern/evidence/arm64-ec2-native/complete-2b/seed/reopen.json)
+
 In the guest terminal, `cat /usr/share/neinos-kern/release.json` identifies the installed edition, build, model and profile when provided. `ls /sys/class/net` should show only `lo` during the offline trial. `cat /proc/sys/kernel/random/boot_id` yields a different identifier after each cold boot. Record both IDs, the displayed result or error, the selected UTM graphics device and any observed slowdown with the disk digest.
 
 ## 4. Local console and recovery

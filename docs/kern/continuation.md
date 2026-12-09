@@ -1,6 +1,6 @@
 # Sprint IV engineering handover
 
-This handover records integration checkpoint `28f033448150119517762c270b74a14210fd6e2d` and the public EC1 engineering download on 9 December 2026. The physical machine is an 8 GB M1 MacBook Air. Keep the sealed download and boot a separate writable disk. Start with the [M1 import instructions](utm-internal-candidate.md) and [acceptance ledger](../../evidence/sprint4/gates.md).
+EC2 is the current internal Complete image for the founder’s physical test. Its immutable source and image digests are recorded below. Later integration commits retain the evidence from qualifying those installed bytes. The physical machine is an 8 GB M1 MacBook Air. Keep the sealed download and boot a separate writable disk. Start with the [M1 import instructions](utm-internal-candidate.md) and [acceptance ledger](../../evidence/sprint4/gates.md).
 
 ## Recover a precise starting point
 
@@ -9,6 +9,9 @@ This handover records integration checkpoint `28f033448150119517762c270b74a14210
 | Official source branch | `sprint3/checkpoint` at `7a72e055dbd563a42ddcc5a93e1c68efe1db6dbb` |
 | Integration | `sprint4/integration` in `tahirmahm/neinOS` |
 | Sprint III installed donor | `neinos-0.3-sprint3-arm64.qcow2`, SHA-256 `9eb294570c575ae66871d14a368c50917808766b00bacd2638025706323fb6b9`, draft 474770892, asset 854078508 |
+| EC2 Complete source | `957a189f2b1e60f70b5fa90a8569c97f2322ec46`, verified in the installed ARM64 system. [Package audit](../../evidence/sprint4/distribution/ec2/installed-files.json) |
+| EC2 standalone disk | `neinos-0.4-kern-complete-arm64-ec2.qcow2`, 2,239,758,336 bytes, SHA-256 `aca19c8e9f292f942658536cfbf57bb3c433b8c8fe70417d503623bd217eea59`. [Anonymous download](https://github.com/tahirmahm/neinOS/tree/kern-ec2-download/downloads/EC2) · [Verified readback](https://github.com/tahirmahm/neinOS/actions/runs/48274942129) |
+| EC2 native ARM64 userspace | The preinstalled 2B synthesized two different worksheets in 18.248 s and 15.981 s. The optional 0.8B took 8.387 s and 8.117 s. Both models gave the correct initial and edited values and reopened in a second process with synthesis disabled. The machine had four ARM64 CPUs and a 4 GiB memory limit. [Full within-case comparisons](../../components/verification/kern/evidence/arm64-ec2-native/) |
 | EC1 image source | `0d6a1390399cc992df5ab789cc74dd473b72788f` |
 | Public EC1 download | Tag `kern-ec1-download` at `24430ce5ff315a1e2eea59102508db25b9f966fa`. [Tagged files](https://github.com/tahirmahm/neinOS/tree/kern-ec1-download/downloads/EC1) · [Anonymous external reconstruction](https://github.com/tahirmahm/neinOS/actions/runs/48271297829) |
 | EC1 packaging provenance | [Authenticated draft asset manifest](../../evidence/sprint4/distribution/ec1/remote-readback.json) · [Verified publishing run](https://github.com/tahirmahm/neinOS/actions/runs/48266594821) |
@@ -58,15 +61,17 @@ The disk's release manifest identifies exactly which changes it contains. Commit
 
 ## Rebuild and verify from the shared environment
 
-Use new stage, image and build paths. Each output is private until checked. The donor, verified model files, hashed upstream Debian packages and byte-reproducible private Wayfire library are already present on this machine. For a rebuild on another host, acquire the donor from the Sprint III draft, the precise GGUF from the pinned catalog and the four packages and calibrated library from the EC1 draft build-inputs archive. To use the sealed EC1 disk directly, follow the public HTTPS procedure. [Mac download](utm-internal-candidate.md) The renderer can also be rebuilt from the pinned upstream sources. The root filesystem inherits the pinned ARM64 llama.cpp b13077 from the donor. [Model sources, licenses and SHA-256](../../components/kern/models/catalog.json) · [Wayfire build](../../components/liquid/materials/wayfire/README.md)
+Use new stage, image and build paths. Each output is private until checked. The donor, verified model files, hashed upstream Debian packages and byte-reproducible private Wayfire library are already present on this machine. For a rebuild on another host, acquire the donor from the Sprint III draft, the precise GGUF from the pinned catalog and the calibrated library from the EC1 build-inputs archive. EC2 also uses the exact Debian Tumbler dependencies in the tree. Leave the local Debian cache variable unset on a connected build machine to fetch and verify all upstream archives. [Pinned package digests](../../components/liquid/materials/wayfire/arm64-packages.sha256) To use the sealed EC1 disk directly, follow the public HTTPS procedure. [Mac download](utm-internal-candidate.md) The renderer can also be rebuilt from the pinned upstream sources. The root filesystem inherits the pinned ARM64 llama.cpp b13077 from the donor. [Model sources, licenses and SHA-256](../../components/kern/models/catalog.json) · [Wayfire build](../../components/liquid/materials/wayfire/README.md)
 
 ```sh
-cd /workspace/work/neinOS
+cd /workspace/work/pack-ec2
+test "$(git rev-parse HEAD)" = 957a189f2b1e60f70b5fa90a8569c97f2322ec46
 source /workspace/work/guest/env
 dest=$(mktemp -d /workspace/work/images/kern-rebuild.XXXXXX)
 export NEINOS_WAYFIRE_DEBS=/workspace/work/optics/arm/archives
 export NEINOS_WAYFIRE_PRIVATE_BASE=/workspace/work/optics/final-package/libwayfire-blur-base.so
-export NEINOS_KERN_SYNTHESIS_PROFILE=compact
+export NEINOS_KERN_SYNTHESIS_PROFILE=adaptive
+export NEINOS_KERN_COMPACT_BUILD=1
 packaging/stage-kern-runtime.sh complete "$dest/stage" qwen3.5-2b /workspace/work/model-cache/Qwen3.5-2B-Q4_K_M.gguf
 components/foundation/build-kern-arm64.sh /workspace/work/artifacts/sprint3.qcow2 "$dest/stage" "$dest/candidate.qcow2" "$dest/build"
 (cd "$dest" && sha256sum -c candidate.qcow2.sha256 && qemu-img check candidate.qcow2 && qemu-img info candidate.qcow2)
@@ -74,7 +79,7 @@ qemu-img create -f qcow2 -F qcow2 -b "$dest/candidate.qcow2" "$dest/writable.qco
 NEINOS_QA_NEON=1 components/foundation/run-delta-arm64-vm.sh "$dest/writable.qcow2" "$dest/first-boot"
 ```
 
-Check out the EC1 source in a separate worktree for an EC1-equivalent rebuild. Filesystem metadata makes a new disk digest normal. For the newer builder, setting `NEINOS_KERN_COMPACT_BUILD=1` reduces temporary disk copies. The commands above reproduce the EC1 compiler selection. For a build from `28f0334`, select `NEINOS_KERN_SYNTHESIS_PROFILE=adaptive`. The Complete profile uses the standard typed source, 64-token prefill batches, a 1,200-second total ceiling, a 300-second first-progress watchdog and a 150-second progress-stall watchdog. The `compact` synthesis profile enforces 360 seconds. `tcg-evaluation` is a distinct progress-watched compact evaluation profile, capped at 1200 seconds. Always record the selected profile, the full image digest and the total observed wall time. The ordinary verification boot has no provisioning medium, shared folder, development relay or virtual NIC. The direct-kernel installer boot is separate.
+The commands use the preserved EC2 checkout. To recreate it elsewhere, run `git worktree add --detach /path/to/pack-ec2 957a189f2b1e60f70b5fa90a8569c97f2322ec46` from the integration checkout. A rebuild can have a different disk hash because filesystem metadata can vary. For an EC1-equivalent build use the EC1 source and the `compact` synthesis profile in a separate worktree. The Complete profile uses the standard typed source, 64-token prefill batches, a 1,200-second total ceiling, a 300-second first-progress watchdog and a 150-second progress-stall watchdog. The `compact` synthesis profile enforces 360 seconds. `tcg-evaluation` is a distinct progress-watched compact evaluation profile, capped at 1200 seconds. Always record the selected profile, the full image digest and the total observed wall time. The ordinary verification boot has no provisioning medium, shared folder, development relay or virtual NIC. The direct-kernel installer boot is separate.
 
 On a powered-off trial child, `components/verification/kern/image_readback.py DISK --work NEW_OR_EXISTING_TEMP_DIR` uses qemu-img and debugfs to inspect the partition and database. For comparisons use identical user prompts, independent default and edited results, selected model identity, real model call count, guest/worker RSS, clean shutdown and a second distinct boot ID. Use the same writable child for restart tests. See [native trials and guest observers](../../components/verification/kern/) and [published artifacts](../../evidence/sprint4/distribution/).
 
