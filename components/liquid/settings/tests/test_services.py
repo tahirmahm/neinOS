@@ -136,6 +136,7 @@ class ServiceTests(unittest.TestCase):
         self.assertEqual(state["stateLabel"], "Connected locally")
         self.assertEqual(state["name"], "Office:Lab")
         self.assertTrue(state["wifiAvailable"])
+        self.assertEqual(state["wifiName"], "")
 
     def test_material_capability_fallback_disables_fake_effects(self):
         with patch.object(services, "command", side_effect=services.ServiceError("unavailable")):

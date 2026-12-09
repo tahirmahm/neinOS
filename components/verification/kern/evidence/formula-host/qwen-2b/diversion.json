@@ -1,0 +1,62 @@
+{
+  "mode": "synthesis-api",
+  "architecture": "x86_64",
+  "case": {
+    "family": "diversion",
+    "seed": 7509243,
+    "prompt": "Create an interactive workspace called \"Trial 7294fb\". The editable fields are Diverted (initially false), North (initially 15), South (initially 31). Display a result labeled \"Route capacity\": use North when Diverted is true and South when it is false. Use the requested field and result labels.",
+    "output": "Route capacity",
+    "original": {
+      "Diverted": false,
+      "North": 15,
+      "South": 31
+    },
+    "edited": {
+      "Diverted": true,
+      "North": 23,
+      "South": 29
+    }
+  },
+  "program": {
+    "version": 1,
+    "title": "Trial 7294fb",
+    "fields": [
+      {
+        "id": "in_diverted",
+        "label": "Diverted",
+        "kind": "boolean",
+        "default": false
+      },
+      {
+        "id": "in_north",
+        "label": "North",
+        "kind": "number",
+        "default": 15
+      },
+      {
+        "id": "in_south",
+        "label": "South",
+        "kind": "number",
+        "default": 31
+      }
+    ],
+    "outputs": [
+      {
+        "id": "out_route_capacity",
+        "label": "Route capacity",
+        "op": "select",
+        "args": [
+          "in_diverted",
+          "in_north",
+          "in_south"
+        ]
+      }
+    ]
+  },
+  "objective_id": "72f2fedcb3364f47aff4a1c762a21657",
+  "initial_result": 31,
+  "edited_result": 23,
+  "outcome": "passed",
+  "elapsed_seconds": 45.529,
+  "child_max_rss_kib": 1449432
+}

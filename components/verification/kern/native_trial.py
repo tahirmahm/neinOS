@@ -107,6 +107,8 @@ def main():
             return
         if args.phase == "generate":
             case = challenge(args.family, args.seed)
+            from store import Store
+            baseline_ids = {row["id"] for row in Store().list()}
             d.click("commandInput")
             d.paste(case["prompt"])
             QTest.keyClick(window, Qt.Key_Return)
@@ -118,6 +120,8 @@ def main():
             d.click("generateButton")
             d.wait()
             d.frame("generated")
+            if bridge.record.get("preview") and {row["id"] for row in Store().list()} != baseline_ids:
+                raise RuntimeError("an unreviewed candidate was saved")
             observation = {**base, "case": case, "elapsed_s": round(time.monotonic() - started, 3)}
             try:
                 record = d.displayed(case, "original")
@@ -125,6 +129,13 @@ def main():
                 write_new(args.evidence / "failed.json", {**observation, "reason": str(exc),
                                                           "record": bridge.record})
                 raise
+            if bridge.record.get("preview"):
+                d.click("saveButton")
+                d.wait()
+                d.frame("saved")
+                record = d.displayed(case, "original")
+                if not record["id"] or record["id"] in baseline_ids:
+                    raise RuntimeError("Save did not create a new Objective")
             write_new(args.evidence / "generate.json", {**observation, **record})
             return
         if not args.generated:

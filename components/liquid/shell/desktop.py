@@ -410,6 +410,7 @@ class Desktop:
         def kern_menu(button):
             self.menu = menu_for(button, [
                 ("Searchlight", lambda: start(command_for("searchlight"))),
+                ("Objectives", lambda: start(("neinos-searchlight", "objects"))),
                 ("Model manager", lambda: start(("neinos-searchlight", "models"))),
                 ("Intelligence", lambda: start(command_for("palette"))),
                 ("Workflows", lambda: start(command_for("workflows"))),
