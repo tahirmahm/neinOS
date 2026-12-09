@@ -1,0 +1,284 @@
+{
+  "originals": [
+    {
+      "file": "01-optical-monochrome-design-system.png",
+      "sha256": "ab361aa4ddad6ab4fbd52bed3e7e69a0940b9f8f94a2d4c48a837818eed954f9",
+      "size": [
+        1448,
+        1086
+      ]
+    },
+    {
+      "file": "02-floating-dock-system.png",
+      "sha256": "a2886a08a42a7b8d800277431c59ae733bea5b54f4b9c389da51bbbbdb998929",
+      "size": [
+        1448,
+        1086
+      ]
+    },
+    {
+      "file": "03-control-centre-system.png",
+      "sha256": "7a115a3715b1269242609807f4991725946f0ba88370ab2d3b33ad21c7bc18eb",
+      "size": [
+        1448,
+        1086
+      ]
+    },
+    {
+      "file": "04-searchlight-kern-command.png",
+      "sha256": "5f0b53b1529684887092748206fd5e563eefcd9b6b28e28823b0de9e88f863e6",
+      "size": [
+        1448,
+        1086
+      ]
+    },
+    {
+      "file": "05-settings-and-files.png",
+      "sha256": "3f910f66251d3370ec0ebc9c4f417f1967da72e6aeaa84dcb881daa36e098274",
+      "size": [
+        1448,
+        1086
+      ]
+    },
+    {
+      "file": "06-default-wallpaper.png",
+      "sha256": "1da66b9b6763cde3fabae72209efed745a1d7a99088669782e09732ebe5b4e45",
+      "size": [
+        1586,
+        992
+      ]
+    },
+    {
+      "file": "07-desktop-idle.png",
+      "sha256": "ddc5f8c206d246eeb34b8d146fe81eba8a86285b683759ade27dae40bb6b6346",
+      "size": [
+        1586,
+        992
+      ]
+    },
+    {
+      "file": "08-desktop-searchlight.png",
+      "sha256": "2149ee86e82058f0accf3be289b9c07deb16c3dd0ab1bb4cb9653673427ec584",
+      "size": [
+        1586,
+        992
+      ]
+    },
+    {
+      "file": "09-desktop-control-centre.png",
+      "sha256": "f25b779308bcfc1bd12e23859fd31369f5d7873b90bdee254f0301e818c96d33",
+      "size": [
+        1586,
+        992
+      ]
+    },
+    {
+      "file": "10-desktop-files-and-controls.png",
+      "sha256": "f5bb52afb594558df3491cddf87d1114e910071adc4eb2061af49b8ff4740409",
+      "size": [
+        1586,
+        992
+      ]
+    }
+  ],
+  "scenes": [
+    {
+      "original": {
+        "file": "07-desktop-idle.png",
+        "sha256": "ddc5f8c206d246eeb34b8d146fe81eba8a86285b683759ade27dae40bb6b6346",
+        "size": [
+          1586,
+          992
+        ]
+      },
+      "before": {
+        "file": "desktop.png",
+        "sha256": "9cd7d6efdc1cc47e13f96e9a9f5944b1d5b2029a4b6c9eee98d144b738946bbd",
+        "size": [
+          1440,
+          900
+        ]
+      },
+      "after": {
+        "file": "desktop.png",
+        "sha256": "afb0f19ab4cb1680fc8dd650dd6b285e2166726cdc84ac09a3ca8b96a2f15e45",
+        "size": [
+          1440,
+          900
+        ]
+      }
+    },
+    {
+      "original": {
+        "file": "10-desktop-files-and-controls.png",
+        "sha256": "f5bb52afb594558df3491cddf87d1114e910071adc4eb2061af49b8ff4740409",
+        "size": [
+          1586,
+          992
+        ]
+      },
+      "before": {
+        "file": "files-control-large.png",
+        "sha256": "d0a444088f25865209f39484e36e390b8538ff71afd446133a9684519178ee7b",
+        "size": [
+          1440,
+          900
+        ]
+      },
+      "after": {
+        "file": "files-control.png",
+        "sha256": "83df7ad76f13ac9ac43f7f1ae9cb6c2a27b32f9246ffb6bdb895f07a05f07c74",
+        "size": [
+          1440,
+          900
+        ]
+      }
+    },
+    {
+      "original": {
+        "file": "05-settings-and-files.png",
+        "sha256": "3f910f66251d3370ec0ebc9c4f417f1967da72e6aeaa84dcb881daa36e098274",
+        "size": [
+          1448,
+          1086
+        ]
+      },
+      "before": {
+        "file": "files.png",
+        "sha256": "f433ffcafd6dc170fc92b29c175d87d0dcb8616e96a535a45f4b4df1ce556d10",
+        "size": [
+          1440,
+          900
+        ]
+      },
+      "after": {
+        "file": "files.png",
+        "sha256": "410f279217f81f07342b672e16c2deccdc9c2b8010357133f2f444ba765f0ffc",
+        "size": [
+          1440,
+          900
+        ]
+      }
+    },
+    {
+      "original": {
+        "file": "09-desktop-control-centre.png",
+        "sha256": "f25b779308bcfc1bd12e23859fd31369f5d7873b90bdee254f0301e818c96d33",
+        "size": [
+          1586,
+          992
+        ]
+      },
+      "before": {
+        "file": "control.png",
+        "sha256": "d539acec62bd87a6a381ba8221c1fb8215187ffb2de163ce6d4d78f9012e1b35",
+        "size": [
+          1440,
+          900
+        ]
+      },
+      "after": {
+        "file": "control.png",
+        "sha256": "f3fedf8805dc58f57d8ccefc7cd585de226129d9d437bdf6043b6b86d330d4a1",
+        "size": [
+          1440,
+          900
+        ]
+      }
+    },
+    {
+      "original": {
+        "file": "02-floating-dock-system.png",
+        "sha256": "a2886a08a42a7b8d800277431c59ae733bea5b54f4b9c389da51bbbbdb998929",
+        "size": [
+          1448,
+          1086
+        ]
+      },
+      "before": {
+        "file": "dock-hover.png",
+        "sha256": "1785d4a4e61a6bcbf4b7084e39bb322db183985fb32cc3ffa6bba023137ac600",
+        "size": [
+          1440,
+          900
+        ]
+      },
+      "after": {
+        "file": "dock-hover.png",
+        "sha256": "86e0ec9a1d9b485fa003fbc68c7234f58e98a03e9a9987129dc14a1f1d3362a7",
+        "size": [
+          1440,
+          900
+        ]
+      }
+    },
+    {
+      "original": {
+        "file": "02-floating-dock-system.png",
+        "sha256": "a2886a08a42a7b8d800277431c59ae733bea5b54f4b9c389da51bbbbdb998929",
+        "size": [
+          1448,
+          1086
+        ]
+      },
+      "before": {
+        "file": "dock-menu.png",
+        "sha256": "aca273cf65f823cb1b7a046f2e4e180c9ddc479026dc3f0a9c98a991ab18cf14",
+        "size": [
+          1440,
+          900
+        ]
+      },
+      "after": {
+        "file": "dock-menu.png",
+        "sha256": "d9632114f340f5667be1ce9d25add37642036ad18078f1133e485555bc3e866d",
+        "size": [
+          1440,
+          900
+        ]
+      }
+    }
+  ],
+  "measurement": {
+    "secondary_tile_center_xy": [
+      456,
+      817
+    ],
+    "mean_5x5_before": [
+      241.0,
+      241.0,
+      241.0
+    ],
+    "mean_5x5_after": [
+      226.6,
+      226.9,
+      228.3
+    ],
+    "selection_measurement_region_xyxy_exclusive": [
+      400,
+      130,
+      570,
+      320
+    ],
+    "selected_cell_exact_color_counts": {
+      "files.png": {
+        "(255, 210, 0)": 4932,
+        "(234, 234, 235)": 0,
+        "(53, 132, 228)": 0,
+        "(153, 193, 241)": 0
+      },
+      "files-control.png": {
+        "(255, 210, 0)": 0,
+        "(234, 234, 235)": 4933,
+        "(53, 132, 228)": 0,
+        "(153, 193, 241)": 0
+      }
+    },
+    "hover_difference_bounds_xyxy_exclusive_lower_120px": [
+      673,
+      815,
+      783,
+      897
+    ]
+  }
+}
