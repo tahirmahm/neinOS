@@ -1,0 +1,4 @@
+scale 1.5 size 960 468 screen PySide6.QtCore.QSize(960, 600)
+window neinOS KERN — Settings <class 'PySide6.QtQuick.QQuickWindow'> PySide6.QtCore.QRect(0, 0, 960, 468)
+click ActionButton_QMLTYPE_16 PySide6.QtCore.QPoint(519, 265)
+reverted 1.0

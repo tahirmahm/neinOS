@@ -6,6 +6,8 @@ The first version of SIS supports typed scalars, bounded numeric collections and
 - Managed transactions fence version, authorization and expiry for Objective-port publications. The desktop, model manager, SQLite owner and other same-UID applications share a trust boundary. The evaluator's separate process and syscall restrictions apply to generated computations. [Boundary](SECURITY.md)
 - The full offline guest proof used x86-to-ARM software emulation. Native ARM64 userspace timings used the runner kernel. The Files application uses Thunar. Visual fit, real GPU behavior, frame pacing and battery cost on the founder’s Mac remain open. [UTM setup and display options](docs/kern/utm-internal-candidate.md)
 
+- Floating Settings on EC2 failed to enter its 150% preview twice at 1280×800. The separately tested 2× virtual output path worked. The lower Searchlight surface is paler than the supplied design and Thunar retains its upstream chrome. [EC2 scale failure](components/verification/kern/evidence/arm64-internal/ec2-settings/) · [Independent visual review](components/verification/kern/evidence/arm64-ec2/visual/)
+
 # Known limitations
 
 ## Sprint III

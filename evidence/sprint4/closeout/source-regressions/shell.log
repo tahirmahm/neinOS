@@ -1,0 +1,14 @@
+..........neinos-session: Starting Wayfire with the KERN optical session configuration.
+neinos-session: Wayfire failed (exit status 7). Starting labwc recovery.
+.neinos-session: Starting Wayfire with the KERN optical session configuration.
+neinos-session: Wayfire failed (native panel exited during initialization). Starting labwc recovery.
+.neinos-session: Starting Wayfire with the KERN optical session configuration.
+neinos-session: Wayfire mapped the native panel and dock.
+neinos-session: Wayfire session closed (0).
+.neinos-session: Starting Wayfire with the KERN optical session configuration.
+neinos-session: Wayfire failed (native shell readiness timed out). Starting labwc recovery.
+.....
+----------------------------------------------------------------------
+Ran 18 tests in 1.042s
+
+OK

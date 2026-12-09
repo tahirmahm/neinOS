@@ -1,0 +1,106 @@
+{
+  "sealed_sha256": "aca19c8e9f292f942658536cfbf57bb3c433b8c8fe70417d503623bd217eea59",
+  "bytes": 2239758336,
+  "runner_arch": "x86_64",
+  "host_kernel": "7.0.0-1018-aws",
+  "login_wall_seconds": 110.022,
+  "command": [
+    "qemu-system-aarch64",
+    "-machine",
+    "virt,gic-version=3",
+    "-accel",
+    "tcg,tb-size=512",
+    "-cpu",
+    "max,sve=off,sme=off",
+    "-smp",
+    "4",
+    "-m",
+    "4096",
+    "-bios",
+    "/usr/share/qemu-efi-aarch64/QEMU_EFI.fd",
+    "-nodefaults",
+    "-no-reboot",
+    "-device",
+    "virtio-gpu-pci",
+    "-display",
+    "none",
+    "-device",
+    "qemu-xhci",
+    "-device",
+    "usb-kbd",
+    "-device",
+    "usb-tablet",
+    "-drive",
+    "if=none,id=system,format=qcow2,file=/home/runner/work/_temp/ferry/child.qcow2",
+    "-device",
+    "virtio-blk-pci,drive=system,bootindex=0",
+    "-nic",
+    "none",
+    "-qmp",
+    "unix:/home/runner/work/_temp/ferry/vm/qmp.sock,server=on,wait=off",
+    "-chardev",
+    "socket,id=serial,path=/home/runner/work/_temp/ferry/vm/tty.sock,server=on,wait=off,logfile=/home/runner/work/_temp/ferry/vm/serial.log",
+    "-serial",
+    "chardev:serial",
+    "-device",
+    "virtio-scsi-pci,id=qa_scsi",
+    "-drive",
+    "if=none,id=qa_cd,media=cdrom,format=raw,readonly=on,file=/home/runner/work/_temp/ferry/qa.iso",
+    "-device",
+    "scsi-cd,bus=qa_scsi.0,drive=qa_cd"
+  ],
+  "query_cpus": [
+    {
+      "thread-id": 3067,
+      "props": {
+        "core-id": 0,
+        "thread-id": 0,
+        "socket-id": 0,
+        "cluster-id": 0
+      },
+      "qom-path": "/machine/unattached/device[0]",
+      "cpu-index": 0,
+      "target": "aarch64"
+    },
+    {
+      "thread-id": 3068,
+      "props": {
+        "core-id": 1,
+        "thread-id": 0,
+        "socket-id": 0,
+        "cluster-id": 0
+      },
+      "qom-path": "/machine/unattached/device[1]",
+      "cpu-index": 1,
+      "target": "aarch64"
+    },
+    {
+      "thread-id": 3069,
+      "props": {
+        "core-id": 2,
+        "thread-id": 0,
+        "socket-id": 0,
+        "cluster-id": 0
+      },
+      "qom-path": "/machine/unattached/device[2]",
+      "cpu-index": 2,
+      "target": "aarch64"
+    },
+    {
+      "thread-id": 3070,
+      "props": {
+        "core-id": 3,
+        "thread-id": 0,
+        "socket-id": 0,
+        "cluster-id": 0
+      },
+      "qom-path": "/machine/unattached/device[3]",
+      "cpu-index": 3,
+      "target": "aarch64"
+    }
+  ],
+  "query_memory_size": {
+    "base-memory": 4294967296,
+    "plugged-memory": 0
+  }
+}

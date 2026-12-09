@@ -27,7 +27,7 @@ The Complete build uses the selected 2B model with the adaptive deadline and sta
 
 The independent engineering evidence records incorrect model outputs alongside correct ones. A structural validation pass is distinct from a correct answer to the user's request. The interactive draft displays actual formulas and supports comparison with expected values. [Host trials](components/verification/kern/evidence/host-worksheet/observations.md) · [Sprint III regression rerun](evidence/sprint4/checkpoint-regressions.json)
 
-The experimental compositor and exact ARM64 image results determine the remaining gates. Founder visual approval and M1 UTM testing are pending. Internal media carry their own source revision and SHA-256.
+Sprint IV closed at EC2. Its normal ARM64 guest passed offline synthesis and persisted editing after cold boot. The calibrated Wayfire path passed on Linux SDL/VirGL. Floating 150% Settings failed, and the founder retains physical M1 and visual acceptance. [Gate ledger](evidence/sprint4/gates.md)
 
 ## Compositor and guest profiles
 

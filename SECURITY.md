@@ -15,7 +15,7 @@ operator's older service file. The runtime starts only for explicit managed
 model use. Its CPU niceness and memory limits bound the normal service.
 The checkpoint's source-only unit change runs backend discovery from the
 packaged runtime directory and clears the inherited `GGML_BACKEND_PATH`.
-The reference disk predates that unit change. [Model unit](components/liquid/intelligence/neinos-model.service)
+The Sprint III reference disk predates that unit change. Complete EC2 includes the hardened unit. A live EC2 test verified the working directory, removed inherited variable, loopback response and clean stop. [Packaged EC2 observation](components/verification/kern/evidence/arm64-internal/ec2-legacy-service/) [Model unit](components/liquid/intelligence/neinos-model.service)
 
 Model-generated text never grants authority. The native report review exposes
 the proposed bytes and new destination. The existing broker checks source

@@ -1,6 +1,6 @@
 # Sprint IV integration
 
-The integrated branch is `sprint4/integration`. Its checkpoint, observed results and release conditions are in the [Sprint IV gate ledger](evidence/sprint4/gates.md).
+Sprint IV closed on 9 December 2026 at the existing EC2 internal engineering candidate. The integration branch is `sprint4/integration`. The tag `sprint4/ec2-handover` pins the source and collected evidence for this handover. [Complete and Core downloads](docs/kern/utm-internal-candidate.md) · [Gate ledger](evidence/sprint4/gates.md) · [Continuation handover](docs/kern/continuation.md)
 
 # Sprint III build status
 

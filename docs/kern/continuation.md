@@ -1,6 +1,6 @@
 # Sprint IV engineering handover
 
-EC2 is the current internal Complete image for the founder’s physical test. Its immutable source and image digests are recorded below. Later integration commits retain the evidence from qualifying those installed bytes. The physical machine is an 8 GB M1 MacBook Air. Keep the sealed download and boot a separate writable disk. Start with the [M1 import instructions](utm-internal-candidate.md) and [acceptance ledger](../../evidence/sprint4/gates.md).
+Sprint IV closed on 9 December 2026 with EC2 as the internal Complete image for the founder’s physical test. The durable `sprint4/ec2-handover` tag identifies this engineering closeout. Its immutable source and image digests are recorded below. Later integration commits retain the evidence from qualifying those installed bytes. The physical machine is an 8 GB M1 MacBook Air. Keep the sealed download and boot a separate writable disk. Start with the [M1 import instructions](utm-internal-candidate.md) and [acceptance ledger](../../evidence/sprint4/gates.md).
 
 ## Recover a precise starting point
 
@@ -106,5 +106,32 @@ The managed-source campaign compared production VEKTOR with combined incremental
 1. **Offline generation and cold persistence passed on Complete EC2.** A factory-state writable child with no network or provisioning media generated and saved the seed worksheet. The operator edited 25 to 28, disabled synthesis, shut down, cold booted the same disk and saved a further edit to 23. A new request showed the model-disabled error. Both older revision hashes survived exactly. A software-emulated CPU took 901.190 s from the Generate click to the first completed draft capture. Run `python3 verify_replay.py` in the evidence directory to independently verify the two closed-disk SQLite reads. [Primary full-guest evidence](../../components/verification/kern/evidence/arm64-ec2/)
 2. **The 2B model is the measured default.** The 14 matched offline cases ran on the installed EC2 userspace constrained to four ARM cores and 4 GiB. Exact-label and semantic passes were 12/14 for 2B and 6/14 for 0.8B. Two rejected 2B workspaces named a nonexistent variable or attempted an unsupported conversion. Keep them as regression cases and use fresh independent holdouts for generalization. [Cases, scores, latency and memory](../../components/verification/kern/evidence/arm64-ec2-paired/)
 3. **Flagship acquisition through maintenance ran end to end on native EC2 userspace.** Three synthesis calls produced the credit capability, its transfer extension and a bookshop recipient. The human chose the typed ports and scope. Composition, shared closed-UI activation and fresh-process editing then executed with inference disabled. Revoke-during-work and a superseding source produced zero obsolete commits. Scope remains managed Objective ports and bounded SIS, with the same-UID control plane trusted. [A–J actions and results](../../components/verification/kern/evidence/arm64-ec2-linked/) · [Maintenance contract](../../components/kern/MAINTENANCE.md)
-4. **Graphics and ordinary desktop.** Recheck floating-window 100%→150% scale changes, Keep and Revert, using a writable copy. Measure the live moving-background effect with EC2 and record the real application scenes. Keep track of the host display frontend as well as the guest GPU. A hosted GTK frontend failed EGL initialization. [Hosted failure](../../components/verification/kern/evidence/arm64-optics/) · [Current gate ledger](../../evidence/sprint4/gates.md)
+4. **Graphics and ordinary desktop.** On sealed EC2, SDL/GLX rendered genuine live blur and rim displacement over a moving window. Qt reported a 1280×800 logical desktop at 2560×1600 scale 2, followed by verified restoration. Two GTK-host attempts failed at EGL startup. The physical UTM GPU is unqualified. Two floating 100%→150% attempts timed out on EC2 before issuing a preview token. Keep, explicit Revert and cold persistence therefore remain open for the floating window. For the physical test use 100% initially. The dock, Command surface and Files remain visibly different from the references. [Exact EC2 scenes and optical measurements](../../components/liquid/shell/tests/evidence/arm64-ec2-optical/) · [Settings trace](../../components/verification/kern/evidence/arm64-internal/ec2-settings/) · [Independent reviews](../../components/verification/kern/evidence/arm64-ec2/visual/)
 5. **Physical acceptance.** The founder owns the decision on visual acceptance and physical M1 usability. Record UTM and macOS versions, GPU, Retina mode, guest resolution and scale, disk digest, observed synthesis time and both boot IDs. Compare the actual native output to the supplied references. [UTM procedure](utm-internal-candidate.md) · [Original asset manifest](design-references.md)
+
+
+## Preserved closeout and resumption points
+
+| Item | Exact ref or evidence |
+| --- | --- |
+| Frozen Complete and Core source | `957a189f2b1e60f70b5fa90a8569c97f2322ec46` |
+| Download tags | Complete EC2 `6a0c8a64a578acb1b639783c25f23b819d1a60ed`, Core EC2 `18f91214942fe34aed8e30f0f2ff71a9edb80e5e`, EC1 `24430ce5ff315a1e2eea59102508db25b9f966fa` |
+| Full guest, two-boot proof | `b91172950e1654febfce9e46401228172b9d2f91` |
+| Complete native optical record and second independent review | `1ecdefed36a343cb4a60abadbc2adbc5ade306fb`, `7fc9c4ca59373240df95f6311210d2fba81100ce`; see also the [separate QA review](../../components/verification/kern/evidence/arm64-internal/ec2-visual-review.md) |
+| Default model, transfer and coherence | [Native 14-case comparison](../../components/verification/kern/evidence/arm64-ec2-paired/), [three native acquisitions/extension, closed-UI sharing and grant race](../../components/verification/kern/evidence/arm64-ec2-linked/) |
+| Previous regression logs | 114 KERN backend tests, seven native Qt suites, 18 shell tests and 14 Settings service tests in the archived run. The dedicated image results above have separate scopes. [Original logs](../../evidence/sprint4/closeout/source-regressions/) |
+| Proposed display repair | `54f3386e89a9467911ba4677127f32f2bc85f7fe` on `sprint4/settings-transaction`. It acquired the token and reverted in a native host labwc run. A disposable EC2 child booted with the changed QML. Closeout occurred before a guest scale change. [Host evidence](../../evidence/sprint4/closeout/settings-host/) |
+| Proposed light Searchlight treatment | `445adda4fb672ed8614d7b0d053a4a58b6ee72d6` on the same topic. No native comparison was completed. Both proposals are outside the distributed EC2 disk. |
+| Dormant remote maintenance builder | `ad101cbd502c10441213f6f4fa19e69f036ed795` on `distribution/kern-maintenance`. It built no image. |
+
+The held-out ferry harness stopped before the guest received its prompt. No ferry synthesis outcome was observed. The general desktop journey stopped before it could exercise browser downloads, file moves, ordinary app launching, terminal/window switching, audio or password enrollment and locking. The dedicated live evaluator audit stopped before child launch. It established module identity, while separate trials exercised functional evaluation and in-flight authorization. [Ferry diagnostics](../../evidence/sprint4/closeout/ferry/) · [Desktop cancellation](../../components/verification/kern/evidence/arm64-ec2-everyday/) · [Evaluator readback](../../components/verification/kern/evidence/arm64-ec2-evaluator/)
+
+To recover the exact handover, fetch the immutable tag and inspect it in a separate worktree. The deployed OS source, evidence-only changes and unqualified topic are separate Git refs.
+
+```sh
+git fetch origin tag sprint4/ec2-handover
+git rev-parse 'sprint4/ec2-handover^{commit}'
+git worktree add --detach ../kern-ec2-handover 'sprint4/ec2-handover^{commit}'
+git fetch origin sprint4/settings-transaction
+git log --oneline 54f3386^..445adda
+```
