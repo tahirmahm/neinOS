@@ -1,0 +1,56 @@
+{
+  "boot_id": "93161f32-ca2b-4867-9f78-5f844c8ec336",
+  "prompt": "I run a seed library. Make me a worksheet that adds returned packets and donated packets so I can see how many packets arrived. Start with 17 returned packets and 8 donated packets.",
+  "prompt_utf8_sha256": "bcdbc62b3465637c4f5a5ea7a07b53ec48b33fdc2b48a301b667dff0a9e842e5",
+  "oracle_points": [
+    [
+      17,
+      8,
+      25
+    ],
+    [
+      20,
+      8,
+      28
+    ],
+    [
+      20,
+      3,
+      23
+    ]
+  ],
+  "utc_click_generate": "2026-12-09T09:02:49.218Z",
+  "utc_last_visibly_pending": "2026-12-09T09:08:57.235Z",
+  "utc_first_visible_outcome": "2026-12-09T09:09:04.753Z",
+  "visible_outcome_after_click_seconds": [
+    368.017,
+    375.535
+  ],
+  "native_outcome": "The synthesis time limit expired before a worksheet was ready. Try a shorter request or choose another model.",
+  "acceptance": "failed",
+  "child_process": {
+    "model_id": "qwen3.5-2b",
+    "verify_seconds": 35.137,
+    "start_seconds": 29.354,
+    "peak_model_rss_kib": 1415600,
+    "buffers_mib": {
+      "model": 1211.05,
+      "output": 0.95,
+      "KV": 24.0,
+      "RS": 19.27,
+      "compute": 7.25
+    },
+    "attempts": 1,
+    "child_reaped": true,
+    "threads": 3
+  },
+  "prefill_tokens_observed": 128,
+  "predicted_tokens_observed": 0,
+  "generated_content_chunks": 0,
+  "guest_min_sampled_memavailable_kib": 3173408,
+  "qemu_host_process_user_cpu_seconds": 915.3,
+  "qemu_host_process_system_cpu_seconds": 18.61,
+  "qemu_cpu_clock_ticks_per_second": 100,
+  "persisted_objective_count_after_clean_shutdown": 0,
+  "model_disable_and_reboot_replay": "unverified on EC1"
+}
