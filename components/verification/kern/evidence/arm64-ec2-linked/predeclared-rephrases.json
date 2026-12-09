@@ -1,0 +1,6 @@
+{
+  "use": "Permit one distinct, preregistered rephrasing of a failed A, D or E generation. Preserve and report the primary result plus any manual intervention. Apply the original field, binding and numerical oracles unchanged.",
+  "A_B": "Make an editable calculator for semester credits. The inputs are Seminars (4) and Credits per seminar (3). Name the answer Planned seminar credits and calculate it as Seminars times Credits per seminar.",
+  "D": "Add Transfer credits as an editable number with default 5. Add an output called Recognized credits equal to the existing Planned seminar credits plus Transfer credits. Preserve the existing fields, their values and the original calculation.",
+  "E": "Make a campus bookshop budget calculator. Sponsored units is initially 2 and Dollars per unit is initially 7. Both are editable. Display Book budget equal to Sponsored units multiplied by Dollars per unit."
+}

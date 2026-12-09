@@ -1,0 +1,40 @@
+{
+  "phase": "compose",
+  "counts": {
+    "env": 1,
+    "chroot": 1,
+    "setpriv": 1,
+    "workflow.py": 1,
+    "_kern_worker.py": 3
+  },
+  "execs": [
+    {
+      "pid": 146,
+      "executable": "env"
+    },
+    {
+      "pid": 146,
+      "executable": "chroot"
+    },
+    {
+      "pid": 146,
+      "executable": "setpriv"
+    },
+    {
+      "pid": 146,
+      "executable": "workflow.py"
+    },
+    {
+      "pid": 155,
+      "executable": "_kern_worker.py"
+    },
+    {
+      "pid": 157,
+      "executable": "_kern_worker.py"
+    },
+    {
+      "pid": 159,
+      "executable": "_kern_worker.py"
+    }
+  ]
+}

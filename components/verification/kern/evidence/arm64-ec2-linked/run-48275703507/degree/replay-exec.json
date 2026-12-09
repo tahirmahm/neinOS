@@ -1,0 +1,32 @@
+{
+  "phase": "replay",
+  "counts": {
+    "env": 1,
+    "chroot": 1,
+    "setpriv": 1,
+    "workflow.py": 1,
+    "_kern_worker.py": 1
+  },
+  "execs": [
+    {
+      "pid": 245,
+      "executable": "env"
+    },
+    {
+      "pid": 245,
+      "executable": "chroot"
+    },
+    {
+      "pid": 245,
+      "executable": "setpriv"
+    },
+    {
+      "pid": 245,
+      "executable": "workflow.py"
+    },
+    {
+      "pid": 254,
+      "executable": "_kern_worker.py"
+    }
+  ]
+}

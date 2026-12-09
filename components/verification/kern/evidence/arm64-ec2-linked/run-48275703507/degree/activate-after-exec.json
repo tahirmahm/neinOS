@@ -1,0 +1,37 @@
+{
+  "phase": "activate-after",
+  "counts": {
+    "env": 1,
+    "chroot": 1,
+    "setpriv": 1,
+    "workflow.py": 1,
+    "maintenance.py": 1,
+    "_kern_worker.py": 1
+  },
+  "execs": [
+    {
+      "pid": 237,
+      "executable": "env"
+    },
+    {
+      "pid": 237,
+      "executable": "chroot"
+    },
+    {
+      "pid": 237,
+      "executable": "setpriv"
+    },
+    {
+      "pid": 237,
+      "executable": "workflow.py"
+    },
+    {
+      "pid": 238,
+      "executable": "maintenance.py"
+    },
+    {
+      "pid": 239,
+      "executable": "_kern_worker.py"
+    }
+  ]
+}

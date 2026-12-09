@@ -1,0 +1,27 @@
+{
+  "phase": "grant-one",
+  "counts": {
+    "env": 1,
+    "chroot": 1,
+    "setpriv": 1,
+    "workflow.py": 1
+  },
+  "execs": [
+    {
+      "pid": 178,
+      "executable": "env"
+    },
+    {
+      "pid": 178,
+      "executable": "chroot"
+    },
+    {
+      "pid": 178,
+      "executable": "setpriv"
+    },
+    {
+      "pid": 178,
+      "executable": "workflow.py"
+    }
+  ]
+}
