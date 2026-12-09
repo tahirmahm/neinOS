@@ -91,6 +91,8 @@ class Progress:
     def observe(self, packet, content):
         progress = packet.get("prompt_progress") or {}
         timings = packet.get("timings") or {}
+        if type(progress) is not dict or type(timings) is not dict:
+            raise ValueError("invalid stream progress counters")
         processed = progress.get("processed", 0)
         predicted = timings.get("predicted_n", 0)
         pm = type(processed) is int and self.prompt < processed <= 2048
@@ -116,13 +118,16 @@ class Progress:
 
 def read_stream(response, progress):
     text = []
-    size = events = 0
+    size = events = wire_bytes = 0
     finish = None
     usage = {}
     while True:
         line = response.readline(16385)
         if not line:
             break
+        wire_bytes += len(line)
+        if wire_bytes > 1024 * 1024:
+            raise ValueError("model stream exceeds its framing limit")
         if len(line) > 16384:
             raise ValueError("model stream event exceeds its limit")
         if not line.startswith(b"data:"):
@@ -134,8 +139,14 @@ def read_stream(response, progress):
         if events > 2048:
             raise ValueError("too many stream events")
         packet = json.loads(data)
+        if type(packet) is not dict:
+            raise ValueError("invalid stream packet")
         choices = packet.get("choices") or []
+        if type(choices) is not list:
+            raise ValueError("invalid stream choices")
         choice = choices[0] if choices else {}
+        if type(choice) is not dict or type(choice.get("delta") or {}) is not dict:
+            raise ValueError("invalid streamed choice")
         part = (choice.get("delta") or {}).get("content") or ""
         if type(part) is not str:
             raise ValueError("invalid streamed content")

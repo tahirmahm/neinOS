@@ -57,6 +57,14 @@ class CompactTests(unittest.TestCase):
         self.assertEqual(progress.predicted, 2)
         self.assertNotIn("private", logs.getvalue())
 
+    def test_stream_bounds_and_malformed_events(self):
+        with redirect_stderr(io.StringIO()):
+            progress = tcg.Progress({})
+            for raw in (b"data: []\n", b"data: {\"choices\":[1]}\n", b"data: {\"timings\":[3]}\n",
+                        b"ignored" * 8000, (b":" * 8191 + b"\n") * 129):
+                with self.subTest(length=len(raw)), self.assertRaises(ValueError):
+                    tcg.read_stream(io.BytesIO(raw), progress)
+
     def test_heartbeats_do_not_extend_stall_bound(self):
         with patch("tcg_profile.time.monotonic", return_value=0), redirect_stderr(io.StringIO()):
             progress = tcg.Progress({})
