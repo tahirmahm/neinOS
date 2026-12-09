@@ -1,0 +1,209 @@
+{
+  "phase": "generate",
+  "outcome": "passed",
+  "preregistered_sha256": "9de3125e36d009443da6a4e8c86ec347e8dab31284a706577c1c9993f561b353",
+  "qt": "6.8.2",
+  "platform": "offscreen",
+  "cpu_affinity": [
+    0
+  ],
+  "nice": 19,
+  "model": "qwen3.5-2b",
+  "interfaces": [
+    "lo"
+  ],
+  "net_namespace": "net:[4026532287]",
+  "generation_s": 50.837,
+  "proposed": {
+    "id": "",
+    "revision": 0,
+    "prompt": "Build a print registration worksheet. Give me an editable numeric list named Offsets starting at [-3, 4, -1, 2] and an editable number named Cutoff starting at -1. Show a result named Retained offsets containing only those offsets greater than or equal to Cutoff, in their original order.",
+    "program": {
+      "version": 1,
+      "title": "Print Registration Worksheet",
+      "fields": [
+        {
+          "id": "in_offsets",
+          "label": "Offsets",
+          "kind": "number_list",
+          "default": [
+            -3,
+            4,
+            -1,
+            2
+          ]
+        },
+        {
+          "id": "in_cutoff",
+          "label": "Cutoff",
+          "kind": "number",
+          "default": -1
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out_retained_offsets",
+          "label": "Retained offsets",
+          "op": "filter_at_least",
+          "args": [
+            "in_offsets",
+            "in_cutoff"
+          ]
+        }
+      ]
+    },
+    "values": {
+      "in_offsets": [
+        -3,
+        4,
+        -1,
+        2
+      ],
+      "in_cutoff": -1
+    },
+    "results": {
+      "out_retained_offsets": [
+        4,
+        -1,
+        2
+      ]
+    },
+    "preview": "new",
+    "trace": {
+      "recomputed": [
+        "out_retained_offsets"
+      ],
+      "reused": []
+    },
+    "provenance": {
+      "sources": []
+    }
+  },
+  "chart": {
+    "text": "4, -1, 2",
+    "zero_y": 42.0,
+    "bars": [
+      {
+        "value": 4.0,
+        "x": 0.0,
+        "y": 0.0,
+        "height": 42.0
+      },
+      {
+        "value": -1.0,
+        "x": 99.0,
+        "y": 42.0,
+        "height": 10.5
+      },
+      {
+        "value": 2.0,
+        "x": 198.0,
+        "y": 21.0,
+        "height": 21.0
+      }
+    ]
+  },
+  "saved": {
+    "capability": {
+      "id": "7bfd66f2e9e3470db9ad501a86bdec46",
+      "program_sha256": "7683d6144598c675c7f3413ada5e74e32d0d180de093fb3dbdb420ed68f1ebbe",
+      "version": 1
+    },
+    "created_at": "2026-12-09T08:41:47.718097+00:00",
+    "evaluator": "vektor-sis1/1",
+    "id": "7bfd66f2e9e3470db9ad501a86bdec46",
+    "program": {
+      "fields": [
+        {
+          "default": [
+            -3,
+            4,
+            -1,
+            2
+          ],
+          "id": "in_offsets",
+          "kind": "number_list",
+          "label": "Offsets"
+        },
+        {
+          "default": -1,
+          "id": "in_cutoff",
+          "kind": "number",
+          "label": "Cutoff"
+        }
+      ],
+      "outputs": [
+        {
+          "args": [
+            "in_offsets",
+            "in_cutoff"
+          ],
+          "id": "out_retained_offsets",
+          "label": "Retained offsets",
+          "op": "filter_at_least"
+        }
+      ],
+      "title": "Print Registration Worksheet",
+      "version": 1
+    },
+    "prompt": "Build a print registration worksheet. Give me an editable numeric list named Offsets starting at [-3, 4, -1, 2] and an editable number named Cutoff starting at -1. Show a result named Retained offsets containing only those offsets greater than or equal to Cutoff, in their original order.",
+    "provenance": {
+      "links": [],
+      "nodes": {
+        "in_cutoff": {
+          "dependencies": [],
+          "evaluated_revision": 1,
+          "validity_sha256": "307ac429ff2c96aa36a8b3d38b725962cca02011bb2597464903e6ef6aa54561",
+          "value_sha256": "1bad6b8cf97131fceab8543e81f7757195fbb1d36b376ee994ad1cf17699c464"
+        },
+        "in_offsets": {
+          "dependencies": [],
+          "evaluated_revision": 1,
+          "validity_sha256": "312dc73dcd1f046b41c77b02b7c043b3c7bcf66b06155b5cb54c36e1c7d4381b",
+          "value_sha256": "f97fe86ed34d45eefc6d3e0ee274e33689d8d9e32a6d9d9dacbaf70d338d3a7e"
+        },
+        "out_retained_offsets": {
+          "dependencies": [
+            "in_offsets",
+            "in_cutoff"
+          ],
+          "evaluated_revision": 1,
+          "validity_sha256": "88427265896a8fb5535371760fb74d98823054ac335a694a1d00c9b7a2c33483",
+          "value_sha256": "e98da87f3eab2f47e9b2f2411bedb7bf7972d570e0a232b80cd7be7b8317bcf2"
+        }
+      },
+      "sources": []
+    },
+    "results": {
+      "out_retained_offsets": [
+        4,
+        -1,
+        2
+      ]
+    },
+    "revision": 1,
+    "state": "ready",
+    "trace": {
+      "changed_fields": [
+        "in_offsets",
+        "in_cutoff"
+      ],
+      "dispatches": 1,
+      "recomputed": [
+        "out_retained_offsets"
+      ],
+      "reused": [],
+      "shared": {}
+    },
+    "updated_at": "2026-12-09T08:41:47.718097+00:00",
+    "values": {
+      "in_cutoff": -1,
+      "in_offsets": [
+        -3,
+        4,
+        -1,
+        2
+      ]
+    }
+  }
+}
