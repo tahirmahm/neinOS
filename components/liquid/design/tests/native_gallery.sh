@@ -22,11 +22,12 @@ cleanup() {
     rm -rf -- "$scratch"
 }
 trap cleanup EXIT
-mkdir -m 700 "$scratch/run" "$scratch/config" "$scratch/data"
+mkdir -m 700 "$scratch/run" "$scratch/config" "$scratch/data" "$scratch/cache"
 mkdir "$scratch/config/labwc"
 install -Dm644 "$here/org.neinos.Gallery.desktop" "$scratch/data/applications/org.neinos.Gallery.desktop"
 install -Dm644 "$here/icons/mark-dark.svg" "$scratch/data/icons/hicolor/scalable/apps/org.neinos.Palette.svg"
 export XDG_RUNTIME_DIR="$scratch/run" XDG_CONFIG_HOME="$scratch/config" XDG_DATA_HOME="$scratch/data"
+export XDG_CACHE_HOME="$scratch/cache"
 export WLR_BACKENDS=headless WLR_RENDERER=pixman WLR_LIBINPUT_NO_DEVICES=1 WLR_HEADLESS_OUTPUTS=1
 unset WAYLAND_DISPLAY DISPLAY
 labwc -C "$scratch/config/labwc" > "$captures/compositor.log" 2>&1 &
