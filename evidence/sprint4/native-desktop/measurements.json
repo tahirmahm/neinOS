@@ -1,0 +1,194 @@
+{
+  "source": "a5db540",
+  "environment": "x86_64 Debian 13, labwc 0.8.3, wlroots 0.18.2 pixman, GTK3 layer shell, PySide6 6.10.2 host",
+  "contrast": {
+    "point": [
+      1140,
+      99
+    ],
+    "rgb": {
+      "alpha-white": [
+        245,
+        245,
+        247
+      ],
+      "alpha-black": [
+        207,
+        207,
+        209
+      ],
+      "solid-white": [
+        244,
+        244,
+        246
+      ],
+      "solid-black": [
+        244,
+        244,
+        246
+      ]
+    }
+  },
+  "native": {
+    "scale_preview": {
+      "framebuffer": [
+        1280,
+        800
+      ],
+      "logical_screen": [
+        853,
+        533
+      ],
+      "client": [
+        853,
+        378
+      ],
+      "from": 1.0,
+      "to": 1.5,
+      "actual_revert": 1.0
+    },
+    "virtual_default_sink": {
+      "before": 1.0,
+      "after": 0.88,
+      "input": "12 keyboard Left presses on real WirePlumber slider during silent test stream"
+    }
+  },
+  "artifacts": [
+    {
+      "path": "desktop.png",
+      "size": [
+        1440,
+        900
+      ],
+      "sha256": "cedef4f93bbb18032145964391aa408ef4aee4ebabdb8be7f6a55da629df72c1"
+    },
+    {
+      "path": "settings.png",
+      "size": [
+        1440,
+        900
+      ],
+      "sha256": "3ceeb188eadd14865cf8c7de4f2d72414a3275261a0793676fa88b3033c69021"
+    },
+    {
+      "path": "searchlight.png",
+      "size": [
+        1440,
+        900
+      ],
+      "sha256": "05dd7aaf29e0eea9a664ab0ffff00cb993fae8b8668cb0221ec8ab1671c4d660"
+    },
+    {
+      "path": "files-control.png",
+      "size": [
+        1440,
+        900
+      ],
+      "sha256": "fad6e24db3cc732f7c1f7baac95af70c61b85b2fd1c1d2e619970ecfb4b8af76"
+    },
+    {
+      "path": "control.png",
+      "size": [
+        1440,
+        900
+      ],
+      "sha256": "6aa12c5edfe5a17f1a75c3162b50c10b9aacae1ffb1cef05fe34f9e3e55aa7ed"
+    },
+    {
+      "path": "control-customize.png",
+      "size": [
+        1440,
+        900
+      ],
+      "sha256": "7caa4ee296c3a6b60abaf86683fb538da24a288a183c0615029f3f2d60ebc7fb"
+    },
+    {
+      "path": "control-dark.png",
+      "size": [
+        1440,
+        900
+      ],
+      "sha256": "364f51dab0acc7a0f7eff58e85ab2bbc2a0ca132e19cedf6f2d69d706b22c4d7"
+    },
+    {
+      "path": "dock-hover.png",
+      "size": [
+        1440,
+        900
+      ],
+      "sha256": "83e7b663457d837b89f2c449e9594c22a389eb09ae3a50a78bba74d359836695"
+    },
+    {
+      "path": "dock-menu.png",
+      "size": [
+        1440,
+        900
+      ],
+      "sha256": "b2c8109ce2a4a6b828abfdaf4e50122db85da8570a17a3497aff526bde140525"
+    },
+    {
+      "path": "settings-150-preview.png",
+      "size": [
+        1280,
+        799
+      ],
+      "sha256": "88ce5ec317c080dd609d2333a340ccdf9c4a2a03a3a9302384ba0dfedc0edf6a"
+    },
+    {
+      "path": "control-125.png",
+      "size": [
+        1440,
+        900
+      ],
+      "sha256": "271fda2913e0fe4b482f776697e0472edf98d6ad2c58b7409edcd43ed1e09dcc"
+    },
+    {
+      "path": "settings-2560-2x.png",
+      "size": [
+        2560,
+        1600
+      ],
+      "sha256": "958a38b21e8a0a159b7cb396e62d34beb44c67c4df5cbe87915868b1a56f1c2b"
+    },
+    {
+      "path": "volume-88.png",
+      "size": [
+        1280,
+        800
+      ],
+      "sha256": "4b07223ce1a862e5ba992a916c112a7597ce3617e186bb13ea5af7ee523877c0"
+    },
+    {
+      "path": "alpha-white.png",
+      "size": [
+        1440,
+        900
+      ],
+      "sha256": "716a15d8b21b56b69b3ffe8d129f8d43f4fbde9f7c479983448770afdf9f151f"
+    },
+    {
+      "path": "alpha-black.png",
+      "size": [
+        1440,
+        900
+      ],
+      "sha256": "c9f3e50b98fb47f7a3b1a23165ae34c1b253725891f57fa11882280a17638223"
+    },
+    {
+      "path": "solid-white.png",
+      "size": [
+        1440,
+        900
+      ],
+      "sha256": "b4f71c07481509c0f3ac4025610b1a0c9f428cff6f3b490f93a8129eb6c7cb2e"
+    },
+    {
+      "path": "solid-black.png",
+      "size": [
+        1440,
+        900
+      ],
+      "sha256": "c05ad1b9ec083ee571aea15dbca080da01091dc56a495491f0bad7faf3f617bd"
+    }
+  ]
+}
