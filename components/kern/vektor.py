@@ -104,4 +104,6 @@ def execute(program, values, revision, previous=None, *, dispatch=None, lookup=N
              "shared": {name: {"producer": source, "revision": generation}
                         for name, (_, source, generation) in shared.items()},
              "dispatches": int(bool(work))}
+    if getattr(lookup, "joined", None):
+        trace["joined"] = lookup.joined
     return results, stamps, trace

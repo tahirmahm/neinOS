@@ -22,7 +22,7 @@ install -d "$stage"
 DESTDIR="$stage" PREFIX=/usr "$repo/components/liquid/install.sh"
 install -Dm644 "$repo/LICENSE" "$stage/usr/share/doc/neinos-kern/LICENSE"
 kern="$stage/usr/share/neinos-kern"
-for filename in engine.py store.py vektor.py sandbox.py _kern_worker.py synthesis.py models.py model_runner.py remote_provider.py formula.py tcg_profile.py maintenance.py observation_closure.py registry.py composition.py; do
+for filename in engine.py store.py vektor.py sandbox.py _kern_worker.py synthesis.py models.py model_runner.py remote_provider.py formula.py tcg_profile.py maintenance.py observation_closure.py literal_flight.py registry.py composition.py; do
     test -s "$source_dir/$filename"
 done
 test -s "$source_dir/ui/launch.py"

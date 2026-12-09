@@ -12,6 +12,7 @@ import uuid
 
 from engine import Graph, KINDS, MAX_LABEL_BYTES, MAX_NODES, additions, bounded_text
 import composition
+from literal_flight import LiteralFlight
 import registry
 import vektor
 
@@ -143,18 +144,20 @@ class Store:
         with self._connect() as db:
             return registry.lookup_results(db, graph, {name: keys[name] for name in names})
 
-    def _new(self, prompt, program, values, sources, links=()):
+    def _create(self, prompt, program, values, sources, links=()):
         now = _timestamp()
         values = Graph(program).inputs(values)
-        results, stamps, trace = vektor.execute(program, values, 1, lookup=self._lookup_results)
-        owner = uuid.uuid4().hex
-        return {
-            "id": owner, "prompt": prompt, "program": program,
-            "created_at": now, "updated_at": now, "state": "ready", "revision": 1,
-            "capability": registry.binding(owner, 1, program),
-            "values": values, "results": results, "evaluator": vektor.EVALUATOR,
-            "provenance": {"sources": sources, "links": list(links), "nodes": stamps}, "trace": trace,
-        }
+        with LiteralFlight(self.path, self._connect) as lookup:
+            results, stamps, trace = vektor.execute(program, values, 1, lookup=lookup)
+            owner = uuid.uuid4().hex
+            record = {
+                "id": owner, "prompt": prompt, "program": program,
+                "created_at": now, "updated_at": now, "state": "ready", "revision": 1,
+                "capability": registry.binding(owner, 1, program),
+                "values": values, "results": results, "evaluator": vektor.EVALUATOR,
+                "provenance": {"sources": sources, "links": list(links), "nodes": stamps}, "trace": trace,
+            }
+            return self._insert(record, sources)
 
     def _insert(self, record, sources=()):
         with self._connect() as db:
@@ -177,7 +180,7 @@ class Store:
         Graph(program)
         # Freeze the candidate before dispatching to an asynchronous child.
         program = json.loads(vektor.encode(program))
-        return self._insert(self._new(prompt, program, {} if values is None else values, []))
+        return self._create(prompt, program, {} if values is None else values, [])
 
     def get(self, id):
         with self._connect() as db:
@@ -206,14 +209,17 @@ class Store:
             return [{"id": id, "title": title, "revision": revision, "updated_at": updated}
                     for id, title, revision, updated in rows]
 
-    def _prepare_update(self, record, patch, *, dispatch=None, field_versions=None):
+    def _prepare_update(self, record, patch, *, dispatch=None, field_versions=None, lookup=None):
         graph = Graph(record["program"])
         values = graph.inputs(patch, base=record["values"])
         if (not field_versions and record["evaluator"] == vektor.EVALUATOR
                 and vektor.encode(values) == vektor.encode(record["values"])):
             return record
         revision = record["revision"] + 1
-        lookup = None if dispatch or field_versions or record.get("managed_sources") else self._lookup_results
+        if dispatch or field_versions is not None or record.get("managed_sources"):
+            lookup = None
+        elif lookup is None:
+            lookup = self._lookup_results
         results, stamps, trace = vektor.execute(record["program"], values, revision, previous=record,
                                                 dispatch=dispatch, lookup=lookup, field_versions=field_versions)
         updated = {**record, "revision": revision, "values": values, "results": results,
@@ -235,12 +241,13 @@ class Store:
         registry.publish_results(db, updated)
 
     def _update(self, record, patch):
-        updated = self._prepare_update(record, patch)
-        if updated is not record:
-            with self._connect() as db:
-                db.execute("BEGIN IMMEDIATE")
-                self._publish(db, updated, record["revision"])
-        return updated
+        with LiteralFlight(self.path, self._connect) as lookup:
+            updated = self._prepare_update(record, patch, lookup=lookup)
+            if updated is not record:
+                with self._connect() as db:
+                    db.execute("BEGIN IMMEDIATE")
+                    self._publish(db, updated, record["revision"])
+            return updated
 
     def update(self, id, values, revision):
         with self._connect() as db:
@@ -258,8 +265,7 @@ class Store:
             db.execute("BEGIN")
             records = [self._read(db, id) for id in objective_ids]
         program, sources = composition.compile_sources(title, records, links)
-        record = self._new(title, program, {}, sources, links)
-        return self._insert(record, sources)
+        return self._create(title, program, {}, sources, links)
 
     def versions(self, id):
         with self._connect() as db:
@@ -298,16 +304,17 @@ class Store:
     def _replace_definition(self, record, program, version, values, deps):
         rev = record["revision"] + 1
         values = Graph(program).inputs(values)
-        lookup = None if record.get("managed_sources") else self._lookup_results
-        results, stamps, trace = vektor.execute(program, values, rev, lookup=lookup,
-                                                field_versions=deps.get("managed_inputs"))
-        updated = {**record, "program": program, "capability": registry.binding(record["id"], version, program),
-                   "revision": rev, "values": values, "results": results, "updated_at": _timestamp(),
-                   "evaluator": vektor.EVALUATOR, "trace": trace, "provenance": {**deps, "nodes": stamps}}
-        with self._connect() as db:
-            db.execute("BEGIN IMMEDIATE")
-            self._publish(db, updated, record["revision"])
-        return updated
+        with LiteralFlight(self.path, self._connect) as flight:
+            lookup = None if record.get("managed_sources") else flight
+            results, stamps, trace = vektor.execute(program, values, rev, lookup=lookup,
+                                                    field_versions=deps.get("managed_inputs"))
+            updated = {**record, "program": program, "capability": registry.binding(record["id"], version, program),
+                       "revision": rev, "values": values, "results": results, "updated_at": _timestamp(),
+                       "evaluator": vektor.EVALUATOR, "trace": trace, "provenance": {**deps, "nodes": stamps}}
+            with self._connect() as db:
+                db.execute("BEGIN IMMEDIATE")
+                self._publish(db, updated, record["revision"])
+            return updated
 
     def apply_patch(self, id, patch, revision, values=None):
         with self._connect() as db:
