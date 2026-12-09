@@ -2,6 +2,7 @@
 
 import json
 import os
+import re
 from pathlib import Path
 import stat
 import sys
@@ -13,15 +14,14 @@ TOTAL_SECONDS = 1200
 FIRST_PROGRESS_SECONDS = 300
 STALL_SECONDS = 150
 EVALUATION_PROFILES = {"tcg-evaluation", "tcg-standard-evaluation"}
-SYSTEM = """Make a working worksheet as [title,inputs,results]. Each input is [label,default]; variables a,b,c,... name them in order. Each result is [label,formula]; refer to earlier results as r1,r2. Preserve requested labels and defaults. Use + - * / == min max concat select. Example: ["Shift pay",[["Hours",4],["Rate",7]],[["Pay","a*b"]]]. Return null if impossible."""
+SYSTEM = """Make [title,inputs,results]. Title the worksheet. Inputs are [label,default], named a,b,c in order. Include requested editable values. Results are [label,formula]. Calculate with input letters and numeric constants. Later formulas can use prior results r1,r2. Preserve labels and defaults. Example: ["Cutting",[[ "Length",8],["Offcut",2]],[["Third of remainder","(a-b)/3"]]]. Use + - * / == min max concat select. Return null if impossible."""
 LIST_INSTRUCTIONS = (" A numeric-list input uses [label,[numbers]], up to 32 numbers. "
                      "Use sum(a), mean(a), count(a), scale(a,b), filter_at_least(a,b). "
                      "mean needs a nonempty list.")
 PREFIX = r'''
 root ::= sheet | "null"
-sheet ::= "[" ws label comma "[" ws field (comma field){0,15} ws "]" comma "[" ws result (comma result){0,15} ws "]" ws "]"
+sheet ::= "[" ws label comma "[" ws field (comma field){0,15} ws "]" comma "[" ws result-1 ws "]" ws "]"
 field ::= "[" ws label comma (number | string | "true" | "false") ws "]"
-result ::= "[" ws label comma "\"" calc "\"" ws "]"
 '''
 
 
@@ -47,11 +47,32 @@ def packaged(path):
 
 
 def grammar(whole, *, collections=False):
-    # Reuse the production lexical and arithmetic rules; positional identifiers cost fewer tokens.
-    rules = whole[whole.index("calc ::="):whole.index("input-id ::=")]
-    rules = rules[:rules.index("ref ::=")] + 'ref ::= [a-p] | "r" [1-9] [0-9]?\n'
-    prefix = PREFIX.replace("(number | string", "(number-list | number | string") if collections else PREFIX
-    return prefix + rules + whole[whole.index("label ::="):]
+    # Use the shared expression syntax, with one scope per result. Each scope
+    # accepts only earlier result positions, and each outer formula needs an operation.
+    expressions = whole[whole.index("calc ::="):whole.index("ref ::=")]
+    expressions += 'operation ::= call | "(" ws operation ws ")" | atom ws ("+" | "-" | "*" | "/" | "==") ws calc\n'
+    lexical = whole[whole.index("label ::="):]
+    prefix = PREFIX
+    scoped = {"calc", "sum", "term", "atom", "call", "ref", "operation"}
+    if collections:
+        prefix = prefix.replace("(number | string", "(number-list | number | string")
+        expressions += next(line for line in lexical.splitlines() if line.startswith("list-call ::=")) + "\n"
+        lexical = "\n".join(line for line in lexical.splitlines() if not line.startswith(("list-call ::=", "list-field-value ::="))) + "\n"
+        scoped.add("list-call")
+    # Match quoted grammar literals as complete tokens, e.g. the function "sum"
+    # must stay a literal even though the arithmetic precedence rule is named sum.
+    symbols = re.compile(r'"(?:\\.|[^"\\])*"|[a-z][a-z-]*')
+    rules = [prefix]
+    for index in range(1, 17):
+        suffix = f"-{index}"
+        rules.append(symbols.sub(lambda m: m[0] + suffix if m[0] in scoped else m[0], expressions))
+        refs = ["[a-p]", *(f'"r{prior}"' for prior in range(1, index))]
+        rules.append(f'ref{suffix} ::= ' + " | ".join(refs) + "\n")
+        result = rf'result{suffix} ::= "[" ws label comma "\"" operation{suffix} "\"" ws "]"'
+        if index < 16:
+            result += f" (comma result-{index + 1})?"
+        rules.append(result + "\n")
+    return "".join(rules) + lexical
 
 
 def compile_sheet(data, *, collections=False):
@@ -123,6 +144,10 @@ class Progress:
         return time.monotonic() - self.last > (STALL_SECONDS if self.moved else FIRST_PROGRESS_SECONDS)
 
 
+class InterruptedStream(ConnectionError):
+    """The local server did not finish its streaming response."""
+
+
 def read_stream(response, progress):
     text = []
     size = events = wire_bytes = 0
@@ -131,7 +156,8 @@ def read_stream(response, progress):
     while True:
         line = response.readline(16385)
         if not line:
-            break
+            progress.record("stream-interrupted")
+            raise InterruptedStream("response ended before [DONE]")
         wire_bytes += len(line)
         if wire_bytes > 1024 * 1024:
             raise ValueError("model stream exceeds its framing limit")
@@ -141,6 +167,9 @@ def read_stream(response, progress):
             continue
         data = line[5:].strip()
         if data == b"[DONE]":
+            if finish is None:
+                progress.record("stream-interrupted")
+                raise InterruptedStream("response ended without a finish reason")
             break
         events += 1
         if events > 2048:

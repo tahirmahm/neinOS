@@ -51,6 +51,7 @@ MAX_REPLY_BYTES = 65536
 MAX_TOKENS = 768
 TOTAL_SECONDS = 360
 START_SECONDS = 90
+DEADLINE_MESSAGE = "The synthesis time limit expired before a worksheet was ready. Try a shorter request or choose another model."
 
 
 class SynthesisError(RuntimeError):
@@ -149,6 +150,7 @@ def session(manager, model_fd, metrics, deadline, cancelled=None, diagnostics=Fa
         finished = threading.Event()
         stopped = threading.Event()
         stalled = threading.Event()
+        expired = threading.Event()
 
         def watch():
             while not finished.wait(0.25):
@@ -163,7 +165,9 @@ def session(manager, model_fd, metrics, deadline, cancelled=None, diagnostics=Fa
                 progress = experiment.get("progress") if experiment is not None else None
                 if progress and metrics.get("profile") in tcg_profile.EVALUATION_PROFILES and progress.stalled():
                     stalled.set()
-                if stalled.is_set() or time.monotonic() >= deadline:
+                if time.monotonic() >= deadline:
+                    expired.set()
+                if stalled.is_set() or expired.is_set():
                     metrics["peak_model_rss_kib"] = rss_kib(child)
                     child.kill()
                     return
@@ -202,6 +206,8 @@ def session(manager, model_fd, metrics, deadline, cancelled=None, diagnostics=Fa
                 summary = {k: metrics.get(k) for k in ("model_id", "verify_seconds", "start_seconds", "peak_model_rss_kib",
                                                         "buffers_mib", "attempts", "child_reaped", "threads")}
                 print("KERN " + metrics["profile"] + " outcome " + json.dumps(summary, separators=(",", ":")), file=sys.stderr, flush=True)
+            if expired.is_set():
+                raise SynthesisError(DEADLINE_MESSAGE)
             if stalled.is_set():
                 raise SynthesisError("The emulator stopped reporting model progress. The experimental request timed out.")
             if stopped.is_set():
@@ -214,13 +220,15 @@ def completion(path, messages, deadline, attempt, grammar, check, measurement=No
             "seed": 41 + attempt, "max_tokens": MAX_TOKENS, "stream": False}
     remaining = deadline - time.monotonic()
     if remaining <= 0:
-        raise SynthesisError("Synthesis timed out. Try a smaller model or a shorter request.")
+        raise SynthesisError(DEADLINE_MESSAGE)
     result = remote_send(body) if remote_send else request(path, "/v1/chat/completions", remaining, body)
     choice = result["choices"][0]
     if measurement is not None:
         measurement["tokens"] = result.get("usage", {})
-    if choice["finish_reason"] != "stop":
+    if choice.get("finish_reason") == "length":
         raise ValueError("the candidate exceeded the output token limit")
+    if choice.get("finish_reason") != "stop":
+        raise SynthesisError("The model ended generation without a complete response. Try a shorter request or choose another model.")
     candidate = json.loads(choice["message"]["content"])
     if measurement is not None:
         measurement["candidate"] = candidate
@@ -300,6 +308,8 @@ def _generate(prompt, system, grammar, check, manager, metrics, cancelled):
                                           measurement if metrics is not None and not is_remote else None, send)
                     except (ValueError, KeyError, TypeError, IndexError, RecursionError) as exc:
                         detail = "invalid candidate structure or graph" if is_remote else str(exc)[:160]
+                        if time.monotonic() >= deadline:
+                            raise SynthesisError(DEADLINE_MESSAGE) from None
                         measurement["validation_error"] = detail
                         if attempt == 2:
                             raise SynthesisError("The selected model produced two invalid candidates. Simplify the calculation or choose another model.") from None
@@ -310,6 +320,10 @@ def _generate(prompt, system, grammar, check, manager, metrics, cancelled):
     except (ModelError, remote_provider.RemoteError, OSError, http.client.HTTPException) as exc:
         if isinstance(exc, (ModelError, remote_provider.RemoteError)):
             raise SynthesisError(str(exc)) from None
+        if time.monotonic() >= deadline or isinstance(exc, TimeoutError):
+            raise SynthesisError(DEADLINE_MESSAGE) from None
+        if isinstance(exc, tcg_profile.InterruptedStream):
+            raise SynthesisError("The model stream ended before the complete response arrived. Retry or choose another model.") from None
         raise SynthesisError("The local model connection ended or timed out. Check memory or select a smaller model.") from exc
     finally:
         stats["total_seconds"] = round(time.monotonic() - start, 3)
