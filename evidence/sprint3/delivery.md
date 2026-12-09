@@ -1,0 +1,7 @@
+# Sprint III authenticated image delivery
+
+GitHub draft `474751650` targets `efd2b2a13476bf7b52194e33d78fa413c1290c67`. Its `neinos-0.3-sprint3-arm64.qcow2` asset ID is `853998290`. The checksum sidecar asset ID is `853999726`. GitHub reports both as uploaded. [Draft and assets](https://github.com/tahirmahm/neinOS/releases/tag/untagged-785078cd21f44d5726e0)
+
+The draft receives assets from the official repository’s distribution workflow at `71282d7db792484e7bf41ee49172d8ed6e3cf56e`. The managed Git credentials uploaded the original LFS bytes. The GitHub Actions token downloaded, hashed and attached them on the verified draft ID. The attachment step succeeded and the Actions artifact fallback was skipped. [Distribution run](https://github.com/tahirmahm/neinOS/actions/runs/48241173488)
+
+An authenticated GitHub CLI download retrieved both complete files into a fresh directory. It verified the full 972,292,096 bytes and SHA-256 `6e2ac73643e9ae62994587e03db97fa918bcbb0774881532d3192878d723161c` against the attached sidecar and the sealed build. `qemu-img check` found no errors in the downloaded copy. Repository users with push access can open the draft. [ARM64 QCOW2](https://github.com/tahirmahm/neinOS/releases/download/untagged-785078cd21f44d5726e0/neinos-0.3-sprint3-arm64.qcow2) · [SHA-256 sidecar](https://github.com/tahirmahm/neinOS/releases/download/untagged-785078cd21f44d5726e0/neinos-0.3-sprint3-arm64.qcow2.sha256) · [UTM setup](../../components/foundation/SPRINT_III.md)

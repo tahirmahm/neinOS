@@ -9,10 +9,10 @@ Baseline `d9f7fc826f72dc718e68a090ceb28d305988fac8` on `sprint3/integration`. Th
 | Desktop | `components/liquid/shell/` | `c7c59c6` verified host-native dock reorder, restore, workspace and dark window decorations. |
 | Settings | `components/liquid/settings/` | `2958262` verifies persisted settings, scale acceptance and rollback on Wayland. Preflight exercised actual virtual audio and first run. |
 | Intelligence | `components/liquid/intelligence/`, `components/mind/` | `1f677e7` and `07bbe9c` verify host-native report approval/cancel and compact geometry. Preflight installed and started the ARM model graphically. |
-| Workflows | `components/liquid/workflows/` | `db91a6d` verifies native saved workflow selection, replay, local report and selective repair on the host. |
-| Fabric and Guard | `components/liquid/plugins/`, Fabric and Guard | Native Plugin Manager implements reviewed data-only lifecycle. Scope and isolation are tested separately. |
+| Workflows | `components/liquid/workflows/` | `db91a6d` verifies native saved workflow selection, replay, local report and selective repair on the host. `d9bb248` starts the configured model before a saved report and verifies the readiness boundary. |
+| Fabric and Guard | `components/liquid/plugins/`, Fabric and Guard | `78a3fee` and `e0bddb2` implement reviewed data-only lifecycle. The independent broker suite passed 13 checks after the scope revocation fix in `6e1b7f5`. Same-user isolation remains open. |
 | Foundation | `components/foundation/` | `f99fb9d` boots the 16 GiB persistent preflight and records display, audio and guest-local model verification. |
-| Verification | `components/verification/` | `e655361` audits the actual packaged preflight using the reviewed native design skills. Final image acceptance is scheduled after assembly. |
+| Verification | `components/verification/` | `e655361` audits the packaged preflight using the reviewed native design skills. Independent verification cold-booted the sealed candidate and observed the SVG, dark title bar and 125% setup footer fixes. |
 
 ## Exact preflight and integration checks
 
@@ -21,6 +21,12 @@ Baseline `d9f7fc826f72dc718e68a090ceb28d305988fac8` on `sprint3/integration`. Th
 - The independent visual reviewers identified a missing Qt SVG image decoder, a static light title bar, a tooltip covering Control Centre and partial setup footer overlap. The signed decoder, dynamic compositor theme and scoped sizing changes are staged for exact-image verification.
 - The developer-side view and provider reports establish real execution behind the runtime boundaries. Physical M1 testing, compositor optics, and all unexecuted installed-image acceptance steps remain open.
 - Independent defensive review found that removing project access passed an empty path to the index and stopped Core. The daemon normalizes that setting as unconfigured. A separate-process smoke verifies that clearing scope removes prior hits while Core stays available.
+
+## Sealed ARM64 development candidate
+
+- The standalone 16 GiB QCOW2 built from `efd2b2a13476bf7b52194e33d78fa413c1290c67` is 972,292,096 bytes. `qemu-img check` found no errors. SHA-256 `6e2ac73643e9ae62994587e03db97fa918bcbb0774881532d3192878d723161c`.
+- The locked Rust rerun had 63 passing tests, zero failures and one optional embedding test ignored. The Python rerun passed 25 tests across model setup, Settings, report readiness, material probes and software inventory. [Exact-source checks](evidence/sprint3/exact-source-checks.md)
+- The official delivery workflow verified the complete LFS object and attached both draft assets. A fresh, authenticated full download matched the exact length and SHA-256 and passed `qemu-img check`. GitHub users with repository push access can retrieve the draft. [Delivery verification](evidence/sprint3/delivery.md)
 
 # Phase II build status
 
