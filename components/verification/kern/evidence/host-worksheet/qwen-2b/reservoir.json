@@ -1,0 +1,60 @@
+{
+  "mode": "synthesis-api",
+  "architecture": "x86_64",
+  "case": {
+    "family": "reservoir",
+    "seed": 4305811,
+    "prompt": "Create an interactive workspace called \"Trial 41b393\". The editable fields are Inlet (initially 25), Pump (initially 8), Draw (initially 24). Display a result labeled \"Net flow\": take the smaller of Inlet and Pump, then subtract Draw. Use the requested field and result labels.",
+    "output": "Net flow",
+    "original": {
+      "Inlet": 25,
+      "Pump": 8,
+      "Draw": 24
+    },
+    "edited": {
+      "Inlet": 25,
+      "Pump": 7,
+      "Draw": 30
+    }
+  },
+  "program": {
+    "version": 1,
+    "title": "Trial 41b393",
+    "fields": [
+      {
+        "id": "in_val",
+        "label": "Inlet",
+        "kind": "number",
+        "default": 25
+      },
+      {
+        "id": "in_val_pump",
+        "label": "Pump",
+        "kind": "number",
+        "default": 8
+      },
+      {
+        "id": "in_val_draw",
+        "label": "Draw",
+        "kind": "number",
+        "default": 24
+      }
+    ],
+    "outputs": [
+      {
+        "id": "out_net_flow",
+        "label": "Net flow",
+        "op": "min",
+        "args": [
+          "in_val",
+          "in_val_pump"
+        ]
+      }
+    ]
+  },
+  "objective_id": "fb7e0b550660425ca9e924336ced9d2d",
+  "outcome": "failed",
+  "failure": "ValueError: Net flow displays 8, expected -16",
+  "elapsed_seconds": 9.666,
+  "child_max_rss_kib": 1449252
+}
