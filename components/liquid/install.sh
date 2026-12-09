@@ -38,7 +38,7 @@ install -Dm644 "$source_dir/../fabric/python/neinos_ipc.py" "$experience/runtime
 for app in design materials settings intelligence workflows plugins; do
     [ -d "$source_dir/$app" ] || continue
     find "$source_dir/$app" -type f \
-        ! -path '*/__pycache__/*' ! -path '*/tests/*' ! -name '*.pyc' | while IFS= read -r asset; do
+        ! -path '*/__pycache__/*' ! -path '*/tests/*' ! -name '*.pyc' ! -name 'test_*.py' | while IFS= read -r asset; do
         install -Dm644 "$asset" "$experience/$app/${asset#"$source_dir/$app/"}"
     done
 done

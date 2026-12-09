@@ -11,6 +11,9 @@ expected=004a211a19f9e842c9c261759a8925417aa65024578f1adc6d5d6196f6399e96
 printf '%s  %s\n' "$expected" "$archive" | sha256sum --check
 "$root/packaging/stage-delta-runtime.sh" "$1" "$2"
 stage=$(realpath -e -- "$2")
+revision=$(git -C "$root" rev-parse HEAD)
+printf '{"name":"neinOS","version":"0.3.0-dev","source_commit":"%s"}\n' "$revision" \
+    > "$stage/usr/share/neinos-sprint3/release.json"
 tmp=$(mktemp -d --tmpdir="$(dirname -- "$stage")" llama-stage.XXXXXXXX)
 trap 'rm -rf -- "$tmp"' EXIT
 tar --extract --gzip --no-same-owner --file "$archive" --directory "$tmp"
