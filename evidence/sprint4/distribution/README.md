@@ -1,10 +1,12 @@
 # ARM64 image evidence
 
-The sealed internal QCOW2 files use a 16 GiB persistent disk and include a clean Debian ARM64 boot path. The manifest identifies each input source, edition, private model selection and exact output digest. Each disk passed `qemu-img check` after flattening. Testers boot writable children. The manifest contains six engineering disks.
+The sealed internal QCOW2 files use a 16 GiB persistent disk and include a clean Debian ARM64 boot path. The manifest identifies each input source, edition, private model selection and exact output digest. Each disk passed `qemu-img check` after flattening. Testers boot writable children.
 
 | Candidate | Scope |
 | --- | --- |
-| Core graphics | Current native manager, empty weights catalog installation, signed compositor package closure and optional calibrated private renderer. The disk is 976,420,864 bytes. |
+| EC2 Complete | Current internal founder candidate. Four-core ARM64, 4 GiB, preinstalled 2B and standard typed compiler. Linux and macOS runners downloaded and verified the full disk. [Anonymous download](https://github.com/tahirmahm/neinOS/tree/kern-ec2-download/downloads/EC2) · [Disk and package evidence](ec2/) |
+| EC2 Core | Same frozen source and ARM64 runtime. An entire sealed-root scan found zero GGUF weights. [Single-file download](https://media.githubusercontent.com/media/tahirmahm/neinOS/kern-core-ec2-download/downloads/Core-EC2/neinos-0.4-kern-core-arm64-ec2.qcow2) · [Build audit](https://github.com/tahirmahm/neinOS/tree/kern-core-ec2-download/downloads/Core-EC2/evidence) · [Anonymous readback](https://github.com/tahirmahm/neinOS/actions/runs/48277368306) |
+| Earlier Core graphics | Native manager, empty weights catalog installation, signed compositor package closure and optional calibrated private renderer. The disk is 976,420,864 bytes. |
 | Original Complete 0.8B and 2B | Cold UEFI with four vCPUs, 4 GiB, no NIC, no seeded credentials or shared folder. Each opened native Searchlight and automatically selected its local model. Both requests reached the 360-second limit on each image. [0.8B evidence](../../../components/verification/kern/evidence/arm64-internal/) · [2B evidence](../../../components/verification/kern/evidence/arm64-2b/) |
 | Compact Complete 0.8B and 2B | Same committed source and held-out oracle, lower token representation, standard 360-second deadline. Count-only generation telemetry and automatic activation are packaged. Qualification uses new cold children. |
 | EC1 Complete 2B | Public founder download. Source `0d6a139`, Qwen3.5 2B, compact compiler, 2,231,762,944 bytes. Full UEFI/TCG boot reached the desktop; the seed request expired before the first output token. A separate native ARM64 userspace trial generated and edited that same request. [EC1 guest](../../../components/verification/kern/evidence/arm64-ec1/) · [Native runner](https://github.com/tahirmahm/neinOS/actions/runs/48271432006) |

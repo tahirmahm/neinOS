@@ -1,8 +1,19 @@
 # Open a KERN internal candidate in UTM on an M1 MacBook Air
 
-EC1 is the installed Debian 13 ARM64 engineering disk for the 8 GB M1 MacBook Air. It includes Qwen3.5 2B and the compact compiler. On 9 December 2026 a native ARM64 runner using the disk’s installed userspace generated the seed-library worksheet in 9.369 seconds. It returned 25, then 28 after an edit, and 23 after a fresh application process reopened the saved worksheet with synthesis disabled. The separately booted 4 GiB QEMU software-emulated guest timed out on the same request. Booting and reopening the worksheet after a full reboot on physical M1 hardware remain founder acceptance steps. [Native ARM64 run](https://github.com/tahirmahm/neinOS/actions/runs/48271432006) · [Full QEMU guest record](../../components/verification/kern/evidence/arm64-ec1/README.md)
+**Use KERN Complete EC2 for the current M1 trial.** It contains the 2B local model and compiler. Core EC2 offers the same model manager with an empty model inventory. EC1 is available at its original anonymous link for comparison. Keep the verified original and attach a writable copy to UTM. [Complete EC2](https://github.com/tahirmahm/neinOS/tree/kern-ec2-download/downloads/EC2) · [Core EC2](https://github.com/tahirmahm/neinOS/tree/kern-core-ec2-download/downloads/Core-EC2) · [Complete EC1](https://github.com/tahirmahm/neinOS/tree/kern-ec1-download/downloads/EC1)
 
 ## 1. Download, verify and preserve the disk
+
+### Complete EC2
+
+Use a separate folder for EC2. Its filename ends in `ec2.qcow2`. The external download test verified 2,239,758,336 bytes with SHA-256 `aca19c8e9f292f942658536cfbf57bb3c433b8c8fe70417d503623bd217eea59`. It includes the standard worksheet compiler, preinstalled Qwen3.5 2B Q4_K_M and bounded progress monitoring. A second anonymous reconstruction succeeded with the standard tools on Apple M1 macOS. [EC2 download page](https://github.com/tahirmahm/neinOS/tree/kern-ec2-download/downloads/EC2) · [Linux readback](https://github.com/tahirmahm/neinOS/actions/runs/48274942129) · [macOS readback](https://github.com/tahirmahm/neinOS/actions/runs/48276954967)
+
+```sh
+curl -fLO https://raw.githubusercontent.com/tahirmahm/neinOS/kern-ec2-download/downloads/EC2/download-ec2.sh
+sh download-ec2.sh
+```
+
+### Complete EC1
 
 The public Git tag `kern-ec1-download` contains the download script, both disk parts and checksums. On the Mac, open Terminal and run the following in a new folder. The script downloads the two large parts over HTTPS, verifies each SHA-256, assembles the image and verifies the whole disk. It supports resuming an interrupted transfer by running it again in the same folder. [Public EC1 files](https://github.com/tahirmahm/neinOS/tree/kern-ec1-download/downloads/EC1) · [Download script](https://raw.githubusercontent.com/tahirmahm/neinOS/kern-ec1-download/downloads/EC1/download-ec1.sh)
 
@@ -15,23 +26,18 @@ Look for three `OK` lines and `Ready: neinos-0.4-kern-complete-arm64-ec1.qcow2` 
 
 A separate external macOS 15.8.2 runner reporting Apple M1 (Virtual) downloaded both EC1 parts anonymously, assembled them with the commands above, and verified the complete QCOW2 using the system `shasum`. This was a file-transfer test on macOS. Physical UTM boot and graphics acceptance still require the founder's Mac. [macOS readback](https://github.com/tahirmahm/neinOS/actions/runs/48274862670)
 
-Duplicate the verified QCOW2 in Finder and name the duplicate `KERN-working.qcow2`. Store the verified original separately. The guest sees a 16 GiB virtual disk. Reserve space on the Mac for the download, working disk and guest writes as it grows. [EC1 disk metadata](../../evidence/sprint4/distribution/ec1/image-info.json)
+### Core EC2
 
-### EC2 download
+The lightweight Core disk is a single 983,629,824-byte download. Its SHA-256 is `3e61661336dee88998c84f26c809623e6ecd995cedb03c264b5e305a0e30105e`. Choose Complete for immediate offline synthesis. [Core QCOW2](https://media.githubusercontent.com/media/tahirmahm/neinOS/kern-core-ec2-download/downloads/Core-EC2/neinos-0.4-kern-core-arm64-ec2.qcow2) · [Independent Core readback](https://github.com/tahirmahm/neinOS/actions/runs/48277368306)
 
-Use a separate folder for EC2. Its filename ends in `ec2.qcow2`. The external download test verified 2,239,758,336 bytes with SHA-256 `aca19c8e9f292f942658536cfbf57bb3c433b8c8fe70417d503623bd217eea59`. It includes the standard worksheet compiler, preinstalled Qwen3.5 2B Q4_K_M and bounded progress monitoring. The VM configuration below applies to both EC1 and EC2. [EC2 download page](https://github.com/tahirmahm/neinOS/tree/kern-ec2-download/downloads/EC2) · [Independent download](https://github.com/tahirmahm/neinOS/actions/runs/48274942129)
-
-```sh
-curl -fLO https://raw.githubusercontent.com/tahirmahm/neinOS/kern-ec2-download/downloads/EC2/download-ec2.sh
-sh download-ec2.sh
-```
+Duplicate the verified QCOW2 in Finder and name the duplicate `KERN-working.qcow2`. Store the verified original separately. The guest sees a 16 GiB virtual disk. Reserve space on the Mac for the download, working disk and guest writes as it grows. [EC2 disk metadata](../../evidence/sprint4/distribution/ec2/image-info.json)
 
 ## 2. Create and configure the VM
 
 1. In UTM on macOS, choose **Create a New Virtual Machine → Virtualize → Linux**. Use **QEMU** with Apple Silicon hardware virtualization enabled. Leave “Use Apple Virtualization” off if the Linux wizard presents that choice. Set the architecture to **ARM64 / aarch64** and the machine to ARM **virt**. Keep the virtual CPU at the host/default setting.
 2. Set **4 CPU cores** and **4096 MiB RAM**. Enable **UEFI Boot**. Use ordinary disk boot with the installation media empty. If the wizard offers a blank Linux disk, complete the wizard and open the powered-off VM’s **Edit → Drives**.
 3. In **Drives → Import**, choose `KERN-working.qcow2`. Set the imported drive type to **Disk Image**, interface **VirtIO**, writable and first in the boot order. Remove only the wizard-created empty disk if present. Leave boot ISO, removable model media and direct-kernel fields empty.
-4. Add one **Display**. Start with **VirtIO GPU** for the compatibility path. Use a single 16:10 display and try **1280×800** at 100% in the guest for the first boot. The Mac panel is 2560×1600 physical. Record the guest resolution and scale separately from macOS Retina/window scaling.
+4. Add one **Display**. For the optical trial, select the **3D-capable VirtIO GPU** if your UTM build offers it, and enable its GL acceleration option. Record the device name. Choose ordinary **VirtIO GPU** for the compatibility trial. Use a single 16:10 display and try **1280×800** at 100% in the guest for the first boot. The Mac panel is 2560×1600 physical. Record the guest resolution and scale separately from macOS Retina/window scaling.
 5. For the offline Complete trial, remove the VM's **Network** device. Leave **Shared Directory** empty and virtual clipboard sharing off. Use the VM's ordinary keyboard and pointing device. Save the settings and start the VM. [Foundation boot settings](../../components/foundation/SPRINT_III.md#utm-trial-and-model-setup) · [Exact offline test invocation](../../components/verification/kern/evidence/arm64-ec1/qemu.json)
 
 **Graphics trial.** With the VM fully shut down, UTM builds that offer a 3D-capable **VirtIO GPU / GL acceleration** can be tested using that display configuration. Keep a single display and the same working disk. The graphics-enabled KERN build attempts Wayfire on a usable DRM render node and can recover to labwc if its shell fails to start. Ordinary VirtIO display or Solid appearance provides a fallback. If the GL trial yields a black screen or an unusable desktop, power down, restore the ordinary VirtIO display and boot again. UTM display labels vary by version. The measured live blur/refraction trial used guest VirGL with a software-rendered Linux host. The M1 renderer and effects need direct inspection. [Compositor selection](../adr/0004-kern-desktop.md) · [Measured graphics configuration](../../components/verification/kern/evidence/arm64-optics/README.md)
