@@ -1,0 +1,305 @@
+{
+  "kind": "native x64 model + isolated store; API; same-session closed/reopened store",
+  "source": "68dd6d8",
+  "machine": "x86_64",
+  "request": "Add an editable reserve starting at 5 mugs. Show stock available to sell as total mugs minus the reserve.",
+  "before": {
+    "capability": {
+      "id": "7500439024f843218700d3b5f61f48bf",
+      "program_sha256": "8edb16bee15d3b25f1bc23f14fcc219f18393b2e9c1a712786ada7b97ad45e8b",
+      "version": 1
+    },
+    "created_at": "2026-12-09T08:06:15.770316+00:00",
+    "evaluator": "vektor-sis1/1",
+    "id": "7500439024f843218700d3b5f61f48bf",
+    "program": {
+      "fields": [
+        {
+          "default": 7,
+          "id": "in_crates",
+          "kind": "number",
+          "label": "Crates"
+        },
+        {
+          "default": 12,
+          "id": "in_mugs_per_crate",
+          "kind": "number",
+          "label": "Mugs per crate"
+        }
+      ],
+      "outputs": [
+        {
+          "args": [
+            "in_crates",
+            "in_mugs_per_crate"
+          ],
+          "id": "out_mugs",
+          "label": "Total mugs",
+          "op": "multiply"
+        }
+      ],
+      "title": "Packing worksheet",
+      "version": 1
+    },
+    "prompt": "Build a packing worksheet: 7 crates with 12 mugs per crate. Calculate the total mugs.",
+    "provenance": {
+      "links": [],
+      "nodes": {
+        "in_crates": {
+          "dependencies": [],
+          "evaluated_revision": 2,
+          "value_sha256": "19581e27de7ced00ff1ce50b2047e7a567c76b1cbaebabe5ef03f7c3017bb5b7",
+          "validity_sha256": "d7c05717e6b56c50808eeadbb1d94213a707b0d1531288a8abc1ec4b32f8929a"
+        },
+        "in_mugs_per_crate": {
+          "dependencies": [],
+          "evaluated_revision": 1,
+          "validity_sha256": "c3faf96f62d439a4657db12ebbd3f24f25bfcb6ba1b5a16b999d48502a18af04",
+          "value_sha256": "6b51d431df5d7f141cbececcf79edf3dd861c3b4069f0b11661a3eefacbba918"
+        },
+        "out_mugs": {
+          "dependencies": [
+            "in_crates",
+            "in_mugs_per_crate"
+          ],
+          "evaluated_revision": 2,
+          "value_sha256": "9537f32ec7599e1ae953af6c9f929fe747ff9dadf79a9beff1f304c550173011",
+          "validity_sha256": "f9360cf82921b2267ad5b24f3ee239f8083bbafc095b7a7cb8ad9a9ef70bf1cc"
+        }
+      },
+      "sources": []
+    },
+    "results": {
+      "out_mugs": 108
+    },
+    "revision": 2,
+    "state": "ready",
+    "trace": {
+      "changed_fields": [
+        "in_crates"
+      ],
+      "recomputed": [
+        "out_mugs"
+      ],
+      "reused": [],
+      "shared": {},
+      "dispatches": 1
+    },
+    "updated_at": "2026-12-09T08:06:15.824425+00:00",
+    "values": {
+      "in_crates": 9,
+      "in_mugs_per_crate": 12
+    }
+  },
+  "metrics": {
+    "model_id": "qwen3.5-2b",
+    "model_sha256": "aaf42c8b7c3cab2bf3d69c355048d4a0ee9973d48f16c731c0520ee914699223",
+    "verify_seconds": 1.109,
+    "threads": 1,
+    "buffers_mib": {
+      "model": 1211.05,
+      "output": 0.95,
+      "KV": 24.0,
+      "RS": 19.27,
+      "compute": 7.25
+    },
+    "start_seconds": 1.681,
+    "calls": [
+      {
+        "attempt": 1,
+        "tokens": {
+          "completion_tokens": 75,
+          "prompt_tokens": 295,
+          "total_tokens": 370,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "candidate": {
+          "fields": [
+            {
+              "id": "in_ext1_reserve",
+              "label": "Reserve",
+              "kind": "number",
+              "default": 5
+            }
+          ],
+          "outputs": [
+            {
+              "id": "out_ext1_stock",
+              "label": "Stock available to sell",
+              "formula": "out_mugs - in_ext1_reserve"
+            }
+          ]
+        },
+        "seconds": 25.915
+      }
+    ],
+    "attempts": 1,
+    "peak_model_rss_kib": 1447856,
+    "child_reaped": true,
+    "total_seconds": 29.147
+  },
+  "patch": {
+    "fields": [
+      {
+        "id": "in_ext1_reserve",
+        "label": "Reserve",
+        "kind": "number",
+        "default": 5
+      }
+    ],
+    "outputs": [
+      {
+        "id": "out_ext1_stock",
+        "label": "Stock available to sell",
+        "op": "subtract",
+        "args": [
+          "out_mugs",
+          "in_ext1_reserve"
+        ]
+      }
+    ]
+  },
+  "after": {
+    "capability": {
+      "id": "7500439024f843218700d3b5f61f48bf",
+      "version": 2,
+      "program_sha256": "0362b01d037aae4faf0c02e385407ce1060dd6790575c93e47f9ca994524bf92"
+    },
+    "created_at": "2026-12-09T08:06:15.770316+00:00",
+    "evaluator": "vektor-sis1/1",
+    "id": "7500439024f843218700d3b5f61f48bf",
+    "program": {
+      "fields": [
+        {
+          "default": 7,
+          "id": "in_crates",
+          "kind": "number",
+          "label": "Crates"
+        },
+        {
+          "default": 12,
+          "id": "in_mugs_per_crate",
+          "kind": "number",
+          "label": "Mugs per crate"
+        },
+        {
+          "default": 5,
+          "id": "in_ext1_reserve",
+          "kind": "number",
+          "label": "Reserve"
+        }
+      ],
+      "outputs": [
+        {
+          "args": [
+            "in_crates",
+            "in_mugs_per_crate"
+          ],
+          "id": "out_mugs",
+          "label": "Total mugs",
+          "op": "multiply"
+        },
+        {
+          "args": [
+            "out_mugs",
+            "in_ext1_reserve"
+          ],
+          "id": "out_ext1_stock",
+          "label": "Stock available to sell",
+          "op": "subtract"
+        }
+      ],
+      "title": "Packing worksheet",
+      "version": 1
+    },
+    "prompt": "Build a packing worksheet: 7 crates with 12 mugs per crate. Calculate the total mugs.",
+    "provenance": {
+      "links": [],
+      "nodes": {
+        "in_crates": {
+          "dependencies": [],
+          "evaluated_revision": 3,
+          "value_sha256": "19581e27de7ced00ff1ce50b2047e7a567c76b1cbaebabe5ef03f7c3017bb5b7",
+          "validity_sha256": "d7c05717e6b56c50808eeadbb1d94213a707b0d1531288a8abc1ec4b32f8929a"
+        },
+        "in_mugs_per_crate": {
+          "dependencies": [],
+          "evaluated_revision": 3,
+          "value_sha256": "6b51d431df5d7f141cbececcf79edf3dd861c3b4069f0b11661a3eefacbba918",
+          "validity_sha256": "c3faf96f62d439a4657db12ebbd3f24f25bfcb6ba1b5a16b999d48502a18af04"
+        },
+        "in_ext1_reserve": {
+          "dependencies": [],
+          "evaluated_revision": 3,
+          "value_sha256": "ef2d127de37b942baad06145e54b0c619a1f22327b2ebbcfbec78f5564afe39d",
+          "validity_sha256": "50accff83f63f59ed58c4e5b29b8f90c6d0bf761858d5a8f905f728dd266bfcb"
+        },
+        "out_mugs": {
+          "dependencies": [
+            "in_crates",
+            "in_mugs_per_crate"
+          ],
+          "evaluated_revision": 3,
+          "value_sha256": "9537f32ec7599e1ae953af6c9f929fe747ff9dadf79a9beff1f304c550173011",
+          "validity_sha256": "f9360cf82921b2267ad5b24f3ee239f8083bbafc095b7a7cb8ad9a9ef70bf1cc"
+        },
+        "out_ext1_stock": {
+          "dependencies": [
+            "out_mugs",
+            "in_ext1_reserve"
+          ],
+          "evaluated_revision": 3,
+          "value_sha256": "454f63ac30c8322997ef025edff6abd23e0dbe7b8a3d5126a894e4a168c1b59b",
+          "validity_sha256": "1ead1bcaf70e7468ebf44fab176074d7d0a5211bcf15b956555e3aa7e9b9d4fb"
+        }
+      },
+      "sources": []
+    },
+    "results": {
+      "out_mugs": 108,
+      "out_ext1_stock": 103
+    },
+    "revision": 3,
+    "state": "ready",
+    "trace": {
+      "changed_fields": [
+        "in_crates",
+        "in_mugs_per_crate",
+        "in_ext1_reserve"
+      ],
+      "recomputed": [
+        "out_ext1_stock"
+      ],
+      "reused": [],
+      "shared": {
+        "out_mugs": {
+          "producer": "7500439024f843218700d3b5f61f48bf",
+          "revision": 2
+        }
+      },
+      "dispatches": 1
+    },
+    "updated_at": "2026-12-09T08:06:45.661858+00:00",
+    "values": {
+      "in_crates": 9,
+      "in_mugs_per_crate": 12,
+      "in_ext1_reserve": 5
+    }
+  },
+  "disabled_edit": {
+    "selected": "disabled",
+    "values": {
+      "in_crates": 9,
+      "in_ext1_reserve": 8,
+      "in_mugs_per_crate": 12
+    },
+    "results": {
+      "out_mugs": 108,
+      "out_ext1_stock": 100
+    }
+  },
+  "passed": true,
+  "scope": "Linux x64 with 4 GiB RLIMIT_AS and one permitted logical CPU"
+}

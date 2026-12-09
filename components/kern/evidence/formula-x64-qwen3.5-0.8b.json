@@ -1,0 +1,336 @@
+{
+  "kind": "real local inference; benchmark evaluator, no persistence or GUI",
+  "timestamp_utc": "2026-12-09T07:57:04Z",
+  "machine": "x86_64",
+  "kernel": "6.18.64",
+  "cpu": "AMD EPYC 9V45 96-Core Processor",
+  "cpu_affinity": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "rlimit_as_bytes": [
+    4294967296,
+    4294967296
+  ],
+  "mem_available_before": "MemAvailable:   15145540 kB",
+  "mem_total": "MemTotal:       18440076 kB",
+  "runtime_tag": "b13077",
+  "runtime_sha256": "08d12b5c2d1deb5d8c4d7960109deb6c6f39907c7d8ce3dd6dc0886dbe9f9ef1",
+  "files_sha256": {
+    "bench_models.py": "655d1bc1fa9f6c37e22c17efa356483ddc32fe3afbcad7e31558848eaaac6eb1",
+    "synthesis.py": "783ed7371ff9158438cd66a399524fa1c632f36707a6f06530e81928c28ba096",
+    "model_runner.py": "72b9d9d956436b5a72bbd576afbae10cdba145fb7e35c9e917ccd22d0fffa957",
+    "models.py": "6e09b6afc435cda528f6584f9073833b680cb6918adc51e1535ba43dbb1e728a",
+    "models/catalog.json": "91f445de10c6166f86df86475d70a1f99d58e884d8c999e6a0098cf6483c05ca",
+    "models/sis-v1.gbnf": "95495e638a477202d5dff8e1625e2930d1ccb4d438c22140dafb01624ee22e01"
+  },
+  "cases": [
+    {
+      "name": "packing",
+      "held_out": false,
+      "prompt": "Build a packing worksheet: 7 crates with 12 mugs per crate. Calculate the total mugs.",
+      "metrics": {
+        "model_id": "qwen3.5-0.8b",
+        "model_sha256": "bd258782e35f7f458f8aced1adc053e6e92e89bc735ba3be89d38a06121dc517",
+        "verify_seconds": 0.798,
+        "buffers_mib": {
+          "model": 497.39,
+          "output": 0.95,
+          "KV": 24.0,
+          "RS": 19.27,
+          "compute": 5.5
+        },
+        "start_seconds": 1.015,
+        "attempts": 2,
+        "tokens": {
+          "completion_tokens": 125,
+          "prompt_tokens": 290,
+          "total_tokens": 415,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "peak_model_rss_kib": 717476,
+        "child_reaped": true,
+        "total_seconds": 15.315
+      },
+      "program": {
+        "version": 1,
+        "title": "Packing Worksheet",
+        "fields": [
+          {
+            "id": "in_crates",
+            "label": "Number of Crates",
+            "kind": "number",
+            "default": 7
+          },
+          {
+            "id": "in_mugs_per_crate",
+            "label": "Mugs per Crate",
+            "kind": "number",
+            "default": 12
+          }
+        ],
+        "outputs": [
+          {
+            "id": "out_total_mugs",
+            "label": "Total Mugs",
+            "op": "multiply",
+            "args": [
+              "in_crates",
+              "in_mugs_per_crate"
+            ]
+          }
+        ]
+      },
+      "correct": true,
+      "initial": {
+        "out_total_mugs": 84
+      },
+      "edits": {
+        "in_crates": 9,
+        "in_mugs_per_crate": 11
+      },
+      "edited_results": {
+        "out_total_mugs": 99
+      }
+    },
+    {
+      "name": "stock",
+      "held_out": true,
+      "prompt": "For a pottery order I have 18 finished bowls and 7 already reserved. Make a worksheet showing how many bowls are still available.",
+      "metrics": {
+        "model_id": "qwen3.5-0.8b",
+        "model_sha256": "bd258782e35f7f458f8aced1adc053e6e92e89bc735ba3be89d38a06121dc517",
+        "verify_seconds": 0.341,
+        "buffers_mib": {
+          "model": 497.39,
+          "output": 0.95,
+          "KV": 24.0,
+          "RS": 19.27,
+          "compute": 5.5
+        },
+        "start_seconds": 0.926,
+        "attempts": 2,
+        "tokens": {
+          "completion_tokens": 115,
+          "prompt_tokens": 295,
+          "total_tokens": 410,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "peak_model_rss_kib": 717544,
+        "child_reaped": true,
+        "total_seconds": 11.066
+      },
+      "program": {
+        "version": 1,
+        "title": "Pottery Order Availability",
+        "fields": [
+          {
+            "id": "in_bowls",
+            "label": "Finished Bowls",
+            "kind": "number",
+            "default": 18
+          },
+          {
+            "id": "in_reserved",
+            "label": "Already Reserved",
+            "kind": "number",
+            "default": 7
+          }
+        ],
+        "outputs": [
+          {
+            "id": "out_available",
+            "label": "Available Bowls",
+            "op": "subtract",
+            "args": [
+              "in_bowls",
+              "in_reserved"
+            ]
+          }
+        ]
+      },
+      "correct": true,
+      "initial": {
+        "out_available": 11
+      },
+      "edits": {
+        "in_bowls": 26,
+        "in_reserved": 4
+      },
+      "edited_results": {
+        "out_available": 22
+      }
+    },
+    {
+      "name": "route",
+      "held_out": true,
+      "prompt": "My bicycle route is 48 km and my average speed is 16 km per hour. Show travel time in hours for one way and for a round trip, twice the one-way time.",
+      "metrics": {
+        "model_id": "qwen3.5-0.8b",
+        "model_sha256": "bd258782e35f7f458f8aced1adc053e6e92e89bc735ba3be89d38a06121dc517",
+        "verify_seconds": 0.295,
+        "buffers_mib": {
+          "model": 497.39,
+          "output": 0.95,
+          "KV": 24.0,
+          "RS": 19.27,
+          "compute": 5.5
+        },
+        "start_seconds": 1.435,
+        "attempts": 1,
+        "tokens": {
+          "completion_tokens": 117,
+          "prompt_tokens": 280,
+          "total_tokens": 397,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "peak_model_rss_kib": 717960,
+        "child_reaped": true,
+        "total_seconds": 6.475
+      },
+      "program": {
+        "version": 1,
+        "title": "Bicycle Route Calculation",
+        "fields": [
+          {
+            "id": "in_km",
+            "label": "Total Distance (km)",
+            "kind": "number",
+            "default": 48
+          },
+          {
+            "id": "in_speed",
+            "label": "Average Speed (km/h)",
+            "kind": "number",
+            "default": 16
+          }
+        ],
+        "outputs": [
+          {
+            "id": "out_time",
+            "label": "Travel Time (hours)",
+            "op": "divide",
+            "args": [
+              "in_km",
+              "in_speed"
+            ]
+          }
+        ]
+      },
+      "correct": false,
+      "initial": {
+        "out_time": 3.0
+      },
+      "edits": {
+        "in_km": 60,
+        "in_speed": 15
+      },
+      "edited_results": {
+        "out_time": 4.0
+      }
+    },
+    {
+      "name": "scores",
+      "held_out": true,
+      "prompt": "Make a score checker. Start with home score 9 and away score 6. Show whether the scores match.",
+      "metrics": {
+        "model_id": "qwen3.5-0.8b",
+        "model_sha256": "bd258782e35f7f458f8aced1adc053e6e92e89bc735ba3be89d38a06121dc517",
+        "verify_seconds": 0.36,
+        "buffers_mib": {
+          "model": 497.39,
+          "output": 0.95,
+          "KV": 24.0,
+          "RS": 19.27,
+          "compute": 5.5
+        },
+        "start_seconds": 1.833,
+        "attempts": 1,
+        "tokens": {
+          "completion_tokens": 108,
+          "prompt_tokens": 263,
+          "total_tokens": 371,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "peak_model_rss_kib": 717476,
+        "child_reaped": true,
+        "total_seconds": 28.049
+      },
+      "program": {
+        "version": 1,
+        "title": "Score Checker",
+        "fields": [
+          {
+            "id": "in_home",
+            "label": "Home Score",
+            "kind": "number",
+            "default": 9
+          },
+          {
+            "id": "in_away",
+            "label": "Away Score",
+            "kind": "number",
+            "default": 6
+          }
+        ],
+        "outputs": [
+          {
+            "id": "out_match",
+            "label": "Match Result",
+            "op": "equals",
+            "args": [
+              "in_home",
+              "in_away"
+            ]
+          }
+        ]
+      },
+      "correct": true,
+      "initial": {
+        "out_match": false
+      },
+      "edits": {
+        "in_home": 6,
+        "in_away": 6
+      },
+      "edited_results": {
+        "out_match": true
+      }
+    },
+    {
+      "name": "sign",
+      "held_out": true,
+      "prompt": "Make a sign maker with two editable text fragments defaulting to 'North' and ' Gate'. Join them to produce the sign text.",
+      "metrics": {
+        "model_id": "qwen3.5-0.8b",
+        "model_sha256": "bd258782e35f7f458f8aced1adc053e6e92e89bc735ba3be89d38a06121dc517",
+        "verify_seconds": 0.404,
+        "buffers_mib": {
+          "model": 497.39,
+          "output": 0.95,
+          "KV": 24.0,
+          "RS": 19.27,
+          "compute": 5.5
+        },
+        "start_seconds": 5.34,
+        "attempts": 1,
+        "peak_model_rss_kib": null,
+        "child_reaped": true,
+        "total_seconds": 360.106
+      },
+      "correct": false,
+      "error": "The local model connection ended or timed out. Check memory or select a smaller model."
+    }
+  ]
+}
