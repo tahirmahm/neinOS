@@ -6,6 +6,7 @@ from pathlib import Path
 import queue
 import socket
 import struct
+import subprocess
 import threading
 import time
 
@@ -158,7 +159,8 @@ def set_material(profile):
 
 class MaterialController:
     """Coalesce preference changes without blocking input on the GTK thread."""
-    def __init__(self):
+    def __init__(self, report):
+        self.report = report
         self.updates = queue.Queue(maxsize=1)
         threading.Thread(target=self.run, name="wayfire-material", daemon=True).start()
 
@@ -174,5 +176,8 @@ class MaterialController:
             profile = self.updates.get()
             try:
                 set_material(profile)
-            except (OSError, EOFError, KeyError, ValueError) as error:
+                result = subprocess.run(["neinos-materials"], capture_output=True, timeout=6, check=True)
+                self.report(profile, json.loads(result.stdout).get("active") in ("Frost", "Liquid"))
+            except (OSError, EOFError, KeyError, ValueError, subprocess.SubprocessError) as error:
+                self.report(profile, False)
                 record_startup(f"Wayfire material change failed ({error}).")
