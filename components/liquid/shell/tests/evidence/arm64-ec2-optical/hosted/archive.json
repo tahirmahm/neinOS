@@ -1,0 +1,8 @@
+{
+  "run": "https://github.com/tahirmahm/neinOS/actions/runs/48276671085",
+  "artifact_id": 16270047179,
+  "artifact_name": "ec2-hosted-virgl",
+  "archive_bytes": 6633,
+  "verified_archive_sha256": "ac50f17769a54979cde3b1260a8918e4d2723303fe1fae6f48f261fe21946811",
+  "observed": "Normal UEFI loaded the base disk and its root filesystem checked clean. QEMU stopped before graphical login. Its GTK VirGL host frontend reported EGL_BAD_ACCESS and an absent current OpenGL context."
+}

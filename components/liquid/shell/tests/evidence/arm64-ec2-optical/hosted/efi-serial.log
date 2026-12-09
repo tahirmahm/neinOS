@@ -1,0 +1,6 @@
+UEFI firmware (version 2024.02-2ubuntu0.10 built at 15:40:28 on Sep 23 2026)
+[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01HBdsDxe: loading Boot0001 "UEFI Misc Device" from PciRoot(0x0)/Pci(0x3,0x0)
+BdsDxe: starting Boot0001 "UEFI Misc Device" from PciRoot(0x0)/Pci(0x3,0x0)
+/dev/vda1: clean, 51932/1040384 files, 965394/4161531 blocks
+[!p]104[?7h[   36.039461] systemd-ssh-generator[261]: Failed to query local AF_VSOCK CID: Cannot assign requested address
+[   36.072578] (sd-exec-[251]: /usr/lib/systemd/system-generators/systemd-ssh-generator failed with exit status 1.
