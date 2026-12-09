@@ -26,3 +26,9 @@ The example chooses the 2B **trial candidate**. To evaluate the smaller candidat
 The independent engineering evidence records incorrect model outputs alongside correct ones. A structural validation pass is distinct from a correct answer to the user's request. The interactive draft displays actual formulas and supports comparison with expected values. [Host trials](components/verification/kern/evidence/host-worksheet/observations.md) · [Sprint III regression rerun](evidence/sprint4/checkpoint-regressions.json)
 
 The experimental compositor and exact ARM64 image results determine the remaining gates. Founder visual approval and M1 UTM testing are pending. Internal media carry their own source revision and SHA-256.
+
+## Compositor and guest profiles
+
+The image stage fetches three checksum-pinned Debian ARM64 archives for Wayfire or uses a local cache specified by `NEINOS_WAYFIRE_DEBS`. The deferred private refractor is optional. For an engineering build, set `NEINOS_WAYFIRE_PRIVATE_BASE` to the calibrated ARM64 library built by the [compositor build procedure](components/liquid/materials/wayfire/). The guest installer verifies the component archives and registers them with Debian's package manager. In a usable VirtIO 3D session, Auto selects Frost. Selecting Liquid requires the calibrated private library. A software display uses labwc.
+
+To reproduce the Linux 3D guest test, make a writable qcow2 child, configure a host GTK OpenGL display and set `NEINOS_QA_VIRGL=1` for `components/foundation/run-delta-arm64-vm.sh`. With only the child and new run directory as arguments the guest gets four vCPUs, 4 GiB, EFI and no network or shared folder. The Linux runner uses TCG. The native Apple Silicon UTM trial requires its own observations. [Current gate ledger](evidence/sprint4/gates.md)

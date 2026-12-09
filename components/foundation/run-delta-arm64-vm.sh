@@ -15,6 +15,10 @@ if [[ ${NEINOS_QA_NEON:-0} == 1 ]]; then
 fi
 mkdir -m 700 -- "$2"
 run=$(realpath -e -- "$2")
+graphics=(-device virtio-gpu-pci -display none)
+if [[ ${NEINOS_QA_VIRGL:-0} == 1 ]]; then
+    graphics=(-device virtio-gpu-gl-pci -display gtk,gl=on)
+fi
 media=()
 boot=()
 network=(-nic none)
@@ -51,10 +55,10 @@ fi
 exec "$qemu" \
     -machine virt,gic-version=3 -accel tcg,tb-size=512 -cpu "$cpu" -smp 4 -m 4096 \
     -bios "$firmware" -nodefaults -no-reboot \
-    -device virtio-gpu-pci -device qemu-xhci -device usb-kbd -device usb-tablet \
+    "${graphics[@]}" -device qemu-xhci -device usb-kbd -device usb-tablet \
     -drive "if=none,id=system,format=qcow2,file=$disk" \
     -device virtio-blk-pci,drive=system,bootindex=0 \
-    -display none "${network[@]}" "${audio[@]}" \
+    "${network[@]}" "${audio[@]}" \
     -qmp "unix:$run/qmp.sock,server=on,wait=off" \
     -chardev "socket,id=serial,path=$run/tty.sock,server=on,wait=off,logfile=$run/serial.log" \
     -serial chardev:serial "${media[@]}" "${boot[@]}"

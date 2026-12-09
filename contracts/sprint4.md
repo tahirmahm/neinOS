@@ -25,3 +25,16 @@ Fields have kind number, text or boolean and matching primitive defaults. Field/
 ## Acceptance
 
 Separate test fixtures, host inference, guest runs and release-image observations. Record exact source/image/model hashes, prompt, generated SIS, interactions, state after cold reboot with inference unavailable, guest RSS/peak memory and latency. Exercise a held-out prompt and compare candidates at 4 GiB. Keep distribution metadata fail-closed when measurements or the model license are missing. Preserve Sprint III regression and test the 150% Settings confirmation and packaged model service. Never substitute static scenes for live captures.
+
+## Integrated Objective APIs
+
+| Entry point | Behavior |
+| --- | --- |
+| `Store.versions(id)`, `Store.lookup(input_kind, output_kind)` | Discover installed immutable definitions and compatible ports. |
+| `Store.apply_patch(id, patch, revision, values=None)` | Validate a bounded additive change, retain edited fields and publish against the expected revision. |
+| `Store.rollback(id, version, revision)` | Restore a pinned definition under a new record revision. |
+| `Store.compose(title, objective_ids, links=None)` | Create an independent compilable graph. A typed link pins its source and connects a result to a field. |
+| `Maintenance.authorize(...)`, `suspend(id)`, `revoke(id)` | Bind managed Objective ports using a bounded grant. The daemon can update authorized records after clients close. A commit must still match its source, target, grant and budget. |
+| `synthesize_patch(prompt, base_program)` | Return validated additions. Searchlight presents the original and proposed definitions before explicit application. |
+
+Inspection returns concrete source versions, per-revision traces and committed field values. Restarting a client reads committed results from its private durable store. The native UI and database are trusted user-session components. The execution worker consumes sealed data and returns bounded values. [Worker boundary](../SECURITY.md) · [Executable contracts](../components/kern/tests/)
