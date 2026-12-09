@@ -58,10 +58,10 @@ class NoRedirect(HTTPRedirectHandler):
 LOOPBACK_CLIENT = build_opener(ProxyHandler({}), NoRedirect())
 
 
-def private_directory(path):
+def private_directory(path, forbidden=0o077):
     path.mkdir(mode=0o700, parents=True, exist_ok=True)
     info = path.lstat()
-    if not stat.S_ISDIR(info.st_mode) or info.st_uid != os.getuid() or info.st_mode & 0o077:
+    if not stat.S_ISDIR(info.st_mode) or info.st_uid != os.getuid() or info.st_mode & forbidden:
         raise SetupError("The neinOS settings or model folder must be private to your account.")
 
 
@@ -123,7 +123,7 @@ class ModelSetup:
         return values
 
     def update(self, updates):
-        private_directory(self.config)
+        private_directory(self.config, forbidden=0o022)
         with exclusive(self.config / ".intelligence.lock"):
             previous = self.read()
             if all(previous.get(name) == value for name, value in updates.items()):
