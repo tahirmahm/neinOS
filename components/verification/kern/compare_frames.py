@@ -25,6 +25,8 @@ def main():
     parser.add_argument("originals", type=Path, help="directory containing SHA256SUMS and assets/")
     parser.add_argument("captures", type=Path, help="directory with real full frame PNGs")
     parser.add_argument("new_output", type=Path, help="new private directory for comparisons")
+    parser.add_argument("--diagnostic-size", action="store_true",
+                        help="include non-16:10 captures for diagnosis outside the visual gate")
     args = parser.parse_args()
     checksums = {}
     for line in (args.originals / "SHA256SUMS").read_text().splitlines():
@@ -44,8 +46,10 @@ def main():
                   "capture": actual, "capture_sha256": sha(live)}
         for column, path in enumerate((ref, live)):
             with Image.open(path) as image:
-                if column == 1 and (image.width * 10 != image.height * 16):
-                    raise ValueError(f"{actual} is not a full 16:10 frame")
+                if column and image.width * 10 != image.height * 16:
+                    if not args.diagnostic_size:
+                        raise ValueError(f"{actual} needs a full 16:10 capture for reference review")
+                    record["diagnostic_frame_size"] = True
                 record["capture_size" if column else "reference_size"] = list(image.size)
                 preview = ImageOps.contain(image.convert("RGB"), (tile_width, 438), Image.Resampling.LANCZOS)
                 x = 8 + column * (tile_width + 8)

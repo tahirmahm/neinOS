@@ -1,0 +1,293 @@
+{
+  "prompt": "Add a numeric input named Shifts initially set to 3. Add a result named Weekly usable impressions that multiplies the existing Usable impressions by Shifts. Preserve the existing calculations and inputs.",
+  "architecture": "x86_64",
+  "qt_version": "6.8.2",
+  "id": "ba980a404a084ce7a01e24e1b5385755",
+  "before_revision": 2,
+  "status": "passed",
+  "edited": {
+    "capability": {
+      "id": "ba980a404a084ce7a01e24e1b5385755",
+      "program_sha256": "3c90f3d61e9b359621fe5e57c9893f79556df63740e786a900b7a5af4acd20b0",
+      "version": 2
+    },
+    "created_at": "2026-12-09T08:04:48.060380+00:00",
+    "evaluator": "vektor-sis1/1",
+    "id": "ba980a404a084ce7a01e24e1b5385755",
+    "program": {
+      "fields": [
+        {
+          "default": 15,
+          "id": "in_sheets",
+          "kind": "number",
+          "label": "Sheets"
+        },
+        {
+          "default": 31,
+          "id": "in_copies",
+          "kind": "number",
+          "label": "Copies"
+        },
+        {
+          "default": 22,
+          "id": "in_spoilage",
+          "kind": "number",
+          "label": "Spoilage"
+        },
+        {
+          "default": 3,
+          "id": "in_ext1_shifts",
+          "kind": "number",
+          "label": "Shifts"
+        }
+      ],
+      "outputs": [
+        {
+          "args": [
+            "in_sheets",
+            "in_copies"
+          ],
+          "id": "step_1",
+          "label": "Usable impressions · step 1",
+          "op": "multiply"
+        },
+        {
+          "args": [
+            "step_1",
+            "in_spoilage"
+          ],
+          "id": "out_usable_impressions",
+          "label": "Usable impressions",
+          "op": "subtract"
+        },
+        {
+          "args": [
+            "out_usable_impressions",
+            "in_ext1_shifts"
+          ],
+          "id": "out_ext1_weekly_usable_impress",
+          "label": "Weekly usable impressions",
+          "op": "multiply"
+        }
+      ],
+      "title": "Trial 7294fb",
+      "version": 1
+    },
+    "prompt": "Create an interactive workspace called \"Trial 7294fb\". The editable fields are Sheets (initially 15), Copies (initially 31), Spoilage (initially 22). Display a result labeled \"Usable impressions\": multiply Sheets by Copies, then subtract Spoilage. Use the requested field and result labels.",
+    "provenance": {
+      "links": [],
+      "nodes": {
+        "in_sheets": {
+          "dependencies": [],
+          "evaluated_revision": 3,
+          "validity_sha256": "f6c615a2da9603ccca405c4d26efc453b568267bd059eba10b76ad0759f2dd17",
+          "value_sha256": "80a753d4a473696b282e7cb81174a543a0973254e831f8c93e83a218f6045543"
+        },
+        "in_copies": {
+          "dependencies": [],
+          "evaluated_revision": 3,
+          "validity_sha256": "dc23381a14f897e8605d1fa1208d98468ad19f946b19301a1029d24ea84158fe",
+          "value_sha256": "1436c71c3bc18cb9ff43acdb59f3c6de30a069675bab734cee93520fd882f940"
+        },
+        "in_spoilage": {
+          "dependencies": [],
+          "evaluated_revision": 3,
+          "validity_sha256": "e63eb41e7bd7eee48c019dc05af41ea243a50d1702fa8931096342fa4d6dad42",
+          "value_sha256": "d0ff5974b6aa52cf562bea5921840c032a860a91a3512f7fe8f768f6bbe005f6"
+        },
+        "in_ext1_shifts": {
+          "dependencies": [],
+          "evaluated_revision": 4,
+          "value_sha256": "a19a1584344c1f3783bff51524a5a4b86f2cc09356c9dbfb6af9cd236e314362",
+          "validity_sha256": "da1a47889edc3faf1c90af8081ba93aea3c7a7e680a009215045ffa1019ce992"
+        },
+        "step_1": {
+          "dependencies": [
+            "in_sheets",
+            "in_copies"
+          ],
+          "evaluated_revision": 3,
+          "validity_sha256": "962cf3f5ca8d70d37324ed685f897cb9b0aa3eafde3911cd9b3136a02955e985",
+          "value_sha256": "99433d5616d8012c6499ae5d5568157ecc2d569e4488f6649d51da1d32da293a"
+        },
+        "out_usable_impressions": {
+          "dependencies": [
+            "step_1",
+            "in_spoilage"
+          ],
+          "evaluated_revision": 3,
+          "validity_sha256": "ef47249745ab2835edc40c33b5b288e8fb0b212d62e5158dc5bf2a1a57d352c0",
+          "value_sha256": "8325b9dbbfbc0d3483ecefb7aded6d8858d60b4797e41e9dfb99df2263f055ff"
+        },
+        "out_ext1_weekly_usable_impress": {
+          "dependencies": [
+            "out_usable_impressions",
+            "in_ext1_shifts"
+          ],
+          "evaluated_revision": 4,
+          "value_sha256": "4e07ec5519529ddb7c8e27c88c4adc30a976f18d43a2a1dd91b227b6a90e2b5e",
+          "validity_sha256": "31e1e49dd7b027632c1bc4c1d4cdd87938b84e438a04b72eaafcb97768bc98e2"
+        }
+      },
+      "sources": []
+    },
+    "results": {
+      "step_1": 884.0,
+      "out_usable_impressions": 883.0,
+      "out_ext1_weekly_usable_impress": 4415.0
+    },
+    "revision": 4,
+    "state": "ready",
+    "trace": {
+      "changed_fields": [
+        "in_ext1_shifts"
+      ],
+      "recomputed": [
+        "out_ext1_weekly_usable_impress"
+      ],
+      "reused": [
+        "step_1",
+        "out_usable_impressions"
+      ],
+      "shared": {},
+      "dispatches": 1
+    },
+    "updated_at": "2026-12-09T08:14:49.506796+00:00",
+    "values": {
+      "in_copies": 34.0,
+      "in_ext1_shifts": 5.0,
+      "in_sheets": 26.0,
+      "in_spoilage": 1.0
+    }
+  },
+  "restored": {
+    "capability": {
+      "id": "ba980a404a084ce7a01e24e1b5385755",
+      "program_sha256": "897a2dbe9705ea4d73858b3cf2826369b4458c41ce887a183f30259ccfa482e0",
+      "version": 1
+    },
+    "created_at": "2026-12-09T08:04:48.060380+00:00",
+    "evaluator": "vektor-sis1/1",
+    "id": "ba980a404a084ce7a01e24e1b5385755",
+    "program": {
+      "fields": [
+        {
+          "default": 15,
+          "id": "in_sheets",
+          "kind": "number",
+          "label": "Sheets"
+        },
+        {
+          "default": 31,
+          "id": "in_copies",
+          "kind": "number",
+          "label": "Copies"
+        },
+        {
+          "default": 22,
+          "id": "in_spoilage",
+          "kind": "number",
+          "label": "Spoilage"
+        }
+      ],
+      "outputs": [
+        {
+          "args": [
+            "in_sheets",
+            "in_copies"
+          ],
+          "id": "step_1",
+          "label": "Usable impressions · step 1",
+          "op": "multiply"
+        },
+        {
+          "args": [
+            "step_1",
+            "in_spoilage"
+          ],
+          "id": "out_usable_impressions",
+          "label": "Usable impressions",
+          "op": "subtract"
+        }
+      ],
+      "title": "Trial 7294fb",
+      "version": 1
+    },
+    "prompt": "Create an interactive workspace called \"Trial 7294fb\". The editable fields are Sheets (initially 15), Copies (initially 31), Spoilage (initially 22). Display a result labeled \"Usable impressions\": multiply Sheets by Copies, then subtract Spoilage. Use the requested field and result labels.",
+    "provenance": {
+      "links": [],
+      "nodes": {
+        "in_copies": {
+          "dependencies": [],
+          "evaluated_revision": 5,
+          "validity_sha256": "dc23381a14f897e8605d1fa1208d98468ad19f946b19301a1029d24ea84158fe",
+          "value_sha256": "1436c71c3bc18cb9ff43acdb59f3c6de30a069675bab734cee93520fd882f940"
+        },
+        "in_sheets": {
+          "dependencies": [],
+          "evaluated_revision": 5,
+          "validity_sha256": "f6c615a2da9603ccca405c4d26efc453b568267bd059eba10b76ad0759f2dd17",
+          "value_sha256": "80a753d4a473696b282e7cb81174a543a0973254e831f8c93e83a218f6045543"
+        },
+        "in_spoilage": {
+          "dependencies": [],
+          "evaluated_revision": 5,
+          "validity_sha256": "e63eb41e7bd7eee48c019dc05af41ea243a50d1702fa8931096342fa4d6dad42",
+          "value_sha256": "d0ff5974b6aa52cf562bea5921840c032a860a91a3512f7fe8f768f6bbe005f6"
+        },
+        "out_usable_impressions": {
+          "dependencies": [
+            "step_1",
+            "in_spoilage"
+          ],
+          "evaluated_revision": 5,
+          "validity_sha256": "ef47249745ab2835edc40c33b5b288e8fb0b212d62e5158dc5bf2a1a57d352c0",
+          "value_sha256": "8325b9dbbfbc0d3483ecefb7aded6d8858d60b4797e41e9dfb99df2263f055ff"
+        },
+        "step_1": {
+          "dependencies": [
+            "in_sheets",
+            "in_copies"
+          ],
+          "evaluated_revision": 5,
+          "validity_sha256": "962cf3f5ca8d70d37324ed685f897cb9b0aa3eafde3911cd9b3136a02955e985",
+          "value_sha256": "99433d5616d8012c6499ae5d5568157ecc2d569e4488f6649d51da1d32da293a"
+        }
+      },
+      "sources": []
+    },
+    "results": {
+      "out_usable_impressions": 883.0,
+      "step_1": 884.0
+    },
+    "revision": 5,
+    "state": "ready",
+    "trace": {
+      "changed_fields": [
+        "in_sheets",
+        "in_copies",
+        "in_spoilage"
+      ],
+      "dispatches": 0,
+      "recomputed": [],
+      "reused": [],
+      "shared": {
+        "out_usable_impressions": {
+          "producer": "ba980a404a084ce7a01e24e1b5385755",
+          "revision": 2
+        },
+        "step_1": {
+          "producer": "ba980a404a084ce7a01e24e1b5385755",
+          "revision": 2
+        }
+      }
+    },
+    "updated_at": "2026-12-09T08:14:50.202244+00:00",
+    "values": {
+      "in_copies": 34.0,
+      "in_sheets": 26.0,
+      "in_spoilage": 1.0
+    }
+  },
+  "selected_model": "disabled"
+}
