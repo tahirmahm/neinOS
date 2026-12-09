@@ -203,15 +203,25 @@ class ModelManager:
             Path(name).unlink(missing_ok=True)
 
     @contextmanager
-    def verified(self):
+    def verified(self, *, deadline=None, cancelled=None):
         model_id = self.selected()
         if model_id == DISABLED:
             raise ModelError("Synthesis is disabled. Choose an installed model in KERN Models.")
         model = known(model_id)
         path = self.path(model)
         with source_file(path) as stream:
+            digest = hashlib.sha256()
+            while True:
+                if cancelled and cancelled():
+                    raise ModelError("Model synthesis cancelled.")
+                if deadline is not None and time.monotonic() >= deadline:
+                    raise ModelError("Reading the local model timed out. Check disk health or choose a smaller model.")
+                chunk = stream.read(BLOCK)
+                if not chunk:
+                    break
+                digest.update(chunk)
             if (os.fstat(stream.fileno()).st_size != model["bytes"]
-                    or hashlib.file_digest(stream, "sha256").hexdigest() != model["sha256"]):
+                    or digest.hexdigest() != model["sha256"]):
                 raise ModelError("Model integrity verification failed. Reinstall the selected model.")
             stream.seek(0)
             yield model, stream

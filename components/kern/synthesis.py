@@ -13,7 +13,7 @@ import tempfile
 import threading
 import time
 
-from engine import validate
+from engine import Graph
 from formula import lower
 from models import HERE, ModelError, ModelManager, lock
 
@@ -202,7 +202,7 @@ def _generate(prompt, system, grammar, check, manager, metrics, cancelled):
     messages = [{"role": "system", "content": system}, {"role": "user", "content": prompt}]
     try:
         with lock(manager.config / "synthesis.lock", "Another Objective is being generated. Wait for it to finish."):
-            with manager.verified() as (model, stream):
+            with manager.verified(deadline=deadline, cancelled=cancelled) as (model, stream):
                 stats.update(model_id=model["id"], model_sha256=model["sha256"],
                              verify_seconds=round(time.monotonic() - start, 3))
                 admission(model)
@@ -242,19 +242,26 @@ def synthesize(prompt, *, manager=None, metrics=None, cancelled=None):
 
 def synthesize_patch(prompt, base_program, *, manager=None, metrics=None, cancelled=None):
     """Propose only new fields and outputs, preserving all bindings in the validated base."""
-    validate(base_program)
-    # Send the semantic port descriptions, excluding saved user values and text defaults.
-    ports = [{k: field[k] for k in ("id", "label", "kind")} for field in base_program["fields"]]
-    ports += [{k: output[k] for k in ("id", "label", "op", "args")} for output in base_program["outputs"]]
+    graph = Graph(base_program)
+    # Share interface names and types only. Existing definitions and values are not part of the task.
+    ports = {node["id"]: {"label": node["label"], "type": graph.kinds[node["id"]]}
+             for node in base_program["fields"] + base_program["outputs"]}
     context = json.dumps(ports, ensure_ascii=False, separators=(",", ":"))
     if len(context.encode()) > 2600:
         raise SynthesisError("This worksheet's port list exceeds the local model context available for extensions.")
-    system = """Extend the existing worksheet. Return an object with only NEW fields and NEW outputs. The fields list can be empty. Reuse existing port ids verbatim inside your formula. Never redefine existing ports. Preserve requested starting values and labels. Return null if this cannot be expressed.
-New fields have id in_name, label, kind (number/text/boolean), and default. Each new output has id out_name, label and a formula string. Write nested calculations using +, -, *, /, ==, min(a,b), max(a,b), concat(text,text), select(condition,yes,no), parentheses and numeric constants. Existing ports (descriptive data): """ + context
-    # Validated port names can safely be enumerated as grammar literals.
-    existing_ids = " | ".join(json.dumps(port["id"]) for port in ports)
-    grammar = GRAMMAR.replace("root ::= program", "root ::= patch").replace(
-        "ref ::= ", f"ref ::= {existing_ids} | ", 1)
+    epoch = 1
+    while any(name.startswith((f"in_ext{epoch}_", f"out_ext{epoch}_")) for name in ports):
+        epoch += 1
+    in_prefix, out_prefix = f"in_ext{epoch}_", f"out_ext{epoch}_"
+    system = f"""Add a calculation to an existing worksheet. You have read-only access to the named ports listed below. Use their exact names as variables in your new formula. The fields list contains ONLY additional user-editable inputs explicitly requested in this change. A field uses an id beginning {in_prefix}, label, kind (number/text/boolean), and default. Use an empty fields list when no new input is needed. The outputs list contains ONLY new results with id beginning {out_prefix}, label, and formula. Compose +, -, *, /, ==, min, max, concat and select(condition,yes,no) over port names. Return null if impossible.
+Example: with an existing out_pay port, adding a bonus starting at 5 and showing increased pay yields {{"fields":[{{"id":"{in_prefix}bonus","label":"Bonus","kind":"number","default":5}}],"outputs":[{{"id":"{out_prefix}pay","label":"Increased pay","formula":"out_pay + {in_prefix}bonus"}}]}}.
+Existing read-only variables: """ + context
+    existing = " | ".join(json.dumps(port) for port in ports)
+    grammar = (GRAMMAR.replace("root ::= program", "root ::= patch")
+               .replace("in_", in_prefix).replace("out_", out_prefix)
+               .replace("{0,27}", f"{{0,{30 - len(in_prefix)}}}")
+               .replace("{0,26}", f"{{0,{30 - len(out_prefix)}}}")
+               .replace("ref ::= ", f"ref ::= {existing} | ", 1))
 
     def check(patch):
         return lower(patch, base_program)
