@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<wayfire>
+  <plugin name="neinos-optics">
+    <_short>neinOS compositor optics</_short>
+    <_long>Optical settings for the private Wayfire blur-base build.</_long>
+    <category>Effects</category>
+    <option name="refraction" type="bool">
+      <_short>Refract surface edges</_short>
+      <_long>Displace the blurred backdrop within a narrow band near the client edge.</_long>
+      <default>false</default>
+    </option>
+  </plugin>
+</wayfire>
