@@ -34,3 +34,19 @@ prlimit --as=4294967296 python3 components/kern/bench_models.py \
 The output includes prompt, validated SIS, initial and edited values, latency, call count, token count, runtime-reported buffer sizes and child VmHWM. The process address-space limit on an x86 host applies to each process separately. Only an actual 4 GiB ARM64 guest run captures OS competition and installed-image behavior. Keep the uploaded input disk and its child image identifiers with those results. The 4B catalog entry is a larger-machine option and has no acceptance benchmark here.
 
 [Qwen3.5-2B](https://huggingface.co/Qwen/Qwen3.5-2B/tree/15852e8c16360a2fea060d615a32b45270f8a8fc) · [Unsloth 2B quantization](https://huggingface.co/unsloth/Qwen3.5-2B-GGUF/tree/f6d5376be1edb4d416d56da11e5397a961aca8ae) · [Qwen3.5-0.8B](https://huggingface.co/Qwen/Qwen3.5-0.8B/tree/2fc06364715b967f1860aea9cf38778875588b17) · [Unsloth 0.8B quantization](https://huggingface.co/unsloth/Qwen3.5-0.8B-GGUF/tree/6ab461498e2023f6e3c1baea90a8f0fe38ab64d0) · [llama.cpp release](https://github.com/ggml-org/llama.cpp/releases/tag/b13077)
+
+## Packaged compiler profiles
+
+Image staging may set `synthesis_profile` in the root-owned `/usr/share/neinos-kern/release.json`. The loader accepts a regular file with safe permissions and a known profile. Older images without this field use `standard`. The choice applies to local synthesis and needs no first-boot settings change. All profiles use the same validated deterministic instruction set and saved Objective format.
+
+| Profile | New worksheet source | Hard deadline | Stalled inference |
+| --- | --- | ---: | --- |
+| `standard` | Named fields and formula objects | 360 s | Hard deadline |
+| `compact` | Title, labeled primitive inputs and labeled formulas using positional variables | 360 s | Hard deadline |
+| `tcg-evaluation` | Same compact source | 1200 s | 300 s with no initial progress, then 150 s without further progress |
+
+The longer profile is for explicitly labeled internal emulation diagnostics. A success after the normal deadline measures functional behavior only. The first 360 seconds still bound GGUF verification and model startup has its own 90-second limit. The compiled extension format retains explicit identifiers for existing ports. Remote inference has its own 90-second deadline and its existing source format.
+
+Both compact profiles request b13077 prompt-progress and token timing events. The client records increased prompt-token counts, predicted-token counts and content-chunk counts without recording streamed text. An unchanged counter or heartbeat does not extend the diagnostic inactivity budget. Numerical progress and final allocation/peak-memory summaries go to the launcher's stderr with the profile name. The program proceeds to preview only after completion, lowering and validation.
+
+The pinned vocabulary tokenizer measured 93 compact system-instruction tokens versus 223 with the standard prompt. Five equivalent minified source programs fell from 76–106 to 27–49 tokens, with identical verified initial and edited results. Those are encoding lengths of known programs. Accuracy and time-to-preview require a fresh real-model run in the stated profile and guest. [Token counts](evidence/tcg-token-counts.json)

@@ -1,0 +1,40 @@
+{
+  "kind": "token counts of equivalent source serializations, using only b13077 tokenizer vocabulary; not model generation",
+  "model_sha256": "aaf42c8b7c3cab2bf3d69c355048d4a0ee9973d48f16c731c0520ee914699223",
+  "system_instruction_tokens": {
+    "normal": 223,
+    "compact": 93
+  },
+  "cases": [
+    {
+      "name": "packing",
+      "original_generated_tokens": 122,
+      "normal_form_tokens": 86,
+      "compact_form_tokens": 31
+    },
+    {
+      "name": "stock",
+      "original_generated_tokens": 112,
+      "normal_form_tokens": 76,
+      "compact_form_tokens": 32
+    },
+    {
+      "name": "route",
+      "original_generated_tokens": 150,
+      "normal_form_tokens": 106,
+      "compact_form_tokens": 49
+    },
+    {
+      "name": "scores",
+      "original_generated_tokens": 113,
+      "normal_form_tokens": 78,
+      "compact_form_tokens": 28
+    },
+    {
+      "name": "sign",
+      "original_generated_tokens": 113,
+      "normal_form_tokens": 76,
+      "compact_form_tokens": 27
+    }
+  ]
+}

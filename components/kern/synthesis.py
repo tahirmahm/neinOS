@@ -14,6 +14,7 @@ import threading
 import time
 
 import remote_provider
+import tcg_profile
 from engine import Graph
 from formula import lower
 from models import HERE, ModelError, ModelManager, lock
@@ -43,7 +44,7 @@ class UnixConnection(http.client.HTTPConnection):
         self.sock.connect(self.path)
 
 
-def request(path, route, timeout, body=None):
+def request(path, route, timeout, body=None, progress=None):
     connection = UnixConnection(path, timeout)
     try:
         if body is None:
@@ -51,9 +52,11 @@ def request(path, route, timeout, body=None):
         else:
             connection.request("POST", route, json.dumps(body).encode(), {"Content-Type": "application/json"})
         response = connection.getresponse()
-        data = response.read(MAX_REPLY_BYTES + 1)
         if response.status != 200:
             raise SynthesisError(f"The local model returned HTTP {response.status}. Try a shorter request.")
+        if progress is not None:
+            return tcg_profile.read_stream(response, progress)
+        data = response.read(MAX_REPLY_BYTES + 1)
         if len(data) > MAX_REPLY_BYTES:
             raise SynthesisError("The local model response exceeded its limit.")
         return json.loads(data)
@@ -79,7 +82,7 @@ def rss_kib(child):
 
 
 @contextmanager
-def session(manager, model_fd, metrics, deadline, cancelled=None, diagnostics=False):
+def session(manager, model_fd, metrics, deadline, cancelled=None, diagnostics=False, experiment=None):
     if not manager.runtime.is_file() or not os.access(manager.runtime, os.X_OK):
         raise ModelError("The KERN local inference runtime is missing. Install the packaged llama.cpp runtime.")
     # Short Linux socket paths, a fresh mode-0700 directory and no inherited provider/tool settings.
@@ -121,6 +124,7 @@ def session(manager, model_fd, metrics, deadline, cancelled=None, diagnostics=Fa
         # A stuck response or a peer sending one byte per read must still meet the wall-clock budget.
         finished = threading.Event()
         stopped = threading.Event()
+        stalled = threading.Event()
 
         def watch():
             while not finished.wait(0.25):
@@ -132,7 +136,11 @@ def session(manager, model_fd, metrics, deadline, cancelled=None, diagnostics=Fa
                     stopped.set()
                     child.kill()
                     return
-                if time.monotonic() >= deadline:
+                progress = experiment.get("progress") if experiment is not None else None
+                if progress and metrics.get("profile") == "tcg-evaluation" and progress.stalled():
+                    stalled.set()
+                if stalled.is_set() or time.monotonic() >= deadline:
+                    metrics["peak_model_rss_kib"] = rss_kib(child)
                     child.kill()
                     return
 
@@ -154,7 +162,7 @@ def session(manager, model_fd, metrics, deadline, cancelled=None, diagnostics=Fa
             metrics["start_seconds"] = round(time.monotonic() - start, 3)
             yield path
         finally:
-            metrics["peak_model_rss_kib"] = rss_kib(child)
+            metrics["peak_model_rss_kib"] = rss_kib(child) or metrics.get("peak_model_rss_kib")
             finished.set()
             watcher.join()
             child.terminate()
@@ -166,6 +174,12 @@ def session(manager, model_fd, metrics, deadline, cancelled=None, diagnostics=Fa
             if log_reader:
                 log_reader.join()
             metrics["child_reaped"] = child.returncode is not None
+            if experiment is not None:
+                summary = {k: metrics.get(k) for k in ("model_id", "verify_seconds", "start_seconds", "peak_model_rss_kib",
+                                                        "buffers_mib", "attempts", "child_reaped", "threads")}
+                print("KERN " + metrics["profile"] + " outcome " + json.dumps(summary, separators=(",", ":")), file=sys.stderr, flush=True)
+            if stalled.is_set():
+                raise SynthesisError("The emulator stopped reporting model progress. The experimental request timed out.")
             if stopped.is_set():
                 raise SynthesisError("Model synthesis cancelled.")
 
@@ -207,14 +221,29 @@ def _target(manager, stats, start, deadline, cancelled, diagnostics):
 
         yield None, send, deadline
         return
+    try:
+        profile = tcg_profile.packaged(HERE / "release.json")
+    except (OSError, ValueError, RecursionError):
+        raise ModelError("The packaged synthesis profile is invalid. Check the installed release metadata.") from None
+    stats["profile"] = profile
+    compact = profile in ("compact", "tcg-evaluation")
+    # Reading weights retains the interactive limit; only productive generation gets a longer budget.
     with manager.verified(deadline=deadline, cancelled=cancelled) as (model, stream):
         stats.update(provider="local", model_id=model["id"], model_sha256=model["sha256"],
                      verify_seconds=round(time.monotonic() - start, 3))
         admission(model)
         if cancelled and cancelled():
             raise SynthesisError("Model synthesis cancelled.")
-        with session(manager, stream.fileno(), stats, deadline, cancelled, diagnostics) as path:
-            yield path, None, deadline
+        experiment = {} if compact else None
+        if profile == "tcg-evaluation":
+            deadline = start + tcg_profile.TOTAL_SECONDS
+        with session(manager, stream.fileno(), stats, deadline, cancelled, diagnostics or compact, experiment) as path:
+            def stream_reply(body):
+                progress = experiment["progress"] = tcg_profile.Progress(stats)
+                settings = {**body, "stream": True, "return_progress": True, "timings_per_token": True,
+                            "stream_options": {"include_usage": True}}
+                return request(path, "/v1/chat/completions", max(0.01, deadline - time.monotonic()), settings, progress)
+            yield path, stream_reply if compact else None, deadline
 
 
 def _generate(prompt, system, grammar, check, manager, metrics, cancelled):
@@ -226,10 +255,13 @@ def _generate(prompt, system, grammar, check, manager, metrics, cancelled):
     stats = {} if metrics is None else metrics
     start = time.monotonic()
     deadline = start + TOTAL_SECONDS
-    messages = [{"role": "system", "content": system}, {"role": "user", "content": prompt}]
     try:
         with lock(manager.config / "synthesis.lock", "Another Objective is being generated. Wait for it to finish."):
             with _target(manager, stats, start, deadline, cancelled, metrics is not None) as (path, send, deadline):
+                if stats.get("profile") in ("compact", "tcg-evaluation") and check is lower:
+                    system, grammar, check = tcg_profile.SYSTEM, tcg_profile.grammar(GRAMMAR), tcg_profile.compile_sheet
+                messages = [{"role": "system", "content": system}, {"role": "user", "content": prompt}]
+                is_remote = stats.get("provider") == "remote"
                 calls = stats["calls"] = []
                 for attempt in (1, 2):
                     stats["attempts"] = attempt
@@ -238,9 +270,9 @@ def _generate(prompt, system, grammar, check, manager, metrics, cancelled):
                     began = time.monotonic()
                     try:
                         return completion(path, messages, deadline, attempt, grammar, check,
-                                          measurement if metrics is not None and not send else None, send)
+                                          measurement if metrics is not None and not is_remote else None, send)
                     except (ValueError, KeyError, TypeError, IndexError, RecursionError) as exc:
-                        detail = "invalid candidate structure or graph" if send else str(exc)[:160]
+                        detail = "invalid candidate structure or graph" if is_remote else str(exc)[:160]
                         measurement["validation_error"] = detail
                         if attempt == 2:
                             raise SynthesisError("The selected model produced two invalid candidates. Simplify the calculation or choose another model.") from None
