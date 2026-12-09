@@ -6,6 +6,13 @@ ColumnLayout {
     id: view
     property bool filesOnly: false
     property real density: Math.max(0.86, Math.min(1.25, (width + 48) / 680))
+    readonly property var answer: kern.search.answer
+    readonly property bool calculating: answer.value !== undefined || answer.error !== undefined
+    property bool copied: false
+    function copyResult() {
+        kern.search.copyAnswer()
+        copied = true
+    }
     readonly property bool searching: !!input.text.trim() || filesOnly
     spacing: 14 * density
     Item {
@@ -20,13 +27,24 @@ ColumnLayout {
             rightPadding: shortcut.width + 24
             placeholderText: view.filesOnly ? "Search authorized files…" : "What would you like to do?"
             font.pixelSize: 23 * view.density
-            onTextChanged: kern.search.search(text, view.filesOnly)
+            onTextChanged: { view.copied = false; kern.search.search(text, view.filesOnly) }
             onAccepted: {
+                if (view.calculating) {
+                    if (view.answer.value !== undefined) {
+                        view.copyResult()
+                        copyResultButton.forceActiveFocus()
+                    }
+                    return
+                }
                 if (matches.count > 0) kern.search.activate(matches.currentIndex >= 0 ? matches.currentIndex : 0)
                 else if (text.trim() && !view.filesOnly) kern.prepare(text)
                 else if (!view.searching) files.forceActiveFocus()
             }
-            Keys.onDownPressed: if (view.searching && matches.count) { matches.currentIndex = 0; matches.forceActiveFocus() } else files.forceActiveFocus()
+            Keys.onDownPressed: {
+                if (view.calculating && view.answer.value !== undefined) copyResultButton.forceActiveFocus()
+                else if (view.searching && matches.count) { matches.currentIndex = 0; matches.forceActiveFocus() }
+                else if (!view.searching) files.forceActiveFocus()
+            }
             KeyNavigation.down: files
             Component.onCompleted: Qt.callLater(forceActiveFocus)
             background: Rectangle {
@@ -46,7 +64,7 @@ ColumnLayout {
             height: 30
             radius: 10
             color: Optical.dark ? "#56575a" : "#d9dade"
-            Copy { id: hint; anchors.centerIn: parent; text: input.text.length ? "Enter ↵" : "Super Space"; font.pixelSize: 13; font.weight: Font.Medium }
+            Copy { id: hint; anchors.centerIn: parent; text: view.calculating && view.answer.value !== undefined ? "Copy ↵" : input.text.length ? "Enter ↵" : "Super Space"; font.pixelSize: 13; font.weight: Font.Medium }
         }
     }
     Rectangle {
@@ -86,7 +104,50 @@ ColumnLayout {
     }
 
     ColumnLayout {
-        visible: view.searching
+        visible: view.calculating
+        Layout.fillWidth: true; Layout.fillHeight: true; spacing: 8
+        Copy { text: "Answer"; font.weight: Font.DemiBold; font.pixelSize: 14 }
+        Rectangle {
+            Layout.fillWidth: true; Layout.fillHeight: true
+            color: Optical.paper; radius: 16; border.color: Optical.divider
+            ColumnLayout {
+                anchors.fill: parent; anchors.margins: 14; spacing: 4
+                RowLayout {
+                    Layout.fillWidth: true
+                    Copy { text: "Calculator"; Layout.fillWidth: true; font.weight: Font.DemiBold }
+                    KButton {
+                        id: copyResultButton
+                        objectName: "copyInlineAnswer"
+                        visible: view.answer.value !== undefined
+                        text: view.copied ? "Copied" : "Copy result"
+                        onClicked: view.copyResult()
+                        Keys.onReturnPressed: view.copyResult()
+                        Keys.onEnterPressed: view.copyResult()
+                        KeyNavigation.up: input
+                    }
+                }
+                Copy {
+                    Layout.fillWidth: true; Layout.fillHeight: true
+                    objectName: "inlineAnswer"
+                    horizontalAlignment: view.answer.error ? Text.AlignLeft : Text.AlignRight
+                    verticalAlignment: Text.AlignVCenter
+                    text: view.answer.error || ((view.answer.rounded ? "≈ " : "") + (view.answer.display || ""))
+                    font.weight: view.answer.error ? Font.Normal : Font.DemiBold
+                    font.pixelSize: view.answer.error ? 15 : 34 * view.density
+                    fontSizeMode: Text.Fit; minimumPixelSize: 13
+                    wrapMode: Text.WrapAnywhere
+                }
+            }
+        }
+        KButton {
+            objectName: "findCalculationInFiles"
+            Layout.alignment: Qt.AlignRight
+            text: "Search files instead"
+            onClicked: { view.filesOnly = true; kern.search.search(input.text, true); input.forceActiveFocus() }
+        }
+    }
+    ColumnLayout {
+        visible: view.searching && !view.calculating
         Layout.fillWidth: true; Layout.fillHeight: true; spacing: 4
         ListView {
             id: matches
