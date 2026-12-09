@@ -20,7 +20,6 @@ ApplicationWindow {
     function moduleRow(key) { return settings.controlLayout.order.indexOf(key) }
     property bool restoreAfterScalePreview: false
     property bool scaleRequestInFlight: false
-    property var scaleAfterMaximize: null
     property real setupLaunchOffsetX: 0
     property real setupLaunchOffsetY: 0
     readonly property bool compact: mode === "control"
@@ -96,45 +95,11 @@ ApplicationWindow {
         if (window.scaleRequestInFlight || target === previous)
             return
         window.scaleRequestInFlight = true
-        if (!window.welcome && !window.compact && target > previous && window.visibility === Window.Windowed) {
-            window.restoreAfterScalePreview = true
-            window.scaleAfterMaximize = { output: output, target: target, oldWidth: window.width, oldHeight: window.height }
-            window.showMaximized()
-            maximizeTimeout.start()
-            return
-        }
+        // Acquire the rollback token before requesting a second Wayland
+        // configure. A compositor may coalesce maximization and output changes.
+        window.restoreAfterScalePreview = !window.welcome && !window.compact
+                && target > previous && window.visibility === Window.Windowed
         settings.previewScale(output, target)
-    }
-
-    // Wayland acknowledges maximize with a configure. QWindow can announce the
-    // requested state before the client has resized and submitted that frame.
-    onFrameSwapped: {
-        if (window.scaleAfterMaximize && window.visibility === Window.Maximized
-                && (window.width !== window.scaleAfterMaximize.oldWidth || window.height !== window.scaleAfterMaximize.oldHeight
-                    || window.width >= Screen.desktopAvailableWidth - 2) && !settledScale.running)
-            settledScale.start()
-    }
-    Timer {
-        id: settledScale
-        interval: 200
-        onTriggered: {
-            const request = window.scaleAfterMaximize
-            if (request) {
-                window.scaleAfterMaximize = null
-                maximizeTimeout.stop()
-                settings.previewScale(request.output, request.target)
-            }
-        }
-    }
-    Timer {
-        id: maximizeTimeout
-        interval: 30000
-        onTriggered: {
-            if (window.scaleAfterMaximize) {
-                window.scaleAfterMaximize = null
-                settings.cancelScalePreparation()
-            }
-        }
     }
 
     Component.onCompleted: {
@@ -157,8 +122,11 @@ ApplicationWindow {
         function onPrefsChanged() { window.updateTokens() }
         function onMaterialsChanged() { window.updateTokens() }
         function onPreviewChanged() {
-            if (settings.preview.token && !confirmScale.opened)
+            if (settings.preview.token && !confirmScale.opened) {
+                if (window.restoreAfterScalePreview)
+                    window.showMaximized()
                 confirmScale.open()
+            }
             if (!settings.preview.token && confirmScale.opened)
                 confirmScale.close()
         }
