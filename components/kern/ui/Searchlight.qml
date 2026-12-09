@@ -112,13 +112,33 @@ ApplicationWindow {
                 visible: win.busy
                 Layout.fillWidth: true
                 BusyIndicator { running: win.busy; Layout.preferredWidth: 22; Layout.preferredHeight: 22 }
-                Copy {
+                ColumnLayout {
                     Layout.fillWidth: true
-                    font.pixelSize: 14
-                    text: ({generate: "Generating a workspace draft…", patch: "Generating a proposed extension…", install: "Installing model · " + kern.progress + "%",
-                            update: "Applying changes…", compose: "Combining workspaces…"})[kern.working] || "Loading…"
+                    spacing: 2
+                    Copy {
+                        objectName: "operationStage"
+                        Layout.fillWidth: true
+                        font.pixelSize: 14
+                        text: ["generate", "patch"].includes(kern.working) ? kern.synthesisStage :
+                              ({install: "Installing model · " + kern.progress + "%", update: "Applying changes…",
+                                compose: "Combining workspaces…"})[kern.working] || "Loading…"
+                    }
+                    Copy {
+                        objectName: "synthesisDetails"
+                        visible: text.length > 0
+                        Layout.fillWidth: true
+                        color: Optical.secondary
+                        font.pixelSize: 12
+                        text: kern.synthesisDetails
+                    }
                 }
-                KButton { visible: ["install", "generate", "patch"].includes(kern.working); text: "Cancel"; onClicked: kern.cancelOperation() }
+                KButton {
+                    objectName: "cancelOperation"
+                    visible: ["install", "generate", "patch"].includes(kern.working)
+                    enabled: !kern.cancelling
+                    text: "Cancel"
+                    onClicked: kern.cancelOperation()
+                }
             }
         }
     }
