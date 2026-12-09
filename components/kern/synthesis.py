@@ -22,6 +22,30 @@ from models import HERE, ModelError, ModelManager, lock
 GRAMMAR = (HERE / "models/sis-v1.gbnf").read_text()
 SYSTEM = """Compile the user's request into an interactive worksheet. Use each specified value as an editable field with id in_name, the user's label, kind (number/text/boolean), and default. Keep quoted labels and titles exactly. Results have an id out_name, label and formula string. In formulas refer to input ids verbatim. Use parentheses and +, -, *, /, ==, min(a,b), max(a,b), concat(text,text) or select(condition,yes,no). A formula may reference a previously declared result. Put all stages of a calculation in a single formula when one result is requested. Return null if a worksheet cannot do what was requested.
 Example for "hours for two shifts of 6 days at 4 hours a day": {"version":1,"title":"Work schedule","fields":[{"id":"in_days","label":"Days","kind":"number","default":6},{"id":"in_hours","label":"Hours per day","kind":"number","default":4}],"outputs":[{"id":"out_hours","label":"Both shifts","formula":"2 * in_days * in_hours"}]}"""
+# Keep the measured scalar prompts and grammar intact. A collection request
+# adds a closed set of bounded numeric operations to the same compiler.
+LIST_GRAMMAR = (GRAMMAR.replace("field-value ::= ", "field-value ::= list-field-value | ", 1)
+                .replace("call ::= ", "call ::= list-call | ", 1)
+                + "\n" + (HERE / "models/number-lists.gbnf").read_text())
+LIST_INSTRUCTIONS = (" For an editable numeric collection use kind number_list with a JSON array default of "
+                     "0 to 32 numbers. Valid functions are sum(xs), mean(xs), count(xs), scale(xs,k) and "
+                     "filter_at_least(xs,k). The last two return lists. mean needs a nonempty list.")
+LIST_REQUEST = re.compile(r"\b(?:(?:numeric|number|editable number)\s+(?:lists?|arrays?|series)|"
+                          r"(?:list|array|series)\s+of\s+numbers)\b", re.IGNORECASE)
+
+
+def _want_lists(prompt, requested):
+    if requested is not None and type(requested) is not bool:
+        raise SynthesisError("the numeric collection choice must be a boolean")
+    if requested is not None:
+        return requested
+    return type(prompt) is str and len(prompt) <= MAX_PROMPT_BYTES and bool(LIST_REQUEST.search(prompt))
+
+
+def _lower_scalar(candidate):
+    return lower(candidate, collections=False)
+
+
 MAX_PROMPT_BYTES = 1024
 MAX_REPLY_BYTES = 65536
 MAX_TOKENS = 768
@@ -258,8 +282,11 @@ def _generate(prompt, system, grammar, check, manager, metrics, cancelled):
     try:
         with lock(manager.config / "synthesis.lock", "Another Objective is being generated. Wait for it to finish."):
             with _target(manager, stats, start, deadline, cancelled, metrics is not None) as (path, send, deadline):
-                if stats.get("profile") in ("compact", "tcg-evaluation") and check is lower:
-                    system, grammar, check = tcg_profile.SYSTEM, tcg_profile.grammar(GRAMMAR), tcg_profile.compile_sheet
+                if stats.get("profile") in ("compact", "tcg-evaluation") and check in (lower, _lower_scalar):
+                    lists = check is lower
+                    system = tcg_profile.SYSTEM + (tcg_profile.LIST_INSTRUCTIONS if lists else "")
+                    grammar = tcg_profile.grammar(grammar, collections=lists)
+                    check = lambda candidate: tcg_profile.compile_sheet(candidate, collections=lists)
                 messages = [{"role": "system", "content": system}, {"role": "user", "content": prompt}]
                 is_remote = stats.get("provider") == "remote"
                 calls = stats["calls"] = []
@@ -288,12 +315,14 @@ def _generate(prompt, system, grammar, check, manager, metrics, cancelled):
         stats["total_seconds"] = round(time.monotonic() - start, 3)
 
 
-def synthesize(prompt, *, manager=None, metrics=None, cancelled=None):
+def synthesize(prompt, *, manager=None, metrics=None, cancelled=None, collections=None):
     """Return a validated SIS candidate. No persisted state is modified by generation."""
-    return _generate(prompt, SYSTEM, GRAMMAR, lower, manager, metrics, cancelled)
+    if _want_lists(prompt, collections):
+        return _generate(prompt, SYSTEM + LIST_INSTRUCTIONS, LIST_GRAMMAR, lower, manager, metrics, cancelled)
+    return _generate(prompt, SYSTEM, GRAMMAR, _lower_scalar, manager, metrics, cancelled)
 
 
-def synthesize_patch(prompt, base_program, *, manager=None, metrics=None, cancelled=None):
+def synthesize_patch(prompt, base_program, *, manager=None, metrics=None, cancelled=None, collections=None):
     """Propose only new fields and outputs, preserving all bindings in the validated base."""
     graph = Graph(base_program)
     # Share interface names and types only. Existing definitions and values are not part of the task.
@@ -309,14 +338,18 @@ def synthesize_patch(prompt, base_program, *, manager=None, metrics=None, cancel
     system = f"""Add a calculation to an existing worksheet. You have read-only access to the named ports listed below. Use their exact names as variables in your new formula. The fields list contains ONLY additional user-editable inputs explicitly requested in this change. A field uses an id beginning {in_prefix}, label, kind (number/text/boolean), and default. Use an empty fields list when no new input is needed. The outputs list contains ONLY new results with id beginning {out_prefix}, label, and formula. Compose +, -, *, /, ==, min, max, concat and select(condition,yes,no) over port names. Return null if impossible.
 Example: with an existing out_pay port, adding a bonus starting at 5 and showing increased pay yields {{"fields":[{{"id":"{in_prefix}bonus","label":"Bonus","kind":"number","default":5}}],"outputs":[{{"id":"{out_prefix}pay","label":"Increased pay","formula":"out_pay + {in_prefix}bonus"}}]}}.
 Existing read-only variables: """ + context
+    lists = _want_lists(prompt, collections) or "number_list" in graph.kinds.values()
+    if lists:
+        system += LIST_INSTRUCTIONS
+    source_grammar = LIST_GRAMMAR if lists else GRAMMAR
     existing = " | ".join(json.dumps(port) for port in ports)
-    grammar = (GRAMMAR.replace("root ::= program", "root ::= patch")
+    grammar = (source_grammar.replace("root ::= program", "root ::= patch")
                .replace("in_", in_prefix).replace("out_", out_prefix)
                .replace("{0,27}", f"{{0,{30 - len(in_prefix)}}}")
                .replace("{0,26}", f"{{0,{30 - len(out_prefix)}}}")
                .replace("ref ::= ", f"ref ::= {existing} | ", 1))
 
     def check(patch):
-        return lower(patch, base_program)
+        return lower(patch, base_program, collections=lists)
 
     return _generate(prompt, system, grammar, check, manager, metrics, cancelled)

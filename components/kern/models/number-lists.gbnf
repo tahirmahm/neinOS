@@ -1,0 +1,3 @@
+number-list ::= "[" ws (number (comma number){0,31})? ws "]"
+list-field-value ::= "\"number_list\"" comma "\"default\"" sep number-list
+list-call ::= ("sum" | "mean" | "count") "(" ws calc ws ")" | ("scale" | "filter_at_least") "(" ws calc comma calc ws ")"

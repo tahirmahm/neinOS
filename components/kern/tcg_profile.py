@@ -13,6 +13,9 @@ TOTAL_SECONDS = 1200
 FIRST_PROGRESS_SECONDS = 300
 STALL_SECONDS = 150
 SYSTEM = """Make a working worksheet as [title,inputs,results]. Each input is [label,default]; variables a,b,c,... name them in order. Each result is [label,formula]; refer to earlier results as r1,r2. Preserve requested labels and defaults. Use + - * / == min max concat select. Example: ["Shift pay",[["Hours",4],["Rate",7]],[["Pay","a*b"]]]. Return null if impossible."""
+LIST_INSTRUCTIONS = (" A numeric-list input uses [label,[numbers]], up to 32 numbers. "
+                     "Use sum(a), mean(a), count(a), scale(a,b), filter_at_least(a,b). "
+                     "mean needs a nonempty list.")
 PREFIX = r'''
 root ::= sheet | "null"
 sheet ::= "[" ws label comma "[" ws field (comma field){0,15} ws "]" comma "[" ws result (comma result){0,15} ws "]" ws "]"
@@ -42,20 +45,23 @@ def packaged(path):
         os.close(fd)
 
 
-def grammar(whole):
+def grammar(whole, *, collections=False):
     # Reuse the production lexical and arithmetic rules; positional identifiers cost fewer tokens.
     rules = whole[whole.index("calc ::="):whole.index("input-id ::=")]
     rules = rules[:rules.index("ref ::=")] + 'ref ::= [a-p] | "r" [1-9] [0-9]?\n'
-    return PREFIX + rules + whole[whole.index("label ::="):]
+    prefix = PREFIX.replace("(number | string", "(number-list | number | string") if collections else PREFIX
+    return prefix + rules + whole[whole.index("label ::="):]
 
 
-def compile_sheet(data):
+def compile_sheet(data, *, collections=False):
     if (type(data) is not list or len(data) != 3 or type(data[1]) is not list or type(data[2]) is not list
             or not 1 <= len(data[1]) <= 16 or not 1 <= len(data[2]) <= 16):
         raise ValueError("expected a title, input list and result list")
     title, inputs, results = data
     fields, outputs = [], []
     kinds = {int: "number", float: "number", str: "text", bool: "boolean"}
+    if collections:
+        kinds[list] = "number_list"
     for index, pair in enumerate(inputs):
         if type(pair) is not list or len(pair) != 2:
             raise ValueError("an input needs a label and default")
@@ -67,7 +73,7 @@ def compile_sheet(data):
         if type(pair) is not list or len(pair) != 2:
             raise ValueError("a result needs a label and formula")
         outputs.append({"id": f"r{index}", "label": pair[0], "formula": pair[1]})
-    return lower({"version": 1, "title": title, "fields": fields, "outputs": outputs})
+    return lower({"version": 1, "title": title, "fields": fields, "outputs": outputs}, collections=collections)
 
 
 class Progress:
