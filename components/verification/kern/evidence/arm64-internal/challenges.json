@@ -1,0 +1,9 @@
+{
+  "prompt": "Make a honey harvest worksheet. We filled 7 crates with 12 jars each and set aside 5 jars for samples. Let me change Crates, Jars per crate, and Samples, and show Jars for sale.",
+  "oracle": "crates * jars_per_crate - samples",
+  "points": [[7,12,5,79],[9,12,5,103],[9,10,6,84]],
+  "alternate_if_failed": {
+    "prompt": "I run a seed library. Make me a worksheet that adds returned packets and donated packets so I can see how many packets arrived. Start with 17 returned packets and 8 donated packets.",
+    "points": [[17,8,25],[20,8,28],[20,3,23]]
+  }
+}
