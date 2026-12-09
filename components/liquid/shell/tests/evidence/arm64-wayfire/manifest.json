@@ -1,0 +1,170 @@
+{
+  "schema": 1,
+  "shell_source": "a6db38280b676af21769c4c1914ee3a0f5de697f",
+  "core_stage": "8be12dcbfcedee4c3d1df46abb533f573775badd",
+  "searchlight_ui_source": "9d1b7220cef56c1eb424993afdd5ba55b90e6ec5",
+  "searchlight_qml_sha256": "ca9d86e7dfd7d0ef3e34b49a182efb3ef9dcd28de1ce10135367416a2a403020",
+  "environment": {
+    "os": "Debian 13 ARM64 optical qualification overlay",
+    "memory_mib": 1200,
+    "vcpus": 2,
+    "guest_network": "-nic none",
+    "gpu": "virtio-gpu-gl",
+    "host": "QEMU TCG under dedicated Xvfb; virgl (LLVMPIPE (LLVM 19.1.7, 256 bits))",
+    "wayfire": "0.9.0-5",
+    "output": "Virtual-1, 1440x900 @59.887 Hz, scale 1.0",
+    "profile": "Auto selects Frost; scoped stock blur enabled; neinos-optics/refraction false",
+    "wallpaper": "06-default-wallpaper.png"
+  },
+  "scope": "Native Wayfire output generated inside the ARM64 qualification guest and captured with grim. Packaged 4 GiB image verification is tracked separately.",
+  "capture_policy": "Every image is a direct native scanout. The founder-supplied wallpaper is visible. No separate founder artwork or reference board is included.",
+  "observed_limits": [
+    "This guest exposes no Bluetooth adapter, hardware backlight or audio sink.",
+    "Thunar owns file content, menus, decorations and operations. Its file window can overlap the left edge of an independently anchored Control Centre.",
+    "The lock frame predates final filtered-chrome tuning and shows the fully covering swaylock client.",
+    "Lock, visual fidelity and final image acceptance are separate gates; the founder holds visual approval."
+  ],
+  "tint_measurements": {
+    "method": "Mean channel values in a 5x5 pixel patch at the indicated physical coordinates, same output and active Frost, before and after the tuned material.",
+    "dock_tray_x422_y837": [
+      [
+        235,
+        235,
+        236
+      ],
+      [
+        199,
+        199,
+        200
+      ]
+    ],
+    "dock_tile_x449_y814": [
+      [
+        255,
+        255,
+        255
+      ],
+      [
+        240,
+        240,
+        240
+      ]
+    ],
+    "control_surface_x1043_y148": [
+      [
+        225,
+        225,
+        227
+      ],
+      [
+        190,
+        190,
+        192
+      ]
+    ],
+    "control_tile_x1064_y137": [
+      [
+        252,
+        252,
+        252
+      ],
+      [
+        220,
+        220,
+        221
+      ]
+    ]
+  },
+  "session_checks": [
+    "Fresh QEMU EDID 640x480 @74.998 switched to 1440x900 @59.887 before panel readiness.",
+    "A manually selected 1280x768 @59.87 was retained and restored on the next session.",
+    "Five live material transitions: explicit Liquid enabled verified edge displacement; Frost disabled it; Solid and Translucent removed blur; Auto restored Frost.",
+    "The original locked-password state was restored after the PAM qualification. Neither the temporary credential nor image files used for Qt/GTK testing are included."
+  ],
+  "frames": [
+    {
+      "file": "desktop.png",
+      "reference": "07",
+      "sha256": "9cd7d6efdc1cc47e13f96e9a9f5944b1d5b2029a4b6c9eee98d144b738946bbd",
+      "bytes": 1352152,
+      "observation": "Normal shell session with canonical wallpaper, pointer off the dock."
+    },
+    {
+      "file": "searchlight.png",
+      "reference": "08",
+      "sha256": "765ae49339b5285eacf70826d55627bf3430146099b2f599dd7130b9cbf81abe",
+      "bytes": 1167809,
+      "observation": "The Super+Space binding launched the installed Qt Searchlight."
+    },
+    {
+      "file": "control.png",
+      "reference": "03/09",
+      "sha256": "d539acec62bd87a6a381ba8221c1fb8215187ffb2de163ce6d4d78f9012e1b35",
+      "bytes": 1234282,
+      "observation": "The shell opened the native Control Centre at the top-right work area."
+    },
+    {
+      "file": "control-customize.png",
+      "reference": "03",
+      "sha256": "48279bff48e17a28a4df47254e1170b6b4fe81378511e9a6b12527fbc29a771e",
+      "bytes": 1180438,
+      "observation": "A pointer click on Customize modules opened the native module editor."
+    },
+    {
+      "file": "control-dark.png",
+      "reference": "03",
+      "sha256": "30b5ae95c417eee931858cce28bb2593d2b98dbb9e6e321edc59917bb820810a",
+      "bytes": 1227437,
+      "observation": "A pointer click on Appearance saved scheme=dark and repainted the live shell."
+    },
+    {
+      "file": "dock-hover.png",
+      "reference": "02/07",
+      "sha256": "cbfea591abb3e92ffc3077f6e5ae7db93e9a5651a98f3b5850b3fabbc4ac375f",
+      "bytes": 1352293,
+      "observation": "The guest tablet moved to the centre Searchlight tile."
+    },
+    {
+      "file": "dock-menu.png",
+      "reference": "02",
+      "sha256": "974cb2630395bae8747a09afe3a422a933b92e3548c8530a95eff6cef59a6749",
+      "bytes": 1332762,
+      "observation": "A right-click on the Searchlight tile opened the actual action menu."
+    },
+    {
+      "file": "files.png",
+      "reference": "05/10",
+      "sha256": "457dd81460e4e22cb3931454948579541a0eda9c297f30e0d89b7dc4a08446a6",
+      "bytes": 879782,
+      "observation": "Thunar shows the account home directory and its standard XDG folders."
+    },
+    {
+      "file": "files-control.png",
+      "reference": "05/10",
+      "sha256": "2c26186dbf2f1c432575d3f50f79f11710e56570e52e553c70fc0d36b2d96805",
+      "bytes": 801167,
+      "observation": "Thunar and the anchored Control Centre are mapped on the same output."
+    },
+    {
+      "file": "overview.png",
+      "reference": "Sprint IV",
+      "sha256": "b47525c5b6436d9f04d2c56ae9a99dd5c4ec0d0fe0c97f86dc2936a683d678d8",
+      "bytes": 1104175,
+      "observation": "Wayfire scale/toggle_all shows live Thunar and Settings windows."
+    },
+    {
+      "file": "settings.png",
+      "reference": "05",
+      "sha256": "a088c640f3177ed3ad6d4fb25c5643d7f652ac0b531e251ef41fa813c666e9c7",
+      "bytes": 876785,
+      "observation": "The existing Settings window was selected from the desktop."
+    },
+    {
+      "file": "lock.png",
+      "reference": "Sprint IV",
+      "sha256": "9245f12021208e8e62428af744ed0eb5f12be9c39d26ab413471d1615bd23623",
+      "bytes": 1441803,
+      "observation": "The signed swaylock session-lock client covers the output. A failed PAM attempt kept it locked; the disposable test password restored the original windows."
+    }
+  ]
+}
