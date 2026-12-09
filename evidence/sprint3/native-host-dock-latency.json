@@ -1,0 +1,12 @@
+{
+  "environment": "x86-64 native headless labwc 0.8.3, Pixman, 1280x800@100%",
+  "metric": "pointer button release to first sampled visible restored Foot content, includes screencopy and PNG decoding",
+  "release_to_visible_ms": [
+    25.1,
+    28.0,
+    25.7,
+    25.6,
+    24.3
+  ],
+  "median_ms": 25.6
+}

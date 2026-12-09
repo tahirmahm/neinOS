@@ -1,3 +1,20 @@
+# Sprint III performance
+
+Actual results use the artifact and environment in the evidence record.
+
+| Observation | Result | Configuration |
+| --- | --- | --- |
+| Native dock restores | Median 25.6 ms over five pointer-to-visible Foot restores | x86-64 labwc 0.8.3, pixman, 1280×800. Includes framebuffer capture and decode. |
+| Native bar and dock process | 37,433 KiB PSS | Same host compositor after interactions |
+| Preflight cold boot | First setup frame captured within 90.823 s of launch | ARM64 QEMU 10.0.13 TCG, four vCPUs, 4 GiB, VirtIO GPU, virtual sound, read-only model media |
+| Preflight managed model | 688,168 KiB server RSS and 1,019 MiB total guest memory used | Model loaded and three GUI windows open. The model was installed through the real file picker. |
+| Preflight download | 973,078,528 bytes | 16 GiB virtual writable disk. No model weights bundled. |
+
+The dock time measures restoration of an existing window. The cold boot time is an observation bound. Final image steady-state and workload samples use separate records. Apple Silicon acceleration and input latency require a hardware run.
+[Host latency records](evidence/sprint3/native-host-dock-latency.json) · [ARM64 preflight](components/foundation/evidence/sprint3-preflight.md)
+
+## Archived Delta results
+
 # Phase II performance
 
 Genesis baseline data is preserved under `evidence/` at `genesis-baseline`.

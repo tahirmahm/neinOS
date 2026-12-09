@@ -4,15 +4,23 @@ Baseline `d9f7fc826f72dc718e68a090ceb28d305988fac8` on `sprint3/integration`. Th
 
 | Workstream | Assigned directory | Current status |
 | --- | --- | --- |
-| Design | `components/liquid/design/` | Queued for native gallery and visual tokens |
-| Materials | `components/liquid/materials/` | Queued for capability evidence and compositor evaluation |
-| Desktop | `components/liquid/shell/` | Queued for native dock, menu and windows |
-| Settings | `components/liquid/settings/` | Queued for real system controls and setup |
-| Intelligence | `components/liquid/intelligence/`, `components/mind/` | Queued for agents and standalone models |
-| Workflows | `components/liquid/workflows/` | Queued for saved flows and Live Projects |
-| Fabric and Guard | `components/liquid/plugins/`, Fabric and Guard | Queued behind the primary desktop |
-| Foundation | `components/foundation/` | Queued for packaging and comparative measurements |
-| Verification | `components/verification/` | Queued for independent acceptance |
+| Design | `components/liquid/design/` | `507e1f5` implements shared controls and gallery. Verified 11 native states at each scale. Reviewed local Apple-reference skills installed. |
+| Materials | `components/liquid/materials/` | `5faea32` verifies Solid on native labwc and records all six pinned alternatives. Backdrop effects remain unavailable. |
+| Desktop | `components/liquid/shell/` | `c7c59c6` verified host-native dock reorder, restore, workspace and dark window decorations. |
+| Settings | `components/liquid/settings/` | `2958262` verifies persisted settings, scale acceptance and rollback on Wayland. Preflight exercised actual virtual audio and first run. |
+| Intelligence | `components/liquid/intelligence/`, `components/mind/` | `1f677e7` and `07bbe9c` verify host-native report approval/cancel and compact geometry. Preflight installed and started the ARM model graphically. |
+| Workflows | `components/liquid/workflows/` | `db91a6d` verifies native saved workflow selection, replay, local report and selective repair on the host. |
+| Fabric and Guard | `components/liquid/plugins/`, Fabric and Guard | Native Plugin Manager implements reviewed data-only lifecycle. Scope and isolation are tested separately. |
+| Foundation | `components/foundation/` | `f99fb9d` boots the 16 GiB persistent preflight and records display, audio and guest-local model verification. |
+| Verification | `components/verification/` | `e655361` audits the actual packaged preflight using the reviewed native design skills. Final image acceptance is scheduled after assembly. |
+
+## Exact preflight and integration checks
+
+- Delta V5 was cold-booted unchanged using a disposable child. The daemon was healthy. Agent methods were absent before scope setup. A deterministic workflow succeeded through IPC. [Baseline reproduction](evidence/sprint3/delta-postmortem.md)
+- The 973,078,528-byte preflight used source `909a7356220214a3873208244491fd9ea6870c94` with the signed Foundation layer. It booted graphical setup, rolled back and kept real 125% choices, adjusted the VirtIO sink and created an independent ARM64 model runtime on loopback. [Preflight evidence](components/foundation/evidence/sprint3-preflight.md)
+- The independent visual reviewers identified a missing Qt SVG image decoder, a static light title bar, a tooltip covering Control Centre and partial setup footer overlap. The signed decoder, dynamic compositor theme and scoped sizing changes are staged for exact-image verification.
+- The developer-side view and provider reports establish real execution behind the runtime boundaries. Physical M1 testing, compositor optics, and all unexecuted installed-image acceptance steps remain open.
+- Independent defensive review found that removing project access passed an empty path to the index and stopped Core. The daemon normalizes that setting as unconfigured. A separate-process smoke verifies that clearing scope removes prior hits while Core stays available.
 
 # Phase II build status
 
