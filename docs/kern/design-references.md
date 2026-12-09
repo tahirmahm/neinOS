@@ -1,18 +1,39 @@
-# Founder design references
+# Sprint IV visual asset manifest
 
-The December 9 Sprint IV request supplied ten images, in the order below. They govern the visual implementation and independent review. The board and scene descriptions here are transcriptions from the inline originals. Original image files and the full pasted master directive were absent from the mounted workspace at intake. File hashes and paths are pending original transfer. This manifest cannot certify pixel correspondence or access to the full research specification.
+These ten original PNGs are the founder-approved reference set. The contents are unchanged; files have been renamed for clarity. They are conceptual design images, not proof of a working desktop. Full-screen compositions are near 16:10 (1586×992); the implementation target is exact 16:10 at 2560×1600 physical and 1280×800 logical pixels. The standalone monochrome wallpaper is authoritative over differing landscape colors in mockups. A separate canonical logo SVG was not available in this set. Use the supplied n/9 branding faithfully; generated artwork is not a vector master.
 
-| ID | Original | Comparison features |
-| --- | --- | --- |
-| 01 | Settings and Files application concept | Searchable left navigation, yellow selection, device and display preferences, folder grid/list and preview. Glass chrome, readable content. |
-| 02 | KERN Command interaction specification | Closed, expanded search, inline result, persistent workspace. Keyboard navigation, 48 px command field, 560–960 px width, execution and provider status. |
-| 03 | Control Centre design specification | Compact system hero and connectivity, native sliders, media and utilities, 8 px spacing, reorderable tiles, dark variant. |
-| 04 | Floating Dock component specification | Centered floating tray, 52/64/76 px heights, 8 px gaps, 24 px tray radius, discrete running indicators, magnification and reordering. |
-| 05 | Optical Monochrome system specification | White, #0B0B0B, #1A1A1A, #E6E6E8, #FFD200. Inter and IBM Plex Mono. 24/16/12/8 px radii. Translucent navigation, solid content, reduced motion. |
-| 06 | Files, dock and open Control Centre | Large frosted-sidebar Documents window, navigation and view switching, outlined pictograms, compact right-side controls. |
-| 07 | Desktop with expanded Control Centre | Four connectivity/focus/appearance tiles, two real sliders, four quick controls. Dock selected app enlarged. |
-| 08 | KERN Command over desktop | Native centered panel, search field and three routes for files, creating functionality and managing Objectives. |
-| 09 | Resting desktop | Narrow top bar, broad quiet photographic field, seven centered dock items with n/9 emphasized and a running indicator. |
-| 10 | Bare Alpine wallpaper | Monochrome mountain face on the right, bright open lower-left field. No shell is baked into the image. |
+| File | Dimensions | Purpose | Original name |
+|---|---:|---|---|
+| `01-optical-monochrome-design-system.png` | 1448×1086 | Identity, palette, typography, geometry and materials | `neinos_kern_optical_monochrome_design_system.png` |
+| `02-floating-dock-system.png` | 1448×1086 | Dock styling, sizing and interaction | `neinos_kern_floating_dock_system.png` |
+| `03-control-centre-system.png` | 1448×1086 | Control Centre modules and customization | `neinos_control_centre_design_system.png` |
+| `04-searchlight-kern-command.png` | 1448×1086 | Searchlight and generative Workspace flow | `optical_monochrome_kern_command_board.png` |
+| `05-settings-and-files.png` | 1448×1086 | Native applications and component states | `neinos_kern_optical_monochrome_ui_system.png` |
+| `06-default-wallpaper.png` | 1586×992 | Original monochrome alpine wallpaper; authoritative default | `monochrome_alpine_vastness.png` |
+| `07-desktop-idle.png` | 1586×992 | Clean desktop with dock; composition reference | `a_high_fidelity_minimalist_macos_like_desktop_scr.png` |
+| `08-desktop-searchlight.png` | 1586×992 | Searchlight open; reference labels may say KERN Command | `a_highly_polished_photorealistic_ui_concept_scree.png` |
+| `09-desktop-control-centre.png` | 1586×992 | Floating Control Centre open | `a_highly_polished_photorealistic_cg_ui_concept_of.png` |
+| `10-desktop-files-and-controls.png` | 1586×992 | Working desktop with Files and Control Centre (not a generated Workspace) | `a_polished_ultra_detailed_product_ui_concept_scre.png` |
 
-The five concept boards and four composed runtime targets serve different purposes. Compare the closest matching state, screen size and scale. Preserve uncropped captures, interaction details, host/guest renderer and limitations. The existing Sprint III wallpaper is a separate asset. Never relabel it as reference 10. The authoritative archive findings are linked from [the engineering handover](../sprint3-handover.md).
+## SHA-256 (relative to bundle root)
+
+```text
+ab361aa4ddad6ab4fbd52bed3e7e69a0940b9f8f94a2d4c48a837818eed954f9  assets/01-optical-monochrome-design-system.png
+a2886a08a42a7b8d800277431c59ae733bea5b54f4b9c389da51bbbbdb998929  assets/02-floating-dock-system.png
+7a115a3715b1269242609807f4991725946f0ba88370ab2d3b33ad21c7bc18eb  assets/03-control-centre-system.png
+5f0b53b1529684887092748206fd5e563eefcd9b6b28e28823b0de9e88f863e6  assets/04-searchlight-kern-command.png
+3f910f66251d3370ec0ebc9c4f417f1967da72e6aeaa84dcb881daa36e098274  assets/05-settings-and-files.png
+1da66b9b6763cde3fabae72209efed745a1d7a99088669782e09732ebe5b4e45  assets/06-default-wallpaper.png
+ddc5f8c206d246eeb34b8d146fe81eba8a86285b683759ade27dae40bb6b6346  assets/07-desktop-idle.png
+2149ee86e82058f0accf3be289b9c07deb16c3dd0ab1bb4cb9653673427ec584  assets/08-desktop-searchlight.png
+f25b779308bcfc1bd12e23859fd31369f5d7873b90bdee254f0301e818c96d33  assets/09-desktop-control-centre.png
+f5bb52afb594558df3491cddf87d1114e910071adc4eb2061af49b8ff4740409  assets/10-desktop-files-and-controls.png
+```
+
+Check with `sha256sum -c SHA256SUMS` (Linux) or `shasum -a 256 -c SHA256SUMS` (macOS).
+
+## Provenance and access
+
+The founder supplied `neinOS_KERN_Codex_Handoff (1).zip`, SHA-256 `e8f0dc9a307b85542dc9a2920198120d30afa604afbcf6956e739cce30f7310a`. The unmodified consolidated `SPRINT_IV.md` is 50,207 bytes and hashes to `4b0d51d32faa276fe72ffd6d4c0ed1f4440f80cde15f5754a68ad013aaea209e`. Use the canonical filenames above in reviews. The presentation order of the chat images differs.
+
+The full bundle is extracted under `docs/kern/neinOS-KERN-handoff/` in each campaign worktree. The ten individual checksums passed in every worktree. Each PNG was decoded at the listed native dimensions. The complete review bundle stays in the shared workspace. The shipping wallpaper is an identical copy at `components/liquid/design/kern-alpine.png`. On a fresh checkout, extract the founder's archive under `docs/kern/` to restore the complete original review set.

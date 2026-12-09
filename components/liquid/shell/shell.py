@@ -20,12 +20,14 @@ APPS = {
     "files": ("Files", ("thunar", str(Path.home())), ("thunar", "org.xfce.Thunar")),
     "browser": ("Browser", ("firefox-esr",), ("firefox-esr", "firefox", "org.mozilla.firefox")),
     "terminal": ("Terminal", ("foot",), ("foot",)),
+    "searchlight": ("Searchlight", ("neinos-searchlight",), ("org.neinos.Searchlight",)),
+    "plugins": ("Plugins", ("neinos-plugins",), ("org.neinos.Plugins",)),
     "palette": ("Intelligence", ("neinos-intelligence",), ("org.neinos.Intelligence", "org.neinos.Palette")),
     "settings": ("Settings", ("neinos-system",), ("org.neinos.Settings",)),
     "editor": ("Editor", ("mousepad",), ("mousepad", "org.xfce.mousepad")),
     "workflows": ("Workflows", ("neinos-workflows",), ("org.neinos.Workflows",)),
 }
-DEFAULT_PINS = ("files", "browser", "terminal", "palette", "settings")
+DEFAULT_PINS = ("files", "browser", "terminal", "searchlight", "settings", "workflows", "plugins")
 DARK_DECORATIONS = """
 window.active.title.bg.color: #242b31
 window.active.label.text.color: #f7f6f1
@@ -86,6 +88,11 @@ def run_command(command):
 
 
 def command_for(app):
+    if app == "files" and shutil.which("thunar"):
+        variant = "KernFiles:dark" if load_settings().get("scheme") == "dark" else "KernFiles"
+        directories = os.getenv("XDG_DATA_DIRS") or "/usr/local/share:/usr/share"
+        return ("env", f"GTK_THEME={variant}",
+                f"XDG_DATA_DIRS={DATA / 'file-data'}:{DATA}:{directories}", *APPS[app][1])
     if app == "palette" and not shutil.which("neinos-intelligence"):
         return ("neinos-liquid",)
     return APPS[app][1]
@@ -119,7 +126,7 @@ def selected_wallpaper(settings):
     path = settings.get("wallpaper")
     if isinstance(path, str) and Path(path).is_absolute() and Path(path).is_file():
         return Path(path)
-    for name in ("wallpaper.jpg", "wallpaper.png"):
+    for name in ("kern-alpine.png", "wallpaper.jpg", "wallpaper.png"):
         if (DESIGN / name).is_file():
             return DESIGN / name
     return DATA / "assets/rasp-ridge.png"

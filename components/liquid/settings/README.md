@@ -1,4 +1,11 @@
-# Native system surfaces
+# KERN System Settings and Control Centre
+
+System Settings opens an overview of the actual display, account and appearance, with a searchable navigation sidebar. The rounded Settings frame provides native move, resizing, maximize, minimize and close. The timed display-scale confirmation still runs its separate watchdog. Desktop & Dock configures size, spacing, alignment, hover magnification and auto-hide. AI Workspace opens Searchlight synthesis models and the separate Sprint III model and project settings.
+
+The compact Control Centre reads Bluetooth state through BlueZ, network state through NetworkManager, sound through WirePlumber and Focus through mako. Physical panel brightness appears only when a Linux backlight is present and uses session-authorized logind changes. Unavailable guest hardware is identified in context. Open Customize modules to change visibility or order, select panel width, keep it pinned or restore defaults. Settings persists the layout with the existing atomic preferences store.
+
+## Sprint III service contracts
+
 
 The installed `neinos-system` entry point opens System Settings. `neinos-system control` opens the compact Control Centre. `neinos-system setup` opens the guided preferences flow. The native window identities are `org.neinos.Settings`, `org.neinos.ControlCentre` and `org.neinos.Setup` for compositor rules.
 

@@ -10,6 +10,10 @@ ApplicationWindow {
     property int step: 0
     property string query: ""
     property bool hadControlFocus: false
+    property bool customizing: false
+    readonly property var moduleTitles: ({ connections: "Connections", brightness: "Brightness", sound: "Sound", actions: "Quick actions" })
+    function showModule(key) { return !settings.controlLayout.hidden.includes(key) }
+    function moduleRow(key) { return settings.controlLayout.order.indexOf(key) }
     property bool restoreAfterScalePreview: false
     property real setupLaunchOffsetX: 0
     property real setupLaunchOffsetY: 0
@@ -20,11 +24,13 @@ ApplicationWindow {
     readonly property bool usePreferredSize: compact || welcome || (!restoreAfterScalePreview
                                              && visibility !== Window.Maximized && visibility !== Window.FullScreen)
     readonly property var categories: [
-        { key: "appearance", label: "Appearance", icon: "appearance", words: "theme light dark material motion", shown: true },
+        { key: "system", label: "System", icon: "display", words: "overview device account display appearance workstation", shown: true },
+        { key: "appearance", label: "Personalization", icon: "appearance", words: "theme light dark material motion", shown: true },
+        { key: "dock", label: "Desktop & Dock", icon: "workspace", words: "position alignment magnification size spacing hide", shown: true },
         { key: "display", label: "Displays", icon: "display", words: "resolution scale zoom monitor", shown: settings.screens.length > 0 },
         { key: "sound", label: "Sound", icon: "audio", words: "volume mute speaker headphones output", shown: !!settings.audio.available },
         { key: "network", label: "Network", icon: "network", words: "internet wifi connections ethernet", shown: !!settings.connectivity.available },
-        { key: "models", label: "Intelligence", icon: "intelligence", words: "models agents provider project privacy", shown: !!settings.links.models },
+        { key: "models", label: "AI Workspace", icon: "intelligence", words: "intelligence searchlight models agents provider project privacy", shown: !!settings.links.models || !!settings.links.searchlight },
         { key: "plugins", label: "Plugins", icon: "plugins", words: "extensions capabilities", shown: !!settings.links.plugins },
         { key: "about", label: "About neinOS", icon: "info", words: "system version release account", shown: true }
     ]
@@ -36,22 +42,29 @@ ApplicationWindow {
     Binding on width {
         when: window.usePreferredSize
         restoreMode: Binding.RestoreNone
-        value: Math.min(window.compact ? 378 : window.welcome ? Math.min(680, Math.max(420, window.Screen.width - window.setupLaunchOffsetX - 18)) : 960,
+        value: Math.min(window.compact ? (settings.controlLayout.wide ? 450 : 398) : window.welcome ? Math.min(680, Math.max(420, window.Screen.width - window.setupLaunchOffsetX - 18)) : 960,
                         Math.max(328, window.Screen.width * 0.80))
     }
     Binding on height {
         when: window.usePreferredSize
         restoreMode: Binding.RestoreNone
-        value: Math.min(window.compact ? 109 + controlBody.implicitHeight + (controlNotice.visible ? controlNotice.implicitHeight + 12 : 0)
+        value: Math.min(window.compact ? 100 + (window.customizing ? moduleEditor.implicitHeight : controlBody.implicitHeight) + (controlNotice.visible ? controlNotice.implicitHeight + 12 : 0)
                         : window.welcome ? Math.min(360, Math.max(220, window.Screen.height - window.setupLaunchOffsetY - 86)) : 635,
                         Math.max(window.welcome ? 220 : 300, window.Screen.height * (window.welcome ? 0.50 : 0.74)))
     }
     minimumWidth: compact ? 318 : welcome ? 420 : 590
     minimumHeight: compact ? 220 : welcome ? 220 : 360
-    flags: compact ? Qt.Window | Qt.FramelessWindowHint : Qt.Window
-    title: compact ? "Control Centre" : welcome ? "Setup" : "System Settings"
+    flags: welcome ? Qt.Window : Qt.Window | Qt.FramelessWindowHint
+    title: compact ? "Control Centre" : welcome ? "Setup" : "neinOS KERN — Settings"
     visible: true
-    color: compact ? "transparent" : Liquid.Tokens.background
+    color: welcome ? Liquid.Tokens.background : "transparent"
+    readonly property int frameRadius: visibility === Window.Maximized ? 0 : 24
+    background: Rectangle {
+        visible: !window.welcome && !window.compact
+        radius: window.frameRadius
+        color: Liquid.Tokens.surface
+        border.color: Liquid.Tokens.divider
+    }
     font.family: Liquid.Tokens.fontFamily
     palette.window: Liquid.Tokens.background
     palette.base: Liquid.Tokens.surface
@@ -94,7 +107,7 @@ ApplicationWindow {
     onActiveChanged: {
         if (window.compact) {
             if (window.active) window.hadControlFocus = true
-            else if (window.hadControlFocus && !confirmPower.opened) window.close()
+            else if (window.hadControlFocus && !settings.controlLayout.pinned && !window.customizing && !confirmPower.opened) window.close()
         }
     }
     Connections {
@@ -170,6 +183,50 @@ ApplicationWindow {
             border.color: picker.visualFocus ? Liquid.Tokens.focus : Liquid.Tokens.divider
         }
     }
+    component QuickTile: AbstractButton {
+        id: quick
+        required property string detail
+        required property string pictogram
+        Layout.fillWidth: true
+        Layout.minimumWidth: 0
+        Layout.preferredHeight: 62
+        padding: 10
+        focusPolicy: Qt.StrongFocus
+        hoverEnabled: true
+        Accessible.name: text + ", " + detail
+        background: Rectangle {
+            radius: 19
+            color: quick.down ? Liquid.Tokens.pressed : quick.hovered ? Liquid.Tokens.hover
+                                : window.compact && settings.materials.selected === "Translucent" ? Qt.alpha(Liquid.Tokens.surface, .91) : Liquid.Tokens.surface
+            border.width: quick.visualFocus ? 2 : 1
+            border.color: quick.visualFocus ? Liquid.Tokens.focus : Liquid.Tokens.divider
+        }
+        contentItem: RowLayout {
+            spacing: 9
+            Image {
+                Layout.preferredWidth: 22; Layout.preferredHeight: 22
+                source: quick.pictogram === "bluetooth" ? Qt.resolvedUrl(Liquid.Tokens.dark ? "bluetooth-light.svg" : "bluetooth-dark.svg") : Liquid.Tokens.icon(quick.pictogram)
+                fillMode: Image.PreserveAspectFit
+            }
+            ColumnLayout {
+                Layout.fillWidth: true
+                spacing: 2
+                DisplayText {
+                    Layout.fillWidth: true; text: quick.text; font.weight: Font.DemiBold
+                    font.pixelSize: 14; wrapMode: Text.NoWrap; elide: Text.ElideRight
+                }
+                SubtleText {
+                    Layout.fillWidth: true; text: quick.detail; wrapMode: Text.NoWrap; elide: Text.ElideRight
+                }
+            }
+        }
+    }
+
+    component SectionTitle: DisplayText {
+        Layout.fillWidth: true
+        font.pixelSize: 17
+        font.weight: Font.DemiBold
+    }
     component Confirmation: Dialog {
         modal: true
         anchors.centerIn: Overlay.overlay
@@ -181,6 +238,67 @@ ApplicationWindow {
                 radius: 24
                 fillColor: Liquid.Tokens.surface
                 rimColor: Liquid.Tokens.divider
+            }
+        }
+    }
+
+    Component {
+        id: systemContent
+        ColumnLayout {
+            spacing: 16
+            Rectangle {
+                Layout.fillWidth: true
+                implicitHeight: 116
+                color: Liquid.Tokens.surface
+                clip: true
+                Image {
+                    anchors.fill: parent
+                    horizontalAlignment: Image.AlignRight
+                    source: settings.wallpaper
+                    fillMode: Image.PreserveAspectCrop
+                    verticalAlignment: Image.AlignVCenter
+                }
+                Rectangle {
+                    anchors.fill: parent
+                    gradient: Gradient {
+                        orientation: Gradient.Horizontal
+                        GradientStop { position: 0.0; color: Liquid.Tokens.surface }
+                        GradientStop { position: 0.45; color: Liquid.Tokens.surface }
+                        GradientStop { position: 1.0; color: "transparent" }
+                    }
+                }
+                ColumnLayout {
+                    anchors.left: parent.left; anchors.verticalCenter: parent.verticalCenter
+                    anchors.leftMargin: 16; spacing: 4
+                    DisplayText { text: "neinOS KERN"; font.weight: Font.Bold; font.pixelSize: 24 }
+                    SubtleText { text: settings.account }
+                }
+            }
+            SectionTitle { text: "Display" }
+            Tile {
+                implicitHeight: systemDisplay.implicitHeight + 20
+                ColumnLayout {
+                    id: systemDisplay
+                    anchors.left: parent.left; anchors.right: parent.right; anchors.verticalCenter: parent.verticalCenter
+                    anchors.margins: 16
+                    Loader { Layout.fillWidth: true; sourceComponent: displayContent }
+                }
+            }
+            SectionTitle { text: "Personalization" }
+            RowLayout {
+                Layout.fillWidth: true; spacing: 8
+                Repeater {
+                    model: [{ key: "light", label: "Light" }, { key: "system", label: "Auto" }, { key: "dark", label: "Dark" }]
+                    delegate: Liquid.ActionButton {
+                        required property var modelData
+                        Layout.fillWidth: true; text: modelData.label
+                        approval: (settings.prefs.scheme || "system") === modelData.key
+                        onClicked: settings.selectScheme(modelData.key)
+                    }
+                }
+            }
+            Liquid.ActionButton {
+                text: "Appearance settings"; iconName: "appearance"; onClicked: window.page = "appearance"
             }
         }
     }
@@ -233,11 +351,12 @@ ApplicationWindow {
             }
             Rule { }
             DisplayText { text: "Surface material"; font.weight: Font.DemiBold }
-            RowLayout {
+            GridLayout {
+                columns: window.narrow ? 2 : 3
                 Layout.fillWidth: true
-                spacing: 8
+                columnSpacing: 8; rowSpacing: 8
                 Repeater {
-                    model: ["Auto", "Solid", "Frost", "Liquid"]
+                    model: settings.materials.profiles.Translucent ? ["Auto", "Solid", "Translucent", "Frost", "Liquid"] : ["Auto", "Solid", "Frost", "Liquid"]
                     delegate: Liquid.ActionButton {
                         required property string modelData
                         Layout.fillWidth: true
@@ -272,6 +391,40 @@ ApplicationWindow {
                 }
             }
             Liquid.ActionButton { text: "Reset appearance"; iconName: "refresh"; onClicked: settings.resetAppearance() }
+        }
+    }
+
+    Component {
+        id: dockContent
+        ColumnLayout {
+            spacing: 12
+            Repeater {
+                model: [{ key: "size", label: "Icon size", options: ["Automatic", "Small", "Medium", "Large", "Extra large"], values: [0,40,48,56,68] },
+                        { key: "spacing", label: "Spacing", options: ["Automatic", "4 px", "8 px", "12 px", "16 px", "20 px"], values: [0,4,8,12,16,20] },
+                        { key: "position", label: "Alignment", options: ["Left", "Center", "Right"], values: [0,1,2] }]
+                delegate: Liquid.ControlRow {
+                    id: dockRow
+                    required property var modelData
+                    Layout.fillWidth: true; title: modelData.label
+                    control: Picker {
+                        Accessible.name: dockRow.title; model: dockRow.modelData.options
+                        currentIndex: {
+                            const prefs = settings.prefs.dock || {}
+                            if (dockRow.modelData.key === "position") return ["left","center","right"].indexOf(prefs.position || "center")
+                            return Math.max(0, dockRow.modelData.values.indexOf(prefs[dockRow.modelData.key] || 0))
+                        }
+                        onActivated: settings.chooseDock(dockRow.modelData.key, dockRow.modelData.values[currentIndex])
+                    }
+                }
+            }
+            Liquid.ControlRow {
+                Layout.fillWidth: true; title: "Magnify icons"
+                control: Switch { text: ""; Accessible.name: "Magnify icons"; checked: (settings.prefs.dock || {}).magnify !== false; onToggled: settings.chooseDock("magnify", checked ? 1 : 0) }
+            }
+            Liquid.ControlRow {
+                Layout.fillWidth: true; title: "Automatically hide the dock"
+                control: Switch { text: ""; Accessible.name: "Automatically hide the dock"; checked: !!(settings.prefs.dock || {}).autoHide; onToggled: settings.chooseDock("autoHide", checked ? 1 : 0) }
+            }
         }
     }
 
@@ -441,17 +594,24 @@ ApplicationWindow {
         id: modelsContent
         ColumnLayout {
             spacing: 12
-            SubtleText {
-                Layout.fillWidth: true
-                text: settings.links.models
-                    ? "Configure an optional model and choose the project folder agents may access."
-                    : "Model Settings are unavailable in this session. You can continue to the desktop."
+            Liquid.ActionButton {
+                visible: !!settings.links.searchlight
+                text: "Open Searchlight"; iconName: "mark"
+                onClicked: settings.openTarget("command")
             }
             Liquid.ActionButton {
-                text: "Open Model Settings"
-                iconName: "model"
-                available: !!settings.links.models
+                visible: !!settings.links.searchlight
+                text: "Synthesis models"; iconName: "model"
+                onClicked: settings.openTarget("kern-models")
+            }
+            Liquid.ActionButton {
+                visible: !!settings.links.models
+                text: "Intelligence model and projects"; iconName: "intelligence"
                 onClicked: settings.openTarget("models")
+            }
+            SubtleText {
+                visible: !settings.links.models && !settings.links.searchlight
+                Layout.fillWidth: true; text: "Model Settings are unavailable in this session."
             }
         }
     }
@@ -504,13 +664,61 @@ ApplicationWindow {
         }
     }
 
+    Item {
+        id: titlebar
+        visible: !window.compact && !window.welcome
+        anchors.left: parent.left; anchors.right: parent.right; anchors.top: parent.top
+        height: 40
+        MouseArea {
+            anchors.fill: parent
+            onPressed: window.startSystemMove()
+            onDoubleClicked: window.visibility === Window.Maximized ? window.showNormal() : window.showMaximized()
+        }
+        Row {
+            anchors.left: parent.left; anchors.leftMargin: 10; anchors.verticalCenter: parent.verticalCenter; spacing: 2
+            Repeater {
+                model: [{ label: "Close", glyph: "×" }, { label: "Minimize", glyph: "−" }, { label: "Maximize", glyph: "+" }]
+                delegate: AbstractButton {
+                    id: caption
+                    required property var modelData
+                    width: 23; height: 30; hoverEnabled: true; focusPolicy: Qt.StrongFocus
+                    Accessible.name: modelData.label
+                    ToolTip.visible: hovered; ToolTip.text: modelData.label; ToolTip.delay: 450
+                    onClicked: {
+                        if (modelData.label === "Close") window.close()
+                        else if (modelData.label === "Minimize") window.showMinimized()
+                        else if (window.visibility === Window.Maximized) window.showNormal()
+                        else window.showMaximized()
+                    }
+                    background: Item {
+                        Rectangle {
+                            anchors.centerIn: parent; width: 13; height: 13; radius: 7
+                            color: caption.hovered || caption.visualFocus ? Liquid.Tokens.text : Liquid.Tokens.secondary
+                            Label {
+                                anchors.centerIn: parent; text: caption.modelData.glyph; color: Liquid.Tokens.surface
+                                font.pixelSize: 11; visible: caption.hovered || caption.visualFocus
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        DisplayText {
+            anchors.centerIn: parent; text: window.title; font.pixelSize: 14; font.weight: Font.DemiBold
+        }
+        Rule { anchors.left: parent.left; anchors.right: parent.right; anchors.bottom: parent.bottom; height: 1 }
+    }
+
     RowLayout {
         visible: !window.compact && !window.welcome
         anchors.fill: parent
+        anchors.topMargin: titlebar.height
+        anchors.margins: 1
         spacing: 0
         Rectangle {
             Layout.fillHeight: true
-            Layout.preferredWidth: narrow ? 190 : 220
+            Layout.preferredWidth: narrow ? 184 : 208
+            bottomLeftRadius: window.frameRadius
             color: Liquid.Tokens.hover
             ColumnLayout {
                 anchors.fill: parent
@@ -567,7 +775,7 @@ ApplicationWindow {
                                 onClicked: window.page = modelData.key
                                 background: Rectangle {
                                     radius: 11
-                                    color: entry.highlighted ? Liquid.Tokens.surface : entry.hovered ? Liquid.Tokens.pressed : "transparent"
+                                    color: entry.highlighted ? "#FFD200" : entry.hovered ? Liquid.Tokens.pressed : "transparent"
                                     border.width: entry.visualFocus ? 2 : entry.highlighted ? 1 : 0
                                     border.color: entry.visualFocus ? Liquid.Tokens.focus : Liquid.Tokens.divider
                                 }
@@ -575,12 +783,13 @@ ApplicationWindow {
                                     spacing: 10
                                     Image {
                                         Layout.preferredWidth: 18; Layout.preferredHeight: 18
-                                        source: Liquid.Tokens.icon(entry.modelData.icon)
+                                        source: Liquid.Tokens.icon(entry.modelData.icon, entry.highlighted || !Liquid.Tokens.dark ? "dark" : "light")
                                         fillMode: Image.PreserveAspectFit
                                     }
                                     DisplayText {
                                         Layout.fillWidth: true
                                         text: entry.text
+                                        color: entry.highlighted ? "#0B0B0B" : Liquid.Tokens.text
                                         font.pixelSize: 14
                                         font.weight: entry.highlighted ? Font.DemiBold : Font.Normal
                                         wrapMode: Text.NoWrap; elide: Text.ElideRight
@@ -613,7 +822,7 @@ ApplicationWindow {
                 clip: true
                 Loader {
                     width: detail.availableWidth - 4
-                    sourceComponent: ({ appearance: appearanceContent, display: displayContent,
+                    sourceComponent: ({ system: systemContent, dock: dockContent, appearance: appearanceContent, display: displayContent,
                                        sound: soundContent, network: networkContent, models: modelsContent,
                                        plugins: pluginsContent, about: aboutContent })[window.category.key]
                 }
@@ -631,20 +840,28 @@ ApplicationWindow {
         visible: window.compact
         anchors.fill: parent
         anchors.margins: 2
-        padding: 18
+        padding: 16
+        radius: 36
+        backgroundColor: settings.materials.selected === "Translucent"
+                         ? Qt.alpha(Liquid.Tokens.background, 0.85) : Liquid.Tokens.background
+        rimColor: Liquid.Tokens.surface
         ColumnLayout {
             anchors.fill: parent
             spacing: 12
             RowLayout {
                 Layout.fillWidth: true
-                spacing: 6
+                spacing: 8
+                Image {
+                    Layout.preferredWidth: 21; Layout.preferredHeight: 21
+                    source: Liquid.Tokens.icon("mark"); fillMode: Image.PreserveAspectFit
+                }
                 DisplayText {
                     Layout.fillWidth: true
                     text: "Control Centre"
                     font.pixelSize: Liquid.Tokens.headingSize
                     font.weight: Font.DemiBold
                 }
-                Liquid.IconButton { text: "Settings"; iconName: "settings"; onClicked: settings.openTarget("settings") }
+                Liquid.IconButton { text: window.customizing ? "Done" : "Customize modules"; iconName: window.customizing ? "check" : "settings"; onClicked: window.customizing = !window.customizing }
                 Liquid.IconButton { text: "Close"; iconName: "close"; onClicked: window.close() }
             }
             Rule { }
@@ -654,51 +871,110 @@ ApplicationWindow {
                 Layout.fillHeight: true
                 contentWidth: availableWidth
                 clip: true
-                ColumnLayout {
-                    id: controlBody
+                Item {
                     width: controls.availableWidth
-                    spacing: 14
-                    Loader { Layout.fillWidth: true; sourceComponent: networkContent }
-                    Rule { }
-                    Loader { Layout.fillWidth: true; sourceComponent: soundContent }
-                    Rule { }
-                    RowLayout {
+                    implicitHeight: window.customizing ? moduleEditor.implicitHeight : controlBody.implicitHeight
+                ColumnLayout {
+                    id: moduleEditor
+                    visible: window.customizing
+                    width: controls.availableWidth
+                    spacing: 6
+                    Repeater {
+                        model: settings.controlLayout.order
+                        delegate: RowLayout {
+                            required property string modelData
+                            required property int index
+                            Layout.fillWidth: true; spacing: 4
+                            CheckBox {
+                                Layout.fillWidth: true; text: window.moduleTitles[parent.modelData]
+                                checked: window.showModule(parent.modelData)
+                                onClicked: settings.changeModule(parent.modelData, "toggle")
+                            }
+                            Liquid.IconButton { text: "Move " + window.moduleTitles[parent.modelData] + " up"; iconName: "arrow-up"; available: parent.index > 0; onClicked: settings.changeModule(parent.modelData, "up") }
+                            Liquid.IconButton { text: "Move " + window.moduleTitles[parent.modelData] + " down"; iconName: "arrow-down"; available: parent.index < settings.controlLayout.order.length - 1; onClicked: settings.changeModule(parent.modelData, "down") }
+                        }
+                    }
+                    CheckBox { text: "Keep panel open"; checked: !!settings.controlLayout.pinned; onClicked: settings.changeModule("pinned", "toggle") }
+                    CheckBox { text: "Wide panel"; checked: !!settings.controlLayout.wide; onClicked: settings.changeModule("wide", "toggle") }
+                    Liquid.ActionButton { text: "Restore defaults"; iconName: "refresh"; onClicked: settings.changeModule("defaults", "restore") }
+                }
+                GridLayout {
+                    id: controlBody
+                    visible: !window.customizing
+                    columns: 1
+                    width: controls.availableWidth
+                    rowSpacing: 10
+                    GridLayout {
+                        Layout.row: window.moduleRow("connections")
+                        visible: window.showModule("connections")
                         Layout.fillWidth: true
-                        Liquid.ActionButton {
-                            Layout.fillWidth: true
-                            text: Liquid.Tokens.dark ? "Light appearance" : "Dark appearance"
-                            iconName: "appearance"
+                        columns: 2; columnSpacing: 8; rowSpacing: 8
+                        QuickTile {
+                            text: settings.connectivity.wifiAvailable ? "Wi-Fi" : "Network"
+                            detail: settings.connectivity.wifiAvailable
+                                ? (settings.connectivity.wifiEnabled ? settings.connectivity.wifiName || "On" : "Off")
+                                : settings.connectivity.name || settings.connectivity.stateLabel || "Unavailable"
+                            pictogram: "network"
+                            enabled: !!settings.connectivity.wifiAvailable || !!settings.links.networkEditor
+                            onClicked: settings.connectivity.wifiAvailable
+                                ? settings.setWifi(!settings.connectivity.wifiEnabled) : settings.openTarget("network")
+                        }
+                        QuickTile {
+                            text: "Bluetooth"; pictogram: "bluetooth"
+                            enabled: !!settings.bluetoothRadio.available
+                            detail: enabled ? (settings.bluetoothRadio.enabled ? "On" : "Off") : "No adapter"
+                            onClicked: settings.setBluetooth(!settings.bluetoothRadio.enabled)
+                        }
+                        QuickTile {
+                            text: "Focus"; pictogram: "night"
+                            enabled: !!settings.notifications.available
+                            detail: enabled ? (settings.notifications.quiet ? "Do not disturb" : "Off") : "Unavailable"
+                            onClicked: settings.setQuiet(!settings.notifications.quiet)
+                        }
+                        QuickTile {
+                            text: "Appearance"; pictogram: "appearance"
+                            detail: Liquid.Tokens.dark ? "Dark" : "Light"
                             onClicked: settings.selectScheme(Liquid.Tokens.dark ? "light" : "dark")
                         }
-                        Liquid.IconButton {
-                            text: "Display settings"; iconName: "display"
-                            onClicked: settings.openTarget("display")
-                        }
                     }
-                    SubtleText { Layout.fillWidth: true; text: (settings.materials.selected || "Solid") + " surfaces" }
-                    RowLayout {
-                        visible: !!settings.notifications.available || settings.powerAvailable
-                        Layout.fillWidth: true
-                        spacing: 10
-                        Liquid.ControlRow {
-                            visible: !!settings.notifications.available
-                            Layout.fillWidth: true
-                            title: "Do Not Disturb"
-                            iconName: "night"
-                            control: Switch {
-                                Accessible.name: "Do Not Disturb"
-                                checked: !!settings.notifications.quiet
-                                onToggled: settings.setQuiet(checked)
+                    Tile {
+                        Layout.row: window.moduleRow("brightness")
+                        visible: window.showModule("brightness") && !!settings.brightness.available
+                        implicitHeight: 66
+                        RowLayout {
+                            anchors.fill: parent; anchors.margins: 12; spacing: 8
+                            DisplayText { text: "Brightness" }
+                            Slider {
+                                id: backlight
+                                Layout.fillWidth: true; Accessible.name: "Display brightness"
+                                from: 1; to: 100; stepSize: 1
+                                value: settings.brightness.value || 1
+                                onMoved: backlightUpdate.restart()
+                                Timer { id: backlightUpdate; interval: 150; onTriggered: settings.setBrightness(Math.round(backlight.value)) }
                             }
                         }
-                        Item { Layout.fillWidth: true; visible: !settings.notifications.available }
-                        Liquid.IconButton {
-                            visible: settings.powerAvailable
-                            text: "Shut down…"
-                            iconName: "power"
-                            onClicked: confirmPower.open()
+                    }
+                    Tile {
+                        Layout.row: window.moduleRow("sound")
+                        visible: window.showModule("sound")
+                        implicitHeight: controlSound.implicitHeight + 24
+                        Loader {
+                            id: controlSound
+                            anchors.left: parent.left; anchors.right: parent.right; anchors.verticalCenter: parent.verticalCenter
+                            anchors.margins: 12; sourceComponent: soundContent
                         }
                     }
+                    RowLayout {
+                        Layout.row: window.moduleRow("actions")
+                        visible: window.showModule("actions")
+                        Layout.fillWidth: true; spacing: 8
+                        Liquid.IconButton { Layout.fillWidth: true; text: "Display settings"; iconName: "display"; onClicked: settings.openTarget("display") }
+                        Liquid.IconButton { Layout.fillWidth: true; text: "Sound output"; available: !!settings.audio.available; iconName: "audio"; onClicked: settings.openTarget("sound") }
+                        Liquid.IconButton { Layout.fillWidth: true; text: "Searchlight"; iconName: "mark"; available: !!settings.links.searchlight; onClicked: settings.openTarget("command") }
+                        Liquid.IconButton { Layout.fillWidth: true; text: "Settings"; iconName: "settings"; onClicked: settings.openTarget("settings") }
+                        Liquid.IconButton { Layout.fillWidth: true; visible: settings.powerAvailable; text: "Shut down…"; iconName: "power"; onClicked: confirmPower.open() }
+                    }
+                }
                 }
             }
             Liquid.StatusLine {
@@ -708,6 +984,28 @@ ApplicationWindow {
                 text: settings.notice.text || ""
                 kind: settings.notice.kind || "info"
             }
+        }
+    }
+
+    Repeater {
+        model: !window.compact && !window.welcome && window.visibility === Window.Windowed ? [
+            Qt.LeftEdge, Qt.RightEdge, Qt.TopEdge, Qt.BottomEdge, Qt.LeftEdge | Qt.TopEdge, Qt.RightEdge | Qt.TopEdge,
+            Qt.LeftEdge | Qt.BottomEdge, Qt.RightEdge | Qt.BottomEdge
+        ] : []
+        delegate: MouseArea {
+            required property int modelData
+            readonly property bool atLeft: !!(modelData & Qt.LeftEdge)
+            readonly property bool atRight: !!(modelData & Qt.RightEdge)
+            readonly property bool atTop: !!(modelData & Qt.TopEdge)
+            readonly property bool atBottom: !!(modelData & Qt.BottomEdge)
+            readonly property bool corner: (atLeft || atRight) && (atTop || atBottom)
+            x: atRight ? window.width - width : 0
+            y: atBottom ? window.height - height : 0
+            width: atLeft || atRight ? (corner ? 12 : 4) : window.width
+            height: atTop || atBottom ? (corner ? 12 : 4) : window.height
+            cursorShape: corner ? ((atLeft && atTop) || (atRight && atBottom) ? Qt.SizeFDiagCursor : Qt.SizeBDiagCursor)
+                                : atLeft || atRight ? Qt.SizeHorCursor : Qt.SizeVerCursor
+            onPressed: window.startSystemResize(modelData)
         }
     }
 

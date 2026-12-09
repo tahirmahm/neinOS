@@ -12,7 +12,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from services import (DisplayPreview, Preferences, ServiceError, SINK, application_links, command,
-                      can_power_off, display_outputs, fallback_materials, materials, network,
+                      backlight, bluetooth, can_power_off, control_layout, display_outputs, fallback_materials, materials, network,
                       notifications, product_version, sound)
 
 
@@ -34,6 +34,8 @@ def run_ui(mode, section):
         screensChanged = Signal()
         soundChanged = Signal()
         networkChanged = Signal()
+        bluetoothChanged = Signal()
+        backlightChanged = Signal()
         notificationsChanged = Signal()
         powerChanged = Signal()
         materialsChanged = Signal()
@@ -53,6 +55,8 @@ def run_ui(mode, section):
             self._screens = []
             self._sound = {}
             self._network = {}
+            self._bluetooth = {}
+            self._backlight = {}
             self._notifications = {}
             self._power = False
             self._materials = fallback_materials()
@@ -150,6 +154,10 @@ def run_ui(mode, section):
                 self._supply("sound", sound, "_sound", self.soundChanged)
             if "network-write" not in self.jobs:
                 self._supply("network", network, "_network", self.networkChanged)
+            if mode == "control" and "bluetooth-write" not in self.jobs:
+                self._supply("bluetooth", bluetooth, "_bluetooth", self.bluetoothChanged)
+            if mode == "control" and "backlight-write" not in self.jobs:
+                self._supply("backlight", backlight, "_backlight", self.backlightChanged)
             if mode == "control" and "notifications-write" not in self.jobs:
                 self._supply("notifications", notifications, "_notifications", self.notificationsChanged)
 
@@ -176,6 +184,14 @@ def run_ui(mode, section):
         @Property("QVariantMap", notify=networkChanged)
         def connectivity(self):
             return self._network
+
+        @Property("QVariantMap", notify=bluetoothChanged)
+        def bluetoothRadio(self):
+            return self._bluetooth
+
+        @Property("QVariantMap", notify=backlightChanged)
+        def brightness(self):
+            return self._backlight
 
         @Property("QVariantMap", notify=notificationsChanged)
         def notifications(self):
@@ -213,6 +229,17 @@ def run_ui(mode, section):
         def account(self):
             return getpass.getuser()
 
+        @Property(QUrl, notify=prefsChanged)
+        def wallpaper(self):
+            path = self._prefs.get("wallpaper")
+            if isinstance(path, str) and Path(path).is_absolute() and Path(path).is_file():
+                return QUrl.fromLocalFile(path)
+            design = Path(__file__).resolve().parents[1] / "design"
+            for name in ("kern-alpine.png", "wallpaper.jpg"):
+                if (design / name).is_file():
+                    return QUrl.fromLocalFile(str(design / name))
+            return QUrl()
+
         @Property(str, constant=True)
         def version(self):
             return product_version()
@@ -227,6 +254,53 @@ def run_ui(mode, section):
             except (OSError, ServiceError) as error:
                 self._announce(str(error), "error")
                 return False
+
+        @Property("QVariantMap", notify=prefsChanged)
+        def controlLayout(self):
+            return control_layout(self._prefs)
+
+        @Slot(str, str)
+        def changeModule(self, name, action):
+            def change(data):
+                panel = control_layout(data)
+                order, hidden = panel["order"], panel["hidden"]
+                if name in order:
+                    index = order.index(name)
+                    if action == "up" and index > 0:
+                        order[index - 1], order[index] = order[index], order[index - 1]
+                    elif action == "down" and index < len(order) - 1:
+                        order[index + 1], order[index] = order[index], order[index + 1]
+                    elif action == "toggle":
+                        if name in hidden:
+                            hidden.remove(name)
+                        else:
+                            hidden.append(name)
+                elif name in ("pinned", "wide") and action == "toggle":
+                    panel[name] = not panel[name]
+                elif name == "defaults" and action == "restore":
+                    panel = control_layout({})
+                data["controlCentre"] = panel
+            self._persist(change)
+
+        @Slot(str, int)
+        def chooseDock(self, key, value):
+            allowed = {"size": (0, 40, 48, 56, 68), "spacing": (0, 4, 8, 12, 16, 20),
+                       "position": (0, 1, 2), "magnify": (0, 1), "autoHide": (0, 1)}
+            if key not in allowed or value not in allowed[key]:
+                return
+            def change(data):
+                saved = data.get("dock")
+                dock = dict(saved) if isinstance(saved, dict) else {}
+                if key == "position":
+                    dock[key] = ("left", "center", "right")[value]
+                elif key in ("magnify", "autoHide"):
+                    dock[key] = bool(value)
+                elif value:
+                    dock[key] = value
+                else:
+                    dock.pop(key, None)
+                data["dock"] = dock
+            self._persist(change)
 
         @Slot(str)
         def selectScheme(self, name):
@@ -329,6 +403,21 @@ def run_ui(mode, section):
                 self._system_change("network-write", ["nmcli", "radio", "wifi", "on" if value else "off"])
 
         @Slot(bool)
+        def setBluetooth(self, value):
+            if self._bluetooth.get("available"):
+                self._system_change("bluetooth-write", ["bluetoothctl", "power", "on" if value else "off"])
+
+        @Slot(int)
+        def setBrightness(self, percent):
+            if self._backlight.get("available") and 0 <= percent <= 100:
+                # logind authorizes active local sessions and owns sysfs writes.
+                value = max(1, round(self._backlight["max"] * percent / 100))
+                self._system_change("backlight-write", [
+                    "busctl", "--system", "call", "org.freedesktop.login1",
+                    "/org/freedesktop/login1/session/auto", "org.freedesktop.login1.Session",
+                    "SetBrightness", "ssu", "backlight", self._backlight["device"], str(value)])
+
+        @Slot(bool)
         def setQuiet(self, value):
             if self._notifications.get("available"):
                 self._system_change("notifications-write", ["makoctl", "mode", "-a" if value else "-r", "do-not-disturb"])
@@ -343,10 +432,13 @@ def run_ui(mode, section):
             commands = {
                 "network": ["nm-connection-editor"],
                 "models": ["neinos-intelligence", "models"],
+                "kern-models": ["neinos-searchlight", "models"],
+                "command": ["neinos-searchlight"],
                 "plugins": ["neinos-plugins"],
                 "settings": ["neinos-system"],
                 "display": ["neinos-system", "settings", "display"],
                 "appearance": ["neinos-system", "settings", "appearance"],
+                "sound": ["neinos-system", "settings", "sound"],
             }
             if name not in commands:
                 return
@@ -376,7 +468,7 @@ def run_ui(mode, section):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("mode", nargs="?", choices=("settings", "control", "setup"), default="settings")
-    parser.add_argument("section", nargs="?", default="appearance")
+    parser.add_argument("section", nargs="?", default="system")
     parser.add_argument("--display-watchdog", help=argparse.SUPPRESS)
     args = parser.parse_args()
     if args.display_watchdog:

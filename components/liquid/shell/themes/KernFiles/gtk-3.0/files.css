@@ -1,0 +1,16 @@
+.thunar {
+    color: @kern_text;
+    background-color: @kern_canvas;
+    font-family: Inter, "DejaVu Sans", sans-serif;
+}
+.thunar toolbar, .thunar menubar, .thunar statusbar { background: @kern_chrome; }
+.thunar toolbar { padding: 5px 8px; border-bottom: 1px solid @kern_rule; }
+.thunar toolbar button { border-radius: 9px; }
+.thunar .sidebar, .thunar .sidebar .view { color: @kern_text; background-color: @kern_rail; }
+.thunar .sidebar .view { padding: 6px; }
+.thunar .view { color: @kern_text; background-color: @kern_canvas; }
+.thunar .view:selected, .thunar .sidebar .view:selected {
+    color: #0b0b0b;
+    background-color: #ffd200;
+    border-radius: 7px;
+}

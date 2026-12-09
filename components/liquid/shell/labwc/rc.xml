@@ -19,7 +19,8 @@
   <windowSwitcher show="yes" preview="no" outlines="yes" allWorkspaces="yes"/>
   <keyboard>
     <default/>
-    <keybind key="W-space"><action name="Execute" command="neinos-shell activate palette"/></keybind>
+    <keybind key="W-space"><action name="Execute" command="neinos-shell activate searchlight"/></keybind>
+    <keybind key="W-k"><action name="Execute" command="neinos-shell activate searchlight"/></keybind>
     <keybind key="W-a"><action name="Execute" command="neinos-shell launcher"/></keybind>
     <keybind key="W-Tab"><action name="ShowMenu" menu="client-list-combined-menu"/></keybind>
     <keybind key="W-period"><action name="Execute" command="neinos-shell control"/></keybind>
@@ -38,8 +39,8 @@
   </keyboard>
   <windowRules>
     <windowRule identifier="org.neinos.ControlCentre" matchOnce="yes">
-      <action name="MoveToEdge" direction="right"/>
-      <action name="MoveToEdge" direction="up"/>
+      <action name="MoveToEdge" direction="right" snapWindows="no"/>
+      <action name="MoveToEdge" direction="up" snapWindows="no"/>
     </windowRule>
   </windowRules>
   <mouse><default/></mouse>

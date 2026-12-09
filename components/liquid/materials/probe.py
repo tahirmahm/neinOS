@@ -9,7 +9,7 @@ import shutil
 import subprocess
 
 
-_PROFILES = ("Auto", "Liquid", "Frost", "Solid")
+_PROFILES = ("Auto", "Liquid", "Frost", "Translucent", "Solid")
 _BLUR_GLOBALS = {"ext_background_effect_manager_v1", "org_kde_kwin_blur_manager"}
 _GLOBAL_LINE = re.compile(r"^[ \t]*interface: '([a-z0-9_]+)',[ \t]+version: ", re.MULTILINE)
 
@@ -64,6 +64,8 @@ def report(environ=None):
         "This desktop has no client adapter for its advertised backdrop blur."
         if advertised else "Compositor backdrop blur is unavailable on this desktop."
     )
+    alpha = session == "wayland" and compositor == "labwc"
+    active = "Translucent" if alpha and requested in {"Auto", "Translucent"} else "Solid"
     # A registry global is protocol evidence. No installed Sprint III surface
     # is wired to that protocol, and there is no verified distortion renderer.
     return {
@@ -72,12 +74,17 @@ def report(environ=None):
         "compositor": compositor,
         "renderer": renderer,
         "requested": requested,
-        "selected": "Solid",
-        "active": "Solid",
+        "selected": active,
+        "active": active,
         "profiles": {
-            "Auto": {"available": True, "reason": "Solid is active on this desktop."},
+            "Auto": {"available": True, "reason": f"{active} is active on this desktop."},
             "Liquid": {"available": False, "reason": "Compositor refraction is unavailable on this desktop."},
             "Frost": {"available": False, "reason": frost_reason},
+            "Translucent": {
+                "available": alpha,
+                "reason": "Composited alpha on native shell surfaces." if alpha else
+                          "Requires the native labwc Wayland session.",
+            },
             "Solid": {"available": True, "reason": "Opaque surfaces with consistent contrast."},
         },
         "blur_protocols": advertised,

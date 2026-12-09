@@ -63,3 +63,9 @@ executable plugins, agent-controlled browsing, consequential external
 actions and remote Core listeners are disabled. The human Firefox profile
 has separate desktop launch semantics. Loopback scope is necessary for the
 local provider and does not by itself authenticate that provider.
+
+## KERN evaluator and managed publications
+
+Searchlight treats model output as untrusted input. The trusted compiler accepts a bounded typed expression graph. It lowers parsed expressions through an explicit allowlist. Qt renders installed components and binds primitive values. A fresh worker loads installed code before reading its request, closes inherited descriptors, drops privileges available through exec and applies a libseccomp default-deny syscall policy. Requests and results travel through bounded pipes. CPU, address space and wall-clock limits bound each invocation. Failure to establish this boundary aborts the calculation. The native GUI, provider launcher, database and authenticated human remain trusted. Other same-UID applications and the older Core service retain the Sprint III boundaries above.
+
+Managed Objective-to-Objective subscriptions pin exact source and target bindings, program semantics, budgets and expiry. The SQLite transaction checks the grant, observed revisions and active attempt before committing results. Published managed values have a different reuse scope from private literal-input records. Files managed by other processes, external APIs and executables have different consistency and authority requirements. [Runtime acceptance checks](components/kern/tests/test_maintenance.py) · [Evaluator boundary tests](components/kern/tests/test_sandbox.py)

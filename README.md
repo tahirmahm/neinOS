@@ -1,5 +1,7 @@
 # neinOS 0.3 Sprint III
 
+Sprint IV development, model selection, ARM64 staging and evidence are tracked in [KERN](SPRINT_IV.md).
+
 Sprint III closes at the engineering checkpoint on `sprint3/checkpoint`. It preserves the verified Delta ARM64 foundation, local Intelligence, Workflows, DELTA, persistence and delivery tooling. The founder rejected the visual implementation and PR #12 remains a draft.
 
 - [Engineering handover](docs/sprint3-handover.md)

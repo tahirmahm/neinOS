@@ -1,0 +1,342 @@
+{
+  "initial": {
+    "id": "48b42e2244eb4504a7d2b1f4430f114b",
+    "prompt": "Weekly exhibition print run",
+    "program": {
+      "version": 1,
+      "title": "Weekly exhibition print run",
+      "fields": [
+        {
+          "default": 5,
+          "id": "s1_n1_in_days",
+          "kind": "number",
+          "label": "Days"
+        },
+        {
+          "default": 28,
+          "id": "s1_n2_in_pages",
+          "kind": "number",
+          "label": "Pages per day"
+        },
+        {
+          "default": 7,
+          "id": "s2_n2_in_price",
+          "kind": "number",
+          "label": "Price per sheet"
+        }
+      ],
+      "outputs": [
+        {
+          "args": [
+            "s1_n1_in_days",
+            "s1_n2_in_pages"
+          ],
+          "id": "s1_n3_out_weekly_pages",
+          "label": "Weekly pages",
+          "op": "multiply"
+        },
+        {
+          "args": [
+            "s1_n3_out_weekly_pages",
+            "s2_n2_in_price"
+          ],
+          "id": "s2_n3_out_budget",
+          "label": "Printing budget",
+          "op": "multiply"
+        }
+      ]
+    },
+    "created_at": "2026-12-09T08:03:09.270174+00:00",
+    "updated_at": "2026-12-09T08:03:09.270174+00:00",
+    "state": "ready",
+    "revision": 1,
+    "capability": {
+      "id": "48b42e2244eb4504a7d2b1f4430f114b",
+      "version": 1,
+      "program_sha256": "8c487423a3184611ad1ad48dae33fb3693bffe253387df19017f14fd15db627b"
+    },
+    "values": {
+      "s1_n1_in_days": 5,
+      "s1_n2_in_pages": 28,
+      "s2_n2_in_price": 7
+    },
+    "results": {
+      "s1_n3_out_weekly_pages": 140,
+      "s2_n3_out_budget": 980
+    },
+    "evaluator": "vektor-sis1/1",
+    "provenance": {
+      "sources": [
+        {
+          "id": "d9fde5cffef14b22bb710b8a9fd32ce4",
+          "revision": 1,
+          "title": "Thesis Reading Planner",
+          "snapshot_sha256": "082da9c331c08f03903449b06f870fb457c7467b1349bf3f11a18669791eb831",
+          "capability": {
+            "id": "d9fde5cffef14b22bb710b8a9fd32ce4",
+            "program_sha256": "1a325e2e51d771b4f381ca2ba8e039e6a5f3e7293af6a4159e396514113f193e",
+            "version": 1
+          },
+          "nodes": {
+            "in_days": "s1_n1_in_days",
+            "in_pages": "s1_n2_in_pages",
+            "out_weekly_pages": "s1_n3_out_weekly_pages"
+          }
+        },
+        {
+          "id": "668ffcb2d9b54b8aa2f9a2193c206985",
+          "revision": 2,
+          "title": "Photo Exhibition Budgeting",
+          "snapshot_sha256": "6e037a8daa9a6e511610e11a52dc4b04851d44608306e7b269c98076ffc570bc",
+          "capability": {
+            "id": "668ffcb2d9b54b8aa2f9a2193c206985",
+            "program_sha256": "c9a75fd2a68cd4a84e8e65e57b980c1d9fd6d764108fb979875d843ef9e519c6",
+            "version": 1
+          },
+          "nodes": {
+            "in_shares": "s1_n3_out_weekly_pages",
+            "in_price": "s2_n2_in_price",
+            "out_budget": "s2_n3_out_budget"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from_objective": "d9fde5cffef14b22bb710b8a9fd32ce4",
+          "output": "out_weekly_pages",
+          "to_objective": "668ffcb2d9b54b8aa2f9a2193c206985",
+          "field": "in_shares"
+        }
+      ],
+      "nodes": {
+        "s1_n1_in_days": {
+          "dependencies": [],
+          "evaluated_revision": 1,
+          "value_sha256": "ef2d127de37b942baad06145e54b0c619a1f22327b2ebbcfbec78f5564afe39d",
+          "validity_sha256": "f05ff62c1903cc63547d85fe325ed9f19336520e116c29817beef650f6157db6"
+        },
+        "s1_n2_in_pages": {
+          "dependencies": [],
+          "evaluated_revision": 1,
+          "value_sha256": "59e19706d51d39f66711c2653cd7eb1291c94d9b55eb14bda74ce4dc636d015a",
+          "validity_sha256": "3b7d2613d79183ba7bb4c9bcc8ec058b38b5974ea18b4b7492e278eb40cdd011"
+        },
+        "s2_n2_in_price": {
+          "dependencies": [],
+          "evaluated_revision": 1,
+          "value_sha256": "7902699be42c8a8e46fbbb4501726517e86b22c56a189f7625a6da49081b2451",
+          "validity_sha256": "314cda234e830d24e52989e699ab82614a0729d3ef3624acba983d5a7e081b36"
+        },
+        "s1_n3_out_weekly_pages": {
+          "dependencies": [
+            "s1_n1_in_days",
+            "s1_n2_in_pages"
+          ],
+          "evaluated_revision": 1,
+          "value_sha256": "dbae772db29058a88f9bd830e957c695347c41b6162a7eb9a9ea13def34be56b",
+          "validity_sha256": "a8de537da627d0cebb29b40d5cf0259f8ac9e46fd163e4bc0b3c6d9856fd9ebc"
+        },
+        "s2_n3_out_budget": {
+          "dependencies": [
+            "s1_n3_out_weekly_pages",
+            "s2_n2_in_price"
+          ],
+          "evaluated_revision": 1,
+          "value_sha256": "38879b6376fbabdc8fbfb85f6b11a296aca6de14093a54881b73528b62848d8c",
+          "validity_sha256": "1fece9c3970fd23ee9ac4c97a44e0e548a77113d1ad4166db5e0190d00c5cec7"
+        }
+      }
+    },
+    "trace": {
+      "changed_fields": [
+        "s1_n1_in_days",
+        "s1_n2_in_pages",
+        "s2_n2_in_price"
+      ],
+      "recomputed": [
+        "s2_n3_out_budget"
+      ],
+      "reused": [],
+      "shared": {
+        "s1_n3_out_weekly_pages": {
+          "producer": "d9fde5cffef14b22bb710b8a9fd32ce4",
+          "revision": 1
+        }
+      },
+      "dispatches": 1
+    }
+  },
+  "edited": {
+    "capability": {
+      "id": "48b42e2244eb4504a7d2b1f4430f114b",
+      "program_sha256": "8c487423a3184611ad1ad48dae33fb3693bffe253387df19017f14fd15db627b",
+      "version": 1
+    },
+    "created_at": "2026-12-09T08:03:09.270174+00:00",
+    "evaluator": "vektor-sis1/1",
+    "id": "48b42e2244eb4504a7d2b1f4430f114b",
+    "program": {
+      "fields": [
+        {
+          "default": 5,
+          "id": "s1_n1_in_days",
+          "kind": "number",
+          "label": "Days"
+        },
+        {
+          "default": 28,
+          "id": "s1_n2_in_pages",
+          "kind": "number",
+          "label": "Pages per day"
+        },
+        {
+          "default": 7,
+          "id": "s2_n2_in_price",
+          "kind": "number",
+          "label": "Price per sheet"
+        }
+      ],
+      "outputs": [
+        {
+          "args": [
+            "s1_n1_in_days",
+            "s1_n2_in_pages"
+          ],
+          "id": "s1_n3_out_weekly_pages",
+          "label": "Weekly pages",
+          "op": "multiply"
+        },
+        {
+          "args": [
+            "s1_n3_out_weekly_pages",
+            "s2_n2_in_price"
+          ],
+          "id": "s2_n3_out_budget",
+          "label": "Printing budget",
+          "op": "multiply"
+        }
+      ],
+      "title": "Weekly exhibition print run",
+      "version": 1
+    },
+    "prompt": "Weekly exhibition print run",
+    "provenance": {
+      "links": [
+        {
+          "field": "in_shares",
+          "from_objective": "d9fde5cffef14b22bb710b8a9fd32ce4",
+          "output": "out_weekly_pages",
+          "to_objective": "668ffcb2d9b54b8aa2f9a2193c206985"
+        }
+      ],
+      "nodes": {
+        "s1_n1_in_days": {
+          "dependencies": [],
+          "evaluated_revision": 2,
+          "value_sha256": "2c624232cdd221771294dfbb310aca000a0df6ac8b66b696d90ef06fdefb64a3",
+          "validity_sha256": "feabc2d84cac8067215c929376dfde6a3a3f203b9e7351996f5a6d8365f07fa4"
+        },
+        "s1_n2_in_pages": {
+          "dependencies": [],
+          "evaluated_revision": 1,
+          "validity_sha256": "3b7d2613d79183ba7bb4c9bcc8ec058b38b5974ea18b4b7492e278eb40cdd011",
+          "value_sha256": "59e19706d51d39f66711c2653cd7eb1291c94d9b55eb14bda74ce4dc636d015a"
+        },
+        "s2_n2_in_price": {
+          "dependencies": [],
+          "evaluated_revision": 1,
+          "validity_sha256": "314cda234e830d24e52989e699ab82614a0729d3ef3624acba983d5a7e081b36",
+          "value_sha256": "7902699be42c8a8e46fbbb4501726517e86b22c56a189f7625a6da49081b2451"
+        },
+        "s1_n3_out_weekly_pages": {
+          "dependencies": [
+            "s1_n1_in_days",
+            "s1_n2_in_pages"
+          ],
+          "evaluated_revision": 2,
+          "value_sha256": "84a5092e4a5b6fe968fd523fb2fc917dbffae44105f82b6b94c8ed5b9a800223",
+          "validity_sha256": "4ddf6e7fff79a877b024fa7bcba9208e4efaf9de8ff127f709114f73500436e1"
+        },
+        "s2_n3_out_budget": {
+          "dependencies": [
+            "s1_n3_out_weekly_pages",
+            "s2_n2_in_price"
+          ],
+          "evaluated_revision": 2,
+          "value_sha256": "a2258ffaf9a1490a7a7a01c282b1fe03224a2952b119c3f32b1de4739407cd58",
+          "validity_sha256": "ae87b067a1eb16efb98b42e9851dadc9a34270c0f1cef9e7c75582a6487787ff"
+        }
+      },
+      "sources": [
+        {
+          "capability": {
+            "id": "d9fde5cffef14b22bb710b8a9fd32ce4",
+            "program_sha256": "1a325e2e51d771b4f381ca2ba8e039e6a5f3e7293af6a4159e396514113f193e",
+            "version": 1
+          },
+          "id": "d9fde5cffef14b22bb710b8a9fd32ce4",
+          "nodes": {
+            "in_days": "s1_n1_in_days",
+            "in_pages": "s1_n2_in_pages",
+            "out_weekly_pages": "s1_n3_out_weekly_pages"
+          },
+          "revision": 1,
+          "snapshot_sha256": "082da9c331c08f03903449b06f870fb457c7467b1349bf3f11a18669791eb831",
+          "title": "Thesis Reading Planner"
+        },
+        {
+          "capability": {
+            "id": "668ffcb2d9b54b8aa2f9a2193c206985",
+            "program_sha256": "c9a75fd2a68cd4a84e8e65e57b980c1d9fd6d764108fb979875d843ef9e519c6",
+            "version": 1
+          },
+          "id": "668ffcb2d9b54b8aa2f9a2193c206985",
+          "nodes": {
+            "in_price": "s2_n2_in_price",
+            "in_shares": "s1_n3_out_weekly_pages",
+            "out_budget": "s2_n3_out_budget"
+          },
+          "revision": 2,
+          "snapshot_sha256": "6e037a8daa9a6e511610e11a52dc4b04851d44608306e7b269c98076ffc570bc",
+          "title": "Photo Exhibition Budgeting"
+        }
+      ]
+    },
+    "results": {
+      "s1_n3_out_weekly_pages": 224,
+      "s2_n3_out_budget": 1568
+    },
+    "revision": 2,
+    "state": "ready",
+    "trace": {
+      "changed_fields": [
+        "s1_n1_in_days"
+      ],
+      "recomputed": [
+        "s1_n3_out_weekly_pages",
+        "s2_n3_out_budget"
+      ],
+      "reused": [],
+      "shared": {},
+      "dispatches": 1
+    },
+    "updated_at": "2026-12-09T08:03:09.425153+00:00",
+    "values": {
+      "s1_n1_in_days": 8,
+      "s1_n2_in_pages": 28,
+      "s2_n2_in_price": 7
+    }
+  },
+  "link": {
+    "from_objective": "d9fde5cffef14b22bb710b8a9fd32ce4",
+    "output": "out_weekly_pages",
+    "to_objective": "668ffcb2d9b54b8aa2f9a2193c206985",
+    "field": "in_shares"
+  },
+  "model": "disabled",
+  "reviewed_input_corrections": {
+    "1": {
+      "Price per sheet": 7
+    }
+  }
+}

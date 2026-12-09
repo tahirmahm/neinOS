@@ -1,0 +1,28 @@
+# neinOS 0.4 KERN
+
+The integration branch starts at the official [Sprint III checkpoint](docs/sprint3-handover.md). Searchlight compiles a natural-language request into typed executable software, exposes its formulas for review and opens a native editable workspace. Saved Objectives execute through a constrained local worker. Open the Objective library to compose, extend or manage saved functionality. KERN Models manages synthesis independently of the Sprint III Intelligence provider.
+
+The complete founder directive and original review images are available under `docs/kern/neinOS-KERN-handoff/` in each campaign worktree. The SHA-256 manifest and provenance are tracked in [Design references](docs/kern/design-references.md). See the [architecture](docs/kern/architecture.md), [runtime contracts](contracts/sprint4.md), [model catalog and runtime](components/kern/MODELS.md) and [independent acceptance procedure](components/verification/kern/README.md).
+
+## Internal ARM64 candidates
+
+Use a fresh destination for each stage, build and VM run. The donor is the Sprint III revision 2 disk at SHA-256 `9eb294570c575ae66871d14a368c50917808766b00bacd2638025706323fb6b9`. Its installed ARM64 runtime is verified again during refresh. The KERN stage reinstalls the checkpoint's current native applications and user service.
+
+```sh
+packaging/stage-kern-runtime.sh core build/kern-core-stage
+components/foundation/build-kern-arm64.sh build/sprint3.qcow2 \
+  build/kern-core-stage build/neinos-0.4-kern-core-arm64.qcow2 build/core-refresh
+
+packaging/stage-kern-runtime.sh complete build/kern-complete-stage qwen3.5-2b \
+  build/Qwen3.5-2B-Q4_K_M.gguf
+components/foundation/build-kern-arm64.sh build/sprint3.qcow2 \
+  build/kern-complete-stage build/neinos-0.4-kern-complete-arm64.qcow2 build/complete-refresh
+```
+
+The example chooses the 2B **trial candidate**. To evaluate the smaller candidate, use catalog ID `qwen3.5-0.8b` and its matching Q4_K_M file. Staging verifies model bytes against the pinned catalog and license. Complete stages exactly one automatically selected local model. Core stages the same runtime and native manager without model weights. Use the existing [ARM64 UEFI and QA runner](components/foundation/SPRINT_III.md) to boot a disposable writable child. The default QA command attaches no NIC. The source-built Sprint III path remains available separately.
+
+## Research and review status
+
+The independent engineering evidence records incorrect model outputs alongside correct ones. A structural validation pass is distinct from a correct answer to the user's request. The interactive draft displays actual formulas and supports comparison with expected values. [Host trials](components/verification/kern/evidence/host-worksheet/observations.md) · [Sprint III regression rerun](evidence/sprint4/checkpoint-regressions.json)
+
+The experimental compositor and exact ARM64 image results determine the remaining gates. Founder visual approval and M1 UTM testing are pending. Internal media carry their own source revision and SHA-256.

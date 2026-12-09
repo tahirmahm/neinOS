@@ -13,6 +13,13 @@ fi
 tar --extract --file "$seed/runtime.tar" --directory / --no-same-owner
 test -x /usr/bin/neinosd
 test -x /usr/bin/neinos-shell
+if [ -f "$seed/kern" ]; then
+    printf '%s  %s\n' 2ce14ca8419467b2af6a9349c6d3c092b5cf633fa6a7fb30f5c38be899bee725 /usr/bin/neinosd | sha256sum --check
+    test -x /usr/bin/neinos-searchlight
+    test -x /usr/lib/neinos/llama/llama-server
+    test -r /usr/share/neinos-kern/release.json
+    /usr/bin/python3 -I -c 'import ctypes, sqlite3; ctypes.CDLL("libseccomp.so.2")'
+fi
 if [ -f "$seed/sprint3" ]; then
     test -x /usr/bin/neinos-system
     test -x /usr/lib/neinos/llama/llama-server
