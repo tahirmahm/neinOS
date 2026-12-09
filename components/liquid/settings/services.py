@@ -23,11 +23,11 @@ class ServiceError(RuntimeError):
     """An understandable failure from an explicit local setting change."""
 
 
-def command(*args):
+def command(*args, timeout=TIMEOUT):
     environment = dict(os.environ, LC_ALL="C")
     try:
         operation = subprocess.run(args, env=environment, text=True, capture_output=True,
-                                   timeout=TIMEOUT, check=True)
+                                   timeout=timeout, check=True)
     except (OSError, UnicodeError, subprocess.SubprocessError) as error:
         raise ServiceError(f"{args[0]} could not complete this request.") from error
     return operation.stdout
@@ -115,7 +115,14 @@ def fallback_materials():
 
 def materials():
     try:
-        result = json.loads(command("neinos-materials"))
+        try:
+            raw = command("neinos-materials")
+        except ServiceError as error:
+            if not isinstance(error.__cause__, subprocess.TimeoutExpired):
+                raise
+            # The first read may overlap cold compositor or Qt initialization.
+            raw = command("neinos-materials", timeout=15)
+        result = json.loads(raw)
         profiles = result["profiles"]
         if (result.get("selected") in ("Solid", "Translucent", "Frost", "Liquid") and
                 all(type(profiles[name]["available"]) is bool and
