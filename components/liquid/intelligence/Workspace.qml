@@ -9,13 +9,24 @@ ApplicationWindow {
     id: window
     visible: true
     width: Math.min(intelligence.initialView === "command" ? 680 : 800, Screen.desktopAvailableWidth - 32)
-    height: Math.min(intelligence.initialView === "command" ? 440 : 600, Screen.desktopAvailableHeight - 36)
+    // Wayland may report the whole output as available. Reserve space for the
+    // desktop's bars and server-side decoration at fractional output scales.
+    height: Math.min(intelligence.initialView === "command" ? 440 : 600,
+                     Math.max(minimumHeight, Math.floor(Screen.height * 0.74)))
     minimumWidth: 480
     minimumHeight: 360
     color: Liquid.Tokens.background
     title: "Intelligence"
     font.family: Liquid.Tokens.fontFamily
     font.pixelSize: Liquid.Tokens.bodySize
+    palette.window: Liquid.Tokens.background
+    palette.base: Liquid.Tokens.surface
+    palette.windowText: Liquid.Tokens.text
+    palette.text: Liquid.Tokens.text
+    palette.button: Liquid.Tokens.surface
+    palette.buttonText: Liquid.Tokens.text
+    palette.highlight: Liquid.Tokens.focus
+    palette.highlightedText: Liquid.Tokens.surface
 
     onClosing: function(event) {
         if (intelligence.installing) {
