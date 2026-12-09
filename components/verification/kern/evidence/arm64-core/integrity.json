@@ -1,0 +1,63 @@
+{
+  "file": "core-graphics-internal.qcow2",
+  "bytes": 976420864,
+  "virtual_bytes": 17179869184,
+  "sha256_before_boot": "44c9bdc437820d97f6e10bde6216d72d6af02915a1f01fff5edeca7df58496cb",
+  "sha256_after_shutdown": "44c9bdc437820d97f6e10bde6216d72d6af02915a1f01fff5edeca7df58496cb",
+  "backing_files": [],
+  "qemu_img_check": [
+    "No errors were found on the image.",
+    "41590/262144 = 15.87% allocated, 97.55% fragmented, 96.48% compressed clusters",
+    "Image end offset: 976420864"
+  ],
+  "boot_child_check": [
+    "No errors were found on the image.",
+    "405/262144 = 0.15% allocated, 36.79% fragmented, 0.00% compressed clusters",
+    "Image end offset: 27525120"
+  ],
+  "firmware_sha256": "86493b7dc94bb917347116c600e7e94c12ee9b295aef990bed00a101237e0d69",
+  "model_catalog_dir": "/usr/share/neinos-kern/models",
+  "boot": {
+    "qemu": "qemu-system-aarch64",
+    "arguments": [
+      "-machine",
+      "virt,gic-version=3",
+      "-accel",
+      "tcg,tb-size=512",
+      "-cpu",
+      "max,sve=off,sme=off",
+      "-smp",
+      "4",
+      "-m",
+      "4096",
+      "-bios",
+      "/workspace/work/pkg/root/usr/share/qemu-efi-aarch64/QEMU_EFI.fd",
+      "-nodefaults",
+      "-no-reboot",
+      "-device",
+      "virtio-gpu-pci",
+      "-display",
+      "none",
+      "-device",
+      "qemu-xhci",
+      "-device",
+      "usb-kbd",
+      "-device",
+      "usb-tablet",
+      "-drive",
+      "if=none,id=system,format=qcow2,file=/workspace/work/core-normal/child.qcow2",
+      "-device",
+      "virtio-blk-pci,drive=system,bootindex=0",
+      "-nic",
+      "none",
+      "-qmp",
+      "unix:/workspace/work/core-normal/boot/qmp.sock,server=on,wait=off",
+      "-chardev",
+      "socket,id=serial,path=/workspace/work/core-normal/boot/tty.sock,server=on,wait=off,logfile=/workspace/work/core-normal/boot/serial.log",
+      "-serial",
+      "chardev:serial"
+    ],
+    "host_nice": 19,
+    "source": "read actual running emulator argv from /proc"
+  }
+}
