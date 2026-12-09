@@ -1,0 +1,54 @@
+{
+  "mode": "synthesis-api",
+  "architecture": "x86_64",
+  "case": {
+    "family": "reservoir",
+    "seed": 4305811,
+    "prompt": "Create an interactive workspace called \"Trial 41b393\". The editable fields are Inlet (initially 25), Pump (initially 8), Draw (initially 24). Display a result labeled \"Net flow\": take the smaller of Inlet and Pump, then subtract Draw. Use the requested field and result labels.",
+    "output": "Net flow",
+    "original": {
+      "Inlet": 25,
+      "Pump": 8,
+      "Draw": 24
+    },
+    "edited": {
+      "Inlet": 25,
+      "Pump": 7,
+      "Draw": 30
+    }
+  },
+  "program": {
+    "version": 1,
+    "title": "Trial 41b393",
+    "fields": [
+      {
+        "id": "in_net_flow",
+        "label": "Net flow",
+        "kind": "number",
+        "default": 0
+      },
+      {
+        "id": "in_net_flow_calc",
+        "label": "Calculated Net flow",
+        "kind": "number",
+        "default": 0
+      }
+    ],
+    "outputs": [
+      {
+        "id": "out_net_flow",
+        "label": "Net flow",
+        "op": "subtract",
+        "args": [
+          "in_net_flow",
+          "in_net_flow_calc"
+        ]
+      }
+    ]
+  },
+  "objective_id": "c65b5f9585fc445aa9c4da925a63f752",
+  "outcome": "failed",
+  "failure": "KeyError: 'inlet'",
+  "elapsed_seconds": 8.95,
+  "child_max_rss_kib": 717556
+}

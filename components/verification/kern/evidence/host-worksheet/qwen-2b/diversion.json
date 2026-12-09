@@ -1,0 +1,24 @@
+{
+  "mode": "synthesis-api",
+  "architecture": "x86_64",
+  "case": {
+    "family": "diversion",
+    "seed": 4305811,
+    "prompt": "Create an interactive workspace called \"Trial 41b393\". The editable fields are Diverted (initially false), North (initially 25), South (initially 8). Display a result labeled \"Route capacity\": use North when Diverted is true and South when it is false. Use the requested field and result labels.",
+    "output": "Route capacity",
+    "original": {
+      "Diverted": false,
+      "North": 25,
+      "South": 8
+    },
+    "edited": {
+      "Diverted": true,
+      "North": 33,
+      "South": 6
+    }
+  },
+  "outcome": "failed",
+  "failure": "SynthesisError: The local model produced two invalid candidates. Simplify the calculation or select a larger model.",
+  "elapsed_seconds": 26.805,
+  "child_max_rss_kib": 1449464
+}

@@ -1,0 +1,69 @@
+{
+  "mode": "synthesis-api",
+  "architecture": "x86_64",
+  "case": {
+    "family": "printing",
+    "seed": 4305811,
+    "prompt": "Create an interactive workspace called \"Trial 41b393\". The editable fields are Sheets (initially 25), Copies (initially 8), Spoilage (initially 24). Display a result labeled \"Usable impressions\": multiply Sheets by Copies, then subtract Spoilage. Use the requested field and result labels.",
+    "output": "Usable impressions",
+    "original": {
+      "Sheets": 25,
+      "Copies": 8,
+      "Spoilage": 24
+    },
+    "edited": {
+      "Sheets": 36,
+      "Copies": 11,
+      "Spoilage": 1
+    }
+  },
+  "program": {
+    "version": 1,
+    "title": "Trial 41b393",
+    "fields": [
+      {
+        "id": "in_sheets",
+        "label": "Sheets",
+        "kind": "number",
+        "default": 25
+      },
+      {
+        "id": "in_copies",
+        "label": "Copies",
+        "kind": "number",
+        "default": 8
+      },
+      {
+        "id": "in_spoilage",
+        "label": "Spoilage",
+        "kind": "number",
+        "default": 24
+      }
+    ],
+    "outputs": [
+      {
+        "id": "out_usable_impressions",
+        "label": "Usable impressions",
+        "op": "multiply",
+        "args": [
+          "in_sheets",
+          "in_copies"
+        ]
+      },
+      {
+        "id": "out_spoilage",
+        "label": "Spoilage",
+        "op": "subtract",
+        "args": [
+          "in_sheets",
+          "in_spoilage"
+        ]
+      }
+    ]
+  },
+  "objective_id": "a5895226be404483b79fd547a6b543b1",
+  "outcome": "failed",
+  "failure": "ValueError: Usable impressions displays 200, expected 176",
+  "elapsed_seconds": 6.031,
+  "child_max_rss_kib": 717052
+}

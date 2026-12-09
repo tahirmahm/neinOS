@@ -1,0 +1,106 @@
+{
+  "qt_version": "6.10.2",
+  "platform": "offscreen",
+  "renderer_env": "software",
+  "architecture": "x86_64",
+  "id": "71c61e9cf81340f78c45a53ee6cc701f",
+  "revision": 2,
+  "rendered": "33",
+  "record": {
+    "created_at": "2026-12-09T07:51:45.571684+00:00",
+    "evaluator": "vektor-sis1/1",
+    "id": "71c61e9cf81340f78c45a53ee6cc701f",
+    "program": {
+      "fields": [
+        {
+          "default": false,
+          "id": "in_diverted",
+          "kind": "boolean",
+          "label": "Diverted"
+        },
+        {
+          "default": 25,
+          "id": "in_north",
+          "kind": "number",
+          "label": "North"
+        },
+        {
+          "default": 8,
+          "id": "in_south",
+          "kind": "number",
+          "label": "South"
+        }
+      ],
+      "outputs": [
+        {
+          "args": [
+            "in_diverted",
+            "in_north",
+            "in_south"
+          ],
+          "id": "out_route_capacity",
+          "label": "Route capacity",
+          "op": "select"
+        }
+      ],
+      "title": "Trial 41b393",
+      "version": 1
+    },
+    "prompt": "Create an interactive workspace called \"Trial 41b393\". The editable fields are Diverted (initially false), North (initially 25), South (initially 8). Display a result labeled \"Route capacity\": use North when Diverted is true and South when it is false. Use the requested field and result labels.",
+    "provenance": {
+      "nodes": {
+        "in_diverted": {
+          "dependencies": [],
+          "evaluated_revision": 2,
+          "value_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+          "validity_sha256": "4c313c75f7f3a085794bdd774e6fe4bbb70845b0ac4fcfa1bf298eb33626578e"
+        },
+        "in_north": {
+          "dependencies": [],
+          "evaluated_revision": 2,
+          "value_sha256": "48c39c4ce021761185aa352db60363c1109684c3243b89e170eab2306787ae45",
+          "validity_sha256": "e3f95a30b48de33fb9dd8f9b71985629f405643b0d5ad871e3b2d2fcb832088f"
+        },
+        "in_south": {
+          "dependencies": [],
+          "evaluated_revision": 2,
+          "value_sha256": "8ab31b5afaea56114427e1f01b81d001b079a0f59539f6db3f099816ca794055",
+          "validity_sha256": "4114021f22e6fdc81859201977ffe8d5fd78f6b994d9fe3b6190d77cea332f41"
+        },
+        "out_route_capacity": {
+          "dependencies": [
+            "in_diverted",
+            "in_north",
+            "in_south"
+          ],
+          "evaluated_revision": 2,
+          "value_sha256": "48c39c4ce021761185aa352db60363c1109684c3243b89e170eab2306787ae45",
+          "validity_sha256": "78c97604707f39efc03984208052e467c3afbdbe5c39bce74cb4d16608ee4715"
+        }
+      },
+      "sources": []
+    },
+    "results": {
+      "out_route_capacity": 33.0
+    },
+    "revision": 2,
+    "state": "ready",
+    "trace": {
+      "changed_fields": [
+        "in_diverted",
+        "in_north",
+        "in_south"
+      ],
+      "recomputed": [
+        "out_route_capacity"
+      ],
+      "reused": []
+    },
+    "updated_at": "2026-12-09T07:51:46.919469+00:00",
+    "values": {
+      "in_diverted": true,
+      "in_north": 33.0,
+      "in_south": 6.0
+    }
+  }
+}
