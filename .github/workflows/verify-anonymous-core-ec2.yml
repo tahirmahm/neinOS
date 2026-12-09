@@ -1,0 +1,24 @@
+name: Verify anonymous Core EC2 download
+on:
+  push:
+    branches: [downloads/kern-core-ec2]
+  workflow_dispatch:
+permissions: {}
+jobs:
+  anonymous-download:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Fetch and hash the full Core disk without credentials
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$(mktemp -d)"
+          mkdir empty-home
+          env -i HOME="$PWD/empty-home" PATH=/usr/bin:/bin /bin/bash -eu -o pipefail <<'ANONYMOUS'
+          curl -q --proto '=https' --proto-redir '=https' --fail --location --retry 6 --retry-all-errors --output neinos-0.4-kern-core-arm64-ec2.qcow2 https://media.githubusercontent.com/media/tahirmahm/neinOS/kern-core-ec2-download/downloads/Core-EC2/neinos-0.4-kern-core-arm64-ec2.qcow2
+          printf '%s  %s\n' 3e61661336dee88998c84f26c809623e6ecd995cedb03c264b5e305a0e30105e neinos-0.4-kern-core-arm64-ec2.qcow2 | sha256sum --strict -c -
+          test "$(stat -c '%s' neinos-0.4-kern-core-arm64-ec2.qcow2)" = '983629824'
+          sha256sum neinos-0.4-kern-core-arm64-ec2.qcow2
+          stat -c '%s bytes' neinos-0.4-kern-core-arm64-ec2.qcow2
+          ANONYMOUS

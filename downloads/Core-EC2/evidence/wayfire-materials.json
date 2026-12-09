@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "debian_wayfire": "0.9.0-5",
+  "architecture": "arm64",
+  "upstream_git": "15065ca1a2e3a596db3dbcba64823c5dee90f191",
+  "stock_plugin_sha256": "83f95c123fbe3a5020b5096fc08886135f5ea2ed1342b97ed1014ad4afa71339",
+  "stock_base_sha256": "3a036d71f14ff834de6530160872a18b56c45b192880231bddbfa799be1b6612",
+  "control": "neinos-optics/refraction",
+  "calibration": "Debian 13 ARM64 Wayfire, GLES 3.2 virgl, host llvmpipe, 1440x900",
+  "private_base_sha256": "ef136117b845854455760387d23823937b154b0045cbae3a2454f4d383393dab"
+}

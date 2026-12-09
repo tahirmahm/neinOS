@@ -1,0 +1,38 @@
+{
+    "children": [
+        {
+            "name": "file",
+            "info": {
+                "children": [
+                ],
+                "virtual-size": 983629824,
+                "filename": "/home/runner/work/_temp/core/neinos-0.4-kern-core-arm64-ec2.qcow2",
+                "format": "file",
+                "actual-size": 978808832,
+                "format-specific": {
+                    "type": "file",
+                    "data": {
+                    }
+                },
+                "dirty-flag": false
+            }
+        }
+    ],
+    "virtual-size": 17179869184,
+    "filename": "/home/runner/work/_temp/core/neinos-0.4-kern-core-arm64-ec2.qcow2",
+    "cluster-size": 65536,
+    "format": "qcow2",
+    "actual-size": 978808832,
+    "format-specific": {
+        "type": "qcow2",
+        "data": {
+            "compat": "1.1",
+            "compression-type": "zlib",
+            "lazy-refcounts": false,
+            "refcount-bits": 16,
+            "corrupt": false,
+            "extended-l2": false
+        }
+    },
+    "dirty-flag": false
+}
