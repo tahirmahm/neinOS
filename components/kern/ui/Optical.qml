@@ -10,5 +10,6 @@ QtObject {
     readonly property color highlight: "#ffd200"
     readonly property color rim: dark ? "#80aaaab0" : "#d9ffffff"
     readonly property string fontFamily: Qt.fontFamilies().includes("Inter") ? "Inter" : "sans-serif"
+    readonly property string mono: Qt.fontFamilies().includes("IBM Plex Mono") ? "IBM Plex Mono" : "monospace"
     function icon(name) { return kern.iconPath + name + (dark ? "-light.svg" : "-dark.svg") }
 }

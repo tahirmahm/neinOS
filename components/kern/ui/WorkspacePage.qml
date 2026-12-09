@@ -141,6 +141,17 @@ ColumnLayout {
                         }
                     }
                 }
+                Repeater {
+                    model: kern.receipts
+                    delegate: Copy {
+                        required property var modelData
+                        Layout.fillWidth: true
+                        text: "Revision " + modelData.revision + " · SHA-256 " + modelData.sha256
+                        font.family: Optical.mono
+                        font.pixelSize: 12
+                        wrapMode: Text.WrapAnywhere
+                    }
+                }
                 Loader {
                     visible: view.maintaining; active: view.maintaining; Layout.fillWidth: true
                     source: "MaintenancePane.qml"

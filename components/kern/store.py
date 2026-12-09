@@ -59,15 +59,26 @@ class Store:
 
             db.execute("CREATE INDEX IF NOT EXISTS objective_updated ON objective(updated_at DESC,id)")
             registry.install(db)
+            has_snapshots = db.execute(
+                "SELECT 1 FROM sqlite_schema WHERE type='table' AND name='objective_snapshot'"
+            ).fetchone()
+            db.execute("""CREATE TABLE IF NOT EXISTS objective_snapshot (
+                owner TEXT NOT NULL, revision INTEGER NOT NULL, sha256 TEXT NOT NULL UNIQUE,
+                record BLOB NOT NULL, PRIMARY KEY(owner,revision)) WITHOUT ROWID""")
             # Migrate Objectives saved before immutable definitions were introduced.
             old = db.execute("""SELECT id FROM objective o WHERE NOT EXISTS
                                 (SELECT 1 FROM capability_version v WHERE v.owner=o.id)""").fetchall()
             for (owner,) in old:
-                record = self._read(db, owner)
+                record = self._read(db, owner, verify_snapshot=False)
                 record["capability"] = registry.binding(owner, 1, record["program"])
                 registry.register(db, record)
                 db.execute("UPDATE objective SET title=?,revision=?,updated_at=?,record=?,sha256=? WHERE id=?",
                            self._stored(record))
+            if not has_snapshots:
+                # A legacy database only has the current revision. Never invent older bytes.
+                for (owner,) in db.execute("SELECT id FROM objective"):
+                    self._read(db, owner, verify_snapshot=False)
+                    self._archive(db, owner)
 
     @contextmanager
     def _connect(self):
@@ -78,16 +89,21 @@ class Store:
                 yield db
 
     @staticmethod
-    def _read(db, objective_id):
+    def _read(db, objective_id, *, verify_snapshot=True):
         if type(objective_id) is not str or len(objective_id) > 64:
             raise ValueError("invalid Objective ID")
         row = db.execute(
-            "SELECT record, sha256, revision, title, updated_at FROM objective WHERE id=?",
+            """SELECT o.record,o.sha256,o.revision,o.title,o.updated_at,
+                      s.sha256=o.sha256 AND s.record=o.record
+               FROM objective o LEFT JOIN objective_snapshot s ON s.owner=o.id AND s.revision=o.revision
+               WHERE o.id=?""",
             (objective_id,),
         ).fetchone()
         if row is None:
             raise ValueError("Objective was not found")
-        blob, checksum, revision, title, updated = row
+        blob, checksum, revision, title, updated, archived = row
+        if verify_snapshot and not archived:
+            raise ValueError("Objective snapshot checksum disagrees with its published revision")
         if hashlib.sha256(blob).hexdigest() != checksum:
             raise ValueError("Objective snapshot checksum mismatch")
         record = json.loads(blob)
@@ -99,6 +115,22 @@ class Store:
         graph.inputs(record["values"])
         graph.check_results(record["results"])
         return record
+
+    @staticmethod
+    def _archive(db, owner):
+        # The authoritative pointer and its immutable bytes become visible at the same commit.
+        db.execute("""INSERT INTO objective_snapshot(owner,revision,sha256,record)
+                      SELECT id,revision,sha256,record FROM objective WHERE id=?""", (owner,))
+
+    def revision_receipts(self, owner, limit=8):
+        if type(limit) is not int or not 1 <= limit <= 64:
+            raise ValueError("request between 1 and 64 revision receipts")
+        with self._connect() as db:
+            db.execute("BEGIN")
+            self._read(db, owner)
+            rows = db.execute("""SELECT revision,sha256 FROM objective_snapshot WHERE owner=?
+                                 ORDER BY revision DESC LIMIT ?""", (owner, limit))
+            return [{"revision": revision, "sha256": sha} for revision, sha in rows]
 
     @staticmethod
     def _stored(record):
@@ -135,6 +167,7 @@ class Store:
                 "INSERT INTO objective (title,revision,updated_at,record,sha256,id) VALUES (?,?,?,?,?,?)",
                 self._stored(record),
             )
+            self._archive(db, record["id"])
             registry.register(db, record)
             registry.publish_results(db, record)
         return record
@@ -197,6 +230,7 @@ class Store:
         """, self._stored(updated) + (expected_revision,))
         if changed.rowcount != 1:
             raise RevisionConflict("Objective changed during execution. Reload before editing.")
+        self._archive(db, updated["id"])
         registry.register(db, updated)
         registry.publish_results(db, updated)
 

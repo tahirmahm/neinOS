@@ -25,6 +25,40 @@ class ObjectiveTests(unittest.TestCase):
         self.path = Path(directory.name) / "objectives.sqlite3"
         self.store = Store(self.path)
 
+    def test_published_revisions_keep_canonical_bytes_across_restart(self):
+        first = self.store.create("Run the rehearsal desk", stage_program())
+        second = self.store.update(first["id"], {"minutes": 17}, 1)
+        with patch.object(sandbox, "run", side_effect=AssertionError("unexpected work")):
+            reopened = Store(self.path)
+            self.assertEqual(reopened.revision_receipts(first["id"]), [
+                {"revision": r["revision"], "sha256": vektor.digest(r)} for r in (second, first)
+            ])
+            with reopened._connect() as db:
+                rows = db.execute("SELECT record FROM objective_snapshot ORDER BY revision")
+                self.assertEqual([row[0] for row in rows], [vektor.encode(first), vektor.encode(second)])
+            self.assertEqual(reopened.get(first["id"]), second)
+
+    def test_publication_conflict_cannot_leave_an_archived_revision(self):
+        saved = self.store.create("Record a rehearsal", stage_program())
+        with patch.object(self.store, "_archive", side_effect=ValueError("archive unavailable")):
+            with self.assertRaisesRegex(ValueError, "archive unavailable"):
+                self.store.update(saved["id"], {"minutes": 17}, 1)
+        self.assertEqual(self.store.get(saved["id"]), saved)
+        self.assertEqual(len(self.store.revision_receipts(saved["id"])), 1)
+
+    def test_only_available_legacy_bytes_get_migrated(self):
+        saved = self.store.create("Record a rehearsal", stage_program())
+        current = self.store.update(saved["id"], {"minutes": 3}, 1)
+        with self.store._connect() as db:
+            db.execute("DROP TABLE objective_snapshot")
+        opened = Store(self.path)
+        self.assertEqual(opened.revision_receipts(saved["id"]),
+                         [{"revision": 2, "sha256": vektor.digest(current)}])
+        with opened._connect() as db:
+            db.execute("UPDATE objective_snapshot SET record=?", (b"{}",))
+        with self.assertRaisesRegex(ValueError, "checksum"):
+            opened.get(saved["id"])
+
     def test_patch_executes_only_affected_outputs(self):
         saved = self.store.create("Estimate the running time of a rehearsal", stage_program())
         real_run = sandbox.run

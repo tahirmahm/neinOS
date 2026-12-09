@@ -73,6 +73,7 @@ class Searchlight(QObject):
         self._record = {}
         self._before_patch = {}
         self._versions = []
+        self._receipts = []
         self._sources = []
         self._maintenance = {}
         self._objects = []
@@ -121,6 +122,10 @@ class Searchlight(QObject):
     @Property("QVariantList", notify=changed)
     def versions(self):
         return self._versions
+
+    @Property("QVariantList", notify=changed)
+    def receipts(self):
+        return self._receipts
 
     @Property("QVariantList", notify=changed)
     def sources(self):
@@ -176,6 +181,7 @@ class Searchlight(QObject):
             self._error = error
         elif action in {"generate", "open", "update", "compose", "save", "patch", "rollback", "applyPatch"}:
             self._record = result
+            self._receipts = []
             if action != "update":
                 self._versions = []
                 self._sources = []
@@ -184,7 +190,7 @@ class Searchlight(QObject):
             if action != "update":
                 self._show("workspace")
         elif action == "versions":
-            self._versions = result
+            self._versions, self._receipts = result
         elif action == "sources":
             self._sources = result
         elif action == "maintenance":
@@ -292,7 +298,13 @@ class Searchlight(QObject):
 
     @Slot()
     def history(self):
-        self._work("versions", lambda: store().versions(self._record["id"]))
+        owner = self._record["id"]
+
+        def read():
+            database = store()
+            return database.versions(owner), database.revision_receipts(owner)
+
+        self._work("versions", read)
 
     @Slot(int)
     def rollback(self, version):

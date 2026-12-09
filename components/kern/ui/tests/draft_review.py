@@ -58,6 +58,8 @@ def main():
         assert bridge.record["values"]["pallets"] == 3
         bridge.history()
         wait(app, lambda: len(bridge.versions) == 2, "immutable versions")
+        assert [r["revision"] for r in bridge.receipts] == [2, 1]
+        assert len(bridge.receipts[0]["sha256"]) == 64
         bridge.rollback(1)
         wait(app, lambda: bridge.record["revision"] == 3 and not bridge.working, "rollback")
         assert store().get(key)["results"] == {"raw": 24}
