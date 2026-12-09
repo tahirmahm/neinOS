@@ -20,6 +20,7 @@ def run_ui(mode, section):
     from PySide6.QtCore import QFileSystemWatcher, QObject, Property, QTimer, QUrl, Signal, Slot
     from PySide6.QtGui import QGuiApplication, QIcon
     from PySide6.QtQml import QQmlApplicationEngine
+    from shiboken6 import delete
 
     app = QGuiApplication([sys.argv[0]])
     app.setApplicationName("neinOS")
@@ -362,7 +363,10 @@ def run_ui(mode, section):
     if not engine.rootObjects():
         controller.stop()
         return 1
-    return app.exec()
+    status = app.exec()
+    # Dispose the native windows while the controller is still available to QML.
+    delete(engine)
+    return status
 
 
 def main():

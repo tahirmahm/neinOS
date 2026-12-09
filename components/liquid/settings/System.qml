@@ -27,10 +27,10 @@ ApplicationWindow {
     readonly property var category: categories.find(function(item) { return item.key === page }) || categories[0]
 
     width: Math.min(compact ? 378 : welcome ? 680 : 960, Math.max(328, Screen.width * 0.80))
-    height: Math.min(compact ? 306 + (settings.audio.available ? 56 : 0)
+    height: Math.min(compact ? 334 + (settings.audio.available ? 56 : 0)
                      + ((settings.audio.outputs || []).length > 1 ? 46 : 0)
                      + (settings.notifications.available || settings.powerAvailable ? 58 : 0)
-                     : welcome ? 560 : 635, Math.max(300, Screen.height * 0.74))
+                     : welcome ? 360 : 635, Math.max(300, Screen.height * 0.74))
     minimumWidth: compact ? 318 : 590
     minimumHeight: compact ? 300 : 360
     flags: compact ? Qt.Window | Qt.FramelessWindowHint : Qt.Window
@@ -387,7 +387,12 @@ ApplicationWindow {
         id: modelsContent
         ColumnLayout {
             spacing: 12
-            SubtleText { Layout.fillWidth: true; text: "Configure an optional model and choose the project folder agents may access." }
+            SubtleText {
+                Layout.fillWidth: true
+                text: settings.links.models
+                    ? "Configure an optional model and choose the project folder agents may access."
+                    : "Model Settings are unavailable in this session. You can continue to the desktop."
+            }
             Liquid.ActionButton {
                 text: "Open Model Settings"
                 iconName: "model"
@@ -417,6 +422,31 @@ ApplicationWindow {
             }
             DisplayText { text: "neinOS " + settings.version; font.weight: Font.DemiBold }
             SubtleText { Layout.fillWidth: true; text: "Local account  ·  " + settings.account }
+        }
+    }
+
+    Component {
+        id: welcomeContent
+        ColumnLayout {
+            spacing: 16
+            SubtleText {
+                Layout.fillWidth: true
+                text: "You are using the local session for " + settings.account + ". Choose an appearance to get started."
+            }
+            RowLayout {
+                Layout.fillWidth: true
+                spacing: 8
+                Repeater {
+                    model: [{ key: "light", label: "Light" }, { key: "dark", label: "Dark" }, { key: "system", label: "System" }]
+                    delegate: Liquid.ActionButton {
+                        required property var modelData
+                        Layout.fillWidth: true
+                        text: modelData.label
+                        primary: (settings.prefs.scheme || "system") === modelData.key
+                        onClicked: settings.selectScheme(modelData.key)
+                    }
+                }
+            }
         }
     }
 
@@ -655,14 +685,9 @@ ApplicationWindow {
             ColumnLayout {
                 width: onboarding.availableWidth
                 spacing: 14
-                SubtleText {
-                    Layout.fillWidth: true
-                    visible: step === 0
-                    text: "You are using the local session for " + settings.account + ". Choose an appearance to get started."
-                }
                 Loader {
                     Layout.fillWidth: true
-                    sourceComponent: [appearanceContent, displayContent, networkContent, modelsContent][step]
+                    sourceComponent: [welcomeContent, displayContent, networkContent, modelsContent][step]
                 }
             }
         }
