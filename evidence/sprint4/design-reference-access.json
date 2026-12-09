@@ -5,11 +5,13 @@
   "worktrees": [
     "neinOS",
     "kern-core-normal",
+    "kern-delivery",
     "kern-desktop",
     "kern-execution",
     "kern-image-qa",
     "kern-isolation",
     "kern-model",
+    "kern-native-arm64",
     "kern-optics",
     "kern-qualify-2b",
     "kern-review-two",
