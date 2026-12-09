@@ -1,0 +1,68 @@
+{
+  "primary": {
+    "prompt": "I run a seed library. Make me a worksheet that adds returned packets and donated packets so I can see how many packets arrived. Start with 17 returned packets and 8 donated packets.",
+    "points": [
+      [
+        17,
+        8,
+        25
+      ],
+      [
+        20,
+        8,
+        28
+      ],
+      [
+        20,
+        3,
+        23
+      ]
+    ],
+    "origin": "Previously registered EC1 seed-library holdout, reused unchanged for like-for-like release verification",
+    "sha256": "bcdbc62b3465637c4f5a5ea7a07b53ec48b33fdc2b48a301b667dff0a9e842e5"
+  },
+  "native_arm_userspace_alternate": {
+    "prompt": "Build a greenhouse row planner. Give me editable Rows starting at 7 and Seedlings per row starting at 13. Show their product as Total seedlings.",
+    "points": [
+      [
+        7,
+        13,
+        91
+      ],
+      [
+        8,
+        13,
+        104
+      ],
+      [
+        8,
+        9,
+        72
+      ]
+    ],
+    "origin": "Registered before EC2 seal and first inference; independent request",
+    "sha256": "8517c2bbd04bb6f1196818f13e3154817b54af347423e2ec8904f126c0c28fd4"
+  },
+  "secondary": {
+    "prompt": "Create a ferry seat worksheet. Capacity starts at 82 seats and Booked starts at 19 seats. Keep both editable. Show Free seats by subtracting Booked from Capacity.",
+    "points": [
+      [
+        82,
+        19,
+        63
+      ],
+      [
+        90,
+        19,
+        71
+      ],
+      [
+        90,
+        36,
+        54
+      ]
+    ],
+    "origin": "Fresh case registered before EC2 seal and first inference for a second UEFI guest generation",
+    "sha256": "06094cb67a03ec3e938cb63e3a3914811c7604ddc17b07aea9c997240c0ae0e8"
+  }
+}
