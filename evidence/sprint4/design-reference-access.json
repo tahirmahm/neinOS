@@ -3,20 +3,26 @@
   "directive_sha256": "4b0d51d32faa276fe72ffd6d4c0ed1f4440f80cde15f5754a68ad013aaea209e",
   "images_per_tree": 10,
   "worktrees": [
-    "neinOS",
+    "kern-bench-review",
     "kern-core-normal",
     "kern-delivery",
     "kern-desktop",
+    "kern-docs-ec1",
+    "kern-ec1-download",
+    "kern-ec2-download",
+    "kern-ec2-qa",
     "kern-execution",
     "kern-image-qa",
     "kern-isolation",
     "kern-model",
     "kern-native-arm64",
+    "kern-native-evidence",
     "kern-optics",
     "kern-qualify-2b",
     "kern-review-two",
     "kern-ui",
     "kern-verification",
+    "neinOS",
     "pack-compact"
   ]
 }
