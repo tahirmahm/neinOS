@@ -15,13 +15,16 @@ AbstractButton {
         : primary ? Tokens.surface : Tokens.text
     readonly property bool paleIcon: primary && !approval ? !Tokens.dark : Tokens.dark && !approval
     readonly property color rest: approval ? Tokens.accent : primary ? Tokens.text : Tokens.surface
+    readonly property bool showIcon: iconName !== "" || busy
+    readonly property real naturalWidth: (showIcon ? iconSize : 0) +
+        (iconOnly ? 0 : label.implicitWidth) + (showIcon && !iconOnly ? symbols.spacing : 0)
 
     enabled: available && !busy
     hoverEnabled: true
     focusPolicy: Qt.StrongFocus
     padding: iconOnly ? 8 : 13
-    implicitWidth: Math.max(44, symbols.implicitWidth + leftPadding + rightPadding)
-    implicitHeight: Math.max(Tokens.controlHeight, symbols.implicitHeight + 12)
+    implicitWidth: Math.max(44, naturalWidth + leftPadding + rightPadding)
+    implicitHeight: Math.max(Tokens.controlHeight, label.implicitHeight + 12, iconSize + 12)
     font.family: Tokens.fontFamily
     font.pixelSize: 14
     font.weight: Font.DemiBold
@@ -47,15 +50,15 @@ AbstractButton {
         Behavior on color { ColorAnimation { duration: button.down ? Tokens.pressDuration : Tokens.hoverDuration } }
     }
     contentItem: Item {
-        implicitWidth: symbols.implicitWidth
-        implicitHeight: symbols.implicitHeight
+        implicitWidth: button.naturalWidth
+        implicitHeight: Math.max(label.implicitHeight, button.iconSize)
         opacity: !button.enabled && !button.busy ? 0.48 : 1
         Row {
             id: symbols
             anchors.centerIn: parent
             spacing: 8
             Image {
-                visible: button.iconName !== "" || button.busy
+                visible: button.showIcon
                 width: button.iconSize
                 height: width
                 anchors.verticalCenter: parent.verticalCenter
@@ -64,11 +67,12 @@ AbstractButton {
                     button.paleIcon ? "light" : "dark")
             }
             Text {
+                id: label
                 visible: !button.iconOnly
                 maximumLineCount: 1
                 elide: Text.ElideRight
                 width: Math.min(implicitWidth, Math.max(0, button.availableWidth -
-                    (button.iconName || button.busy ? button.iconSize + symbols.spacing : 0)))
+                    (button.showIcon ? button.iconSize + symbols.spacing : 0)))
                 anchors.verticalCenter: parent.verticalCenter
                 text: button.busy ? button.busyText : button.text
                 textFormat: Text.PlainText
