@@ -1,0 +1,79 @@
+name: Distribute verified Sprint III ARM64
+
+on:
+  push:
+    branches: [distribution/sprint3-arm64-2]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: neinos-sprint3-arm64-distribution
+  cancel-in-progress: false
+
+env:
+  SPRINT3_COMMIT: 2b7e23c31c6355dd1029aae001ed639847adc4d8
+  SPRINT3_SHA256: 9eb294570c575ae66871d14a368c50917808766b00bacd2638025706323fb6b9
+  SPRINT3_SIZE: "972488704"
+  SPRINT3_NAME: neinos-0.3-sprint3-arm64.qcow2
+  SPRINT3_TAG: v0.3.0-sprint3-dev2
+  SPRINT3_RELEASE_ID: "474770892"
+
+jobs:
+  distribute:
+    if: github.repository == 'tahirmahm/neinOS'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Recover original Git LFS object and verify bytes
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GIT_TERMINAL_PROMPT: "0"
+        run: |
+          set -euo pipefail
+          umask 077
+          destination="$RUNNER_TEMP/neinos-sprint3-image"
+          mkdir "$destination"
+          git init -q "$destination/lfs"
+          git -C "$destination/lfs" remote add origin "https://github.com/$GITHUB_REPOSITORY.git"
+          git -C "$destination/lfs" config credential.https://github.com.helper '!gh auth git-credential'
+          printf 'version https://git-lfs.github.com/spec/v1\noid sha256:%s\nsize %s\n' "$SPRINT3_SHA256" "$SPRINT3_SIZE" |
+            git -C "$destination/lfs" lfs smudge -- "$SPRINT3_NAME" > "$destination/$SPRINT3_NAME"
+          cd "$destination"
+          test "$(stat -c '%s' "$SPRINT3_NAME")" = "$SPRINT3_SIZE"
+          printf '%s  %s\n' "$SPRINT3_SHA256" "$SPRINT3_NAME" > "$SPRINT3_NAME.sha256"
+          sha256sum --check "$SPRINT3_NAME.sha256"
+
+      - name: Attach verified files to the existing draft release
+        id: release
+        continue-on-error: true
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/neinos-sprint3-image"
+          release_api="repos/$GITHUB_REPOSITORY/releases/$SPRINT3_RELEASE_ID"
+          release=$(gh api "$release_api")
+          jq -e --arg commit "$SPRINT3_COMMIT" --arg tag "$SPRINT3_TAG" \
+            '.draft and .target_commitish == $commit and (.tag_name == $tag or (.tag_name | test("^untagged-[a-f0-9]{12,40}$")))' <<< "$release" > /dev/null
+          release_tag=$(jq -er '.tag_name' <<< "$release")
+          for file in "$SPRINT3_NAME" "$SPRINT3_NAME.sha256"; do
+            if ! jq -e --arg file "$file" '.assets | any(.name == $file)' <<< "$release" > /dev/null; then
+              gh release upload "$release_tag" --repo "$GITHUB_REPOSITORY" "$file"
+            fi
+            size=$(stat -c '%s' "$file")
+            digest=$(sha256sum "$file" | cut -d ' ' -f 1)
+            gh api "$release_api" | jq -e --arg file "$file" --argjson size "$size" --arg digest "sha256:$digest" \
+              '.assets | any(.name == $file and .state == "uploaded" and .size == $size and .digest == $digest)' > /dev/null
+          done
+
+      - name: Store the verified disk as a GitHub Actions artifact
+        if: steps.release.outcome == 'failure'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: neinos-0.2-delta-arm64-v5
+          path: ${{ runner.temp }}/neinos-sprint3-image/neinos-0.3-sprint3-arm64.qcow2*
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 90
