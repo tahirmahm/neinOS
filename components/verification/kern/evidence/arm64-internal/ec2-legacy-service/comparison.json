@@ -1,0 +1,14 @@
+{
+  "image": "neinos-0.4-kern-complete-arm64-ec2.qcow2",
+  "image_sha256": "aca19c8e9f292f942658536cfbf57bb3c433b8c8fe70417d503623bd217eea59",
+  "image_source": "957a189f2b1e60f70b5fa90a8569c97f2322ec46",
+  "installed_unit": "/usr/lib/systemd/user/neinos-model.service",
+  "hardening_commit": "61bfe1e911042cb631edfa41befd488e1ff15e04",
+  "source_path": "components/liquid/intelligence/neinos-model.service",
+  "bytes": 749,
+  "packaged_and_source_sha256": "cf9b56349875ecb18af7537880ca641c4f710f8dbefc0af264cdf1414ab8c92b",
+  "byte_comparison": "identical",
+  "canonical_weights": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+  "weights_bytes": 491400032,
+  "model_and_pin_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db"
+}
