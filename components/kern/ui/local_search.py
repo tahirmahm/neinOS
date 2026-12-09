@@ -13,6 +13,8 @@ SOURCE = HERE.parents[1] / "liquid/workflows"
 SIBLING = SOURCE if SOURCE.is_dir() else Path("/usr/share/neinos-sprint3/workflows")
 sys.path.append(str(SIBLING))
 from local_rpc import LocalRpc
+from calculator import inline_answer
+from PySide6.QtGui import QGuiApplication
 
 # Only these section identifiers are passed to Settings.
 SECTIONS = {
@@ -79,6 +81,7 @@ class LocalSearch(QObject):
         self.system_apps = None
         self.scanning = False
         self.metadataReady.connect(self._receive_metadata)
+        self._answer = {}
         self._query = ""
         self._rows = []
         self._file_note = ""
@@ -87,6 +90,15 @@ class LocalSearch(QObject):
         self.timer.setSingleShot(True)
         self.timer.setInterval(160)
         self.timer.timeout.connect(self._query_files)
+
+    @Property("QVariantMap", notify=changed)
+    def answer(self):
+        return self._answer
+
+    @Slot()
+    def copyAnswer(self):
+        if "value" in self._answer:
+            QGuiApplication.clipboard().setText(self._answer["value"])
 
     @Property("QVariantList", notify=changed)
     def rows(self):
@@ -104,7 +116,8 @@ class LocalSearch(QObject):
         self._rows = []
         self._file_note = ""
         self._files_only = files_only
-        if self._query:
+        self._answer = {} if files_only else inline_answer(text)
+        if self._query and not self._answer:
             if not files_only:
                 query = self._query.casefold()
                 for key, (title, terms) in APPS.items():
@@ -124,7 +137,7 @@ class LocalSearch(QObject):
             self._rows.append({"kind": kind, "key": key, "title": title, "detail": detail})
 
     def _query_metadata(self):
-        if self.scanning or self._files_only or not self._query:
+        if self.scanning or self._answer or self._files_only or not self._query:
             return
         self.scanning = True
         query = self._query
@@ -147,7 +160,7 @@ class LocalSearch(QObject):
     def _receive_metadata(self, query, installed, objectives):
         self.scanning = False
         self.system_apps = installed
-        if self._files_only or not self._query:
+        if self._answer or self._files_only or not self._query:
             return
         if query != self._query:
             self._query_metadata()
