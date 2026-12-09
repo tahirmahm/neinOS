@@ -1,0 +1,52 @@
+{
+  "cases": [
+    {
+      "id": "boothnoise",
+      "prompt": "A booth technician enters a numeric list labeled \"Noise readings\", starting with [22, 38, 45, 59]. Display the arithmetic mean of the list in \"Average noise\". The number of readings may change.",
+      "fields": [
+        "Noise readings"
+      ],
+      "outputs": [
+        "Average noise"
+      ],
+      "points": [
+        {
+          "inputs": [
+            [
+              22,
+              38,
+              45,
+              59
+            ]
+          ],
+          "expected": [
+            41.0
+          ]
+        },
+        {
+          "inputs": [
+            [
+              6,
+              33,
+              12
+            ]
+          ],
+          "expected": [
+            17.0
+          ]
+        },
+        {
+          "inputs": [
+            [
+              4,
+              9
+            ]
+          ],
+          "expected": [
+            6.5
+          ]
+        }
+      ]
+    }
+  ]
+}

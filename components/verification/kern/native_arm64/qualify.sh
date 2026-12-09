@@ -63,7 +63,12 @@ Path(out).write_text(json.dumps({"scope": "Native EC2 userspace on the runner ke
     "root_mount": mode + " read-only ext4 noload", "cpus_requested": cpus}, indent=2) + "\n")
 PY
 status=0
-for name in seed greenhouse; do
+case ${3:-gui} in
+    gui) cases=(seed greenhouse) ;;
+    suite) cases=(suite) ;;
+    *) exit 2 ;;
+esac
+for name in "${cases[@]}"; do
     install -d -m 700 -o "$uid" -g "$gid" "$work/private-home/$name"
     install -d -m 755 -o "$uid" -g "$gid" "$out/$name"
     systemd-run --quiet --wait --pipe --collect --service-type=exec \

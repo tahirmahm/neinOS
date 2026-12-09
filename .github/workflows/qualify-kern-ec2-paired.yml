@@ -1,0 +1,64 @@
+name: Score EC2 native ARM64 14-case model pair
+on:
+  push:
+    branches: [verification/kern-ec2-paired-oracle]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: kern-ec2-paired-oracle
+  cancel-in-progress: false
+
+jobs:
+  score:
+    if: github.repository == 'tahirmahm/neinOS' && github.ref == 'refs/heads/verification/kern-ec2-paired-oracle'
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 310
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [complete-2b, optional-08]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            components/verification/kern/native_arm64
+            components/kern/evidence/compact-pair
+            components/kern/evidence/compact-followup
+      - name: Restore and verify public EC2
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/ec2"
+          cd "$RUNNER_TEMP/ec2"
+          manifest="$GITHUB_WORKSPACE/components/verification/kern/native_arm64/ec2-image.json"
+          curl -fsSL --retry 3 'https://raw.githubusercontent.com/tahirmahm/neinOS/kern-ec2-download/downloads/EC2/download-ec2.sh' -o download-ec2.sh
+          printf '%s  %s\n' "$(jq -er .download_script_sha256 "$manifest")" download-ec2.sh | sha256sum --strict -c -
+          sh download-ec2.sh
+          printf '%s  %s\n' "$(jq -er .qcow2_sha256 "$manifest")" neinos-0.4-kern-complete-arm64-ec2.qcow2 | sha256sum --strict -c -
+      - name: Acquire the verified optional catalog model
+        if: matrix.variant == 'optional-08'
+        working-directory: ${{ runner.temp }}/ec2
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 'https://huggingface.co/unsloth/Qwen3.5-0.8B-GGUF/resolve/6ab461498e2023f6e3c1baea90a8f0fe38ab64d0/Qwen3.5-0.8B-Q4_K_M.gguf' -o alternative.gguf
+          test "$(stat -c '%s' alternative.gguf)" = 532517120
+          printf '%s  %s\n' bd258782e35f7f458f8aced1adc053e6e92e89bc735ba3be89d38a06121dc517 alternative.gguf | sha256sum --strict -c -
+      - name: Install host disk tools
+        run: |
+          sudo apt-get -q update
+          sudo apt-get -qy install --no-install-recommends qemu-utils
+      - name: Run the frozen 14 on the installed engine
+        env:
+          VARIANT: ${{ matrix.variant }}
+        run: |
+          sudo env -i PATH=/usr/sbin:/usr/bin:/sbin:/bin \
+            bash components/verification/kern/native_arm64/qualify.sh "$RUNNER_TEMP/ec2" "$VARIANT" suite
+      - name: Preserve programs, scores and measurements
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ec2-arm64-oracle-${{ matrix.variant }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/ec2/${{ matrix.variant }}/evidence/
+          retention-days: 14
+          if-no-files-found: warn

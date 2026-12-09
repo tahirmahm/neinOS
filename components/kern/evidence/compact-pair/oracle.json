@@ -1,0 +1,356 @@
+{
+  "cases": [
+    {
+      "id": "emulsion",
+      "prompt": "Make a small darkroom worksheet. The volume of unmixed developer is \"Concentrate\" (17) and the dilution multiple is \"Factor\" (8). Label their product \"Bath volume\".",
+      "fields": [
+        "Concentrate",
+        "Factor"
+      ],
+      "outputs": [
+        "Bath volume"
+      ],
+      "points": [
+        {
+          "inputs": [
+            17,
+            8
+          ],
+          "expected": [
+            136
+          ]
+        },
+        {
+          "inputs": [
+            9,
+            14
+          ],
+          "expected": [
+            126
+          ]
+        },
+        {
+          "inputs": [
+            0,
+            5
+          ],
+          "expected": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "plinth",
+      "prompt": "A gallery needs \"Pedestal gap\", the difference obtained by subtracting \"Sculpture width\" (43) from \"Plinth width\" (109). Let me edit both widths.",
+      "fields": [
+        "Plinth width",
+        "Sculpture width"
+      ],
+      "outputs": [
+        "Pedestal gap"
+      ],
+      "points": [
+        {
+          "inputs": [
+            109,
+            43
+          ],
+          "expected": [
+            66
+          ]
+        },
+        {
+          "inputs": [
+            48,
+            57
+          ],
+          "expected": [
+            -9
+          ]
+        },
+        {
+          "inputs": [
+            61,
+            61
+          ],
+          "expected": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drying",
+      "prompt": "Design a drying-rack worksheet with adjustable \"Trays\" (11), \"Slots per tray\" (14) and \"Reserved slots\" (19). Give \"Free slots\" as all slots across every tray minus the reserved ones.",
+      "fields": [
+        "Trays",
+        "Slots per tray",
+        "Reserved slots"
+      ],
+      "outputs": [
+        "Free slots"
+      ],
+      "points": [
+        {
+          "inputs": [
+            11,
+            14,
+            19
+          ],
+          "expected": [
+            135
+          ]
+        },
+        {
+          "inputs": [
+            5,
+            9,
+            7
+          ],
+          "expected": [
+            38
+          ]
+        },
+        {
+          "inputs": [
+            8,
+            3,
+            23
+          ],
+          "expected": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kiln",
+      "prompt": "For kiln rentals I start with \"Hours\" at 7, \"Hourly charge\" at 23 and \"Cleaning fee\" at 16. Report two results: \"Firing charge\" is hours times hourly charge. Adding the cleaning fee to the firing charge gives \"Total invoice\".",
+      "fields": [
+        "Hours",
+        "Hourly charge",
+        "Cleaning fee"
+      ],
+      "outputs": [
+        "Firing charge",
+        "Total invoice"
+      ],
+      "points": [
+        {
+          "inputs": [
+            7,
+            23,
+            16
+          ],
+          "expected": [
+            161,
+            177
+          ]
+        },
+        {
+          "inputs": [
+            4,
+            29,
+            6
+          ],
+          "expected": [
+            116,
+            122
+          ]
+        },
+        {
+          "inputs": [
+            12,
+            3,
+            31
+          ],
+          "expected": [
+            36,
+            67
+          ]
+        }
+      ]
+    },
+    {
+      "id": "custody",
+      "prompt": "How much safe storage is still available? In an editable worksheet, \"Cabinet capacity\" starts at 82 and \"Occupied positions\" starts at 37. Show \"Open positions\" as the nonnegative part of capacity minus occupied positions. The answer must be zero when overfilled.",
+      "fields": [
+        "Cabinet capacity",
+        "Occupied positions"
+      ],
+      "outputs": [
+        "Open positions"
+      ],
+      "points": [
+        {
+          "inputs": [
+            82,
+            37
+          ],
+          "expected": [
+            45
+          ]
+        },
+        {
+          "inputs": [
+            51,
+            63
+          ],
+          "expected": [
+            0
+          ]
+        },
+        {
+          "inputs": [
+            20,
+            13
+          ],
+          "expected": [
+            7
+          ]
+        }
+      ]
+    },
+    {
+      "id": "seedling",
+      "prompt": "Prepare a seedling shipment worksheet. \"Requested seedlings\" starts at 39 and \"Hardened seedlings\" at 24. \"Ready to ship\" should be the smaller of those two editable quantities.",
+      "fields": [
+        "Requested seedlings",
+        "Hardened seedlings"
+      ],
+      "outputs": [
+        "Ready to ship"
+      ],
+      "points": [
+        {
+          "inputs": [
+            39,
+            24
+          ],
+          "expected": [
+            24
+          ]
+        },
+        {
+          "inputs": [
+            12,
+            54
+          ],
+          "expected": [
+            12
+          ]
+        },
+        {
+          "inputs": [
+            27,
+            27
+          ],
+          "expected": [
+            27
+          ]
+        }
+      ]
+    },
+    {
+      "id": "weighing",
+      "prompt": "I will enter a numeric list in \"Parcel weights\", initially [18, 7, 42]. Display the sum of all weights as \"Total load\"; it should update when I replace the list.",
+      "fields": [
+        "Parcel weights"
+      ],
+      "outputs": [
+        "Total load"
+      ],
+      "points": [
+        {
+          "inputs": [
+            [
+              18,
+              7,
+              42
+            ]
+          ],
+          "expected": [
+            67
+          ]
+        },
+        {
+          "inputs": [
+            [
+              5,
+              12
+            ]
+          ],
+          "expected": [
+            17
+          ]
+        },
+        {
+          "inputs": [
+            [
+              13,
+              4,
+              0,
+              9
+            ]
+          ],
+          "expected": [
+            26
+          ]
+        }
+      ]
+    },
+    {
+      "id": "soundings",
+      "prompt": "For an editable numeric list named \"Depth readings\" starting at [31, 48, 23, 38], show two numbers: \"Shallowest\" is its minimum and \"Deepest\" is its maximum.",
+      "fields": [
+        "Depth readings"
+      ],
+      "outputs": [
+        "Shallowest",
+        "Deepest"
+      ],
+      "points": [
+        {
+          "inputs": [
+            [
+              31,
+              48,
+              23,
+              38
+            ]
+          ],
+          "expected": [
+            23,
+            48
+          ]
+        },
+        {
+          "inputs": [
+            [
+              7,
+              19,
+              9
+            ]
+          ],
+          "expected": [
+            7,
+            19
+          ]
+        },
+        {
+          "inputs": [
+            [
+              44,
+              44
+            ]
+          ],
+          "expected": [
+            44,
+            44
+          ]
+        }
+      ]
+    }
+  ]
+}

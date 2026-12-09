@@ -28,6 +28,16 @@ if [[ $variant == optional-08 ]]; then
     mount --bind "$work/../alternative.gguf" "$root/tmp/alternative.gguf"
     mount -o remount,bind,ro "$root/tmp/alternative.gguf"
 fi
+if [[ $name == suite ]]; then
+    sources="$here/../../../kern/evidence"
+    install -m 444 -t "$root/tmp" "$here/oracle_suite.py" "$sources/compact-pair/oracle.json" \
+        "$sources/compact-pair/oracle-extra.json" "$sources/compact-pair/score.py" "$sources/compact-followup/new-holdout.json"
+    env -i PATH=/usr/bin:/bin HOME=/home/neinos USER=neinos LANG=C.UTF-8 XDG_RUNTIME_DIR=/tmp/runtime \
+        /usr/sbin/chroot --userspec="$uid:$gid" --groups="$gid" "$root" \
+        /usr/bin/setpriv --no-new-privs /usr/bin/python3 -I -B /tmp/oracle_suite.py "$variant" \
+        2> "$work/suite.private-log"
+    exit 0
+fi
 status=0
 for phase in generate reopen; do
     env -i PATH=/usr/bin:/bin HOME=/home/neinos USER=neinos LANG=C.UTF-8 XDG_RUNTIME_DIR=/tmp/runtime \
