@@ -1,0 +1,7 @@
+@import url("resource:///org/gtk/libgtk/theme/Adwaita/gtk-contained.css");
+@define-color kern_canvas #ffffff;
+@define-color kern_chrome #f4f4f6;
+@define-color kern_rail #ededf0;
+@define-color kern_text #0b0b0b;
+@define-color kern_rule #d7d7db;
+@import url("files.css");

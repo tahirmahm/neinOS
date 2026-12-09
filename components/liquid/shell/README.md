@@ -1,4 +1,13 @@
-# Native desktop shell
+# KERN native desktop
+
+The normal labwc session runs the GTK layer-shell menu and one floating dock. Super+Space and Super+K open Searchlight. The Intelligence menu includes Searchlight, synthesis models, Sprint III Intelligence and Workflows. Applications and the real window overview remain available. On a new profile, Files, Browser, Terminal, Searchlight, Settings, Workflows and Plugins are pinned. Existing pin order is preserved.
+
+The dock sizes itself to the logical output and supports explicit size, spacing, alignment, magnification and auto-hide in Desktop & Dock. Moving the pointer to its bottom-edge strip reveals a hidden dock. Right-click a running icon to focus or minimize it, pin or unpin it, or move its position. Drag a pinned tile onto another to reorder. Running dots use actual compositor toplevels. Reduced motion suppresses glyph magnification.
+
+The session displays the packaged founder monochrome wallpaper when available. Translucent menu and dock surfaces use native alpha compositing. Explicit Solid draws the same geometry with opaque pixels. The stock compositor provides no verified blur or refraction. Thunar supplies file operations. A scoped GTK theme and folder pictogram adapt its ordinary file view without modifying the user's GTK preferences. See [the upstream comparison](REFERENCES.md).
+
+## Sprint III engineering baseline
+
 
 labwc hosts the neinOS bar and centered dock as GTK layer-shell surfaces. The shell reads the shared design tokens and original icons at `/usr/share/neinos-sprint3/design`. The original Solid dock uses a superellipse tray rendered to a vector pixbuf. Source dependencies include `gir1.2-gtklayershell-0.1`, `python3-gi`, the SVG loader, `wlrctl`, `fuzzel`, `swaybg` and `mako`. A reduced Waybar fallback is used if native layer-shell startup fails.
 
