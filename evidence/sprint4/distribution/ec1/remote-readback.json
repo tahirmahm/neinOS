@@ -1,0 +1,43 @@
+{
+  "release_id": 474904549,
+  "url": "https://github.com/tahirmahm/neinOS/releases/tag/untagged-10889660943cfd06f705",
+  "source": "0d6a1390399cc992df5ab789cc74dd473b72788f",
+  "files": [
+    {
+      "name": "KERN-EC1-build-inputs.tar.gz",
+      "id": 854579424,
+      "bytes": 1966860,
+      "sha256": "a47eb3a0cbd1e4c9a73fbda5c41040a217747c5405491bc06ea89248a7213066",
+      "matches_sealed_bytes": true
+    },
+    {
+      "name": "PARTS.sha256",
+      "id": 854579576,
+      "bytes": 234,
+      "sha256": "db760f3b5991a573f102b5c2343c8b6d58945edc868a79f501d96fd357742b3f",
+      "matches_sealed_bytes": true
+    },
+    {
+      "name": "neinos-0.4-kern-complete-arm64-ec1.qcow2.part-0000",
+      "id": 854579742,
+      "bytes": 1992294400,
+      "sha256": "8222983f7b8212d2f0a571915c0983f7f113f42f726e1a557879d3c90f2022fc",
+      "matches_sealed_bytes": true
+    },
+    {
+      "name": "neinos-0.4-kern-complete-arm64-ec1.qcow2.part-0001",
+      "id": 854583840,
+      "bytes": 239468544,
+      "sha256": "9688360a9d3c5f715545d73ba86320f9cb2478fd59d5ce6eb904b63a25a71d88",
+      "matches_sealed_bytes": true
+    },
+    {
+      "name": "neinos-0.4-kern-complete-arm64-ec1.qcow2.sha256",
+      "id": 854584392,
+      "bytes": 107,
+      "sha256": "2ed494607a3d019c9b4e69be4f68fffb955d75ee3451c9746df1a03235214c6e",
+      "matches_sealed_bytes": true
+    }
+  ],
+  "reassembled_sha256": "f4e230d9105e2a14e74b5537d1bfbd41ed5142099230245e2e51dedbc8e5f221"
+}
