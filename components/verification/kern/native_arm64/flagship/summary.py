@@ -5,7 +5,7 @@ import sys
 out=Path(sys.argv[1])
 stages={}
 for phase in ("source","source-retry","extension","extension-retry","recipient","recipient-retry","disable","compose",
-              "audit","grant-one","grant-two","activate-before","mutate","activate-after","replay","unavailable"):
+              "audit","grant-one","grant-two","activate-before","mutate","activate-after","prime-race","race","replay","unavailable"):
     log=out/(phase+"-runtime.json")
     if not log.exists():
         continue
@@ -26,11 +26,11 @@ zero=all(x["model_requests"]==x["model_processes"]==0 for x in deterministic)
 summary={"scope":"EC2 read-only userspace, native ARM64 runner kernel, fresh processes on one boot",
          "A_to_E_with_fresh_process_reopen":bool(acquired and replay and zero),"full_guest_reboot":False,
          "two_managed_subscribers_and_mutation":maintenance,"zero_model_calls_in_deterministic_phases":zero,
-         "stale_revocation":"Existing separately recorded host F-J campaign; not injected into this ARM trial.",
+         "inflight_revocation_and_supersession":stages.get("race", {}).get("passed", False),
          "stages":stages,"attempts_total":sum(v["model_requests"] for v in stages.values()),
          "model_processes_total":sum(v["model_processes"] for v in stages.values()),
          "evaluators_total":sum(v["evaluators"] for v in stages.values())}
 (out/"summary.json").write_text(json.dumps(summary,indent=2)+"\n")
 print(json.dumps(summary))
-if not (acquired and replay and maintenance and zero):
+if not (acquired and replay and maintenance and zero and stages.get("race", {}).get("passed")):
     sys.exit(1)

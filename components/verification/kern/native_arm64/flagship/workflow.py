@@ -4,6 +4,7 @@ import json
 import os
 from pathlib import Path
 import sqlite3
+import signal
 import subprocess
 import sys
 import time
@@ -276,6 +277,14 @@ def normal(phase, ui):
         ui.set_inputs({"Transfer credits": 13})
         ui.check_output("Recognized credits",41)
         ui.frame("changed-source")
+    elif phase == "prime-race":
+        assert model.selected() == "disabled"
+        ui.open(identity("extended"))
+        ui.set_inputs({"Transfer credits": 15})
+        ui.check_output("Recognized credits", 43)
+        ui.frame("race-queued-source")
+    elif phase == "race":
+        race(ui)
     elif phase == "replay":
         assert model.selected()=="disabled"
         ui.open(identity("compose"))
@@ -320,6 +329,108 @@ def activate(phase):
                                "revision":row["revision"],"trace":row["trace"],
                                "maintenance":Maintenance().status(row["id"])} for n,row in rows.items()}
     finally:
+        daemon.terminate()
+        daemon.wait(timeout=5)
+
+
+def race(ui):
+    assert ModelManager().selected() == "disabled"
+    db, authority = Store(), Maintenance()
+    targets = {n: identity(n) for n in ("recipient", "audit")}
+    source = identity("extended")
+    ui.open(targets["recipient"])
+    ui.click("inspectButton")
+    ui.click("maintenanceToggle")
+    ui.done()
+    assert ui.bridge.maintenance["state"] == "waiting"
+
+    def record(label):
+        observation = {}
+        for role, owner in targets.items():
+            row = db.get(owner)
+            observation[role] = {"revision": row["revision"], "value": row["results"][port(row, "outputs", "Book budget")],
+                                 "receipts": db.revision_receipts(owner, 64), "authority": authority.status(owner)}
+        observation["source_revision"] = db.get(source)["revision"]
+        REPORT.setdefault("fence", {})[label] = observation
+        return observation
+
+    before = record("before_dispatch")
+    assert all(before[n]["value"] == 287 and before[n]["authority"]["state"] == "waiting" for n in targets)
+    # Both grants must be eligible in the same pass of the actual daemon.
+    time.sleep(2.1)
+    daemon = subprocess.Popen(["/usr/bin/python3", "-I", "-B", "/usr/share/neinos-kern/maintenance.py", "serve"])
+    REPORT["daemon_pid"] = daemon.pid
+    children = Path(f"/proc/{daemon.pid}/task/{daemon.pid}/children")
+    stopped = False
+    try:
+        until = time.monotonic() + 8
+        while time.monotonic() < until:
+            current = children.read_text().split()
+            if current:
+                # The worker has started and the daemon has released its claim transaction.
+                # Suspend just this test-owned coordinator, leaving the evaluator untouched.
+                os.kill(daemon.pid, signal.SIGSTOP)
+                stopped = True
+                REPORT["inflight_worker_pids"] = [int(x) for x in current]
+                break
+            time.sleep(.0005)
+        assert stopped, "missed the in-flight worker window"
+        until = time.monotonic() + 2
+        while time.monotonic() < until:
+            pid, status = os.waitpid(daemon.pid, os.WUNTRACED | os.WNOHANG)
+            if pid == daemon.pid and os.WIFSTOPPED(status) and os.WSTOPSIG(status) == signal.SIGSTOP:
+                break
+            time.sleep(.001)
+        else:
+            raise TimeoutError("daemon did not confirm SIGSTOP")
+        paused = record("claimed_before_revoke")
+        claims = {n: paused[n]["authority"]["attempt_id"] for n in targets}
+        REPORT["claims"] = claims
+        assert all(claims[n] and paused[n]["revision"] == before[n]["revision"] for n in targets)
+        ui.click("Revoke", by_text=True)
+        ui.done()
+        assert ui.bridge.maintenance["state"] == "revoked"
+        ui.frame("race-native-revocation")
+        ui.click("Back", by_text=True)
+        ui.done()
+        ui.click("objective_" + source)
+        ui.done()
+        ui.set_inputs({"Transfer credits": 17})
+        ui.check_output("Recognized credits", 45)
+        ui.frame("race-superseding-source")
+        fenced = record("revoked_and_source_changed_before_resume")
+        assert fenced["recipient"]["authority"]["state"] == "revoked" and fenced["audit"]["authority"]["state"] == "running"
+        assert fenced["source_revision"] == before["source_revision"] + 1
+        assert all(fenced[n]["receipts"] == before[n]["receipts"] for n in targets)
+        os.kill(daemon.pid, signal.SIGCONT)
+        stopped = False
+        until = time.monotonic() + 10
+        while time.monotonic() < until:
+            rows = {n: next(a for a in authority.status(owner)["attempts"] if a["id"] == claims[n]) for n,owner in targets.items()}
+            if rows["recipient"]["state"] == "revoked" and rows["audit"]["state"] == "stale":
+                break
+            time.sleep(.01)
+        else:
+            raise TimeoutError("superseded claims did not reach revoked and stale states")
+        record("terminal_attempts_after_resume")
+        until = time.monotonic() + 12
+        while time.monotonic() < until:
+            live = db.get(targets["audit"])
+            if live["revision"] > before["audit"]["revision"] and live["results"][port(live,"outputs","Book budget")] == 315:
+                break
+            time.sleep(.05)
+        else:
+            raise TimeoutError("the still-authorized target did not publish the new source")
+        final = record("fresh_successor_published")
+        assert final["recipient"]["value"] == 287 and final["recipient"]["receipts"] == before["recipient"]["receipts"]
+        assert final["audit"]["revision"] == before["audit"]["revision"] + 1
+        assert final["audit"]["value"] == 315
+        assert final["audit"]["receipts"][1:] == before["audit"]["receipts"]
+        assert final["audit"]["authority"]["last_source_revision"] == final["source_revision"]
+        REPORT["rejected_prior_value"] = 301
+    finally:
+        if stopped and daemon.poll() is None:
+            os.kill(daemon.pid, signal.SIGCONT)
         daemon.terminate()
         daemon.wait(timeout=5)
 

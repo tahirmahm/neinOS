@@ -46,6 +46,8 @@ if [[ -f $out/extended-id.json && -f $out/recipient-id.json ]]; then
             phase activate-before || true
             phase mutate || true
             phase activate-after || true
+            phase prime-race || true
+            phase race || true
         fi
     fi
     if [[ -f $out/compose-id.json ]]; then phase replay || true; fi
