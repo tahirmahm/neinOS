@@ -50,7 +50,7 @@ ApplicationWindow {
     Binding on height {
         when: window.usePreferredSize
         restoreMode: Binding.RestoreNone
-        value: Math.min(window.compact ? 100 + (window.customizing ? moduleEditor.implicitHeight : controlBody.implicitHeight) + (controlNotice.visible ? controlNotice.implicitHeight + 12 : 0)
+        value: Math.min(window.compact ? 116 + (window.customizing ? moduleEditor.implicitHeight : controlBody.implicitHeight) + (controlNotice.visible ? controlNotice.implicitHeight + 12 : 0)
                         : window.welcome ? Math.min(360, Math.max(220, window.Screen.height - window.setupLaunchOffsetY - 86)) : 635,
                         Math.max(window.welcome ? 220 : 300, window.Screen.height * (window.welcome ? 0.50 : 0.74)))
     }
