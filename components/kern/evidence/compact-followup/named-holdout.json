@@ -1,0 +1,1053 @@
+{
+  "protocol": "Same anonymous scorer and grading criteria as compact-pair/score.py.",
+  "group": "named-new-holdout",
+  "masked_score_sha256": "2588a47988c102e879bfec308c96bd031f78c236339a758e5d35aa31bf212e1c",
+  "host": "AMD EPYC 9V45 x86_64, single allowed CPU per worker, nice 19, loopback-only netns, b13077.",
+  "models": {
+    "qwen3.5-0.8b": {
+      "sha256": "bd258782e35f7f458f8aced1adc053e6e92e89bc735ba3be89d38a06121dc517",
+      "n": 6,
+      "schema_valid": 3,
+      "semantic_3_point_pass": 0,
+      "strict_label_and_semantic_pass": 0,
+      "verified_points": 0,
+      "tested_points": 18,
+      "retries": 3,
+      "median_seconds": 29.0875,
+      "range_seconds": [
+        7.028,
+        86.158
+      ],
+      "max_peak_worker_kib": 724652,
+      "median_prompt_tokens_per_response": 149,
+      "median_completion_tokens_per_response": 200,
+      "cases": [
+        {
+          "case": "balance",
+          "program_returned": false,
+          "semantic_pass": false,
+          "exact_labels_pass": false,
+          "scenarios": [],
+          "error": "The selected model produced two invalid candidates. Simplify the calculation or choose another model.",
+          "data": {
+            "verify_seconds": 0.639,
+            "start_seconds": 2.23,
+            "total_seconds": 86.158,
+            "peak_model_rss_kib": 724340,
+            "attempts": 2,
+            "child_reaped": true
+          },
+          "calls": [
+            {
+              "candidate": {
+                "version": 1,
+                "title": "Net Adjustment Worksheet",
+                "fields": [
+                  {
+                    "id": "in_adjustments",
+                    "label": "Adjustments",
+                    "kind": "text",
+                    "default": "14, -3, 21, -8"
+                  },
+                  {
+                    "id": "in_sum",
+                    "label": "Sum",
+                    "kind": "text",
+                    "default": "0"
+                  },
+                  {
+                    "id": "in_net",
+                    "label": "Net Adjustment",
+                    "kind": "text",
+                    "default": "0"
+                  }
+                ],
+                "outputs": [
+                  {
+                    "id": "out_sum",
+                    "label": "Sum",
+                    "formula": "add(in_sum, in_adjustments)"
+                  },
+                  {
+                    "id": "out_net",
+                    "label": "Net Adjustment",
+                    "formula": "subtract(in_sum, in_adjustments)"
+                  }
+                ]
+              },
+              "validation_error": "add has incompatible operand types",
+              "seconds": 12.339,
+              "usage": {
+                "completion_tokens": 179,
+                "prompt_tokens": 128,
+                "total_tokens": 307,
+                "prompt_tokens_details": {
+                  "cached_tokens": 0
+                }
+              }
+            },
+            {
+              "candidate": null,
+              "validation_error": "the candidate exceeded the output token limit",
+              "seconds": 70.625,
+              "usage": {
+                "completion_tokens": 768,
+                "prompt_tokens": 149,
+                "total_tokens": 917,
+                "prompt_tokens_details": {
+                  "cached_tokens": 0
+                }
+              }
+            }
+          ]
+        },
+        {
+          "case": "casting",
+          "program_returned": true,
+          "semantic_pass": false,
+          "exact_labels_pass": false,
+          "scenarios": [],
+          "error": "expected 2 ports, got 3",
+          "data": {
+            "verify_seconds": 0.35,
+            "start_seconds": 0.914,
+            "total_seconds": 7.028,
+            "peak_model_rss_kib": 718008,
+            "attempts": 1,
+            "child_reaped": true
+          },
+          "calls": [
+            {
+              "candidate": {
+                "version": 1,
+                "title": "Medallion Mass Calculator",
+                "fields": [
+                  {
+                    "id": "in_charge_mass",
+                    "label": "Charge mass",
+                    "kind": "number",
+                    "default": 156
+                  },
+                  {
+                    "id": "in_mould_count",
+                    "label": "Mould count",
+                    "kind": "number",
+                    "default": 12
+                  },
+                  {
+                    "id": "in_mass_per_mould",
+                    "label": "Mass per mould",
+                    "kind": "number",
+                    "default": 0
+                  }
+                ],
+                "outputs": [
+                  {
+                    "id": "out_mass_per_mould",
+                    "label": "Mass per mould",
+                    "formula": "add(in_charge_mass, in_mould_count)"
+                  }
+                ]
+              },
+              "validation_error": null,
+              "seconds": 5.646,
+              "usage": {
+                "completion_tokens": 157,
+                "prompt_tokens": 141,
+                "total_tokens": 298,
+                "prompt_tokens_details": {
+                  "cached_tokens": 0
+                }
+              }
+            }
+          ]
+        },
+        {
+          "case": "lightbox",
+          "program_returned": true,
+          "semantic_pass": false,
+          "exact_labels_pass": false,
+          "scenarios": [],
+          "error": "expected 2 ports, got 4",
+          "data": {
+            "verify_seconds": 0.294,
+            "start_seconds": 0.917,
+            "total_seconds": 8.475,
+            "peak_model_rss_kib": 716436,
+            "attempts": 1,
+            "child_reaped": true
+          },
+          "calls": [
+            {
+              "candidate": {
+                "version": 1,
+                "title": "Lightbox Area Worksheet",
+                "fields": [
+                  {
+                    "id": "in_width",
+                    "label": "Width",
+                    "kind": "number",
+                    "default": 24
+                  },
+                  {
+                    "id": "in_height",
+                    "label": "Height",
+                    "kind": "number",
+                    "default": 17
+                  },
+                  {
+                    "id": "in_panel_area",
+                    "label": "Panel Area",
+                    "kind": "number",
+                    "default": 0
+                  },
+                  {
+                    "id": "in_frame_perimeter",
+                    "label": "Frame Perimeter",
+                    "kind": "number",
+                    "default": 0
+                  }
+                ],
+                "outputs": [
+                  {
+                    "id": "out_panel_area",
+                    "label": "Panel Area",
+                    "formula": "add(in_width, in_height)"
+                  },
+                  {
+                    "id": "out_frame_perimeter",
+                    "label": "Frame Perimeter",
+                    "formula": "add(in_width, in_height)"
+                  }
+                ]
+              },
+              "validation_error": null,
+              "seconds": 7.147,
+              "usage": {
+                "completion_tokens": 200,
+                "prompt_tokens": 139,
+                "total_tokens": 339,
+                "prompt_tokens_details": {
+                  "cached_tokens": 0
+                }
+              }
+            }
+          ]
+        },
+        {
+          "case": "pottery",
+          "program_returned": false,
+          "semantic_pass": false,
+          "exact_labels_pass": false,
+          "scenarios": [],
+          "error": "The selected model produced two invalid candidates. Simplify the calculation or choose another model.",
+          "data": {
+            "verify_seconds": 3.368,
+            "start_seconds": 7.694,
+            "total_seconds": 46.195,
+            "peak_model_rss_kib": 716976,
+            "attempts": 2,
+            "child_reaped": true
+          },
+          "calls": [
+            {
+              "candidate": {
+                "version": 1,
+                "title": "Pottery-Firing Quote Comparison",
+                "fields": [
+                  {
+                    "id": "in_astro",
+                    "label": "Studio offer",
+                    "kind": "text",
+                    "default": "138"
+                  },
+                  {
+                    "id": "in_astro2",
+                    "label": "Guild offer",
+                    "kind": "text",
+                    "default": "162"
+                  },
+                  {
+                    "id": "in_lower",
+                    "label": "Lower quote",
+                    "kind": "text",
+                    "default": "null"
+                  }
+                ],
+                "outputs": [
+                  {
+                    "id": "out_lower",
+                    "label": "Lower quote",
+                    "formula": "min(in_astro, in_astro2)"
+                  }
+                ]
+              },
+              "validation_error": "min has incompatible operand types",
+              "seconds": 8.963,
+              "usage": {
+                "completion_tokens": 155,
+                "prompt_tokens": 136,
+                "total_tokens": 291,
+                "prompt_tokens_details": {
+                  "cached_tokens": 0
+                }
+              }
+            },
+            {
+              "candidate": {
+                "version": 1,
+                "title": "Pottery Firing Quote Comparison Worksheet",
+                "fields": [
+                  {
+                    "id": "in_astro",
+                    "label": "Studio offer",
+                    "kind": "text",
+                    "default": "138"
+                  },
+                  {
+                    "id": "in_astro2",
+                    "label": "Guild offer",
+                    "kind": "text",
+                    "default": "162"
+                  },
+                  {
+                    "id": "in_lower",
+                    "label": "Lower quote",
+                    "kind": "text",
+                    "default": "null"
+                  },
+                  {
+                    "id": "in_diff",
+                    "label": "Difference",
+                    "kind": "text",
+                    "default": "null"
+                  },
+                  {
+                    "id": "in_min",
+                    "label": "Minimum",
+                    "kind": "text",
+                    "default": "null"
+                  },
+                  {
+                    "id": "in_max",
+                    "label": "Maximum",
+                    "kind": "text",
+                    "default": "null"
+                  },
+                  {
+                    "id": "in_eq",
+                    "label": "Equal",
+                    "kind": "text",
+                    "default": "null"
+                  },
+                  {
+                    "id": "in_concat",
+                    "label": "Concatenated",
+                    "kind": "text",
+                    "default": "null"
+                  },
+                  {
+                    "id": "in_select",
+                    "label": "Selected",
+                    "kind": "text",
+                    "default": "null"
+                  }
+                ],
+                "outputs": [
+                  {
+                    "id": "out_lower",
+                    "label": "Lower of the two",
+                    "formula": "min(in_astro, in_astro2)"
+                  },
+                  {
+                    "id": "out_lower2",
+                    "label": "Lower of the two",
+                    "formula": "min(in_astro2, in_astro)"
+                  },
+                  {
+                    "id": "out_diff",
+                    "label": "Difference",
+                    "formula": "concat(in_astro, in_astro2)"
+                  },
+                  {
+                    "id": "out_diff2",
+                    "label": "Difference",
+                    "formula": "concat(in_astro2, in_astro)"
+                  },
+                  {
+                    "id": "out_min",
+                    "label": "Minimum",
+                    "formula": "min(in_astro, in_astro2)"
+                  },
+                  {
+                    "id": "out_max",
+                    "label": "Maximum",
+                    "formula": "max(in_astro, in_astro2)"
+                  },
+                  {
+                    "id": "out_eq",
+                    "label": "Equal",
+                    "formula": "equals(in_astro, in_astro2)"
+                  },
+                  {
+                    "id": "out_concat",
+                    "label": "Concatenated",
+                    "formula": "concat(in_astro, in_astro2)"
+                  },
+                  {
+                    "id": "out_select",
+                    "label": "Selected",
+                    "formula": "select(in_astro, in_astro2, in_lower)"
+                  }
+                ]
+              },
+              "validation_error": "min has incompatible operand types",
+              "seconds": 25.968,
+              "usage": {
+                "completion_tokens": 567,
+                "prompt_tokens": 157,
+                "total_tokens": 724,
+                "prompt_tokens_details": {
+                  "cached_tokens": 0
+                }
+              }
+            }
+          ]
+        },
+        {
+          "case": "reeds",
+          "program_returned": true,
+          "semantic_pass": false,
+          "exact_labels_pass": false,
+          "scenarios": [],
+          "error": "expected 3 ports, got 5",
+          "data": {
+            "verify_seconds": 0.395,
+            "start_seconds": 1.034,
+            "total_seconds": 11.98,
+            "peak_model_rss_kib": 717360,
+            "attempts": 1,
+            "child_reaped": true
+          },
+          "calls": [
+            {
+              "candidate": {
+                "version": 1,
+                "title": "Reed Bundle Worksheet",
+                "fields": [
+                  {
+                    "id": "in_reed_cuts",
+                    "label": "Stems cut",
+                    "kind": "number",
+                    "default": 73
+                  },
+                  {
+                    "id": "in_reed_rejected",
+                    "label": "Stems rejected",
+                    "kind": "number",
+                    "default": 8
+                  },
+                  {
+                    "id": "in_reed_usable",
+                    "label": "Usable stems",
+                    "kind": "number",
+                    "default": 65
+                  },
+                  {
+                    "id": "in_reed_spare",
+                    "label": "Spare stems",
+                    "kind": "number",
+                    "default": 19
+                  },
+                  {
+                    "id": "in_reed_ordered",
+                    "label": "Stems ordered",
+                    "kind": "number",
+                    "default": 46
+                  }
+                ],
+                "outputs": [
+                  {
+                    "id": "out_reed_usable",
+                    "label": "Usable stems",
+                    "formula": "subtract(in_reed_cuts, in_reed_rejected)"
+                  },
+                  {
+                    "id": "out_reed_spare",
+                    "label": "Spare stems",
+                    "formula": "subtract(in_reed_usable, in_reed_ordered)"
+                  }
+                ]
+              },
+              "validation_error": null,
+              "seconds": 10.432,
+              "usage": {
+                "completion_tokens": 264,
+                "prompt_tokens": 161,
+                "total_tokens": 425,
+                "prompt_tokens_details": {
+                  "cached_tokens": 0
+                }
+              }
+            }
+          ]
+        },
+        {
+          "case": "samples",
+          "program_returned": false,
+          "semantic_pass": false,
+          "exact_labels_pass": false,
+          "scenarios": [],
+          "error": "The selected model produced two invalid candidates. Simplify the calculation or choose another model.",
+          "data": {
+            "verify_seconds": 0.614,
+            "start_seconds": 2.785,
+            "total_seconds": 51.434,
+            "peak_model_rss_kib": 724652,
+            "attempts": 2,
+            "child_reaped": true
+          },
+          "calls": [
+            {
+              "candidate": {
+                "version": 1,
+                "title": "Sample Count Worksheet",
+                "fields": [
+                  {
+                    "id": "in_sample_codes",
+                    "label": "Sample codes",
+                    "kind": "number_list",
+                    "default": [
+                      81,
+                      46,
+                      81,
+                      20
+                    ]
+                  },
+                  {
+                    "id": "in_sample_count",
+                    "label": "Sample count",
+                    "kind": "number",
+                    "default": 0
+                  },
+                  {
+                    "id": "in_repeated_count",
+                    "label": "Repeated values count",
+                    "kind": "number",
+                    "default": 0
+                  }
+                ],
+                "outputs": [
+                  {
+                    "id": "out_sample_count",
+                    "label": "Sample count",
+                    "formula": "sum(in_sample_codes)"
+                  },
+                  {
+                    "id": "out_repeated_count",
+                    "label": "Repeated values count",
+                    "formula": "sum(in_repeated_count)"
+                  }
+                ]
+              },
+              "validation_error": "sum has incompatible operand types",
+              "seconds": 8.295,
+              "usage": {
+                "completion_tokens": 185,
+                "prompt_tokens": 162,
+                "total_tokens": 347,
+                "prompt_tokens_details": {
+                  "cached_tokens": 0
+                }
+              }
+            },
+            {
+              "candidate": null,
+              "validation_error": "the candidate exceeded the output token limit",
+              "seconds": 39.393,
+              "usage": {
+                "completion_tokens": 768,
+                "prompt_tokens": 183,
+                "total_tokens": 951,
+                "prompt_tokens_details": {
+                  "cached_tokens": 0
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "qwen3.5-2b": {
+      "sha256": "aaf42c8b7c3cab2bf3d69c355048d4a0ee9973d48f16c731c0520ee914699223",
+      "n": 6,
+      "schema_valid": 6,
+      "semantic_3_point_pass": 1,
+      "strict_label_and_semantic_pass": 1,
+      "verified_points": 4,
+      "tested_points": 18,
+      "retries": 0,
+      "median_seconds": 20.4575,
+      "range_seconds": [
+        12.811,
+        34.56
+      ],
+      "max_peak_worker_kib": 1449452,
+      "median_prompt_tokens_per_response": 140.0,
+      "median_completion_tokens_per_response": 178.5,
+      "cases": [
+        {
+          "case": "balance",
+          "program_returned": true,
+          "semantic_pass": false,
+          "exact_labels_pass": false,
+          "scenarios": [],
+          "error": "expected 1 ports, got 4",
+          "data": {
+            "verify_seconds": 0.68,
+            "start_seconds": 0.854,
+            "total_seconds": 23.299,
+            "peak_model_rss_kib": 1449452,
+            "attempts": 1,
+            "child_reaped": true
+          },
+          "calls": [
+            {
+              "candidate": {
+                "version": 1,
+                "title": "Adjustments Worksheet",
+                "fields": [
+                  {
+                    "id": "in_adjustments",
+                    "label": "Adjustments",
+                    "kind": "number",
+                    "default": 14
+                  },
+                  {
+                    "id": "in_adjustments_2",
+                    "label": "Adjustments",
+                    "kind": "number",
+                    "default": -3
+                  },
+                  {
+                    "id": "in_adjustments_3",
+                    "label": "Adjustments",
+                    "kind": "number",
+                    "default": 21
+                  },
+                  {
+                    "id": "in_adjustments_4",
+                    "label": "Adjustments",
+                    "kind": "number",
+                    "default": -8
+                  }
+                ],
+                "outputs": [
+                  {
+                    "id": "out_net_adjustment",
+                    "label": "Net adjustment",
+                    "formula": "add(in_adjustments, in_adjustments_2)"
+                  }
+                ]
+              },
+              "validation_error": null,
+              "seconds": 21.076,
+              "usage": {
+                "completion_tokens": 180,
+                "prompt_tokens": 128,
+                "total_tokens": 308,
+                "prompt_tokens_details": {
+                  "cached_tokens": 0
+                }
+              }
+            }
+          ]
+        },
+        {
+          "case": "casting",
+          "program_returned": true,
+          "semantic_pass": true,
+          "exact_labels_pass": true,
+          "scenarios": [
+            {
+              "actual": [
+                13.0
+              ],
+              "expected": [
+                13.0
+              ],
+              "pass": true
+            },
+            {
+              "actual": [
+                22.5
+              ],
+              "expected": [
+                22.5
+              ],
+              "pass": true
+            },
+            {
+              "actual": [
+                11.0
+              ],
+              "expected": [
+                11.0
+              ],
+              "pass": true
+            }
+          ],
+          "defaults_ok": true,
+          "labels_ok": true,
+          "data": {
+            "verify_seconds": 1.147,
+            "start_seconds": 0.851,
+            "total_seconds": 12.811,
+            "peak_model_rss_kib": 1449272,
+            "attempts": 1,
+            "child_reaped": true
+          },
+          "calls": [
+            {
+              "candidate": {
+                "version": 1,
+                "title": "Medallion Casting Worksheet",
+                "fields": [
+                  {
+                    "id": "in_charge_mass",
+                    "label": "Charge mass",
+                    "kind": "number",
+                    "default": 156
+                  },
+                  {
+                    "id": "in_mould_count",
+                    "label": "Mould count",
+                    "kind": "number",
+                    "default": 12
+                  }
+                ],
+                "outputs": [
+                  {
+                    "id": "out_mass_per_mould",
+                    "label": "Mass per mould",
+                    "formula": "divide(in_charge_mass, in_mould_count)"
+                  }
+                ]
+              },
+              "validation_error": null,
+              "seconds": 10.683,
+              "usage": {
+                "completion_tokens": 125,
+                "prompt_tokens": 141,
+                "total_tokens": 266,
+                "prompt_tokens_details": {
+                  "cached_tokens": 0
+                }
+              }
+            }
+          ]
+        },
+        {
+          "case": "lightbox",
+          "program_returned": true,
+          "semantic_pass": false,
+          "exact_labels_pass": false,
+          "scenarios": [],
+          "error": "expected 2 ports, got 4",
+          "data": {
+            "verify_seconds": 0.786,
+            "start_seconds": 1.03,
+            "total_seconds": 17.616,
+            "peak_model_rss_kib": 1449072,
+            "attempts": 1,
+            "child_reaped": true
+          },
+          "calls": [
+            {
+              "candidate": {
+                "version": 1,
+                "title": "Lightbox Area Worksheet",
+                "fields": [
+                  {
+                    "id": "in_width",
+                    "label": "Width",
+                    "kind": "number",
+                    "default": 24
+                  },
+                  {
+                    "id": "in_height",
+                    "label": "Height",
+                    "kind": "number",
+                    "default": 17
+                  },
+                  {
+                    "id": "in_panel_area",
+                    "label": "Panel area",
+                    "kind": "number",
+                    "default": 0
+                  },
+                  {
+                    "id": "in_frame_perimeter",
+                    "label": "Frame perimeter",
+                    "kind": "number",
+                    "default": 0
+                  }
+                ],
+                "outputs": [
+                  {
+                    "id": "out_panel_area",
+                    "label": "Panel area",
+                    "formula": "add(in_width, in_height)"
+                  },
+                  {
+                    "id": "out_frame_perimeter",
+                    "label": "Frame perimeter",
+                    "formula": "multiply(add(in_width, in_height), 2)"
+                  }
+                ]
+              },
+              "validation_error": null,
+              "seconds": 15.632,
+              "usage": {
+                "completion_tokens": 202,
+                "prompt_tokens": 139,
+                "total_tokens": 341,
+                "prompt_tokens_details": {
+                  "cached_tokens": 0
+                }
+              }
+            }
+          ]
+        },
+        {
+          "case": "pottery",
+          "program_returned": true,
+          "semantic_pass": false,
+          "exact_labels_pass": false,
+          "scenarios": [],
+          "error": "expected 2 ports, got 4",
+          "data": {
+            "verify_seconds": 1.421,
+            "start_seconds": 3.738,
+            "total_seconds": 29.95,
+            "peak_model_rss_kib": 1449300,
+            "attempts": 1,
+            "child_reaped": true
+          },
+          "calls": [
+            {
+              "candidate": {
+                "version": 1,
+                "title": "Pottery Quote Comparison",
+                "fields": [
+                  {
+                    "id": "in_venue",
+                    "label": "Venue",
+                    "kind": "text",
+                    "default": "Studio offer"
+                  },
+                  {
+                    "id": "in_venue2",
+                    "label": "Venue2",
+                    "kind": "text",
+                    "default": "Guild offer"
+                  },
+                  {
+                    "id": "in_price1",
+                    "label": "Price1",
+                    "kind": "number",
+                    "default": 138
+                  },
+                  {
+                    "id": "in_price2",
+                    "label": "Price2",
+                    "kind": "number",
+                    "default": 162
+                  }
+                ],
+                "outputs": [
+                  {
+                    "id": "out_lower",
+                    "label": "Lower Quote",
+                    "formula": "min(in_price1, in_price2)"
+                  }
+                ]
+              },
+              "validation_error": null,
+              "seconds": 24.608,
+              "usage": {
+                "completion_tokens": 177,
+                "prompt_tokens": 136,
+                "total_tokens": 313,
+                "prompt_tokens_details": {
+                  "cached_tokens": 0
+                }
+              }
+            }
+          ]
+        },
+        {
+          "case": "reeds",
+          "program_returned": true,
+          "semantic_pass": false,
+          "exact_labels_pass": false,
+          "scenarios": [
+            {
+              "actual": [
+                81,
+                35
+              ],
+              "expected": [
+                65,
+                19
+              ],
+              "pass": false
+            },
+            {
+              "actual": [
+                33,
+                -2
+              ],
+              "expected": [
+                25,
+                -10
+              ],
+              "pass": false
+            },
+            {
+              "actual": [
+                54,
+                0
+              ],
+              "expected": [
+                54,
+                0
+              ],
+              "pass": true
+            }
+          ],
+          "defaults_ok": true,
+          "labels_ok": true,
+          "data": {
+            "verify_seconds": 1.298,
+            "start_seconds": 1.017,
+            "total_seconds": 17.349,
+            "peak_model_rss_kib": 1448636,
+            "attempts": 1,
+            "child_reaped": true
+          },
+          "calls": [
+            {
+              "candidate": {
+                "version": 1,
+                "title": "Reed Bundle Yield Calculator",
+                "fields": [
+                  {
+                    "id": "in_stems_cut",
+                    "label": "Stems cut",
+                    "kind": "number",
+                    "default": 73
+                  },
+                  {
+                    "id": "in_stems_rejected",
+                    "label": "Stems rejected",
+                    "kind": "number",
+                    "default": 8
+                  },
+                  {
+                    "id": "in_stems_ordered",
+                    "label": "Stems ordered",
+                    "kind": "number",
+                    "default": 46
+                  }
+                ],
+                "outputs": [
+                  {
+                    "id": "out_usable_stems",
+                    "label": "Usable stems",
+                    "formula": "add(in_stems_cut, min(in_stems_rejected, in_stems_ordered))"
+                  },
+                  {
+                    "id": "out_spare_stems",
+                    "label": "Spare stems",
+                    "formula": "subtract(out_usable_stems, in_stems_ordered)"
+                  }
+                ]
+              },
+              "validation_error": null,
+              "seconds": 14.915,
+              "usage": {
+                "completion_tokens": 201,
+                "prompt_tokens": 161,
+                "total_tokens": 362,
+                "prompt_tokens_details": {
+                  "cached_tokens": 0
+                }
+              }
+            }
+          ]
+        },
+        {
+          "case": "samples",
+          "program_returned": true,
+          "semantic_pass": false,
+          "exact_labels_pass": false,
+          "scenarios": [],
+          "error": "expected 1 ports, got 2",
+          "data": {
+            "verify_seconds": 1.55,
+            "start_seconds": 1.547,
+            "total_seconds": 34.56,
+            "peak_model_rss_kib": 1448824,
+            "attempts": 1,
+            "child_reaped": true
+          },
+          "calls": [
+            {
+              "candidate": {
+                "version": 1,
+                "title": "Sample Counting Worksheet",
+                "fields": [
+                  {
+                    "id": "in_sample_codes",
+                    "label": "Sample codes",
+                    "kind": "number_list",
+                    "default": [
+                      81,
+                      46,
+                      81,
+                      20
+                    ]
+                  },
+                  {
+                    "id": "in_sample_count",
+                    "label": "Sample count",
+                    "kind": "number",
+                    "default": 0
+                  }
+                ],
+                "outputs": [
+                  {
+                    "id": "out_sample_count",
+                    "label": "Sample count",
+                    "formula": "sum(filter_at_least(in_sample_codes, 1))"
+                  }
+                ]
+              },
+              "validation_error": null,
+              "seconds": 31.211,
+              "usage": {
+                "completion_tokens": 135,
+                "prompt_tokens": 162,
+                "total_tokens": 297,
+                "prompt_tokens_details": {
+                  "cached_tokens": 0
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

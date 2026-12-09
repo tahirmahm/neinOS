@@ -1,0 +1,1667 @@
+{
+  "protocol": "Same anonymous scorer and grading criteria as compact-pair/score.py.",
+  "group": "standard-original",
+  "masked_score_sha256": "9d58028ccecb0d269f99d9d2d6a363774e8acb3fc9ad449d47acd214e8208659",
+  "host": "AMD EPYC 9V45 x86_64, single allowed CPU per worker, nice 19, loopback-only netns, b13077.",
+  "models": {
+    "qwen3.5-0.8b": {
+      "sha256": "bd258782e35f7f458f8aced1adc053e6e92e89bc735ba3be89d38a06121dc517",
+      "n": 8,
+      "schema_valid": 7,
+      "semantic_3_point_pass": 5,
+      "strict_label_and_semantic_pass": 3,
+      "verified_points": 17,
+      "tested_points": 24,
+      "retries": 1,
+      "median_seconds": 10.773,
+      "range_seconds": [
+        5.701,
+        18.347
+      ],
+      "max_peak_worker_kib": 716780,
+      "median_prompt_tokens_per_response": 300,
+      "median_completion_tokens_per_response": 122,
+      "cases": [
+        {
+          "case": "boothnoise",
+          "program_returned": true,
+          "semantic_pass": true,
+          "exact_labels_pass": true,
+          "scenarios": [
+            {
+              "actual": [
+                41.0
+              ],
+              "expected": [
+                41.0
+              ],
+              "pass": true
+            },
+            {
+              "actual": [
+                17.0
+              ],
+              "expected": [
+                17.0
+              ],
+              "pass": true
+            },
+            {
+              "actual": [
+                6.5
+              ],
+              "expected": [
+                6.5
+              ],
+              "pass": true
+            }
+          ],
+          "defaults_ok": true,
+          "labels_ok": true,
+          "data": {
+            "verify_seconds": 0.726,
+            "start_seconds": 1.965,
+            "total_seconds": 10.015,
+            "peak_model_rss_kib": 716780,
+            "attempts": 1,
+            "child_reaped": true
+          },
+          "calls": [
+            {
+              "candidate": {
+                "version": 1,
+                "title": "Noise readings",
+                "fields": [
+                  {
+                    "id": "in_noise",
+                    "label": "Noise readings",
+                    "kind": "number_list",
+                    "default": [
+                      22,
+                      38,
+                      45,
+                      59
+                    ]
+                  }
+                ],
+                "outputs": [
+                  {
+                    "id": "out_avg",
+                    "label": "Average noise",
+                    "formula": "mean(in_noise)"
+                  }
+                ]
+              },
+              "validation_error": null,
+              "seconds": 7.177,
+              "usage": {
+                "completion_tokens": 92,
+                "prompt_tokens": 348,
+                "total_tokens": 440,
+                "prompt_tokens_details": {
+                  "cached_tokens": 0
+                }
+              }
+            }
+          ]
+        },
+        {
+          "case": "custody",
+          "program_returned": true,
+          "semantic_pass": true,
+          "exact_labels_pass": true,
+          "scenarios": [
+            {
+              "actual": [
+                45
+              ],
+              "expected": [
+                45
+              ],
+              "pass": true
+            },
+            {
+              "actual": [
+                0
+              ],
+              "expected": [
+                0
+              ],
+              "pass": true
+            },
+            {
+              "actual": [
+                7
+              ],
+              "expected": [
+                7
+              ],
+              "pass": true
+            }
+          ],
+          "defaults_ok": true,
+          "labels_ok": true,
+          "data": {
+            "verify_seconds": 0.461,
+            "start_seconds": 0.814,
+            "total_seconds": 9.403,
+            "peak_model_rss_kib": 716640,
+            "attempts": 1,
+            "child_reaped": true
+          },
+          "calls": [
+            {
+              "candidate": {
+                "version": 1,
+                "title": "Safe Storage Calculation",
+                "fields": [
+                  {
+                    "id": "in_capacity",
+                    "label": "Cabinet capacity",
+                    "kind": "number",
+                    "default": 82
+                  },
+                  {
+                    "id": "in_occupied",
+                    "label": "Occupied positions",
+                    "kind": "number",
+                    "default": 37
+                  }
+                ],
+                "outputs": [
+                  {
+                    "id": "out_open",
+                    "label": "Open positions",
+                    "formula": "max(0, in_capacity - in_occupied)"
+                  }
+                ]
+              },
+              "validation_error": null,
+              "seconds": 7.997,
+              "usage": {
+                "completion_tokens": 117,
+                "prompt_tokens": 300,
+                "total_tokens": 417,
+                "prompt_tokens_details": {
+                  "cached_tokens": 0
+                }
+              }
+            }
+          ]
+        },
+        {
+          "case": "drying",
+          "program_returned": true,
+          "semantic_pass": false,
+          "exact_labels_pass": false,
+          "scenarios": [
+            {
+              "actual": [
+                -5
+              ],
+              "expected": [
+                135
+              ],
+              "pass": false
+            },
+            {
+              "actual": [
+                2
+              ],
+              "expected": [
+                38
+              ],
+              "pass": false
+            },
+            {
+              "actual": [
+                -20
+              ],
+              "expected": [
+                1
+              ],
+              "pass": false
+            }
+          ],
+          "defaults_ok": true,
+          "labels_ok": true,
+          "data": {
+            "verify_seconds": 1.494,
+            "start_seconds": 0.817,
+            "total_seconds": 11.531,
+            "peak_model_rss_kib": 716224,
+            "attempts": 1,
+            "child_reaped": true
+          },
+          "calls": [
+            {
+              "candidate": {
+                "version": 1,
+                "title": "Drying Rack Worksheet",
+                "fields": [
+                  {
+                    "id": "in_trays",
+                    "label": "Trays",
+                    "kind": "number",
+                    "default": 11
+                  },
+                  {
+                    "id": "in_slots_per_tray",
+                    "label": "Slots per tray",
+                    "kind": "number",
+                    "default": 14
+                  },
+                  {
+                    "id": "in_reserved_slots",
+                    "label": "Reserved slots",
+                    "kind": "number",
+                    "default": 19
+                  }
+                ],
+                "outputs": [
+                  {
+                    "id": "out_free_slots",
+                    "label": "Free slots",
+                    "formula": "in_slots_per_tray - in_reserved_slots"
+                  }
+                ]
+              },
+              "validation_error": null,
+              "seconds": 9.094,
+              "usage": {
+                "completion_tokens": 149,
+                "prompt_tokens": 290,
+                "total_tokens": 439,
+                "prompt_tokens_details": {
+                  "cached_tokens": 0
+                }
+              }
+            }
+          ]
+        },
+        {
+          "case": "emulsion",
+          "program_returned": false,
+          "semantic_pass": false,
+          "exact_labels_pass": false,
+          "scenarios": [],
+          "error": "The selected model produced two invalid candidates. Simplify the calculation or choose another model.",
+          "data": {
+            "verify_seconds": 0.37,
+            "start_seconds": 0.809,
+            "total_seconds": 17.0,
+            "peak_model_rss_kib": 716728,
+            "attempts": 2,
+            "child_reaped": true
+          },
+          "calls": [
+            {
+              "candidate": {
+                "version": 1,
+                "title": "Darkroom Volume Worksheet",
+                "fields": [
+                  {
+                    "id": "in_concentrate",
+                    "label": "Concentrate (Volume)",
+                    "kind": "number",
+                    "default": 17
+                  },
+                  {
+                    "id": "in_factor",
+                    "label": "Dilution Factor",
+                    "kind": "number",
+                    "default": 8
+                  },
+                  {
+                    "id": "in_product",
+                    "label": "Bath Volume",
+                    "kind": "text",
+                    "default": "Bath Volume"
+                  }
+                ],
+                "outputs": [
+                  {
+                    "id": "out_bath_volume",
+                    "label": "Bath Volume",
+                    "formula": "concat(in_concentrate, (in_factor * in_concentrate))"
+                  }
+                ]
+              },
+              "validation_error": "concat has incompatible operand types",
+              "seconds": 9.282,
+              "usage": {
+                "completion_tokens": 160,
+                "prompt_tokens": 283,
+                "total_tokens": 443,
+                "prompt_tokens_details": {
+                  "cached_tokens": 0
+                }
+              }
+            },
+            {
+              "candidate": {
+                "version": 1,
+                "title": "Darkroom Volume Worksheet",
+                "fields": [
+                  {
+                    "id": "in_concentrate",
+                    "label": "Concentrate (Volume)",
+                    "kind": "number",
+                    "default": 17
+                  },
+                  {
+                    "id": "in_factor",
+                    "label": "Dilution Factor",
+                    "kind": "number",
+                    "default": 8
+                  }
+                ],
+                "outputs": [
+                  {
+                    "id": "out_bath_volume",
+                    "label": "Bath Volume",
+                    "formula": "concat(in_concentrate, in_factor)"
+                  }
+                ]
+              },
+              "validation_error": "concat has incompatible operand types",
+              "seconds": 6.398,
+              "usage": {
+                "completion_tokens": 122,
+                "prompt_tokens": 304,
+                "total_tokens": 426,
+                "prompt_tokens_details": {
+                  "cached_tokens": 0
+                }
+              }
+            }
+          ]
+        },
+        {
+          "case": "kiln",
+          "program_returned": true,
+          "semantic_pass": true,
+          "exact_labels_pass": true,
+          "scenarios": [
+            {
+              "actual": [
+                161,
+                177
+              ],
+              "expected": [
+                161,
+                177
+              ],
+              "pass": true
+            },
+            {
+              "actual": [
+                116,
+                122
+              ],
+              "expected": [
+                116,
+                122
+              ],
+              "pass": true
+            },
+            {
+              "actual": [
+                36,
+                67
+              ],
+              "expected": [
+                36,
+                67
+              ],
+              "pass": true
+            }
+          ],
+          "defaults_ok": true,
+          "labels_ok": true,
+          "data": {
+            "verify_seconds": 0.697,
+            "start_seconds": 1.226,
+            "total_seconds": 18.347,
+            "peak_model_rss_kib": 716288,
+            "attempts": 1,
+            "child_reaped": true
+          },
+          "calls": [
+            {
+              "candidate": {
+                "version": 1,
+                "title": "Kiln Rental Calculation",
+                "fields": [
+                  {
+                    "id": "in_hours",
+                    "label": "Hours",
+                    "kind": "number",
+                    "default": 7
+                  },
+                  {
+                    "id": "in_hourly_charge",
+                    "label": "Hourly charge",
+                    "kind": "number",
+                    "default": 23
+                  },
+                  {
+                    "id": "in_cleaning_fee",
+                    "label": "Cleaning fee",
+                    "kind": "number",
+                    "default": 16
+                  }
+                ],
+                "outputs": [
+                  {
+                    "id": "out_firing_charge",
+                    "label": "Firing charge",
+                    "formula": "in_hours * in_hourly_charge"
+                  },
+                  {
+                    "id": "out_total_invoice",
+                    "label": "Total invoice",
+                    "formula": "out_firing_charge + in_cleaning_fee"
+                  }
+                ]
+              },
+              "validation_error": null,
+              "seconds": 15.901,
+              "usage": {
+                "completion_tokens": 178,
+                "prompt_tokens": 301,
+                "total_tokens": 479,
+                "prompt_tokens_details": {
+                  "cached_tokens": 0
+                }
+              }
+            }
+          ]
+        },
+        {
+          "case": "plinth",
+          "program_returned": true,
+          "semantic_pass": false,
+          "exact_labels_pass": false,
+          "scenarios": [
+            {
+              "actual": [
+                0
+              ],
+              "expected": [
+                66
+              ],
+              "pass": false
+            },
+            {
+              "actual": [
+                -9
+              ],
+              "expected": [
+                -9
+              ],
+              "pass": true
+            },
+            {
+              "actual": [
+                0
+              ],
+              "expected": [
+                0
+              ],
+              "pass": true
+            }
+          ],
+          "defaults_ok": true,
+          "labels_ok": true,
+          "data": {
+            "verify_seconds": 0.292,
+            "start_seconds": 0.915,
+            "total_seconds": 6.89,
+            "peak_model_rss_kib": 716280,
+            "attempts": 1,
+            "child_reaped": true
+          },
+          "calls": [
+            {
+              "candidate": {
+                "version": 1,
+                "title": "Gallery Layout",
+                "fields": [
+                  {
+                    "id": "in_width",
+                    "label": "Sculpture width",
+                    "kind": "number",
+                    "default": 43
+                  },
+                  {
+                    "id": "in_plinth",
+                    "label": "Plinth width",
+                    "kind": "number",
+                    "default": 109
+                  }
+                ],
+                "outputs": [
+                  {
+                    "id": "out_gap",
+                    "label": "Pedestal gap",
+                    "formula": "min(in_plinth, in_width) - in_width"
+                  }
+                ]
+              },
+              "validation_error": null,
+              "seconds": 5.567,
+              "usage": {
+                "completion_tokens": 121,
+                "prompt_tokens": 282,
+                "total_tokens": 403,
+                "prompt_tokens_details": {
+                  "cached_tokens": 0
+                }
+              }
+            }
+          ]
+        },
+        {
+          "case": "seedling",
+          "program_returned": true,
+          "semantic_pass": true,
+          "exact_labels_pass": false,
+          "scenarios": [
+            {
+              "actual": [
+                24
+              ],
+              "expected": [
+                24
+              ],
+              "pass": true
+            },
+            {
+              "actual": [
+                12
+              ],
+              "expected": [
+                12
+              ],
+              "pass": true
+            },
+            {
+              "actual": [
+                27
+              ],
+              "expected": [
+                27
+              ],
+              "pass": true
+            }
+          ],
+          "defaults_ok": true,
+          "labels_ok": false,
+          "data": {
+            "verify_seconds": 0.363,
+            "start_seconds": 0.812,
+            "total_seconds": 12.45,
+            "peak_model_rss_kib": 716544,
+            "attempts": 1,
+            "child_reaped": true
+          },
+          "calls": [
+            {
+              "candidate": {
+                "version": 1,
+                "title": "Seedling Shipment Worksheet",
+                "fields": [
+                  {
+                    "id": "in_seedlings",
+                    "label": "Requested Seedlings",
+                    "kind": "number",
+                    "default": 39
+                  },
+                  {
+                    "id": "in_hardened_seedlings",
+                    "label": "Hardened Seedlings",
+                    "kind": "number",
+                    "default": 24
+                  }
+                ],
+                "outputs": [
+                  {
+                    "id": "out_ready_to_ship",
+                    "label": "Ready to Ship",
+                    "formula": "min(in_seedlings, in_hardened_seedlings)"
+                  }
+                ]
+              },
+              "validation_error": null,
+              "seconds": 11.039,
+              "usage": {
+                "completion_tokens": 126,
+                "prompt_tokens": 284,
+                "total_tokens": 410,
+                "prompt_tokens_details": {
+                  "cached_tokens": 0
+                }
+              }
+            }
+          ]
+        },
+        {
+          "case": "soundings",
+          "program_returned": false,
+          "semantic_pass": false,
+          "exact_labels_pass": false,
+          "scenarios": [],
+          "error": "The selected model produced two invalid candidates. Simplify the calculation or choose another model.",
+          "data": {
+            "verify_seconds": 0.781,
+            "start_seconds": 1.398,
+            "total_seconds": 27.735,
+            "peak_model_rss_kib": 716524,
+            "attempts": 2,
+            "child_reaped": true
+          },
+          "calls": [
+            {
+              "candidate": {
+                "version": 1,
+                "title": "Depth readings",
+                "fields": [
+                  {
+                    "id": "in_depths",
+                    "label": "Depth readings",
+                    "kind": "number_list",
+                    "default": [
+                      31,
+                      48,
+                      23,
+                      38
+                    ]
+                  }
+                ],
+                "outputs": [
+                  {
+                    "id": "out_min",
+                    "label": "Shallowest",
+                    "formula": "min(in_depths, in_depths)"
+                  },
+                  {
+                    "id": "out_max",
+                    "label": "Deepest",
+                    "formula": "max(in_depths, in_depths)"
+                  }
+                ]
+              },
+              "validation_error": "min has incompatible operand types",
+              "seconds": 12.567,
+              "usage": {
+                "completion_tokens": 129,
+                "prompt_tokens": 349,
+                "total_tokens": 478,
+                "prompt_tokens_details": {
+                  "cached_tokens": 0
+                }
+              }
+            },
+            {
+              "candidate": {
+                "version": 1,
+                "title": "Depth readings worksheet",
+                "fields": [
+                  {
+                    "id": "in_depths",
+                    "label": "Depth readings",
+                    "kind": "number_list",
+                    "default": [
+                      31,
+                      48,
+                      23,
+                      38
+                    ]
+                  }
+                ],
+                "outputs": [
+                  {
+                    "id": "out_min",
+                    "label": "Shallowest",
+                    "formula": "min(in_depths, in_depths)"
+                  },
+                  {
+                    "id": "out_max",
+                    "label": "Deepest",
+                    "formula": "max(in_depths, in_depths)"
+                  }
+                ]
+              },
+              "validation_error": "min has incompatible operand types",
+              "seconds": 12.821,
+              "usage": {
+                "completion_tokens": 130,
+                "prompt_tokens": 370,
+                "total_tokens": 500,
+                "prompt_tokens_details": {
+                  "cached_tokens": 0
+                }
+              }
+            }
+          ]
+        },
+        {
+          "case": "weighing",
+          "program_returned": true,
+          "semantic_pass": true,
+          "exact_labels_pass": false,
+          "scenarios": [
+            {
+              "actual": [
+                67
+              ],
+              "expected": [
+                67
+              ],
+              "pass": true
+            },
+            {
+              "actual": [
+                17
+              ],
+              "expected": [
+                17
+              ],
+              "pass": true
+            },
+            {
+              "actual": [
+                26
+              ],
+              "expected": [
+                26
+              ],
+              "pass": true
+            }
+          ],
+          "defaults_ok": true,
+          "labels_ok": false,
+          "data": {
+            "verify_seconds": 0.308,
+            "start_seconds": 1.015,
+            "total_seconds": 5.701,
+            "peak_model_rss_kib": 716332,
+            "attempts": 1,
+            "child_reaped": true
+          },
+          "calls": [
+            {
+              "candidate": {
+                "version": 1,
+                "title": "Parcel Weights",
+                "fields": [
+                  {
+                    "id": "in_weights",
+                    "label": "Parcel Weights",
+                    "kind": "number_list",
+                    "default": [
+                      18,
+                      7,
+                      42
+                    ]
+                  }
+                ],
+                "outputs": [
+                  {
+                    "id": "out_total_load",
+                    "label": "Total load",
+                    "formula": "sum(in_weights)"
+                  }
+                ]
+              },
+              "validation_error": null,
+              "seconds": 4.196,
+              "usage": {
+                "completion_tokens": 90,
+                "prompt_tokens": 342,
+                "total_tokens": 432,
+                "prompt_tokens_details": {
+                  "cached_tokens": 0
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "qwen3.5-2b": {
+      "sha256": "aaf42c8b7c3cab2bf3d69c355048d4a0ee9973d48f16c731c0520ee914699223",
+      "n": 8,
+      "schema_valid": 6,
+      "semantic_3_point_pass": 6,
+      "strict_label_and_semantic_pass": 6,
+      "verified_points": 18,
+      "tested_points": 24,
+      "retries": 2,
+      "median_seconds": 17.8485,
+      "range_seconds": [
+        10.217,
+        54.47
+      ],
+      "max_peak_worker_kib": 1449228,
+      "median_prompt_tokens_per_response": 300.5,
+      "median_completion_tokens_per_response": 118.5,
+      "cases": [
+        {
+          "case": "boothnoise",
+          "program_returned": true,
+          "semantic_pass": true,
+          "exact_labels_pass": true,
+          "scenarios": [
+            {
+              "actual": [
+                41.0
+              ],
+              "expected": [
+                41.0
+              ],
+              "pass": true
+            },
+            {
+              "actual": [
+                17.0
+              ],
+              "expected": [
+                17.0
+              ],
+              "pass": true
+            },
+            {
+              "actual": [
+                6.5
+              ],
+              "expected": [
+                6.5
+              ],
+              "pass": true
+            }
+          ],
+          "defaults_ok": true,
+          "labels_ok": true,
+          "data": {
+            "verify_seconds": 1.537,
+            "start_seconds": 1.461,
+            "total_seconds": 18.45,
+            "peak_model_rss_kib": 1448248,
+            "attempts": 1,
+            "child_reaped": true
+          },
+          "calls": [
+            {
+              "candidate": {
+                "version": 1,
+                "title": "Average noise",
+                "fields": [
+                  {
+                    "id": "in_noise_readings",
+                    "label": "Noise readings",
+                    "kind": "number_list",
+                    "default": [
+                      22,
+                      38,
+                      45,
+                      59
+                    ]
+                  }
+                ],
+                "outputs": [
+                  {
+                    "id": "out_average_noise",
+                    "label": "Average noise",
+                    "formula": "mean(in_noise_readings)"
+                  }
+                ]
+              },
+              "validation_error": null,
+              "seconds": 15.325,
+              "usage": {
+                "completion_tokens": 98,
+                "prompt_tokens": 348,
+                "total_tokens": 446,
+                "prompt_tokens_details": {
+                  "cached_tokens": 0
+                }
+              }
+            }
+          ]
+        },
+        {
+          "case": "custody",
+          "program_returned": true,
+          "semantic_pass": true,
+          "exact_labels_pass": true,
+          "scenarios": [
+            {
+              "actual": [
+                45
+              ],
+              "expected": [
+                45
+              ],
+              "pass": true
+            },
+            {
+              "actual": [
+                0
+              ],
+              "expected": [
+                0
+              ],
+              "pass": true
+            },
+            {
+              "actual": [
+                7
+              ],
+              "expected": [
+                7
+              ],
+              "pass": true
+            }
+          ],
+          "defaults_ok": true,
+          "labels_ok": true,
+          "data": {
+            "verify_seconds": 2.307,
+            "start_seconds": 1.449,
+            "total_seconds": 16.078,
+            "peak_model_rss_kib": 1448792,
+            "attempts": 1,
+            "child_reaped": true
+          },
+          "calls": [
+            {
+              "candidate": {
+                "version": 1,
+                "title": "Safe storage calculation",
+                "fields": [
+                  {
+                    "id": "in_capacity",
+                    "label": "Cabinet capacity",
+                    "kind": "number",
+                    "default": 82
+                  },
+                  {
+                    "id": "in_occupied",
+                    "label": "Occupied positions",
+                    "kind": "number",
+                    "default": 37
+                  }
+                ],
+                "outputs": [
+                  {
+                    "id": "out_open",
+                    "label": "Open positions",
+                    "formula": "max(0, in_capacity - in_occupied)"
+                  }
+                ]
+              },
+              "validation_error": null,
+              "seconds": 12.086,
+              "usage": {
+                "completion_tokens": 117,
+                "prompt_tokens": 300,
+                "total_tokens": 417,
+                "prompt_tokens_details": {
+                  "cached_tokens": 0
+                }
+              }
+            }
+          ]
+        },
+        {
+          "case": "drying",
+          "program_returned": true,
+          "semantic_pass": true,
+          "exact_labels_pass": true,
+          "scenarios": [
+            {
+              "actual": [
+                135
+              ],
+              "expected": [
+                135
+              ],
+              "pass": true
+            },
+            {
+              "actual": [
+                38
+              ],
+              "expected": [
+                38
+              ],
+              "pass": true
+            },
+            {
+              "actual": [
+                1
+              ],
+              "expected": [
+                1
+              ],
+              "pass": true
+            }
+          ],
+          "defaults_ok": true,
+          "labels_ok": true,
+          "data": {
+            "verify_seconds": 0.887,
+            "start_seconds": 1.504,
+            "total_seconds": 27.102,
+            "peak_model_rss_kib": 1448536,
+            "attempts": 1,
+            "child_reaped": true
+          },
+          "calls": [
+            {
+              "candidate": {
+                "version": 1,
+                "title": "Drying Rack Capacity",
+                "fields": [
+                  {
+                    "id": "in_trays",
+                    "label": "Trays",
+                    "kind": "number",
+                    "default": 11
+                  },
+                  {
+                    "id": "in_slots_per_tray",
+                    "label": "Slots per tray",
+                    "kind": "number",
+                    "default": 14
+                  },
+                  {
+                    "id": "in_reserved",
+                    "label": "Reserved slots",
+                    "kind": "number",
+                    "default": 19
+                  }
+                ],
+                "outputs": [
+                  {
+                    "id": "out_free_slots",
+                    "label": "Free slots",
+                    "formula": "in_trays * in_slots_per_tray - in_reserved"
+                  }
+                ]
+              },
+              "validation_error": null,
+              "seconds": 24.374,
+              "usage": {
+                "completion_tokens": 151,
+                "prompt_tokens": 290,
+                "total_tokens": 441,
+                "prompt_tokens_details": {
+                  "cached_tokens": 0
+                }
+              }
+            }
+          ]
+        },
+        {
+          "case": "emulsion",
+          "program_returned": false,
+          "semantic_pass": false,
+          "exact_labels_pass": false,
+          "scenarios": [],
+          "error": "The selected model produced two invalid candidates. Simplify the calculation or choose another model.",
+          "data": {
+            "verify_seconds": 1.066,
+            "start_seconds": 1.405,
+            "total_seconds": 31.348,
+            "peak_model_rss_kib": 1448928,
+            "attempts": 2,
+            "child_reaped": true
+          },
+          "calls": [
+            {
+              "candidate": {
+                "version": 1,
+                "title": "Darkroom Bath Volume",
+                "fields": [
+                  {
+                    "id": "in_concentrate",
+                    "label": "Concentrate",
+                    "kind": "text",
+                    "default": "Concentrate"
+                  },
+                  {
+                    "id": "in_factor",
+                    "label": "Factor",
+                    "kind": "number",
+                    "default": 8
+                  }
+                ],
+                "outputs": [
+                  {
+                    "id": "out_volume",
+                    "label": "Bath volume",
+                    "formula": "concat(in_concentrate, in_factor)"
+                  }
+                ]
+              },
+              "validation_error": "concat has incompatible operand types",
+              "seconds": 13.847,
+              "usage": {
+                "completion_tokens": 117,
+                "prompt_tokens": 283,
+                "total_tokens": 400,
+                "prompt_tokens_details": {
+                  "cached_tokens": 0
+                }
+              }
+            },
+            {
+              "candidate": {
+                "version": 1,
+                "title": "Darkroom Bath Volume",
+                "fields": [
+                  {
+                    "id": "in_concentrate",
+                    "label": "Concentrate",
+                    "kind": "number",
+                    "default": 17
+                  },
+                  {
+                    "id": "in_factor",
+                    "label": "Factor",
+                    "kind": "number",
+                    "default": 8
+                  }
+                ],
+                "outputs": [
+                  {
+                    "id": "out_volume",
+                    "label": "Bath volume",
+                    "formula": "concat(in_concentrate, in_factor)"
+                  }
+                ]
+              },
+              "validation_error": "concat has incompatible operand types",
+              "seconds": 14.893,
+              "usage": {
+                "completion_tokens": 115,
+                "prompt_tokens": 304,
+                "total_tokens": 419,
+                "prompt_tokens_details": {
+                  "cached_tokens": 0
+                }
+              }
+            }
+          ]
+        },
+        {
+          "case": "kiln",
+          "program_returned": false,
+          "semantic_pass": false,
+          "exact_labels_pass": false,
+          "scenarios": [],
+          "error": "The selected model produced two invalid candidates. Simplify the calculation or choose another model.",
+          "data": {
+            "verify_seconds": 1.049,
+            "start_seconds": 2.101,
+            "total_seconds": 54.47,
+            "peak_model_rss_kib": 1448988,
+            "attempts": 2,
+            "child_reaped": true
+          },
+          "calls": [
+            {
+              "candidate": {
+                "version": 1,
+                "title": "Kiln Rental Invoice",
+                "fields": [
+                  {
+                    "id": "in_hours",
+                    "label": "Hours",
+                    "kind": "number",
+                    "default": 7
+                  },
+                  {
+                    "id": "in_hourly_charge",
+                    "label": "Hourly charge",
+                    "kind": "number",
+                    "default": 23
+                  },
+                  {
+                    "id": "in_cleaning_fee",
+                    "label": "Cleaning fee",
+                    "kind": "number",
+                    "default": 16
+                  }
+                ],
+                "outputs": [
+                  {
+                    "id": "out_firing_charge",
+                    "label": "Firing charge",
+                    "formula": "in_hours * in_hourly_charge"
+                  },
+                  {
+                    "id": "out_total_invoice",
+                    "label": "Total invoice",
+                    "formula": "in_firing_charge + in_cleaning_fee"
+                  }
+                ]
+              },
+              "validation_error": "in_firing_charge does not name a declared input or preceding output",
+              "seconds": 28.35,
+              "usage": {
+                "completion_tokens": 178,
+                "prompt_tokens": 301,
+                "total_tokens": 479,
+                "prompt_tokens_details": {
+                  "cached_tokens": 0
+                }
+              }
+            },
+            {
+              "candidate": {
+                "version": 1,
+                "title": "Kiln Rental Invoice",
+                "fields": [
+                  {
+                    "id": "in_hours",
+                    "label": "Hours",
+                    "kind": "number",
+                    "default": 7
+                  },
+                  {
+                    "id": "in_hourly_charge",
+                    "label": "Hourly charge",
+                    "kind": "number",
+                    "default": 23
+                  },
+                  {
+                    "id": "in_cleaning_fee",
+                    "label": "Cleaning fee",
+                    "kind": "number",
+                    "default": 16
+                  }
+                ],
+                "outputs": [
+                  {
+                    "id": "out_firing_charge",
+                    "label": "Firing charge",
+                    "formula": "in_hours * in_hourly_charge"
+                  },
+                  {
+                    "id": "out_total_invoice",
+                    "label": "Total invoice",
+                    "formula": "in_firing_charge + in_cleaning_fee"
+                  }
+                ]
+              },
+              "validation_error": "in_firing_charge does not name a declared input or preceding output",
+              "seconds": 22.75,
+              "usage": {
+                "completion_tokens": 178,
+                "prompt_tokens": 330,
+                "total_tokens": 508,
+                "prompt_tokens_details": {
+                  "cached_tokens": 0
+                }
+              }
+            }
+          ]
+        },
+        {
+          "case": "plinth",
+          "program_returned": true,
+          "semantic_pass": true,
+          "exact_labels_pass": true,
+          "scenarios": [
+            {
+              "actual": [
+                66
+              ],
+              "expected": [
+                66
+              ],
+              "pass": true
+            },
+            {
+              "actual": [
+                -9
+              ],
+              "expected": [
+                -9
+              ],
+              "pass": true
+            },
+            {
+              "actual": [
+                0
+              ],
+              "expected": [
+                0
+              ],
+              "pass": true
+            }
+          ],
+          "defaults_ok": true,
+          "labels_ok": true,
+          "data": {
+            "verify_seconds": 0.749,
+            "start_seconds": 0.606,
+            "total_seconds": 11.771,
+            "peak_model_rss_kib": 1448620,
+            "attempts": 1,
+            "child_reaped": true
+          },
+          "calls": [
+            {
+              "candidate": {
+                "version": 1,
+                "title": "Pedestal gap calculation",
+                "fields": [
+                  {
+                    "id": "in_plinth_width",
+                    "label": "Plinth width",
+                    "kind": "number",
+                    "default": 109
+                  },
+                  {
+                    "id": "in_sculpture_width",
+                    "label": "Sculpture width",
+                    "kind": "number",
+                    "default": 43
+                  }
+                ],
+                "outputs": [
+                  {
+                    "id": "out_pedestal_gap",
+                    "label": "Pedestal gap",
+                    "formula": "in_plinth_width - in_sculpture_width"
+                  }
+                ]
+              },
+              "validation_error": null,
+              "seconds": 10.297,
+              "usage": {
+                "completion_tokens": 130,
+                "prompt_tokens": 282,
+                "total_tokens": 412,
+                "prompt_tokens_details": {
+                  "cached_tokens": 0
+                }
+              }
+            }
+          ]
+        },
+        {
+          "case": "seedling",
+          "program_returned": true,
+          "semantic_pass": true,
+          "exact_labels_pass": true,
+          "scenarios": [
+            {
+              "actual": [
+                24
+              ],
+              "expected": [
+                24
+              ],
+              "pass": true
+            },
+            {
+              "actual": [
+                12
+              ],
+              "expected": [
+                12
+              ],
+              "pass": true
+            },
+            {
+              "actual": [
+                27
+              ],
+              "expected": [
+                27
+              ],
+              "pass": true
+            }
+          ],
+          "defaults_ok": true,
+          "labels_ok": true,
+          "data": {
+            "verify_seconds": 0.854,
+            "start_seconds": 1.364,
+            "total_seconds": 17.247,
+            "peak_model_rss_kib": 1449228,
+            "attempts": 1,
+            "child_reaped": true
+          },
+          "calls": [
+            {
+              "candidate": {
+                "version": 1,
+                "title": "Seedling Shipment Worksheet",
+                "fields": [
+                  {
+                    "id": "in_requested",
+                    "label": "Requested seedlings",
+                    "kind": "number",
+                    "default": 39
+                  },
+                  {
+                    "id": "in_hardened",
+                    "label": "Hardened seedlings",
+                    "kind": "number",
+                    "default": 24
+                  }
+                ],
+                "outputs": [
+                  {
+                    "id": "out_ready_to_ship",
+                    "label": "Ready to ship",
+                    "formula": "min(in_requested, in_hardened)"
+                  }
+                ]
+              },
+              "validation_error": null,
+              "seconds": 14.907,
+              "usage": {
+                "completion_tokens": 120,
+                "prompt_tokens": 284,
+                "total_tokens": 404,
+                "prompt_tokens_details": {
+                  "cached_tokens": 0
+                }
+              }
+            }
+          ]
+        },
+        {
+          "case": "soundings",
+          "program_returned": false,
+          "semantic_pass": false,
+          "exact_labels_pass": false,
+          "scenarios": [],
+          "error": "The selected model produced two invalid candidates. Simplify the calculation or choose another model.",
+          "data": {
+            "verify_seconds": 1.098,
+            "start_seconds": 1.016,
+            "total_seconds": 46.394,
+            "peak_model_rss_kib": 1449104,
+            "attempts": 2,
+            "child_reaped": true
+          },
+          "calls": [
+            {
+              "candidate": {
+                "version": 1,
+                "title": "Depth readings",
+                "fields": [
+                  {
+                    "id": "in_depth_readings",
+                    "label": "Depth readings",
+                    "kind": "number_list",
+                    "default": [
+                      31,
+                      48,
+                      23,
+                      38
+                    ]
+                  }
+                ],
+                "outputs": [
+                  {
+                    "id": "out_shallowest",
+                    "label": "Shallowest",
+                    "formula": "min(in_depth_readings,0)"
+                  },
+                  {
+                    "id": "out_deepest",
+                    "label": "Deepest",
+                    "formula": "max(in_depth_readings,0)"
+                  }
+                ]
+              },
+              "validation_error": "min has incompatible operand types",
+              "seconds": 27.752,
+              "usage": {
+                "completion_tokens": 133,
+                "prompt_tokens": 349,
+                "total_tokens": 482,
+                "prompt_tokens_details": {
+                  "cached_tokens": 0
+                }
+              }
+            },
+            {
+              "candidate": {
+                "version": 1,
+                "title": "Depth readings",
+                "fields": [
+                  {
+                    "id": "in_depth_readings",
+                    "label": "Depth readings",
+                    "kind": "number_list",
+                    "default": [
+                      31,
+                      48,
+                      23,
+                      38
+                    ]
+                  }
+                ],
+                "outputs": [
+                  {
+                    "id": "out_shallowest",
+                    "label": "Shallowest",
+                    "formula": "min(in_depth_readings, 0)"
+                  },
+                  {
+                    "id": "out_deepest",
+                    "label": "Deepest",
+                    "formula": "max(in_depth_readings, 0)"
+                  }
+                ]
+              },
+              "validation_error": "min has incompatible operand types",
+              "seconds": 16.396,
+              "usage": {
+                "completion_tokens": 135,
+                "prompt_tokens": 370,
+                "total_tokens": 505,
+                "prompt_tokens_details": {
+                  "cached_tokens": 0
+                }
+              }
+            }
+          ]
+        },
+        {
+          "case": "weighing",
+          "program_returned": true,
+          "semantic_pass": true,
+          "exact_labels_pass": true,
+          "scenarios": [
+            {
+              "actual": [
+                67
+              ],
+              "expected": [
+                67
+              ],
+              "pass": true
+            },
+            {
+              "actual": [
+                17
+              ],
+              "expected": [
+                17
+              ],
+              "pass": true
+            },
+            {
+              "actual": [
+                26
+              ],
+              "expected": [
+                26
+              ],
+              "pass": true
+            }
+          ],
+          "defaults_ok": true,
+          "labels_ok": true,
+          "data": {
+            "verify_seconds": 0.791,
+            "start_seconds": 0.818,
+            "total_seconds": 10.217,
+            "peak_model_rss_kib": 1448012,
+            "attempts": 1,
+            "child_reaped": true
+          },
+          "calls": [
+            {
+              "candidate": {
+                "version": 1,
+                "title": "Parcel weights",
+                "fields": [
+                  {
+                    "id": "in_weights",
+                    "label": "Parcel weights",
+                    "kind": "number_list",
+                    "default": [
+                      18,
+                      7,
+                      42
+                    ]
+                  }
+                ],
+                "outputs": [
+                  {
+                    "id": "out_total_load",
+                    "label": "Total load",
+                    "formula": "sum(in_weights)"
+                  }
+                ]
+              },
+              "validation_error": null,
+              "seconds": 8.54,
+              "usage": {
+                "completion_tokens": 89,
+                "prompt_tokens": 342,
+                "total_tokens": 431,
+                "prompt_tokens_details": {
+                  "cached_tokens": 0
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,178 @@
+{
+  "source_commit": "0702dd39657cf18b524edbf55f57b67bde0e2e37",
+  "runtime": "Qwen3.5 2B Q4_K_M, llama.cpp b13077 x86_64 in a loopback-only netns, one CPU, nice 19",
+  "scheduler": "360s compact transport with adaptive source module",
+  "sentinels": [
+    {
+      "case": "seed",
+      "prompt": "I run a seed library. Make me a worksheet that adds returned packets and donated packets so I can see how many packets arrived. Start with 17 returned packets and 8 donated packets.",
+      "error": null,
+      "total_seconds": 16.815,
+      "child_reaped": true,
+      "calls": [
+        {
+          "attempt": 1,
+          "tokens": {
+            "completion_tokens": 123,
+            "prompt_tokens": 130,
+            "total_tokens": 253,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "candidate": {
+            "version": 1,
+            "title": "Seed Library Packet Summary",
+            "fields": [
+              {
+                "id": "in_returned_packets",
+                "label": "Returned Packets",
+                "kind": "number",
+                "default": 17
+              },
+              {
+                "id": "in_donated_packets",
+                "label": "Donated Packets",
+                "kind": "number",
+                "default": 8
+              }
+            ],
+            "outputs": [
+              {
+                "id": "out_total_packets",
+                "label": "Total Packets",
+                "formula": "add(in_returned_packets, in_donated_packets)"
+              }
+            ]
+          },
+          "seconds": 13.517
+        }
+      ],
+      "oracle": [
+        {
+          "edits": {},
+          "result": {
+            "out_total_packets": 25
+          }
+        },
+        {
+          "edits": {
+            "in_returned_packets": 20,
+            "in_donated_packets": 8
+          },
+          "result": {
+            "out_total_packets": 28
+          }
+        },
+        {
+          "edits": {
+            "in_returned_packets": 20,
+            "in_donated_packets": 3
+          },
+          "result": {
+            "out_total_packets": 23
+          }
+        }
+      ]
+    },
+    {
+      "case": "porch",
+      "prompt": "For my porch herb trays, double the editable number of trays. Start at 6.",
+      "error": "The selected model produced two invalid candidates. Simplify the calculation or choose another model.",
+      "total_seconds": 38.134,
+      "child_reaped": true,
+      "calls": [
+        {
+          "attempt": 1,
+          "tokens": {
+            "completion_tokens": 124,
+            "prompt_tokens": 109,
+            "total_tokens": 233,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "candidate": {
+            "version": 1,
+            "title": "Porch Herb Trays Worksheet",
+            "fields": [
+              {
+                "id": "in_tray_count",
+                "label": "Number of Trays",
+                "kind": "number",
+                "default": 6
+              },
+              {
+                "id": "in_tray_count",
+                "label": "Number of Trays",
+                "kind": "number",
+                "default": 6
+              }
+            ],
+            "outputs": [
+              {
+                "id": "out_tray_count",
+                "label": "Total Trays",
+                "formula": "add(in_tray_count, 6)"
+              }
+            ]
+          },
+          "validation_error": "each port needs a unique identifier",
+          "seconds": 14.111
+        },
+        {
+          "attempt": 2,
+          "tokens": {
+            "completion_tokens": 125,
+            "prompt_tokens": 131,
+            "total_tokens": 256,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "candidate": {
+            "version": 1,
+            "title": "Porch Herb Tray Calculator",
+            "fields": [
+              {
+                "id": "in_tray_count",
+                "label": "Number of Trays",
+                "kind": "number",
+                "default": 6
+              },
+              {
+                "id": "in_tray_count",
+                "label": "Number of Trays",
+                "kind": "number",
+                "default": 6
+              }
+            ],
+            "outputs": [
+              {
+                "id": "out_total_trays",
+                "label": "Total Trays",
+                "formula": "add(in_tray_count, in_tray_count)"
+              }
+            ]
+          },
+          "validation_error": "each port needs a unique identifier",
+          "seconds": 19.589
+        }
+      ]
+    }
+  ],
+  "grammar_checks": {
+    "runtime": "b13077 native llama_sampler_init_grammar, llama_sampler_apply on each token including EOS",
+    "architectures": [
+      "x86_64",
+      "ARM64 via qemu-aarch64 Linux userspace"
+    ],
+    "mode": "vocab_only",
+    "scalar_cases": 18,
+    "collection_cases": 18,
+    "results_per_architecture": [
+      "18/18",
+      "18/18"
+    ]
+  }
+}

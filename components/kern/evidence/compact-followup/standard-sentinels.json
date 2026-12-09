@@ -1,0 +1,158 @@
+{
+  "seed": {
+    "prompt": "I run a seed library. Make me a worksheet that adds returned packets and donated packets so I can see how many packets arrived. Start with 17 returned packets and 8 donated packets.",
+    "model": "qwen3.5-2b",
+    "model_sha256": "aaf42c8b7c3cab2bf3d69c355048d4a0ee9973d48f16c731c0520ee914699223",
+    "verified_program": {
+      "version": 1,
+      "title": "Seed Library Packet Count",
+      "fields": [
+        {
+          "id": "in_returned",
+          "label": "Returned Packets",
+          "kind": "number",
+          "default": 17
+        },
+        {
+          "id": "in_donated",
+          "label": "Donated Packets",
+          "kind": "number",
+          "default": 8
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out_arrived",
+          "label": "Total Packets",
+          "op": "add",
+          "args": [
+            "in_returned",
+            "in_donated"
+          ]
+        }
+      ]
+    },
+    "measurements": {
+      "verify_seconds": 1.886,
+      "start_seconds": 3.527,
+      "total_seconds": 37.151,
+      "peak_model_rss_kib": 1447892,
+      "attempts": 1,
+      "child_reaped": true,
+      "calls": [
+        {
+          "attempt": 1,
+          "tokens": {
+            "completion_tokens": 118,
+            "prompt_tokens": 279,
+            "total_tokens": 397,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "candidate": {
+            "version": 1,
+            "title": "Seed Library Packet Count",
+            "fields": [
+              {
+                "id": "in_returned",
+                "label": "Returned Packets",
+                "kind": "number",
+                "default": 17
+              },
+              {
+                "id": "in_donated",
+                "label": "Donated Packets",
+                "kind": "number",
+                "default": 8
+              }
+            ],
+            "outputs": [
+              {
+                "id": "out_arrived",
+                "label": "Total Packets",
+                "formula": "in_returned + in_donated"
+              }
+            ]
+          },
+          "seconds": 31.244
+        }
+      ]
+    }
+  },
+  "porch": {
+    "prompt": "For my porch herb trays, double the editable number of trays. Start at 6.",
+    "model": "qwen3.5-2b",
+    "model_sha256": "aaf42c8b7c3cab2bf3d69c355048d4a0ee9973d48f16c731c0520ee914699223",
+    "verified_program": {
+      "version": 1,
+      "title": "Porch Herb Trays",
+      "fields": [
+        {
+          "id": "in_trays",
+          "label": "Number of trays",
+          "kind": "number",
+          "default": 6
+        },
+        {
+          "id": "constant_1",
+          "label": "Constant 2",
+          "kind": "number",
+          "default": 2
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out_trays",
+          "label": "Double the trays",
+          "op": "multiply",
+          "args": [
+            "constant_1",
+            "in_trays"
+          ]
+        }
+      ]
+    },
+    "measurements": {
+      "verify_seconds": 2.122,
+      "start_seconds": 3.429,
+      "total_seconds": 28.849,
+      "peak_model_rss_kib": 1448376,
+      "attempts": 1,
+      "child_reaped": true,
+      "calls": [
+        {
+          "attempt": 1,
+          "tokens": {
+            "completion_tokens": 86,
+            "prompt_tokens": 258,
+            "total_tokens": 344,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "candidate": {
+            "version": 1,
+            "title": "Porch Herb Trays",
+            "fields": [
+              {
+                "id": "in_trays",
+                "label": "Number of trays",
+                "kind": "number",
+                "default": 6
+              }
+            ],
+            "outputs": [
+              {
+                "id": "out_trays",
+                "label": "Double the trays",
+                "formula": "2 * in_trays"
+              }
+            ]
+          },
+          "seconds": 22.9
+        }
+      ]
+    }
+  }
+}
