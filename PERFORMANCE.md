@@ -13,6 +13,9 @@ Actual results use the artifact and environment in the evidence record.
 | Candidate 1 after clean restart | 354 MiB guest memory used, 5,448 KiB Core PSS | Settled at 125% with one diagnostic terminal and the model service inactive. Three one-second guest CPU idle samples were 99%, 93% and 99%. |
 | Candidate 1 with model resident | 1,270 MiB guest memory used, 716,936 KiB model-server RSS | Several native windows open at 125% and no guest swap |
 | Candidate 1 download | 972,292,096 bytes | Full authenticated GitHub download of the 16 GiB writable disk |
+| Revision 2 cold setup | First setup frame captured within 88.768 s | Same ARM64 TCG, normal EFI, four vCPUs and 4 GiB |
+| Revision 2 Command editor launch | First identifiable Mousepad frame within 20.480 s | QMP observation at 125% with the real model copying concurrently. Includes software emulation and a cold editor start. |
+| Revision 2 download | 972,488,704 bytes | Full authenticated GitHub readback of the 16 GiB writable disk |
 
 The dock time measures restoration of an existing window. The cold boot time is an observation bound. Final image steady-state and workload samples use separate records. Apple Silicon acceleration and input latency require a hardware run.
 [Host latency records](evidence/sprint3/native-host-dock-latency.json) · [ARM64 preflight](components/foundation/evidence/sprint3-preflight.md) · [Independent candidate 1](evidence/sprint3/candidate-1/)

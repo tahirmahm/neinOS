@@ -1,0 +1,7 @@
+# ARM64 development image, revision 2
+
+Source `2b7e23c31c6355dd1029aae001ed639847adc4d8`. The verified GitHub QCOW2 is 972,488,704 bytes and expands to 16 GiB. SHA-256 `9eb294570c575ae66871d14a368c50917808766b00bacd2638025706323fb6b9`. The independent reviewer started a fresh writable child of the sealed disk in QEMU 10.0.13 TCG using EFI, four ARM64 vCPUs, 4 GiB RAM and the VirtIO GPU at 1280×800. The first boot had no NIC and used read-only media for the pinned model. [Delivery verification](../delivery.md#revision-2)
+
+Setup appeared within 88.768 seconds. Dark appearance and the confirmed 125% setting remained usable. The model picker breadcrumb displayed the nominal foreground `#F7F6F1` on `#242B31`, a 13.25:1 contrast ratio from the observed colors. The same frame includes the intermittent top-bar repaint artifact, which remains visible in the evidence. [First run](first-run-100.png) · [Dark 125% setup](setup-dark-125.png) · [Dark model picker](dark-model-picker-125.png)
+
+The exact packaged Command interface launched the real Mousepad window while the model copied. The first matching compositor frame was observed within 20.480 seconds after the click under emulation. The window remained available to create and save both input documents. The GUI finished model import and started the guest-local server. [Real editor launch](command-editor-launch.png) · [Offline local model](local-model-ready.png)
