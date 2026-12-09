@@ -1,6 +1,6 @@
 # Sprint IV limitations
 
-The first version of SIS supports typed scalar calculations and composition. The daemon watches managed Objective bindings. Outstanding image, graphics, hardware, expressiveness and research findings are recorded in the [gate ledger](evidence/sprint4/gates.md).
+The first version of SIS supports typed scalars, bounded numeric collections and composition. The daemon watches managed Objective bindings. Outstanding image, graphics, hardware, expressiveness and research findings are recorded in the [gate ledger](evidence/sprint4/gates.md).
 
 # Known limitations
 

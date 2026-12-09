@@ -10,3 +10,10 @@ The tested fallback uses the shipped labwc Wayland session, GTK layer surfaces, 
 | Wayfire | The stock blur plugin receives the actual scene below matching surfaces. Prior attempts lacked a compatible render device. The new ARM64 development VM exposes virtio-gpu VirGL through a software Mesa GL host. Its kernel reported two capability sets, a DRM render node and `+virgl`. This establishes a testable graphics path. Compositor and effect acceptance require captures of the actual desktop and a moved independent window. [Wayfire](https://github.com/WayfireWM/wayfire) |
 
 A shader using an app-owned texture and an application taking continuous screenshots both fail the compositor sampling requirement. The alpha-vs-opaque tests compare the same panel coordinates over independently changed backgrounds. Blur must spread an edge across multiple pixels. Refraction must displace an identifiable feature relative to a matched blur baseline. Headless software rendering, QEMU VirGL over host llvmpipe and M1 UTM are separate configurations. A VM exposing a render node establishes none of the visual or hardware-performance gates by itself.
+
+
+## Integrated decision
+
+Use Debian Wayfire 0.9.0 with authenticated native IPC and its stock blur for Auto on compatible VirtIO 3D guests. Offer the calibrated private edge-displacement library as explicit Liquid. Use labwc when the render node or running native shell is unavailable and expose an explicit Solid preference. Preserve GTK layer surfaces, Qt apps, Thunar, PAM/swaylock and ordinary Debian file and device services.
+
+On the supervised ARM64 development guest, the real Control Centre moved to the upper-right, Searchlight matched the reference width, and native Thunar was resized to approximately 61% of the frame. The tested host rendered virgl using llvmpipe. Applying this decision to the exact sealed guest, GPU backend and physical display still requires direct observation. [Independent four-scene comparison](../../components/verification/kern/evidence/arm64-optics/) · [Wayfire package licensing and calibration](../../components/liquid/materials/wayfire/)

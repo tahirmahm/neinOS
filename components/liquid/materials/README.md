@@ -1,10 +1,10 @@
 # Compositor material compatibility
 
-The reference desktop uses labwc and Solid. The GTK Wayland panels and Qt Quick surfaces share the design system. Their fills do not sample pixels under their windows. The Appearance panel can present Auto and Solid, and explain why Frost and Liquid cannot be selected. A saved Delta material selection stays visible as a requested preference while the effective profile is Solid.
+KERN supports an opaque Solid profile, composited alpha on labwc, and scoped Frost on a calibrated Wayfire session. Liquid additionally requires the pinned private refraction library, its active mode, and a live compositor using that code. Searchlight uses opaque content while no filtered backdrop is confirmed. Settings preserves the requested preference and reports the observed active profile separately. [Build and raw captures](wayfire/) · [Independent ARM64 compositor measurements](../../verification/kern/evidence/arm64-optics/)
 
-`neinos-materials` emits one JSON object. `requested` comes from `neinos-shell/settings.json`. `selected` and `active` contain the usable profile. Each value in `profiles` has an `available` boolean and a user-facing `reason`. If `wayland-info` is installed, a bounded registry query reports the names of recognized blur globals in `blur_protocols`. No advertised global enables an effect by itself. `compositor` and `renderer` identify explicit session configuration hints. `gles2` or `vulkan` alone provides no evidence of hardware acceleration.
+`neinos-materials` emits JSON with `requested`, `selected`, `active` and per-profile availability. On Wayfire, it authenticates the compositor through its private Unix socket, reads the actual method and view matcher, and checks mapped executable segments against the packaged hashes. Registry globals and renderer names remain diagnostic. The native fallback has separate evidence. [Fallback over Setup](../../verification/kern/evidence/fallback-setup/)
 
-## Candidate comparison
+## Archived Sprint III candidate comparison
 
 | Candidate | Real effect path | Sprint III consequence |
 | --- | --- | --- |
