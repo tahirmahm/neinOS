@@ -37,7 +37,7 @@ printf '%s  %s\n' 2e2ee442b06d94edd1ae3e8239d1c156ba0cd264fe1d7335887d51853c3d55
 install -m 444 "$assertion_file" "$root/tmp/checks/tests/test_sandbox.py"
 for name in sandbox.py _kern_worker.py engine.py; do ln -s "/usr/share/neinos-kern/$name" "$root/tmp/checks/$name"; done
 run_as_user() {
-    env -i PATH=/usr/bin:/bin LANG=C.UTF-8 chroot --userspec="$uid:$gid" --groups="$gid" "$root" /usr/bin/python3 -I -B -S "$@"
+    env -i PATH=/usr/bin:/bin LANG=C.UTF-8 /usr/sbin/chroot --userspec="$uid:$gid" --groups="$gid" "$root" /usr/bin/python3 -I -B -S "$@"
 }
 run_as_user /tmp/checks/tests/test_sandbox.py -v > "$evidence/regressions.txt" 2>&1 || { cat "$evidence/regressions.txt"; exit 1; }
 cat "$evidence/regressions.txt"

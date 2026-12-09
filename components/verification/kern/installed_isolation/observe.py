@@ -14,8 +14,10 @@ def status(pid):
     data = dict(line.split(':', 1) for line in (Path('/proc')/str(pid)/'status').read_text().splitlines())
     return {k:d.strip() for k,d in data.items() if k in fields}
 
+start = time.monotonic()
 while not (control/'pid.json').exists():
-    if not Path(f'/proc/{launched}').exists(): raise RuntimeError('Test client exited before creating its worker')
+    if time.monotonic()-start>10 or not Path(f'/proc/{launched}').exists():
+        raise RuntimeError('Test client did not report a worker within ten seconds')
     time.sleep(0.005)
 ids = json.loads((control/'pid.json').read_text()); parent = ids['client']; pid = ids['worker']
 parents = {parent}; check = parent
