@@ -203,9 +203,6 @@ ApplicationWindow {
             border.color: picker.visualFocus ? Liquid.Tokens.focus : Liquid.Tokens.divider
         }
     }
-    component ChromeIcon: Liquid.IconButton {
-        background.opacity: window.filteredChrome && !hovered && !down && !visualFocus ? .6 : 1
-    }
     component ControlIcon: Liquid.IconButton {
         id: action
         implicitWidth: 29
