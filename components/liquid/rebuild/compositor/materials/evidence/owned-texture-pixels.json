@@ -1,0 +1,16 @@
+{
+  "dimensions": [
+    960,
+    600
+  ],
+  "center_edge_source_10_90_px": 0.8,
+  "center_edge_frost_10_90_px": 7.509,
+  "bevel_edge_midpoint_px": {
+    "source": 729.553,
+    "frost": 729.5,
+    "liquid": 731.25
+  },
+  "liquid_bevel_shift_from_frost_px": 1.75,
+  "liquid_and_frost_center_profiles_equal": true,
+  "outer_samples_equal_to_source": true
+}

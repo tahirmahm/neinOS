@@ -1,0 +1,4 @@
+II 09-12-26 08:08:19.616 - [src/main.cpp:370] Starting wayfire version 0.9.0
+II 09-12-26 08:08:19.617 - [backend/backend.c:350] Loading user-specified backends due to WLR_BACKENDS: headless
+II 09-12-26 08:08:19.617 - [backend/headless/backend.c:67] Creating headless backend
+EE 09-12-26 08:08:19.617 - [src/main.cpp:395] Failed to get DRM file descriptor, try specifying a valid WLR_RENDER_DRM_DEVICE!

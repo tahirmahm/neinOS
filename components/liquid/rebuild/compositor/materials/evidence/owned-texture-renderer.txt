@@ -1,0 +1,7 @@
+egl_vendor=Mesa Project
+renderer=llvmpipe (LLVM 19.1.7, 256 bits)
+gles=OpenGL ES 3.2 Mesa 25.0.7-2+deb13u1
+first_pyramid_ms=145.878
+source_draw_sync_mean_ms=1.928
+frost_draw_sync_mean_ms=8.420
+liquid_draw_sync_mean_ms=7.940

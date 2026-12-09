@@ -1,0 +1,5 @@
+II 09-12-26 08:08:19.868 - [src/main.cpp:370] Starting wayfire version 0.9.0
+II 09-12-26 08:08:19.868 - [backend/backend.c:350] Loading user-specified backends due to WLR_BACKENDS: x11
+II 09-12-26 08:08:19.868 - [backend/x11/backend.c:400] Creating X11 backend
+II 09-12-26 08:08:19.882 - [backend/x11/backend.c:471] X11 does not support DRI3 extension
+EE 09-12-26 08:08:19.883 - [src/main.cpp:395] Failed to get DRM file descriptor, try specifying a valid WLR_RENDER_DRM_DEVICE!
