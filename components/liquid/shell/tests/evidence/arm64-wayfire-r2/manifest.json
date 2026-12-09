@@ -106,7 +106,7 @@
   },
   "independent_review": [
     "Two reviewers inspected the R2 native scenes and original boards independently of the implementer. They confirmed visibility of all four file columns, right-edge controls, dock hover and the full context menu.",
-    "Independent review flagged the blue Thunar cell in the first geometry update. The two Files frames include the subsequent native selection-color fix."
+    "Both reviewers independently confirmed that the final focused Documents and Home selections render yellow, inactive selections render gray, the tooltip no longer covers the sidebar and the 31 px gap remains visible."
   ],
   "observed_limits": [
     "Thunar exposes the real home directory. The dedicated Documents heading, item descriptions and preview inspector from the concept artwork are absent.",
