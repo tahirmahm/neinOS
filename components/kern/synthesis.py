@@ -161,7 +161,7 @@ def session(manager, model_fd, metrics, deadline, cancelled=None, diagnostics=Fa
                     child.kill()
                     return
                 progress = experiment.get("progress") if experiment is not None else None
-                if progress and metrics.get("profile") == "tcg-evaluation" and progress.stalled():
+                if progress and metrics.get("profile") in tcg_profile.EVALUATION_PROFILES and progress.stalled():
                     stalled.set()
                 if stalled.is_set() or time.monotonic() >= deadline:
                     metrics["peak_model_rss_kib"] = rss_kib(child)
@@ -250,7 +250,7 @@ def _target(manager, stats, start, deadline, cancelled, diagnostics):
     except (OSError, ValueError, RecursionError):
         raise ModelError("The packaged synthesis profile is invalid. Check the installed release metadata.") from None
     stats["profile"] = profile
-    compact = profile in ("compact", "tcg-evaluation")
+    streaming = profile == "compact" or profile in tcg_profile.EVALUATION_PROFILES
     # Reading weights retains the interactive limit; only productive generation gets a longer budget.
     with manager.verified(deadline=deadline, cancelled=cancelled) as (model, stream):
         stats.update(provider="local", model_id=model["id"], model_sha256=model["sha256"],
@@ -258,16 +258,16 @@ def _target(manager, stats, start, deadline, cancelled, diagnostics):
         admission(model)
         if cancelled and cancelled():
             raise SynthesisError("Model synthesis cancelled.")
-        experiment = {} if compact else None
-        if profile == "tcg-evaluation":
+        experiment = {} if streaming else None
+        if profile in tcg_profile.EVALUATION_PROFILES:
             deadline = start + tcg_profile.TOTAL_SECONDS
-        with session(manager, stream.fileno(), stats, deadline, cancelled, diagnostics or compact, experiment) as path:
+        with session(manager, stream.fileno(), stats, deadline, cancelled, diagnostics or streaming, experiment) as path:
             def stream_reply(body):
                 progress = experiment["progress"] = tcg_profile.Progress(stats)
                 settings = {**body, "stream": True, "return_progress": True, "timings_per_token": True,
                             "stream_options": {"include_usage": True}}
                 return request(path, "/v1/chat/completions", max(0.01, deadline - time.monotonic()), settings, progress)
-            yield path, stream_reply if compact else None, deadline
+            yield path, stream_reply if streaming else None, deadline
 
 
 def _generate(prompt, system, grammar, check, manager, metrics, cancelled):

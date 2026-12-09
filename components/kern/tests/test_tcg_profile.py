@@ -28,7 +28,7 @@ class CompactTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as h:
             path = Path(h) / "release.json"
             self.assertEqual(tcg.packaged(path), "standard")
-            for value in ("standard", "compact", "tcg-evaluation"):
+            for value in ("standard", "compact", "tcg-evaluation", "tcg-standard-evaluation"):
                 path.write_text(json.dumps({"synthesis_profile": value}))
                 self.assertEqual(tcg.packaged(path), value)
             path.write_text('{"synthesis_profile":"other"}')

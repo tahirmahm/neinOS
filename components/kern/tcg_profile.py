@@ -12,6 +12,7 @@ from formula import lower
 TOTAL_SECONDS = 1200
 FIRST_PROGRESS_SECONDS = 300
 STALL_SECONDS = 150
+EVALUATION_PROFILES = {"tcg-evaluation", "tcg-standard-evaluation"}
 SYSTEM = """Make a working worksheet as [title,inputs,results]. Each input is [label,default]; variables a,b,c,... name them in order. Each result is [label,formula]; refer to earlier results as r1,r2. Preserve requested labels and defaults. Use + - * / == min max concat select. Example: ["Shift pay",[["Hours",4],["Rate",7]],[["Pay","a*b"]]]. Return null if impossible."""
 LIST_INSTRUCTIONS = (" A numeric-list input uses [label,[numbers]], up to 32 numbers. "
                      "Use sum(a), mean(a), count(a), scale(a,b), filter_at_least(a,b). "
@@ -38,7 +39,7 @@ def packaged(path):
         if not isinstance(record, dict):
             raise ValueError("invalid synthesis profile metadata")
         value = record.get("synthesis_profile", "standard")
-        if value not in ("standard", "compact", "tcg-evaluation"):
+        if value not in ("standard", "compact") and value not in EVALUATION_PROFILES:
             raise ValueError("unknown packaged synthesis profile")
         return value
     finally:

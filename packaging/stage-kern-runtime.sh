@@ -9,7 +9,7 @@ usage() {
 [[ $# -ge 2 ]] || usage
 edition=$1
 profile=${NEINOS_KERN_SYNTHESIS_PROFILE:-standard}
-case "$profile" in standard|compact|tcg-evaluation) ;; *) echo 'Unknown synthesis profile.' >&2; exit 2 ;; esac
+case "$profile" in standard|compact|tcg-evaluation|tcg-standard-evaluation) ;; *) echo 'Unknown synthesis profile.' >&2; exit 2 ;; esac
 case "$edition:$#" in core:2|complete:4) ;; *) usage ;; esac
 repo=$(cd -- "$(dirname -- "$0")/.." && pwd)
 source_dir="$repo/components/kern"

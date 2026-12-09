@@ -50,3 +50,6 @@ The longer profile is for explicitly labeled internal emulation diagnostics. A s
 Both compact profiles request b13077 prompt-progress and token timing events. The client records increased prompt-token counts, predicted-token counts and content-chunk counts without recording streamed text. An unchanged counter or heartbeat does not extend the diagnostic inactivity budget. Numerical progress and final allocation/peak-memory summaries go to the launcher's stderr with the profile name. The program proceeds to preview only after completion, lowering and validation.
 
 The pinned vocabulary tokenizer measured 93 compact system-instruction tokens versus 223 with the standard prompt. Five equivalent minified source programs fell from 76–106 to 27–49 tokens, with identical verified initial and edited results. Those are encoding lengths of known programs. Accuracy and time-to-preview require a fresh real-model run in the stated profile and guest. [Token counts](evidence/tcg-token-counts.json)
+
+
+A separate internal `tcg-standard-evaluation` profile uses the original source grammar with the same 1,200-second diagnostic ceiling and inactivity checks. This allows experiments to distinguish encoding and validation failures from compute-time limits on emulated CPUs. The 360-second interactive profiles retain their original bounds.
