@@ -66,6 +66,42 @@ class MissionTests(unittest.TestCase):
             wait(self.app, lambda: bridge.page == "objects" and not bridge.working, "back to Objectives")
             window.close()
 
+    def test_native_authorization_passes_selected_time_windows(self):
+        with tempfile.TemporaryDirectory() as state, patch.dict(os.environ, {"XDG_DATA_HOME": state}):
+            db = store()
+            watched = db.create("Observe incoming", program("Incoming", 4))
+            target = db.create("Estimate", program("Consumer", 0))
+            engine, bridge = load(self.app, "objects")
+            window = engine.rootObjects()[0]
+            root = window.contentItem()
+            wait(self.app, lambda: not bridge.working and window.isExposed(), "Objectives")
+            bridge.open(target["id"])
+            wait(self.app, lambda: bridge.page == "workspace" and not bridge.working, "Workspace")
+            click(window, find(root, "inspectButton"))
+            click(window, find(root, "maintenanceToggle"))
+            wait(self.app, lambda: not bridge.working and find(root, "chooseMaintenanceSource"), "Grant controls")
+            bridge.listSources()
+            wait(self.app, lambda: not bridge.working and find(root, "maintenanceSource").property("count") == 1,
+                 "Source chooser")
+            bridge.loadSources([watched["id"]])
+            wait(self.app, lambda: not bridge.working and find(root, "maintenanceTiming").isVisible(), "Review source")
+            timing = find(root, "maintenanceTiming")
+            timing.forceActiveFocus()
+            QTest.keyClick(window, Qt.Key_Space)
+            deadline = find(root, "maintenanceDeadline")
+            age = find(root, "maintenanceFreshness")
+            self.assertTrue(deadline.isVisible() and age.isVisible())
+            deadline.setProperty("currentIndex", 2)
+            age.setProperty("currentIndex", 1)
+            authorize = find(root, "authorizeMaintenance")
+            authorize.forceActiveFocus()
+            QTest.keyClick(window, Qt.Key_Space)
+            wait(self.app, lambda: bridge.maintenance.get("state") == "waiting", "Reviewed time limits")
+            grant, = MissionSource().snapshot()["grants"]
+            self.assertEqual((grant["id"], grant["deadline_seconds"], grant["max_age_seconds"]),
+                             (target["id"], 60, 30))
+            window.close()
+
     def test_pressure_requires_observed_readings(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)

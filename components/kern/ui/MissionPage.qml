@@ -116,6 +116,13 @@ ColumnLayout {
                                       "   ·   " + grant.modelData.remaining + " attempts left" : "")
                         }
                         Detail {
+                            Layout.fillWidth: true; Layout.leftMargin: 8; Layout.rightMargin: 6
+                            visible: !!(grant.modelData.deadline_seconds || grant.modelData.max_age_seconds || grant.modelData.priority)
+                            text: [grant.modelData.deadline_seconds ? "Deadline " + grant.modelData.deadline_seconds + " s" : "",
+                                   grant.modelData.max_age_seconds ? "Source age ≤ " + grant.modelData.max_age_seconds + " s" : "",
+                                   grant.modelData.priority ? "High priority" : ""].filter(Boolean).join("   ·   ")
+                        }
+                        Detail {
                             visible: !!grant.modelData.last_error; Layout.fillWidth: true; Layout.leftMargin: 8
                             text: grant.modelData.last_error
                         }
@@ -141,7 +148,7 @@ ColumnLayout {
                 visible: view.section === 1 && (view.journal.attempts || []).length > 0
                 Layout.fillWidth: true
                 text: view.journal.dispatches + " evaluator launches · " + view.journal.shared +
-                      " shared expression hits · " + view.journal.rejected + " stale or unauthorized"
+                      " shared expression hits · " + view.journal.rejected + " rejected"
             }
             Repeater {
                 model: view.section === 1 ? (view.journal.attempts || []) : []

@@ -1,0 +1,78 @@
+{
+  "utc": "2026-12-09T09:06:40.434480+00:00",
+  "host": "x86_64",
+  "kernel": "6.18.64",
+  "python": "3.12.14",
+  "module_sha256": {
+    "maintenance.py": "41e11cbde92c270e44e151c6a46dfde3c74f88f6d5ab11559ff2b586eceb47f8",
+    "observation_closure.py": "6ec325aad39dadfc271729a4634ac00046b2c8a25cc074fdf45547db1e618ada",
+    "vektor.py": "9dcb80f12efd7151c1c05d603bf66d0b4aed0d7cceca155775d4ab688e4e2538",
+    "store.py": "84bb08dc70e28bc7ac5e05a36bf46c3a894e641fb4bc8fc13a8dcae2e9aba144"
+  },
+  "cases": [
+    {
+      "case": "on_time",
+      "outcome": "committed",
+      "journal_state": "committed",
+      "elapsed_s": 0.042332,
+      "deliberate_delay_s": 0.0,
+      "source_revision": 1,
+      "committed_target_revision": 2,
+      "value": 36,
+      "worker_calls": 1,
+      "budget_remaining": 0,
+      "deadline_at": 1796807243.376559,
+      "fresh_until": null,
+      "started": 1796807198.3933609,
+      "finished": 1796807198.433937
+    },
+    {
+      "case": "late_at_final_fence",
+      "outcome": "late",
+      "journal_state": "late",
+      "elapsed_s": 1.06411,
+      "deliberate_delay_s": 0.945755,
+      "source_revision": 1,
+      "committed_target_revision": 1,
+      "value": 0,
+      "worker_calls": 1,
+      "budget_remaining": 0,
+      "deadline_at": 1796807199.4380178,
+      "fresh_until": null,
+      "started": 1796807198.4421566,
+      "finished": 1796807199.4917872
+    },
+    {
+      "case": "expired_input",
+      "outcome": "too_old",
+      "journal_state": "too_old",
+      "elapsed_s": 0.015066,
+      "deliberate_delay_s": 0.0,
+      "source_revision": 1,
+      "committed_target_revision": 1,
+      "value": 0,
+      "worker_calls": 0,
+      "budget_remaining": 0,
+      "deadline_at": 1796807244.5154276,
+      "fresh_until": 1796807199.263969,
+      "started": 1796807199.5229394,
+      "finished": 1796807199.5306025
+    },
+    {
+      "case": "revoked_after_execution",
+      "outcome": "cancelled",
+      "journal_state": "revoked",
+      "elapsed_s": 0.879077,
+      "deliberate_delay_s": 0.0,
+      "source_revision": 1,
+      "committed_target_revision": 1,
+      "value": 0,
+      "worker_calls": 1,
+      "budget_remaining": 0,
+      "deadline_at": 1796807244.5502474,
+      "fresh_until": null,
+      "started": 1796807199.5548644,
+      "finished": 1796807200.4143717
+    }
+  ]
+}

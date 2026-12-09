@@ -94,7 +94,8 @@ class MissionSource:
             grants = [dict(row) for row in db.execute(f"""
                 SELECT m.target_id AS id, target.title, src.title AS source_title, m.source_key, m.target_field,
                        {state} AS state_now, m.remaining, m.expires_at, m.last_error,
-                       m.last_source_revision, src.revision AS source_revision
+                       m.last_source_revision, m.deadline_seconds, m.max_age_seconds, m.priority,
+                       m.skipped_revision, src.revision AS source_revision
                 FROM maintenance m
                 JOIN objective target ON target.id=m.target_id JOIN objective src ON src.id=m.source_id
                 ORDER BY CASE state_now WHEN 'running' THEN 0 WHEN 'waiting' THEN 1 ELSE 2 END,
@@ -102,7 +103,7 @@ class MissionSource:
             """, (now, GRANT_ROWS))]
             attempts = [dict(row) for row in db.execute("""
                 SELECT a.target_id AS id, target.title, a.state, a.source_revision, a.target_revision,
-                       a.started, a.finished, a.dispatches, a.shared, a.detail
+                       a.started, a.finished, a.dispatches, a.shared, a.detail, a.deadline_at, a.fresh_until
                 FROM maintenance_attempt a JOIN objective target ON target.id=a.target_id
                 ORDER BY a.started DESC, a.rowid DESC LIMIT ?
             """, (ATTEMPT_ROWS,))]
@@ -110,5 +111,5 @@ class MissionSource:
                 "grants": grants, "attempts": attempts, "observed_at": now,
                 "dispatches": sum(row["dispatches"] for row in attempts),
                 "shared": sum(row["shared"] for row in attempts),
-                "rejected": sum(row["state"] in ("stale", "unauthorized") for row in attempts),
+                "rejected": sum(row["state"] in ("stale", "stale_lineage", "unauthorized", "late", "too_old") for row in attempts),
                 "processes": process_counts(), "pressure": pressure(), "provider": provider_label(self.manager)}
