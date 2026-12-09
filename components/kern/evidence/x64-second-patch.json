@@ -1,0 +1,135 @@
+{
+  "source": "68dd6d8",
+  "kind": "second extension of previously extended persisted schema; pure oracle, x64, 4 GiB RLIMIT_AS, 1 CPU",
+  "request": "Set a selling price of 3.25 per available mug. Use the existing stock available to sell to calculate sales revenue.",
+  "base": {
+    "fields": [
+      {
+        "default": 7,
+        "id": "in_crates",
+        "kind": "number",
+        "label": "Crates"
+      },
+      {
+        "default": 12,
+        "id": "in_mugs_per_crate",
+        "kind": "number",
+        "label": "Mugs per crate"
+      },
+      {
+        "default": 5,
+        "id": "in_ext1_reserve",
+        "kind": "number",
+        "label": "Reserve"
+      }
+    ],
+    "outputs": [
+      {
+        "args": [
+          "in_crates",
+          "in_mugs_per_crate"
+        ],
+        "id": "out_mugs",
+        "label": "Total mugs",
+        "op": "multiply"
+      },
+      {
+        "args": [
+          "out_mugs",
+          "in_ext1_reserve"
+        ],
+        "id": "out_ext1_stock",
+        "label": "Stock available to sell",
+        "op": "subtract"
+      }
+    ],
+    "title": "Packing worksheet",
+    "version": 1
+  },
+  "input_values": {
+    "in_crates": 9,
+    "in_mugs_per_crate": 12,
+    "in_ext1_reserve": 5
+  },
+  "metrics": {
+    "model_id": "qwen3.5-2b",
+    "model_sha256": "aaf42c8b7c3cab2bf3d69c355048d4a0ee9973d48f16c731c0520ee914699223",
+    "verify_seconds": 1.258,
+    "threads": 1,
+    "buffers_mib": {
+      "model": 1211.05,
+      "output": 0.95,
+      "KV": 24.0,
+      "RS": 19.27,
+      "compute": 7.25
+    },
+    "start_seconds": 1.352,
+    "calls": [
+      {
+        "attempt": 1,
+        "tokens": {
+          "completion_tokens": 83,
+          "prompt_tokens": 327,
+          "total_tokens": 410,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "candidate": {
+          "fields": [
+            {
+              "id": "in_ext2_selling_price",
+              "label": "Selling Price",
+              "kind": "number",
+              "default": 3.25
+            }
+          ],
+          "outputs": [
+            {
+              "id": "out_ext2_revenue",
+              "label": "Sales Revenue",
+              "formula": "out_ext1_stock * in_ext2_selling_price"
+            }
+          ]
+        },
+        "seconds": 15.84
+      }
+    ],
+    "attempts": 1,
+    "peak_model_rss_kib": 1449232,
+    "child_reaped": true,
+    "total_seconds": 18.73
+  },
+  "patch": {
+    "fields": [
+      {
+        "id": "in_ext2_selling_price",
+        "label": "Selling Price",
+        "kind": "number",
+        "default": 3.25
+      }
+    ],
+    "outputs": [
+      {
+        "id": "out_ext2_revenue",
+        "label": "Sales Revenue",
+        "op": "multiply",
+        "args": [
+          "out_ext1_stock",
+          "in_ext2_selling_price"
+        ]
+      }
+    ]
+  },
+  "initial": {
+    "out_mugs": 108,
+    "out_ext1_stock": 103,
+    "out_ext2_revenue": 334.75
+  },
+  "edited": {
+    "out_mugs": 108,
+    "out_ext1_stock": 103,
+    "out_ext2_revenue": 412
+  },
+  "passed": true
+}

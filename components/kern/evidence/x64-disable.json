@@ -1,0 +1,29 @@
+{
+  "request": "Disable an active request from a separate model-manager process after observing the open inference socket. The initial test thread expired before the model finished starting.",
+  "result": "Model synthesis cancelled.",
+  "selected": "disabled",
+  "metrics": {
+    "model_id": "qwen3.5-0.8b",
+    "model_sha256": "bd258782e35f7f458f8aced1adc053e6e92e89bc735ba3be89d38a06121dc517",
+    "verify_seconds": 4.418,
+    "buffers_mib": {
+      "model": 497.39,
+      "output": 0.95,
+      "KV": 24.0,
+      "RS": 19.27,
+      "compute": 5.5
+    },
+    "start_seconds": 52.076,
+    "calls": [
+      {
+        "attempt": 1,
+        "seconds": 176.276
+      }
+    ],
+    "attempts": 1,
+    "peak_model_rss_kib": null,
+    "child_reaped": true,
+    "total_seconds": 232.845
+  },
+  "source": "3a66ac2"
+}

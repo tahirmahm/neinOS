@@ -1,0 +1,393 @@
+{
+  "kind": "real local inference; benchmark evaluator, no persistence or GUI",
+  "timestamp_utc": "2026-12-09T07:53:35Z",
+  "machine": "x86_64",
+  "kernel": "6.18.64",
+  "cpu": "AMD EPYC 9V45 96-Core Processor",
+  "cpu_affinity": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "rlimit_as_bytes": [
+    4294967296,
+    4294967296
+  ],
+  "mem_available_before": "MemAvailable:   15637192 kB",
+  "mem_total": "MemTotal:       18440076 kB",
+  "runtime_tag": "b13077",
+  "runtime_sha256": "08d12b5c2d1deb5d8c4d7960109deb6c6f39907c7d8ce3dd6dc0886dbe9f9ef1",
+  "files_sha256": {
+    "bench_models.py": "655d1bc1fa9f6c37e22c17efa356483ddc32fe3afbcad7e31558848eaaac6eb1",
+    "synthesis.py": "97de86f6ddc1b363aaab95d4b6212c6228f44560f88c6eb6ba605a3f4adafe38",
+    "model_runner.py": "72b9d9d956436b5a72bbd576afbae10cdba145fb7e35c9e917ccd22d0fffa957",
+    "models.py": "6e09b6afc435cda528f6584f9073833b680cb6918adc51e1535ba43dbb1e728a",
+    "models/catalog.json": "91f445de10c6166f86df86475d70a1f99d58e884d8c999e6a0098cf6483c05ca",
+    "models/sis-v1.gbnf": "98503202a7de5f68b0eba67b50ade06f652d7e89e8d64585cafc7c1476a7beaf"
+  },
+  "cases": [
+    {
+      "name": "packing",
+      "held_out": false,
+      "prompt": "Build a packing worksheet: 7 crates with 12 mugs per crate. Calculate the total mugs.",
+      "metrics": {
+        "model_id": "qwen3.5-2b",
+        "model_sha256": "aaf42c8b7c3cab2bf3d69c355048d4a0ee9973d48f16c731c0520ee914699223",
+        "verify_seconds": 0.85,
+        "buffers_mib": {
+          "model": 1211.05,
+          "output": 0.95,
+          "KV": 24.0,
+          "RS": 19.27,
+          "compute": 7.25
+        },
+        "start_seconds": 1.231,
+        "attempts": 1,
+        "tokens": {
+          "completion_tokens": 133,
+          "prompt_tokens": 320,
+          "total_tokens": 453,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "peak_model_rss_kib": 1449180,
+        "child_reaped": true,
+        "total_seconds": 10.997
+      },
+      "program": {
+        "version": 1,
+        "title": "Packing Crate Count",
+        "fields": [
+          {
+            "id": "in_crates",
+            "label": "Crates",
+            "kind": "number",
+            "default": 7
+          },
+          {
+            "id": "in_mugs_per_crate",
+            "label": "Mugs per crate",
+            "kind": "number",
+            "default": 12
+          }
+        ],
+        "outputs": [
+          {
+            "id": "out_total_mugs",
+            "label": "Total mugs",
+            "op": "multiply",
+            "args": [
+              "in_crates",
+              "in_mugs_per_crate"
+            ]
+          }
+        ]
+      },
+      "correct": true,
+      "initial": {
+        "out_total_mugs": 84
+      },
+      "edits": {
+        "in_crates": 9,
+        "in_mugs_per_crate": 11
+      },
+      "edited_results": {
+        "out_total_mugs": 99
+      }
+    },
+    {
+      "name": "stock",
+      "held_out": true,
+      "prompt": "For a pottery order I have 18 finished bowls and 7 already reserved. Make a worksheet showing how many bowls are still available.",
+      "metrics": {
+        "model_id": "qwen3.5-2b",
+        "model_sha256": "aaf42c8b7c3cab2bf3d69c355048d4a0ee9973d48f16c731c0520ee914699223",
+        "verify_seconds": 0.736,
+        "buffers_mib": {
+          "model": 1211.05,
+          "output": 0.95,
+          "KV": 24.0,
+          "RS": 19.27,
+          "compute": 7.25
+        },
+        "start_seconds": 1.249,
+        "attempts": 1,
+        "tokens": {
+          "completion_tokens": 117,
+          "prompt_tokens": 325,
+          "total_tokens": 442,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "peak_model_rss_kib": 1449036,
+        "child_reaped": true,
+        "total_seconds": 10.933
+      },
+      "program": {
+        "version": 1,
+        "title": "Pottery Order",
+        "fields": [
+          {
+            "id": "in_finished",
+            "label": "Finished bowls",
+            "kind": "number",
+            "default": 18
+          },
+          {
+            "id": "in_reserved",
+            "label": "Reserved bowls",
+            "kind": "number",
+            "default": 7
+          }
+        ],
+        "outputs": [
+          {
+            "id": "out_available",
+            "label": "Available bowls",
+            "op": "subtract",
+            "args": [
+              "in_finished",
+              "in_reserved"
+            ]
+          }
+        ]
+      },
+      "correct": true,
+      "initial": {
+        "out_available": 11
+      },
+      "edits": {
+        "in_finished": 26,
+        "in_reserved": 4
+      },
+      "edited_results": {
+        "out_available": 22
+      }
+    },
+    {
+      "name": "route",
+      "held_out": true,
+      "prompt": "My bicycle route is 48 km and my average speed is 16 km per hour. Show travel time in hours for one way and for a round trip, twice the one-way time.",
+      "metrics": {
+        "model_id": "qwen3.5-2b",
+        "model_sha256": "aaf42c8b7c3cab2bf3d69c355048d4a0ee9973d48f16c731c0520ee914699223",
+        "verify_seconds": 0.923,
+        "buffers_mib": {
+          "model": 1211.05,
+          "output": 0.95,
+          "KV": 24.0,
+          "RS": 19.27,
+          "compute": 7.25
+        },
+        "start_seconds": 1.65,
+        "attempts": 1,
+        "tokens": {
+          "completion_tokens": 172,
+          "prompt_tokens": 337,
+          "total_tokens": 509,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "peak_model_rss_kib": 1449680,
+        "child_reaped": true,
+        "total_seconds": 15.777
+      },
+      "program": {
+        "version": 1,
+        "title": "Bicycle Route Time",
+        "fields": [
+          {
+            "id": "in_distance",
+            "label": "Route distance (km)",
+            "kind": "number",
+            "default": 48
+          },
+          {
+            "id": "in_speed",
+            "label": "Average speed (km/h)",
+            "kind": "number",
+            "default": 16
+          }
+        ],
+        "outputs": [
+          {
+            "id": "out_one_way",
+            "label": "One-way travel time (hours)",
+            "op": "divide",
+            "args": [
+              "in_distance",
+              "in_speed"
+            ]
+          },
+          {
+            "id": "out_round_trip",
+            "label": "Round trip travel time (hours)",
+            "op": "multiply",
+            "args": [
+              "out_one_way",
+              "out_one_way"
+            ]
+          }
+        ]
+      },
+      "correct": false,
+      "initial": {
+        "out_one_way": 3.0,
+        "out_round_trip": 9.0
+      },
+      "edits": {
+        "in_distance": 60,
+        "in_speed": 15
+      },
+      "edited_results": {
+        "out_one_way": 4.0,
+        "out_round_trip": 16.0
+      }
+    },
+    {
+      "name": "scores",
+      "held_out": true,
+      "prompt": "Make a score checker. Start with home score 9 and away score 6. Show whether the scores match.",
+      "metrics": {
+        "model_id": "qwen3.5-2b",
+        "model_sha256": "aaf42c8b7c3cab2bf3d69c355048d4a0ee9973d48f16c731c0520ee914699223",
+        "verify_seconds": 0.919,
+        "buffers_mib": {
+          "model": 1211.05,
+          "output": 0.95,
+          "KV": 24.0,
+          "RS": 19.27,
+          "compute": 7.25
+        },
+        "start_seconds": 2.073,
+        "attempts": 1,
+        "tokens": {
+          "completion_tokens": 117,
+          "prompt_tokens": 320,
+          "total_tokens": 437,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "peak_model_rss_kib": 1449532,
+        "child_reaped": true,
+        "total_seconds": 12.405
+      },
+      "program": {
+        "version": 1,
+        "title": "Score Checker",
+        "fields": [
+          {
+            "id": "in_home",
+            "label": "Home Score",
+            "kind": "number",
+            "default": 9
+          },
+          {
+            "id": "in_away",
+            "label": "Away Score",
+            "kind": "number",
+            "default": 6
+          }
+        ],
+        "outputs": [
+          {
+            "id": "out_match",
+            "label": "Scores Match?",
+            "op": "equals",
+            "args": [
+              "in_home",
+              "in_away"
+            ]
+          }
+        ]
+      },
+      "correct": true,
+      "initial": {
+        "out_match": false
+      },
+      "edits": {
+        "in_home": 6,
+        "in_away": 6
+      },
+      "edited_results": {
+        "out_match": true
+      }
+    },
+    {
+      "name": "sign",
+      "held_out": true,
+      "prompt": "Make a sign maker with two editable text fragments defaulting to 'North' and ' Gate'. Join them to produce the sign text.",
+      "metrics": {
+        "model_id": "qwen3.5-2b",
+        "model_sha256": "aaf42c8b7c3cab2bf3d69c355048d4a0ee9973d48f16c731c0520ee914699223",
+        "verify_seconds": 0.868,
+        "buffers_mib": {
+          "model": 1211.05,
+          "output": 0.95,
+          "KV": 24.0,
+          "RS": 19.27,
+          "compute": 7.25
+        },
+        "start_seconds": 1.533,
+        "attempts": 1,
+        "tokens": {
+          "completion_tokens": 122,
+          "prompt_tokens": 324,
+          "total_tokens": 446,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "peak_model_rss_kib": 1449336,
+        "child_reaped": true,
+        "total_seconds": 12.898
+      },
+      "program": {
+        "version": 1,
+        "title": "Sign Maker",
+        "fields": [
+          {
+            "id": "in_text1",
+            "label": "First fragment",
+            "kind": "text",
+            "default": "North"
+          },
+          {
+            "id": "in_text2",
+            "label": "Second fragment",
+            "kind": "text",
+            "default": " Gate"
+          }
+        ],
+        "outputs": [
+          {
+            "id": "out_sign",
+            "label": "Final sign text",
+            "op": "concat",
+            "args": [
+              "in_text1",
+              "in_text2"
+            ]
+          }
+        ]
+      },
+      "correct": true,
+      "initial": {
+        "out_sign": "North Gate"
+      },
+      "edits": {
+        "in_text1": "East",
+        "in_text2": " Lane"
+      },
+      "edited_results": {
+        "out_sign": "East Lane"
+      }
+    }
+  ]
+}

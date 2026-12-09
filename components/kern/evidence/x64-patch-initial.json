@@ -1,0 +1,235 @@
+{
+  "kind": "native x64 model + isolated store; API; same-session closed/reopened store",
+  "source": "a38027d",
+  "machine": "x86_64",
+  "request": "Add an editable reserve starting at 5 mugs. Show stock available to sell as total mugs minus the reserve.",
+  "before": {
+    "capability": {
+      "id": "db1a2048c3144524bb7f2c00f03909ca",
+      "program_sha256": "8edb16bee15d3b25f1bc23f14fcc219f18393b2e9c1a712786ada7b97ad45e8b",
+      "version": 1
+    },
+    "created_at": "2026-12-09T08:01:37.424355+00:00",
+    "evaluator": "vektor-sis1/1",
+    "id": "db1a2048c3144524bb7f2c00f03909ca",
+    "program": {
+      "fields": [
+        {
+          "default": 7,
+          "id": "in_crates",
+          "kind": "number",
+          "label": "Crates"
+        },
+        {
+          "default": 12,
+          "id": "in_mugs_per_crate",
+          "kind": "number",
+          "label": "Mugs per crate"
+        }
+      ],
+      "outputs": [
+        {
+          "args": [
+            "in_crates",
+            "in_mugs_per_crate"
+          ],
+          "id": "out_mugs",
+          "label": "Total mugs",
+          "op": "multiply"
+        }
+      ],
+      "title": "Packing worksheet",
+      "version": 1
+    },
+    "prompt": "Build a packing worksheet: 7 crates with 12 mugs per crate. Calculate the total mugs.",
+    "provenance": {
+      "links": [],
+      "nodes": {
+        "in_crates": {
+          "dependencies": [],
+          "evaluated_revision": 2,
+          "value_sha256": "19581e27de7ced00ff1ce50b2047e7a567c76b1cbaebabe5ef03f7c3017bb5b7",
+          "validity_sha256": "d7c05717e6b56c50808eeadbb1d94213a707b0d1531288a8abc1ec4b32f8929a"
+        },
+        "in_mugs_per_crate": {
+          "dependencies": [],
+          "evaluated_revision": 1,
+          "validity_sha256": "c3faf96f62d439a4657db12ebbd3f24f25bfcb6ba1b5a16b999d48502a18af04",
+          "value_sha256": "6b51d431df5d7f141cbececcf79edf3dd861c3b4069f0b11661a3eefacbba918"
+        },
+        "out_mugs": {
+          "dependencies": [
+            "in_crates",
+            "in_mugs_per_crate"
+          ],
+          "evaluated_revision": 2,
+          "value_sha256": "9537f32ec7599e1ae953af6c9f929fe747ff9dadf79a9beff1f304c550173011",
+          "validity_sha256": "f9360cf82921b2267ad5b24f3ee239f8083bbafc095b7a7cb8ad9a9ef70bf1cc"
+        }
+      },
+      "sources": []
+    },
+    "results": {
+      "out_mugs": 108
+    },
+    "revision": 2,
+    "state": "ready",
+    "trace": {
+      "changed_fields": [
+        "in_crates"
+      ],
+      "recomputed": [
+        "out_mugs"
+      ],
+      "reused": [],
+      "shared": {},
+      "dispatches": 1
+    },
+    "updated_at": "2026-12-09T08:01:37.722892+00:00",
+    "values": {
+      "in_crates": 9,
+      "in_mugs_per_crate": 12
+    }
+  },
+  "metrics": {
+    "model_id": "qwen3.5-2b",
+    "model_sha256": "aaf42c8b7c3cab2bf3d69c355048d4a0ee9973d48f16c731c0520ee914699223",
+    "verify_seconds": 3.932,
+    "threads": 1,
+    "buffers_mib": {
+      "model": 1211.05,
+      "output": 0.95,
+      "KV": 24.0,
+      "RS": 19.27,
+      "compute": 7.25
+    },
+    "start_seconds": 17.316,
+    "calls": [
+      {
+        "attempt": 1,
+        "tokens": {
+          "completion_tokens": 219,
+          "prompt_tokens": 237,
+          "total_tokens": 456,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "candidate": {
+          "fields": [
+            {
+              "id": "in_crates",
+              "label": "Crates",
+              "kind": "number",
+              "default": 10
+            },
+            {
+              "id": "in_mugs_per_crate",
+              "label": "Mugs per crate",
+              "kind": "number",
+              "default": 10
+            },
+            {
+              "id": "in_reserve",
+              "label": "Reserve",
+              "kind": "number",
+              "default": 5
+            },
+            {
+              "id": "in_stock",
+              "label": "Stock Available",
+              "kind": "number",
+              "default": 0
+            },
+            {
+              "id": "in_stock_formula",
+              "label": "Stock Available",
+              "kind": "number",
+              "default": 0
+            }
+          ],
+          "outputs": [
+            {
+              "id": "out_mugs",
+              "label": "Total mugs",
+              "formula": "in_crates * in_mugs_per_crate"
+            },
+            {
+              "id": "out_stock",
+              "label": "Stock Available",
+              "formula": "in_stock_formula - in_reserve"
+            }
+          ]
+        },
+        "validation_error": "each port needs a unique identifier",
+        "seconds": 153.909
+      },
+      {
+        "attempt": 2,
+        "tokens": {
+          "completion_tokens": 227,
+          "prompt_tokens": 259,
+          "total_tokens": 486,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "candidate": {
+          "fields": [
+            {
+              "id": "in_crates",
+              "label": "Crates",
+              "kind": "number",
+              "default": 0
+            },
+            {
+              "id": "in_mugs_per_crate",
+              "label": "Mugs per crate",
+              "kind": "number",
+              "default": 10
+            },
+            {
+              "id": "in_reserve",
+              "label": "Reserve (mugs)",
+              "kind": "number",
+              "default": 5
+            },
+            {
+              "id": "in_stock",
+              "label": "Stock available to sell",
+              "kind": "number",
+              "default": 0
+            },
+            {
+              "id": "in_stock_formula",
+              "label": "Stock available to sell",
+              "kind": "number",
+              "default": 0
+            }
+          ],
+          "outputs": [
+            {
+              "id": "out_mugs",
+              "label": "Total mugs",
+              "formula": "in_crates * in_mugs_per_crate"
+            },
+            {
+              "id": "out_stock",
+              "label": "Stock available to sell",
+              "formula": "in_stock_formula - in_reserve"
+            }
+          ]
+        },
+        "validation_error": "each port needs a unique identifier",
+        "seconds": 40.131
+      }
+    ],
+    "attempts": 2,
+    "peak_model_rss_kib": 1456808,
+    "child_reaped": true,
+    "total_seconds": 215.741
+  },
+  "passed": false,
+  "error": "SynthesisError: The local model produced two invalid candidates. Simplify the calculation or select a larger model.",
+  "scope": "Linux x64 with 4 GiB RLIMIT_AS and one permitted logical CPU"
+}

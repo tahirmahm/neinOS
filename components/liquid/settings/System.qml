@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
+import QtQuick.Dialogs as NativeDialogs
 import "../design" as Liquid
 
 ApplicationWindow {
@@ -130,6 +131,13 @@ ApplicationWindow {
     Shortcut { sequence: "Esc"; enabled: window.compact && !confirmScale.opened && !confirmPower.opened; onActivated: window.close() }
     Shortcut { sequence: "Esc"; enabled: confirmScale.opened; onActivated: settings.finishScale(false) }
     Shortcut { sequence: "Ctrl+F"; enabled: !window.compact && !window.welcome; onActivated: search.forceActiveFocus() }
+
+    NativeDialogs.FileDialog {
+        id: wallpaperPicker
+        title: "Choose wallpaper"
+        nameFilters: ["Images (*.jpg *.jpeg *.png *.webp)"]
+        onAccepted: settings.selectWallpaper(selectedFile)
+    }
 
     component DisplayText: Label {
         color: Liquid.Tokens.text
@@ -333,6 +341,16 @@ ApplicationWindow {
                         SubtleText { Layout.fillWidth: true; text: (settings.materials.selected || "Solid") + " surfaces" }
                     }
                 }
+            }
+            SectionTitle { text: "Wallpaper" }
+            RowLayout {
+                Layout.fillWidth: true; spacing: 10
+                Image {
+                    Layout.preferredWidth: window.narrow ? 86 : 120; Layout.preferredHeight: 68
+                    source: settings.wallpaper; fillMode: Image.PreserveAspectCrop
+                }
+                Liquid.ActionButton { text: "Choose image…"; iconName: "files"; onClicked: wallpaperPicker.open() }
+                Liquid.IconButton { text: "Restore default wallpaper"; iconName: "refresh"; available: !!settings.prefs.wallpaper; onClicked: settings.restoreWallpaper() }
             }
             DisplayText { text: "Colour scheme"; font.weight: Font.DemiBold }
             RowLayout {

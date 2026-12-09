@@ -18,7 +18,7 @@ from services import (DisplayPreview, Preferences, ServiceError, SINK, applicati
 
 def run_ui(mode, section):
     from PySide6.QtCore import QFileSystemWatcher, QObject, Property, QTimer, QUrl, Signal, Slot
-    from PySide6.QtGui import QGuiApplication, QIcon
+    from PySide6.QtGui import QGuiApplication, QIcon, QImageReader
     from PySide6.QtQml import QQmlApplicationEngine
     from shiboken6 import delete
 
@@ -301,6 +301,29 @@ def run_ui(mode, section):
                     dock.pop(key, None)
                 data["dock"] = dock
             self._persist(change)
+
+        @Slot(QUrl)
+        def selectWallpaper(self, source):
+            if not source.isLocalFile():
+                self._announce("Choose a local image.", "error")
+                return
+            path = Path(source.toLocalFile())
+            try:
+                if not path.is_file() or path.stat().st_size > 64 * 1024 * 1024:
+                    raise ValueError
+                reader = QImageReader(str(path))
+                size = reader.size()
+                if (bytes(reader.format()).lower() not in (b"png", b"jpeg", b"webp")
+                        or not size.isValid() or size.width() * size.height() > 32000000):
+                    raise ValueError
+            except (OSError, ValueError):
+                self._announce("Choose a PNG, JPEG or WebP under 64 MiB and 32 megapixels.", "error")
+                return
+            self._persist(lambda data: data.update(wallpaper=str(path)), "Wallpaper changed.")
+
+        @Slot()
+        def restoreWallpaper(self):
+            self._persist(lambda data: data.pop("wallpaper", None), "Default wallpaper restored.")
 
         @Slot(str)
         def selectScheme(self, name):

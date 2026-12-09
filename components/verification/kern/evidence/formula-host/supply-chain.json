@@ -1,0 +1,72 @@
+{
+  "models": [
+    {
+      "id": "qwen3.5-2b",
+      "filename": "Qwen3.5-2B-Q4_K_M.gguf",
+      "bytes": 1280835840,
+      "local_sha256": "aaf42c8b7c3cab2bf3d69c355048d4a0ee9973d48f16c731c0520ee914699223",
+      "base_repo": {
+        "source": "https://huggingface.co/api/models/Qwen/Qwen3.5-2B/revision/15852e8c16360a2fea060d615a32b45270f8a8fc",
+        "revision": "15852e8c16360a2fea060d615a32b45270f8a8fc",
+        "declared_license": "apache-2.0",
+        "notice_files": []
+      },
+      "repo": {
+        "source": "https://huggingface.co/api/models/unsloth/Qwen3.5-2B-GGUF/revision/f6d5376be1edb4d416d56da11e5397a961aca8ae",
+        "revision": "f6d5376be1edb4d416d56da11e5397a961aca8ae",
+        "declared_license": "apache-2.0",
+        "notice_files": []
+      },
+      "license": {
+        "url": "https://huggingface.co/Qwen/Qwen3.5-2B/resolve/15852e8c16360a2fea060d615a32b45270f8a8fc/LICENSE",
+        "sha256": "bbedc3fda3305820b977265f01b8619d87570a6739de3a5582c3464840f1e57a"
+      },
+      "quantization_object": {
+        "url": "https://huggingface.co/api/models/unsloth/Qwen3.5-2B-GGUF/revision/f6d5376be1edb4d416d56da11e5397a961aca8ae?blobs=true",
+        "sha256": "aaf42c8b7c3cab2bf3d69c355048d4a0ee9973d48f16c731c0520ee914699223",
+        "bytes": 1280835840
+      }
+    },
+    {
+      "id": "qwen3.5-0.8b",
+      "filename": "Qwen3.5-0.8B-Q4_K_M.gguf",
+      "bytes": 532517120,
+      "local_sha256": "bd258782e35f7f458f8aced1adc053e6e92e89bc735ba3be89d38a06121dc517",
+      "base_repo": {
+        "source": "https://huggingface.co/api/models/Qwen/Qwen3.5-0.8B/revision/2fc06364715b967f1860aea9cf38778875588b17",
+        "revision": "2fc06364715b967f1860aea9cf38778875588b17",
+        "declared_license": "apache-2.0",
+        "notice_files": []
+      },
+      "repo": {
+        "source": "https://huggingface.co/api/models/unsloth/Qwen3.5-0.8B-GGUF/revision/6ab461498e2023f6e3c1baea90a8f0fe38ab64d0",
+        "revision": "6ab461498e2023f6e3c1baea90a8f0fe38ab64d0",
+        "declared_license": "apache-2.0",
+        "notice_files": []
+      },
+      "license": {
+        "url": "https://huggingface.co/Qwen/Qwen3.5-0.8B/resolve/2fc06364715b967f1860aea9cf38778875588b17/LICENSE",
+        "sha256": "bbedc3fda3305820b977265f01b8619d87570a6739de3a5582c3464840f1e57a"
+      },
+      "quantization_object": {
+        "url": "https://huggingface.co/api/models/unsloth/Qwen3.5-0.8B-GGUF/revision/6ab461498e2023f6e3c1baea90a8f0fe38ab64d0?blobs=true",
+        "sha256": "bd258782e35f7f458f8aced1adc053e6e92e89bc735ba3be89d38a06121dc517",
+        "bytes": 532517120
+      }
+    }
+  ],
+  "runtime": {
+    "revision": "9b2d8001a3c9a1451e5de7cc480833801b8f4b82",
+    "tag": "b13077",
+    "archive_sha256": "004a211a19f9e842c9c261759a8925417aa65024578f1adc6d5d6196f6399e96",
+    "license_url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/9b2d8001a3c9a1451e5de7cc480833801b8f4b82/LICENSE",
+    "license_sha256": "94f29bbed6a22c35b992c5c6ebf0e7c92f13b836b90f36f461c9cf2f0f1d010d",
+    "license": "MIT",
+    "published_release": {
+      "url": "https://api.github.com/repos/ggml-org/llama.cpp/releases/tags/b13077",
+      "name": "llama-b13077-bin-ubuntu-arm64.tar.gz",
+      "bytes": 19369289,
+      "digest": "sha256:004a211a19f9e842c9c261759a8925417aa65024578f1adc6d5d6196f6399e96"
+    }
+  }
+}
