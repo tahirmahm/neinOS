@@ -6,7 +6,7 @@ Launch `neinos-workflows` from the application menu. `neinos-workflows live-proj
 
 Create a named offline workflow with one or more **Find project files** or **Check system service** steps. The move buttons order the saved steps. A run uses the installed scheduler and current authorization. The run log records actual match counts. **Show current matches** requests a fresh read of the authorized index and shows filenames at the time of that request. Old runs can be replayed through the scheduler without inference.
 
-A **Project report** recipe stores an objective and a destination filename. Set up a local model and authorize a project folder in Intelligence. Run the recipe, inspect the exact proposed text, destination and source list, then approve or cancel. Each new report run needs its own review. Choose a new filename to publish a second version.
+A **Project report** recipe stores an objective and a destination filename. Set up a local model and authorize a project folder in Intelligence. The recipe waits for the selected managed model to be ready before starting the report. Inspect the exact proposed text, destination and source list, then approve or cancel. Each new report run needs its own review. Choose a new filename to publish a second version.
 
 ## Live Projects
 
