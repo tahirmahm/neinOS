@@ -1,0 +1,43 @@
+name: Qualify the sealed Core EC2 desktop and model manager
+on:
+  push:
+    branches: [verification/kern-core-ec2-desktop]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  desktop:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      OMP_THREAD_LIMIT: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            components/verification/kern/core_ec2
+            components/foundation
+      - name: Fetch and hash the public sealed Core, install display capture tools
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/core-desktop"
+          mkdir -p "$work/evidence"
+          cd "$work"
+          curl -q --proto '=https' --proto-redir '=https' -fLsS --retry 4 --retry-all-errors -o core.qcow2 https://media.githubusercontent.com/media/tahirmahm/neinOS/kern-core-ec2-download/downloads/Core-EC2/neinos-0.4-kern-core-arm64-ec2.qcow2
+          printf '%s  %s\n' 3e61661336dee88998c84f26c809623e6ecd995cedb03c264b5e305a0e30105e core.qcow2 | sha256sum --strict -c -
+          test "$(stat -c '%s' core.qcow2)" = '983629824'
+          sudo apt-get -q update
+          sudo apt-get -qy install --no-install-recommends qemu-system-arm qemu-efi-aarch64 qemu-utils tesseract-ocr tesseract-ocr-eng python3-pil
+          qemu-img check -f qcow2 core.qcow2
+      - name: Complete graphical Setup and open Searchlight Models with ordinary guest input
+        run: /usr/bin/python3 components/verification/kern/core_ec2/desktop.py
+      - name: Preserve exact guest pixels, observations and serial output
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: core-ec2-desktop
+          path: |
+            ${{ runner.temp }}/core-desktop/evidence/
+            ${{ runner.temp }}/core-desktop/boot/serial.log
+          retention-days: 30
