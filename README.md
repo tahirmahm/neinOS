@@ -1,6 +1,12 @@
-# neinOS 0.3 Sprint III
+# neinOS 0.4 KERN
 
-Sprint IV development, model selection, ARM64 staging and evidence are tracked in [KERN](SPRINT_IV.md).
+Sprint IV builds on the verified Sprint III checkpoint. Searchlight uses a local model to generate typed, executable Objectives. Their native controls and saved calculations remain available after inference is disabled.
+
+**EC2 is an internal ARM64 engineering candidate for physical M1 testing.** Complete includes Qwen3.5 2B Q4_K_M and starts synthesis on demand. Core includes the graphical model manager and ships without model weights. [Download Complete](https://github.com/tahirmahm/neinOS/tree/kern-ec2-download/downloads/EC2) · [Download Core](https://github.com/tahirmahm/neinOS/tree/kern-core-ec2-download/downloads/Core-EC2) · [UTM setup and checksums](docs/kern/utm-internal-candidate.md)
+
+The engineering handover records exact image hashes, measured results, open gates and recovery commands. [Sprint IV handover](docs/kern/continuation.md) · [Acceptance ledger](evidence/sprint4/gates.md) · [Architecture](docs/kern/architecture.md) · [EC1 comparison image](https://github.com/tahirmahm/neinOS/tree/kern-ec1-download/downloads/EC1)
+
+## Sprint III checkpoint
 
 Sprint III closes at the engineering checkpoint on `sprint3/checkpoint`. It preserves the verified Delta ARM64 foundation, local Intelligence, Workflows, DELTA, persistence and delivery tooling. The founder rejected the visual implementation and PR #12 remains a draft.
 
