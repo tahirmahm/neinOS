@@ -2,14 +2,16 @@
 """Native Workflows and Live Projects workspace."""
 
 import argparse
+from importlib.util import module_from_spec, spec_from_file_location
 import json
 import os
 import re
 import sqlite3
 import sys
+from threading import Thread
 from pathlib import Path
 
-from PySide6.QtCore import QFileSystemWatcher, QObject, QProcess, Property, QTimer, QUrl, Signal, Slot
+from PySide6.QtCore import QFileSystemWatcher, QObject, QProcess, Property, Qt, QTimer, QUrl, Signal, Slot
 from PySide6.QtGui import QGuiApplication
 from PySide6.QtQml import QQmlApplicationEngine
 
@@ -106,9 +108,32 @@ def public_draft(payload):
     return {"path": path, "body": body, "sources": names}
 
 
+def report_model_readiness():
+    # Resolve the shared implementation from the application install tree.
+    # The current directory and Python's import search path cannot select it.
+    path = Path(__file__).resolve().parents[1] / "intelligence/model_setup.py"
+    try:
+        spec = spec_from_file_location("neinos_report_model_setup", path)
+        if spec is None or spec.loader is None:
+            raise ImportError
+        setup = module_from_spec(spec)
+        spec.loader.exec_module(setup)
+    except (ImportError, OSError):
+        return "The model setup could not open. Check Intelligence Settings."
+
+    try:
+        setup.ModelSetup().ensure_ready()
+    except setup.SetupError as error:
+        return str(error)
+    except (OSError, ValueError):
+        return "The local model could not start. Check Intelligence Settings."
+    return ""
+
+
 class Workspace(QObject):
     changed = Signal()
     preferencesChanged = Signal()
+    reportModelChecked = Signal(str)
 
     def __init__(self, mode="workflows"):
         super().__init__()
@@ -125,6 +150,8 @@ class Workspace(QObject):
         self.poll = QTimer(self)
         self.poll.setInterval(1700)
         self.poll.timeout.connect(self.refresh_run)
+        self.reportModelChecked.connect(self.start_prepared_report, Qt.ConnectionType.QueuedConnection)
+        self._preparing_report = None
         self._busy = False
         self._message = ""
         self._tone = "info"
@@ -171,6 +198,7 @@ class Workspace(QObject):
 
     @Slot()
     def shutdown(self):
+        self._preparing_report = None
         self.poll.stop()
         self.poll_rpc.discard()
         self.rpc.discard()
@@ -315,21 +343,46 @@ class Workspace(QObject):
 
     @Slot(str, str)
     def runWorkflow(self, key, new_output):
+        if self._busy or self.library is None:
+            return
         item = next((entry for entry in self._workflows if entry["id"] == key), None)
         if item is None:
             return
         definition = {k: v for k, v in item.items() if k not in {"id", "name"}}
         try:
             if item["kind"] == "report":
-                output = report_name(new_output or item["output"])
-                definition["output"] = output
-                self.invoke("agents.start", {"objective": item["objective"], "output": output},
-                            lambda reply: self.record(key, definition, "agent", reply))
+                definition["output"] = report_name(new_output or item["output"])
+                self._preparing_report = (key, definition)
+                self._busy = True
+                self.message("Preparing the selected model…", "busy")
+                Thread(target=self.check_report_model, daemon=True).start()
             else:
                 self.invoke("workflow.submit", {"steps": task_steps(item["steps"])},
                             lambda reply: self.record(key, definition, "workflow", reply))
         except ValueError as error:
             self.message(str(error), "error")
+
+    def check_report_model(self):
+        error = report_model_readiness()
+        try:
+            self.reportModelChecked.emit(error)
+        except RuntimeError:
+            # The window may close while the user service is loading the model.
+            pass
+
+    @Slot(str)
+    def start_prepared_report(self, error):
+        pending = self._preparing_report
+        self._preparing_report = None
+        if pending is None:
+            return
+        self._busy = False
+        if error:
+            self.message(error, "error")
+            return
+        key, definition = pending
+        self.invoke("agents.start", {"objective": definition["objective"], "output": definition["output"]},
+                    lambda reply: self.record(key, definition, "agent", reply))
 
     @Slot(str)
     def selectRun(self, key):
