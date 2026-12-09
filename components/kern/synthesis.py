@@ -84,8 +84,11 @@ def session(manager, model_fd, metrics, deadline, cancelled=None, diagnostics=Fa
     # Short Linux socket paths, a fresh mode-0700 directory and no inherited provider/tool settings.
     with tempfile.TemporaryDirectory(prefix="kern-model-", dir="/tmp") as directory:
         path = Path(directory) / "inference.sock"
+        threads = str(min(3, len(os.sched_getaffinity(0))))
+        metrics["threads"] = int(threads)
         flags = ["--host", str(path), "--model", f"/proc/self/fd/{model_fd}",
-                 "--alias", "kern", "--offline", "--threads", "3", "--threads-batch", "3",
+                 "--alias", "kern", "--offline", "--threads", threads, "--threads-batch", threads,
+                 "--poll", "0", "--poll-batch", "0",
                  "--parallel", "1", "--ctx-size", "2048", "--batch-size", "128", "--ubatch-size", "64",
                  "--n-gpu-layers", "0", "--cache-ram", "0", "--ctx-checkpoints", "0",
                  "--no-repack", "--no-warmup", "--no-cache-prompt", "--reasoning", "off",
