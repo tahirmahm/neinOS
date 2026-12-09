@@ -1,0 +1,78 @@
+name: Distribute verified DELTA v5
+
+on:
+  push:
+    branches: [distribution/delta-v5]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: neinos-delta-v5-distribution
+  cancel-in-progress: false
+
+env:
+  DELTA_COMMIT: d9f7fc826f72dc718e68a090ceb28d305988fac8
+  DELTA_SHA256: da1b1757ea0ac4b63e4ab7ae1bc890c260fef26f919548d6e8da528a1625c05e
+  DELTA_SIZE: "956760064"
+  DELTA_NAME: neinos-0.2-delta-arm64.qcow2
+  DELTA_TAG: v0.2.0-delta-dev
+  DELTA_RELEASE_ID: "474160615"
+
+jobs:
+  distribute:
+    if: github.repository == 'tahirmahm/neinOS'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Recover original Git LFS object and verify bytes
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GIT_TERMINAL_PROMPT: "0"
+        run: |
+          set -euo pipefail
+          umask 077
+          destination="$RUNNER_TEMP/neinos-delta-recovery"
+          mkdir "$destination"
+          git init -q "$destination/lfs"
+          git -C "$destination/lfs" remote add origin "https://github.com/$GITHUB_REPOSITORY.git"
+          git -C "$destination/lfs" config credential.https://github.com.helper '!gh auth git-credential'
+          printf 'version https://git-lfs.github.com/spec/v1\noid sha256:%s\nsize %s\n' "$DELTA_SHA256" "$DELTA_SIZE" |
+            git -C "$destination/lfs" lfs smudge -- "$DELTA_NAME" > "$destination/$DELTA_NAME"
+          cd "$destination"
+          test "$(stat -c '%s' "$DELTA_NAME")" = "$DELTA_SIZE"
+          printf '%s  %s\n' "$DELTA_SHA256" "$DELTA_NAME" > "$DELTA_NAME.sha256"
+          sha256sum --check "$DELTA_NAME.sha256"
+
+      - name: Attach verified files to the existing draft release
+        id: release
+        continue-on-error: true
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/neinos-delta-recovery"
+          release_api="repos/$GITHUB_REPOSITORY/releases/$DELTA_RELEASE_ID"
+          release=$(gh api "$release_api")
+          jq -e --arg commit "$DELTA_COMMIT" --arg tag "$DELTA_TAG" \
+            '.draft and .target_commitish == $commit and .tag_name == $tag' <<< "$release" > /dev/null
+          for file in "$DELTA_NAME" "$DELTA_NAME.sha256"; do
+            if ! jq -e --arg file "$file" '.assets | any(.name == $file)' <<< "$release" > /dev/null; then
+              gh release upload "$DELTA_TAG" --repo "$GITHUB_REPOSITORY" "$file"
+            fi
+            size=$(stat -c '%s' "$file")
+            digest=$(sha256sum "$file" | cut -d ' ' -f 1)
+            gh api "$release_api" | jq -e --arg file "$file" --argjson size "$size" --arg digest "sha256:$digest" \
+              '.assets | any(.name == $file and .state == "uploaded" and .size == $size and .digest == $digest)' > /dev/null
+          done
+
+      - name: Store the verified disk as a GitHub Actions artifact
+        if: steps.release.outcome == 'failure'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: neinos-0.2-delta-arm64-v5
+          path: ${{ runner.temp }}/neinos-delta-recovery/neinos-0.2-delta-arm64.qcow2*
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 90
