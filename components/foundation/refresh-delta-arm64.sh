@@ -10,7 +10,12 @@ root=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
 platform=$(realpath -e -- "$1")
 stage=$(realpath -e -- "$2")
 output=$(realpath -m -- "$3")
-[[ ! -e "$output" && -x "$stage/usr/bin/neinosd" && -x "$stage/usr/bin/neinos-shell" ]]
+[[ ! -e "$output" && -x "$stage/usr/bin/neinos-shell" ]]
+if [[ ${NEINOS_KERN_BUILD:-0} == 1 ]]; then
+    [[ -x "$stage/usr/bin/neinos-searchlight" ]]
+else
+    [[ -x "$stage/usr/bin/neinosd" ]]
+fi
 mkdir -m 700 -- "$4"
 build=$(realpath -e -- "$4")
 umask 022
@@ -19,6 +24,10 @@ cp -a -- "$root/delta-root/." "$build/layer/"
 if [[ ${NEINOS_SPRINT3_BUILD:-0} == 1 ]]; then
     cp -a -- "$root/sprint3-root/." "$build/layer/"
     touch "$build/seed/sprint3"
+fi
+if [[ ${NEINOS_KERN_BUILD:-0} == 1 ]]; then
+    cp -a -- "$root/sprint3-root/." "$build/layer/"
+    touch "$build/seed/kern"
 fi
 for layer in usr etc; do
     if [[ -d "$stage/$layer" ]]; then

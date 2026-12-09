@@ -1,0 +1,19 @@
+[Unit]
+Description=KERN authorized Objective maintenance
+PartOf=neinos-delta-session.target
+After=neinosd.service
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 -I -B /usr/share/neinos-kern/maintenance.py serve
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=yes
+UMask=0077
+Nice=8
+TasksMax=16
+MemoryMax=256M
+TimeoutStopSec=10
+
+[Install]
+WantedBy=neinos-delta-session.target
