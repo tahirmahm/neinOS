@@ -8,8 +8,8 @@ import "../design" as Liquid
 ApplicationWindow {
     id: window
     visible: true
-    width: Math.min(intelligence.view === "command" ? 680 : 800, Screen.desktopAvailableWidth - 32)
-    height: Math.min(intelligence.view === "command" ? 440 : 635, Screen.desktopAvailableHeight - 36)
+    width: Math.min(intelligence.initialView === "command" ? 680 : 800, Screen.desktopAvailableWidth - 32)
+    height: Math.min(intelligence.initialView === "command" ? 440 : 600, Screen.desktopAvailableHeight - 36)
     minimumWidth: 480
     minimumHeight: 360
     color: Liquid.Tokens.background
@@ -24,11 +24,9 @@ ApplicationWindow {
         }
     }
 
-    Component.onCompleted: {
-        Liquid.Tokens.scheme = intelligence.appearance.scheme || "system"
-        Liquid.Tokens.reducedMotion = intelligence.appearance.reducedMotion === true
-        if (intelligence.view === "command") searchField.forceActiveFocus()
-    }
+    Binding { target: Liquid.Tokens; property: "scheme"; value: intelligence.appearance.scheme || "system" }
+    Binding { target: Liquid.Tokens; property: "reducedMotion"; value: intelligence.appearance.reducedMotion === true }
+    Component.onCompleted: if (intelligence.view === "command") searchField.forceActiveFocus()
 
     component Headline: Label {
         color: Liquid.Tokens.text

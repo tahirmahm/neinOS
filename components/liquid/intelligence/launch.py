@@ -14,7 +14,7 @@ import sys
 import threading
 import uuid
 
-from PySide6.QtCore import QObject, Property, QTimer, QUrl, Signal, Slot
+from PySide6.QtCore import QFileSystemWatcher, QObject, Property, QTimer, QUrl, Signal, Slot
 from PySide6.QtGui import QDesktopServices, QGuiApplication, QIcon
 from PySide6.QtQml import QQmlApplicationEngine
 
@@ -97,8 +97,12 @@ def rpc(method, params):
     return result
 
 
+def preference_path():
+    return Path(os.environ.get("XDG_CONFIG_HOME") or Path.home() / ".config") / "neinos-shell" / "settings.json"
+
+
 def preferences():
-    path = Path.home() / ".config" / "neinos-shell" / "settings.json"
+    path = preference_path()
     try:
         values = json.loads(path.read_text(encoding="utf-8"))
         if not isinstance(values, dict):
@@ -134,12 +138,14 @@ def operating_state(row):
 
 class Intelligence(QObject):
     changed = Signal()
+    appearanceChanged = Signal()
     completed = Signal(str, object, object)
     installationProgress = Signal(int)
 
     def __init__(self, mode):
         super().__init__()
         self.setup = ModelSetup()
+        self._initial_view = mode
         self._mode = mode
         self._pending = {}
         self._status = ""
@@ -152,6 +158,10 @@ class Intelligence(QObject):
         self._prefs = preferences()
         self._progress = 0
         self._cancel_download = threading.Event()
+        self.settings_watcher = QFileSystemWatcher(self)
+        self.settings_watcher.directoryChanged.connect(self.update_appearance)
+        self.settings_watcher.fileChanged.connect(self.update_appearance)
+        self.update_appearance()
         self.completed.connect(self.finish)
         self.installationProgress.connect(self.set_progress)
         self.timer = QTimer(self)
@@ -165,6 +175,10 @@ class Intelligence(QObject):
     def view(self):
         return self._mode
 
+    @Property(str, constant=True)
+    def initialView(self):
+        return self._initial_view
+
     @Property(str, notify=changed)
     def notice(self):
         return self._status
@@ -177,9 +191,22 @@ class Intelligence(QObject):
     def applications(self):
         return list(APPLICATIONS)
 
-    @Property("QVariantMap", constant=True)
+    @Property("QVariantMap", notify=appearanceChanged)
     def appearance(self):
         return self._prefs
+
+    @Slot()
+    def update_appearance(self):
+        path = preference_path()
+        for directory in (path.parent.parent, path.parent):
+            if directory.is_dir() and str(directory) not in self.settings_watcher.directories():
+                self.settings_watcher.addPath(str(directory))
+        if path.is_file() and str(path) not in self.settings_watcher.files():
+            self.settings_watcher.addPath(str(path))
+        values = preferences()
+        if values != self._prefs:
+            self._prefs = values
+            self.appearanceChanged.emit()
 
     @Property("QVariantList", notify=changed)
     def results(self):
@@ -352,10 +379,13 @@ class Intelligence(QObject):
         def result(data):
             if self._selected != selected:
                 return
+            previous = self._detail.get("current")
             self._detail = operating_state(data) | {
                 "draft": data.get("draft") or {}, "receipt": data.get("receipt") or {},
                 "history": data.get("history") or {}, "reason": str(data.get("detail") or ""),
             }
+            if previous != self._detail["current"] and self._status in ("Agent started.", "Preparing the model and project…"):
+                self.say("")
 
         self.invoke("detail", lambda: rpc("agents.status", {"id": int(selected)}), result, quiet=True)
 
@@ -371,7 +401,7 @@ class Intelligence(QObject):
     def startAgent(self, objective, title):
         objective = objective.strip()
         if not objective or len(objective.encode()) > 1024:
-            self.say("Enter an objective of up to 1,024 bytes.", "error")
+            self.say("Enter a short objective for the report.", "error")
             return
         try:
             output = requested_file(title)
@@ -542,7 +572,9 @@ def main():
     engine.load(QUrl.fromLocalFile(str(HERE / "Workspace.qml")))
     if not engine.rootObjects():
         return 1
-    return application.exec()
+    status = application.exec()
+    del engine
+    return status
 
 
 if __name__ == "__main__":
