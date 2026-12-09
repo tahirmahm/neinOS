@@ -1,0 +1,43 @@
+name: Verify the installed EC2 evaluator on native ARM64
+on:
+  push:
+    branches: [verification/kern-ec2-isolation]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            components/verification/kern/installed_isolation
+            components/kern/tests
+      - name: Fetch and authenticate the complete sealed image
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/iso"
+          mkdir -p "$work/evidence"
+          cd "$work"
+          curl -q --proto '=https' --proto-redir '=https' -fLsS --retry 4 --retry-all-errors -o fetch.sh https://raw.githubusercontent.com/tahirmahm/neinOS/kern-ec2-download/downloads/EC2/download-ec2.sh
+          printf '%s  %s\n' 103d373c760a9dcb33c827f2295ca62f98d97d4c4411bfeeaf1baeea9e6f3916 fetch.sh | sha256sum --strict -c -
+          sh fetch.sh
+          printf '%s  %s\n' aca19c8e9f292f942658536cfbf57bb3c433b8c8fe70417d503623bd217eea59 neinos-0.4-kern-complete-arm64-ec2.qcow2 | sha256sum --strict -c -
+          sudo apt-get -q update
+          sudo apt-get -qy install --no-install-recommends qemu-utils
+      - name: Observe the restricted process and run the matching benign regression checks
+        run: |
+          sudo env -i PATH=/usr/sbin:/usr/bin:/sbin:/bin \
+            unshare --mount --net --pid --fork --mount-proc --propagation private \
+            bash components/verification/kern/installed_isolation/verify.sh "$RUNNER_TEMP/iso"
+      - name: Preserve the audit
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ec2-installed-evaluator
+          path: ${{ runner.temp }}/iso/evidence/
+          if-no-files-found: warn
+          retention-days: 30
