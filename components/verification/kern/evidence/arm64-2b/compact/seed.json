@@ -1,0 +1,54 @@
+{
+  "test": "seed-library, cold first boot, native Searchlight",
+  "clicked_at": "2026-12-09T08:42:01.309000+00:00",
+  "last_pending_at": "2026-12-09T08:48:07.196000+00:00",
+  "first_visible_error_at": "2026-12-09T08:48:10.729000+00:00",
+  "elapsed_to_last_pending_seconds": 365.887,
+  "elapsed_to_error_upper_bound_seconds": 369.42,
+  "outcome": "failed",
+  "gui_error": "The selected model produced two invalid candidates. Simplify the calculation or choose another model.",
+  "qemu_cpu_seconds_around_request": 832.01,
+  "start_qemu_sample": {
+    "utc": "2026-12-09T08:42:01.420361+00:00",
+    "boot": "second",
+    "qemu_pid": "39309",
+    "image": "/workspace/work/qa2b/compact/persistent.qcow2",
+    "user_ticks": "50789",
+    "system_ticks": "3168",
+    "rss_pages": "450683",
+    "ticks_per_second": "100",
+    "host_cores_budget": "400000 100000"
+  },
+  "last_qemu_sample": {
+    "utc": "2026-12-09T08:48:11.853872+00:00",
+    "boot": "second",
+    "qemu_pid": "39309",
+    "image": "/workspace/work/qa2b/compact/persistent.qcow2",
+    "user_ticks": "130999",
+    "system_ticks": "6159",
+    "rss_pages": "819410",
+    "ticks_per_second": "100",
+    "host_cores_budget": "400000 100000"
+  },
+  "observed_qemu_processes_within_run": {
+    "/workspace/work/core-normal/child.qcow2": {
+      "first_sample": "2026-12-09T08:42:01.420714+00:00",
+      "last_sample": "2026-12-09T08:48:08.845288+00:00",
+      "sampled_cpu_seconds": 221.14
+    },
+    "/workspace/work/imageqa/compact/persistent.qcow2": {
+      "first_sample": "2026-12-09T08:42:01.420506+00:00",
+      "last_sample": "2026-12-09T08:48:08.845023+00:00",
+      "sampled_cpu_seconds": 159.25
+    },
+    "/workspace/work/qa2b/compact/persistent.qcow2": {
+      "first_sample": "2026-12-09T08:42:01.420361+00:00",
+      "last_sample": "2026-12-09T08:48:11.853872+00:00",
+      "sampled_cpu_seconds": 832.01
+    }
+  },
+  "sample_count": 96,
+  "minimum_mem_available_kib": 3135348,
+  "server_peak_vmhwm_sampled_kib": 1457252,
+  "objective_count_after_shutdown": 0
+}

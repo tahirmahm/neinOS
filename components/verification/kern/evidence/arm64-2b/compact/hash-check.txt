@@ -1,0 +1,2 @@
+compact-2b-internal.qcow2: OK
+060a493f1a048fb0e02600ceda6be405b1762e362258c9a09ff9d8d264fcb8b2  /workspace/work/images/compact-2b-internal.qcow2

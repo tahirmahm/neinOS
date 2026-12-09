@@ -1,0 +1,3 @@
+No errors were found on the image.
+60867/262144 = 23.22% allocated, 93.33% fragmented, 92.50% compressed clusters
+Image end offset: 2230648832

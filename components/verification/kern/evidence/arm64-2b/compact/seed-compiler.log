@@ -1,0 +1,26 @@
+libEGL warning: egl: failed to create dri2 screen
+libEGL warning: egl: failed to create dri2 screen
+KERN compact {"phase":"submitted","seconds":0.0,"prompt_processed":0,"predicted_tokens":0,"content_chunks":0}
+KERN compact {"phase":"prefill","seconds":123.86,"prompt_processed":128,"predicted_tokens":0,"content_chunks":0}
+KERN compact {"phase":"prefill","seconds":164.53,"prompt_processed":149,"predicted_tokens":0,"content_chunks":0}
+KERN compact {"phase":"generating","seconds":166.17,"prompt_processed":149,"predicted_tokens":1,"content_chunks":1}
+KERN compact {"phase":"generating","seconds":182.19,"prompt_processed":149,"predicted_tokens":9,"content_chunks":9}
+KERN compact {"phase":"generating","seconds":197.45,"prompt_processed":149,"predicted_tokens":21,"content_chunks":21}
+KERN compact {"phase":"generating","seconds":213.05,"prompt_processed":149,"predicted_tokens":26,"content_chunks":26}
+KERN compact {"phase":"generating","seconds":233.05,"prompt_processed":149,"predicted_tokens":29,"content_chunks":29}
+KERN compact {"phase":"generating","seconds":251.9,"prompt_processed":149,"predicted_tokens":32,"content_chunks":32}
+KERN compact {"phase":"stream-ended","seconds":258.64,"prompt_processed":149,"predicted_tokens":33,"content_chunks":32}
+KERN compact {"phase":"submitted","seconds":0.0,"prompt_processed":0,"predicted_tokens":0,"content_chunks":0}
+KERN compact {"phase":"stream-ended","seconds":43.15,"prompt_processed":0,"predicted_tokens":0,"content_chunks":0}
+KERN compact outcome {"model_id":"qwen3.5-2b","verify_seconds":45.408,"start_seconds":13.454,"peak_model_rss_kib":1457252,"buffers_mib":{"model":1211.05,"output":0.95,"KV":24.0,"RS":19.27,"compute":7.25},"attempts":2,"child_reaped":true,"threads":3}
+ERROR:root:Searchlight generate failed
+Traceback (most recent call last):
+  File "/usr/share/neinos-kern/ui/launch.py", line 155, in run
+    result = fn()
+  File "/usr/share/neinos-kern/ui/launch.py", line 223, in generate_objective
+    program = synthesize(prompt, cancelled=self._cancel.is_set)
+  File "/usr/share/neinos-kern/synthesis.py", line 293, in synthesize
+    return _generate(prompt, SYSTEM, GRAMMAR, lower, manager, metrics, cancelled)
+  File "/usr/share/neinos-kern/synthesis.py", line 278, in _generate
+    raise SynthesisError("The selected model produced two invalid candidates. Simplify the calculation or choose another model.") from None
+synthesis.SynthesisError: The selected model produced two invalid candidates. Simplify the calculation or choose another model.
