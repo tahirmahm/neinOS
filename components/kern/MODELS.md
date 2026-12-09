@@ -1,0 +1,26 @@
+# Local synthesis
+
+The image installs these modules at `/usr/share/neinos-kern`. Complete adds one exact GGUF from the catalog to the neighboring `models/` directory. Searchlight uses it on first request. Core starts with synthesis disabled. In KERN Models, choose Download or Import, wait for byte-count and SHA-256 verification, then choose Use model. Disable stops an active generation and persists across logins. Saved programs execute independently of this process. A system image model can be disabled. User-installed models can also be removed.
+
+The command-line equivalents are `python3 models.py status`, `install MODEL [--file FILE]`, `select MODEL`, `disable` and `remove MODEL`. Installation never changes the active model implicitly. Transfers use HTTPS, a pinned repository revision, a bounded download, atomic replacement and the published LFS SHA-256. The manager rechecks every byte before inference, hands the same open regular file to the child, and discards interrupted installations. The catalog records exact filenames, lengths, upstream and quantization revisions. The Apache-2.0 license from the Qwen authors accompanies it. The optional 4B entry requires an explicit installation, explicit selection and at least 6 GiB total RAM.
+
+## Execution
+
+KERN launches the packaged Sprint III llama.cpp b13077 binary in its installed library directory. Each interactive synthesis holds a user-level lock, checks available memory, and uses one server slot on a fresh mode-0700 directory's Unix socket. It gives the CPU backend three threads, a 2048-token context and at most 768 generated tokens per attempt. It disables inference networking through offline mode and Unix-only listening. No tool or credential configuration is inherited. The backend runs at a lower scheduling priority. The Linux exec trampoline requests no new privileges and kills the model on parent death. The connection, startup, one repair attempt, and process lifetime are bounded. The server exits after the request so an idle Objective retains no model memory. The packaged Sprint III service remains separately managed.
+
+The GBNF sampler permits a closed worksheet source format. Its formulas support arithmetic, equality, selection, text joining, minimum and maximum. The compiler parses expressions into syntax trees, walks only supported nodes, and emits canonical SIS v1 operations. Nested expressions create named intermediate outputs. A numeric literal becomes an inspectable numeric field. The model cannot define an executable function or name a host operation. The engine checks the complete graph, types and bounds. An extension emits only new field/output declarations, reuses named existing ports, and is checked against the saved program. The store revalidates the combined program before applying it to the specified revision. The application must preview model proposals. A well-typed formula may still fail the user's intended calculation.
+
+## Reproducible evaluation
+
+Run `PYTHONPATH=components/kern python3 -m unittest discover -s components/kern/tests` in the integrated tree. Run the independent behavioral trial in `components/verification/kern` on a writable guest. The model developer's supplementary corpus runs through the actual synthesis entry point. For example, from the repository root:
+
+```sh
+prlimit --as=4294967296 python3 components/kern/bench_models.py \
+    --models /path/to/verified-models \
+    --runtime /usr/lib/neinos/llama/llama-server \
+    --candidate qwen3.5-2b --output /tmp/2b.json
+```
+
+The output includes prompt, validated SIS, initial and edited values, latency, call count, token count, runtime-reported buffer sizes and child VmHWM. The process address-space limit on an x86 host applies to each process separately. Only an actual 4 GiB ARM64 guest run captures OS competition and installed-image behavior. Keep the uploaded input disk and its child image identifiers with those results. The 4B catalog entry is a larger-machine option and has no acceptance benchmark here.
+
+[Qwen3.5-2B](https://huggingface.co/Qwen/Qwen3.5-2B/tree/15852e8c16360a2fea060d615a32b45270f8a8fc) · [Unsloth 2B quantization](https://huggingface.co/unsloth/Qwen3.5-2B-GGUF/tree/f6d5376be1edb4d416d56da11e5397a961aca8ae) · [Qwen3.5-0.8B](https://huggingface.co/Qwen/Qwen3.5-0.8B/tree/2fc06364715b967f1860aea9cf38778875588b17) · [Unsloth 0.8B quantization](https://huggingface.co/unsloth/Qwen3.5-0.8B-GGUF/tree/6ab461498e2023f6e3c1baea90a8f0fe38ab64d0) · [llama.cpp release](https://github.com/ggml-org/llama.cpp/releases/tag/b13077)

@@ -1,0 +1,21 @@
+root ::= program | "null"
+patch ::= "{" ws "\"fields\"" sep "[" ws (field (comma field){0,15})? ws "]" comma "\"outputs\"" sep "[" ws output (comma output){0,15} ws "]" ws "}"
+program ::= "{" ws "\"version\"" sep "1" comma "\"title\"" sep label comma "\"fields\"" sep "[" ws field (comma field){0,15} ws "]" comma "\"outputs\"" sep "[" ws output (comma output){0,15} ws "]" ws "}"
+field ::= "{" ws "\"id\"" sep input-id comma "\"label\"" sep label comma "\"kind\"" sep field-value ws "}"
+field-value ::= "\"number\"" comma "\"default\"" sep number | "\"text\"" comma "\"default\"" sep string | "\"boolean\"" comma "\"default\"" sep ("true" | "false")
+output ::= "{" ws "\"id\"" sep output-id comma "\"label\"" sep label comma "\"formula\"" sep "\"" calc "\"" ws "}"
+calc ::= sum (ws "==" ws sum)?
+sum ::= term (ws ("+" | "-") ws term)*
+term ::= atom (ws ("*" | "/") ws atom)*
+atom ::= ref | number | "(" ws calc ws ")" | call
+call ::= ("min" | "max" | "equals" | "concat" | "add" | "subtract" | "multiply" | "divide") "(" ws calc comma calc ws ")" | "select(" ws calc comma calc comma calc ws ")"
+ref ::= "in_" [a-z] [a-z0-9_]{0,27} | "out_" [a-z] [a-z0-9_]{0,26}
+input-id ::= "\"in_" [a-z] [a-z0-9_]{0,27} "\""
+output-id ::= "\"out_" [a-z] [a-z0-9_]{0,26} "\""
+label ::= "\"" char+ "\""
+string ::= "\"" char* "\""
+char ::= [^"\\\x00-\x1F] | "\\" (["\\/bfnrt] | "u" [0-9a-fA-F]{4})
+number ::= "-"? ("0" | [1-9] [0-9]{0,14}) ("." [0-9]{1,14})?
+sep ::= ws ":" ws
+comma ::= ws "," ws
+ws ::= " "?
