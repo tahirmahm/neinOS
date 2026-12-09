@@ -4,7 +4,7 @@ set -euo pipefail
 here=$(cd -- "$(dirname -- "$0")" && pwd)
 cache=$(realpath -e "$1")
 variant=$2
-[[ $variant == complete-2b || $variant == optional-08 ]]
+[[ $variant == complete-2b || $variant == optional-08 || $variant == flagship ]]
 work="$cache/$variant"
 mkdir "$work"
 image="$cache/neinos-0.4-kern-complete-arm64-ec2.qcow2"
@@ -63,7 +63,9 @@ Path(out).write_text(json.dumps({"scope": "Native EC2 userspace on the runner ke
     "root_mount": mode + " read-only ext4 noload", "cpus_requested": cpus}, indent=2) + "\n")
 PY
 status=0
-for name in seed greenhouse; do
+cases=(seed greenhouse)
+if [[ $variant == flagship ]]; then cases=(degree); fi
+for name in "${cases[@]}"; do
     install -d -m 700 -o "$uid" -g "$gid" "$work/private-home/$name"
     install -d -m 755 -o "$uid" -g "$gid" "$out/$name"
     systemd-run --quiet --wait --pipe --collect --service-type=exec \

@@ -13,9 +13,9 @@ mkdir -p "$root/sys/fs/cgroup"
 mount --bind "/sys/fs/cgroup$group" "$root/sys/fs/cgroup"
 mount -o remount,bind,ro "$root/sys/fs/cgroup"
 mount -t tmpfs -o mode=755,nosuid tmpfs "$root/dev"
-for name in null zero random urandom; do
-    touch "$root/dev/$name"
-    mount --bind "/dev/$name" "$root/dev/$name"
+for dev in null zero random urandom; do
+    touch "$root/dev/$dev"
+    mount --bind "/dev/$dev" "$root/dev/$dev"
 done
 mkdir -m 1777 "$root/dev/shm"
 mount -t tmpfs -o mode=1777,nodev,nosuid tmpfs "$root/tmp"
@@ -23,6 +23,10 @@ install -o root -g root -m 444 -t "$root/tmp" "$here/trial.py" "$here/ec2-cases.
 install -o "$uid" -g "$gid" -m 700 -d "$root/tmp/runtime"
 mount --bind "$work/private-home/$name" "$root/home/neinos"
 mount --bind "$out" "$root/mnt"
+if [[ $variant == flagship ]]; then
+    install -o root -g root -m 444 -t "$root/tmp" "$here/flagship/"{workflow.py,oracle.json,rephrases.json}
+    exec bash "$here/flagship/run.sh" "$work" "$uid" "$gid" "$name"
+fi
 if [[ $variant == optional-08 ]]; then
     touch "$root/tmp/alternative.gguf"
     mount --bind "$work/../alternative.gguf" "$root/tmp/alternative.gguf"
