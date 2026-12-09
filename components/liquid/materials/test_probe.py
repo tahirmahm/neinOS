@@ -21,9 +21,9 @@ class MaterialProbeTests(unittest.TestCase):
 
     def test_an_advertised_protocol_does_not_enable_an_unwired_profile(self):
         registry = (
-            "interface: 'org_kde_kwin_blur_manager', version: 1, name: 18\n"
-            "interface: 'ext_background_effect_manager_v1', version: 1, name: 19\n"
-            "interface: 'zwlr_layer_shell_v1', version: 4, name: 20\n"
+            "interface: 'org_kde_kwin_blur_manager',          version:  1, name: 18\n"
+            "interface: 'ext_background_effect_manager_v1',  version:  1, name: 19\n"
+            "interface: 'zwlr_layer_shell_v1',                version:  4, name: 20\n"
         )
         with tempfile.TemporaryDirectory() as root:
             config = Path(root) / "neinos-shell"

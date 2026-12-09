@@ -19,4 +19,6 @@ The signed Debian 13 ARM64 reference snapshot lists the compressed labwc package
 
 Run `python3 -m unittest discover -s components/liquid/materials`. The tests cover the Solid fallback, preference preservation, protocol reporting without false activation, and a timed-out Wayland query.
 
+A disposable x86-64 labwc 0.8.3 session ran at 1280×800 using the headless backend and Pixman. The real registry contained 45 globals, including layer-shell and the workspace manager. It exposed neither recognized backdrop-blur global. The probe selected Solid. A separate GLES2 startup with software rendering allowed failed because this host has no DRM file descriptor. This tests the local host and provides no Apple Silicon result. [Registry and fallback output](evidence/labwc-headless.txt)
+
 An accelerated candidate needs real compositor evidence on the target display. Use the same high-contrast shapes and panel geometry in three modes. Compare backdrop color bands, edge clipping and displacement from the actual desktop. Collect idle and interaction response for each mode and move one window behind a bounded panel region. The design gallery may show application-owned specimens with an explicit label. Leave unavailable profiles disabled until the compositor, client path and fallback are verified. No background screen capture is required.

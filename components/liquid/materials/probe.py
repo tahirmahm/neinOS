@@ -11,7 +11,7 @@ import subprocess
 
 _PROFILES = ("Auto", "Liquid", "Frost", "Solid")
 _BLUR_GLOBALS = {"ext_background_effect_manager_v1", "org_kde_kwin_blur_manager"}
-_GLOBAL_LINE = re.compile(r"^\s*interface: '([a-z0-9_]+)', version: ", re.MULTILINE)
+_GLOBAL_LINE = re.compile(r"^[ \t]*interface: '([a-z0-9_]+)',[ \t]+version: ", re.MULTILINE)
 
 
 def requested_profile(environ):
