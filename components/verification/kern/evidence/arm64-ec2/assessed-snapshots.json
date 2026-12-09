@@ -1,0 +1,175 @@
+{
+  "stored_rows": 1,
+  "matched_case": "primary",
+  "snapshots": [
+    {
+      "id": "d35802ecf5e24cbaa52c4a0416d0a93c",
+      "revision": 1,
+      "sha256": "94d4e88fe0ca82bb7411dbb09d7cba7f2e2bb925cd9490afa4111c9a3f3694bb",
+      "program": {
+        "fields": [
+          {
+            "default": 17,
+            "id": "in_returned",
+            "kind": "number",
+            "label": "Returned Packets"
+          },
+          {
+            "default": 8,
+            "id": "in_donated",
+            "kind": "number",
+            "label": "Donated Packets"
+          }
+        ],
+        "outputs": [
+          {
+            "args": [
+              "in_returned",
+              "in_donated"
+            ],
+            "id": "out_arrived",
+            "label": "Total Packets Arrived",
+            "op": "add"
+          }
+        ],
+        "title": "Seed Library Packet Count",
+        "version": 1
+      },
+      "values": {
+        "in_donated": 8,
+        "in_returned": 17
+      },
+      "results": {
+        "out_arrived": 25
+      },
+      "trace": {
+        "changed_fields": [
+          "in_returned",
+          "in_donated"
+        ],
+        "dispatches": 1,
+        "recomputed": [
+          "out_arrived"
+        ],
+        "reused": [],
+        "shared": {}
+      },
+      "correct_output_ports": [
+        "out_arrived"
+      ],
+      "assessment": "oracle matched"
+    },
+    {
+      "id": "d35802ecf5e24cbaa52c4a0416d0a93c",
+      "revision": 2,
+      "sha256": "f95f43f8c518c3d2a1b91e0947f7dc3f9df67893ff2e127ce61a629e0cd8c470",
+      "program": {
+        "fields": [
+          {
+            "default": 17,
+            "id": "in_returned",
+            "kind": "number",
+            "label": "Returned Packets"
+          },
+          {
+            "default": 8,
+            "id": "in_donated",
+            "kind": "number",
+            "label": "Donated Packets"
+          }
+        ],
+        "outputs": [
+          {
+            "args": [
+              "in_returned",
+              "in_donated"
+            ],
+            "id": "out_arrived",
+            "label": "Total Packets Arrived",
+            "op": "add"
+          }
+        ],
+        "title": "Seed Library Packet Count",
+        "version": 1
+      },
+      "values": {
+        "in_donated": 8,
+        "in_returned": 20.0
+      },
+      "results": {
+        "out_arrived": 28.0
+      },
+      "trace": {
+        "changed_fields": [
+          "in_returned"
+        ],
+        "dispatches": 1,
+        "recomputed": [
+          "out_arrived"
+        ],
+        "reused": [],
+        "shared": {}
+      },
+      "correct_output_ports": [
+        "out_arrived"
+      ],
+      "assessment": "oracle matched"
+    },
+    {
+      "id": "d35802ecf5e24cbaa52c4a0416d0a93c",
+      "revision": 3,
+      "sha256": "e5c7c9166a40c8466d611a69ae6692cd9548c0d1f1cf28bb48590a0586ef3d62",
+      "program": {
+        "fields": [
+          {
+            "default": 17,
+            "id": "in_returned",
+            "kind": "number",
+            "label": "Returned Packets"
+          },
+          {
+            "default": 8,
+            "id": "in_donated",
+            "kind": "number",
+            "label": "Donated Packets"
+          }
+        ],
+        "outputs": [
+          {
+            "args": [
+              "in_returned",
+              "in_donated"
+            ],
+            "id": "out_arrived",
+            "label": "Total Packets Arrived",
+            "op": "add"
+          }
+        ],
+        "title": "Seed Library Packet Count",
+        "version": 1
+      },
+      "values": {
+        "in_donated": 3.0,
+        "in_returned": 20.0
+      },
+      "results": {
+        "out_arrived": 23.0
+      },
+      "trace": {
+        "changed_fields": [
+          "in_donated"
+        ],
+        "dispatches": 1,
+        "recomputed": [
+          "out_arrived"
+        ],
+        "reused": [],
+        "shared": {}
+      },
+      "correct_output_ports": [
+        "out_arrived"
+      ],
+      "assessment": "oracle matched"
+    }
+  ]
+}

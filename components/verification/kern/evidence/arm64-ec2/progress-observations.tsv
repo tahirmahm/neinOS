@@ -1,0 +1,20 @@
+2026-12-09T09:56:09.318Z	Processing the prompt... | 4:58 elapsed - Attempt 1of 2 _ Cancel | 192 prefill tokens
+2026-12-09T09:56:44.765Z	Processing the prompt... | 5:32 elapsed - Attempt 1of 2 Cancel | 192 prefill tokens
+2026-12-09T09:57:02.524Z	Processing the prompt... | 5:51 elapsed - Attempt 1 of 2 Cancel | 192 prefill tokens
+2026-12-09T09:57:55.395Z	6:44 elapsed - Attempt 1 of 2 . conc | 279 prefill tokens - 1 tokens emitted
+2026-12-09T09:58:48.615Z	7:37 elapsed ~ Attempt 1 of 2 Cancel | 279 prefill tokens - 14 tokens emitted
+2026-12-09T09:59:24.137Z	8:12 elapsed - Attempt 1 of 2 Cancel | 279 prefill tokens - 22 tokens emitted
+2026-12-09T09:59:41.982Z	8:30 elapsed - Attempt 1 of 2 - 279 prefill tokens - 26 tokens emitted
+2026-12-09T10:00:17.228Z	9:06 elapsed - Attempt 1 of 2 conc | 279 prefill tokens - 34 tokens emitted
+2026-12-09T10:00:52.558Z	9:40 elapsed - Attempt 1 of 2 Cancel | 279 prefill tokens - 42 tokens emitted
+2026-12-09T10:01:10.170Z	9:58 elapsed - Attempt 1 of 2 Cancel | 279 prefill tokens - 47 tokens emitted
+2026-12-09T10:01:45.471Z	10:34 elapsed - Attempt 1 of 2 conc | 279 prefill tokens - 56 tokens emitted
+2026-12-09T10:02:03.141Z	10:52 elapsed - Attempt 1 of 2 conc | 279 prefill tokens - 61 tokens emitted
+2026-12-09T10:03:13.660Z	12:03 elapsed - Attempt 1of 2 Cancel | 279 prefill tokens - 79 tokens emitted
+2026-12-09T10:03:31.359Z	12:20 elapsed - Attempt 1 of 2 Cancel | 279 prefill tokens - 83 tokens emitted
+2026-12-09T10:03:49.070Z	12:38 elapsed - Attempt 1 of 2 Cancel | 279 prefill tokens - 87 tokens emitted
+2026-12-09T10:04:06.711Z	12:55 elapsed - Attempt 1of 2 - 279 prefill tokens - 91 tokens emitted
+2026-12-09T10:04:24.405Z	13:13 elapsed - Attempt 1of 2 od | 279 prefill tokens - 96 tokens emitted
+2026-12-09T10:05:17.320Z	14:06 elapsed - Attempt 1 of 2 conc | 279 prefill tokens - 108 tokens emitted
+2026-12-09T10:05:35.008Z	14:23 elapsed - Attempt 1of 2 - 279 prefill tokens - 112 tokens emitted cancel
+2026-12-09T10:05:52.620Z	14:41 elapsed - Attempt 1 of 2 Cancel | 279 prefill tokens - 117 tokens emitted
