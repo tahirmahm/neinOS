@@ -19,6 +19,18 @@ class MaterialProbeTests(unittest.TestCase):
         self.assertFalse(data["profiles"]["Frost"]["available"])
         self.assertFalse(data["profiles"]["Liquid"]["available"])
 
+    def test_labwc_alpha_and_explicit_solid(self):
+        with tempfile.TemporaryDirectory() as root:
+            env = {"WAYLAND_DISPLAY": "wayland-0", "NEINOS_COMPOSITOR": "labwc",
+                   "XDG_CONFIG_HOME": root, "PATH": ""}
+            data = probe.report(env)
+            self.assertEqual(data["active"], "Translucent")
+            self.assertFalse(data["profiles"]["Frost"]["available"])
+            config = Path(root) / "neinos-shell"
+            config.mkdir()
+            (config / "settings.json").write_text('{"appearance":"Solid"}')
+            self.assertEqual(probe.report(env)["active"], "Solid")
+
     def test_an_advertised_protocol_does_not_enable_an_unwired_profile(self):
         registry = (
             "interface: 'org_kde_kwin_blur_manager',          version:  1, name: 18\n"
