@@ -64,6 +64,18 @@ class SynthesisTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             lower({"fields": [], "outputs": [{"id": "p", "label": "Changed", "formula": "twice + 1"}]}, OK)
 
+    def test_patch_grammar_preserves_existing_ports_and_reserves_fresh_declarations(self):
+        def generate(prompt, system, grammar, check, manager, metrics, cancelled):
+            self.assertIn("root ::= patch", grammar)
+            self.assertIn('ref ::= "p" | "twice"', grammar)
+            self.assertIn("in_ext1_", grammar)
+            self.assertNotIn('"default":4', system)
+            return check({"fields": [], "outputs": [{"id": "out_ext1_half", "label": "Half", "formula": "twice / 2"}]})
+
+        with patch.object(synthesis, "_generate", generate):
+            patch_data = synthesis.synthesize_patch("Add half the result", OK)
+        self.assertEqual(patch_data["outputs"][-1]["args"][0], "twice")
+
     def test_formula_is_parsed_as_a_closed_bounded_language(self):
         from formula import lower
         for expr in ("p and p", "p.__class__", "sum([p, p])", "p ** 7", "unknown + p", "4 * 3",
