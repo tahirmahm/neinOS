@@ -1,0 +1,25 @@
+# Hyprland and MacShell native trial
+
+This trial was stopped on the founder's change of direction. It contains an executable MacShell-derived dock study and evidence from the isolated sessions that had already run. The HyprGlass effect did not reach activation. No complete operating system image was built or modified.
+
+## Runtime and compositor result
+
+The host was x86-64 Debian 13 without `/dev/dri`. A disposable Arch userland in `/dev/shm` used the official December 2026 bootstrap, SHA-256 `9aae9261f3cbbbec396f73ca0173834f0f451e33679ad753f1a80a0dec7eeb0c`. Pacman performed keyring and package-integrity checks on the downloaded closure. Packages were extracted into that userland, with package hooks excluded. The signature-checked closure supplied Hyprland 0.57.2-4, Aquamarine 0.16.0 and Quickshell 0.3.2. [Official bootstrap](https://geo.mirror.pkgbuild.com/iso/2026.12.01/) · [Archive checksums](evidence/arch-runtime-packages.sha256)
+
+`Hyprland --version` reported upstream commit `11cbc6c577b84ffb1edf4df3fc5b6128c3ae6947`. The matching HyprGlass v1.2.0 release pins that exact compositor commit. The downloaded plugin reported ELF64 x86-64 and matched SHA-256 `5515cf25b1d55545d3ff27f4879346eb7545ae166a065efec2208c486cd6e009`. A future ARM64 build needs a plugin and dependency closure built for ARM64 and the exact compositor ABI. [Hyprland source](https://github.com/hyprwm/Hyprland/tree/11cbc6c577b84ffb1edf4df3fc5b6128c3ae6947) · [HyprGlass release and compatibility](https://github.com/hyprnux/hyprglass/releases/tag/v1.2.0)
+
+`Hyprland --verify-config -c /trial/hyprland-trial.lua` accepted the pinned trial configuration. In separate Bubblewrap sessions, normal compositor startup exited with status `134` both without a parent display and with a private labwc/Pixman Wayland parent. The nested compositor attached to the parent socket. Aquamarine reported `Wayland backend cannot start: Missing protocols`, `Cannot open backend: no allocator available`, and `CBackend::create() failed!`. The parent advertised `zwlr_export_dmabuf_manager_v1`. Aquamarine's nested backend requires `zwp_linux_dmabuf_v1` with successful default feedback. The host exposed no DRM device to supply a fallback allocator. The plugin file was acquired and verified but was never loaded into an active renderer. There are no measured Hyprland or HyprGlass blur, displacement, resource or latency results. [Aquamarine nested backend implementation](https://github.com/hyprwm/aquamarine/blob/v0.16.0/src/backend/Wayland.cpp)
+
+## Executed native extraction
+
+MacShell revision `a4144b3db29f9c075545524efc268e6f66e77ba5` supplied the continuous Bézier outline in `GlassShape.js`, the retargetable spring integration in `Spring.qml`, and the transparent bottom layer and window-focus interface used as the extraction boundary. The study integrates these with original neinOS artwork and its actual Files/Terminal launcher. The optical production path of upstream MacShell samples other windows via `GlassCapture.qml` and `SafeCapture.qml`. Those files and their capture pipeline are outside this extraction. [Pinned MacShell source](https://github.com/0-ss/MacShell/tree/a4144b3db29f9c075545524efc268e6f66e77ba5) · [MacShell MIT notice](MacShell-MIT.txt)
+
+The Qt 6.8.3 study ran in an isolated real labwc 0.8.3 Wayland compositor with Pixman and a 1280×800 framebuffer. An actual compositor pointer click on Terminal launched Foot through `neinos-shell activate`; `wlrctl` observed Foot as the active toplevel. The scene uses a translucent shape with a client-drawn edge. Its optical blur and refraction are unverified. The sample measured 31,628 KiB compositor RSS and 68,696 KiB Qt/Python RSS. [Desktop with the extracted dock](evidence/dock-host-baseline.png) · [Foot opened and focused](evidence/dock-host-terminal.png)
+
+The separate Quickshell 0.3.2 run placed the same component on a real layer-shell surface while Thunar and Foot were open. A native pointer click sent foreign-toplevel activation to Foot, and the Wayland toplevel check verified the focus change. The capture records the absent external SVGs because Quickshell's relative config URL resolved outside its allowed root. The explicit absolute asset URL in the working source was added after capture. Quickshell also reported its build-time Qt `6.12.0` versus load-time Qt `6.12.1` ABI warning, so this runtime provides activation evidence with an unresolved presentation and version mismatch. The measured Quickshell snapshot was 66,788 KiB PSS. Labwc measured 33,356 KiB RSS in that session. [Actual layer-shell focus capture](evidence/quickshell-layer-focused.png) · [Screenshot hashes](evidence/screenshots.sha256)
+
+```sh
+components/liquid/rebuild/compositor/hyprland/study/run-host-study.sh /dev/shm/neinos-new-dock-evidence
+```
+
+The executed host command used `/dev/shm/neinos-visual-hyprland/host-study-v2` as its evidence directory. Raw compositor and native runtime logs are under `/dev/shm/neinos-visual-hyprland/{drmless,native-layer-trial,host-study-v2}`. These are exploratory desktop captures. Founder review and full image packaging are separate stages.
