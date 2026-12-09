@@ -1,0 +1,55 @@
+name: Publish the verified Core EC2 LFS object
+on:
+  push:
+    branches: [distribution/kern-core-ec2-transfer]
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: write
+jobs:
+  transfer:
+    if: github.repository == 'tahirmahm/neinOS' && github.ref == 'refs/heads/distribution/kern-core-ec2-transfer'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GIT_TERMINAL_PROMPT: '0'
+      SOURCE: 957a189f2b1e60f70b5fa90a8569c97f2322ec46
+      BUILD_RUN: '48275705103'
+      BUILD_COMMIT: 25bbe5b623b2ac83f5c6e94d2f573c7681b42cba
+      IMAGE: neinos-0.4-kern-core-arm64-ec2.qcow2
+    steps:
+      - name: Confirm the exact source, build, disk digest and byte count
+        shell: bash
+        run: |
+          set -euo pipefail
+          evidence="$RUNNER_TEMP/evidence"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$BUILD_RUN" | jq -e --arg sha "$BUILD_COMMIT" '.conclusion=="success" and .head_sha==$sha and .path==".github/workflows/build-core-ec2.yml"'
+          gh run download "$BUILD_RUN" --repo "$GITHUB_REPOSITORY" --name kern-core-ec2-evidence --dir "$evidence"
+          gh run download "$BUILD_RUN" --repo "$GITHUB_REPOSITORY" --name kern-core-ec2-sealed --dir "$RUNNER_TEMP/disk"
+          mapfile -t audits < <(find "$evidence" -name installer-audit.json -type f)
+          test "${#audits[@]}" = 1
+          root=$(dirname -- "${audits[0]}")
+          jq -e --arg src "$SOURCE" '.release.edition=="core" and .release.model_id=="" and .release.source_commit==$src' "$root/installer-audit.json"
+          test -f "$root/gguf-files.txt" && test ! -s "$root/gguf-files.txt"
+          cd "$RUNNER_TEMP/disk"
+          sha256sum --strict -c "$root/$IMAGE.sha256"
+          size=$(stat -c '%s' "$IMAGE")
+          test "$size" = "$(cat "$root/bytes")"
+          test "$size" -lt 2000000000
+          sha256sum "$IMAGE" | tee "$RUNNER_TEMP/checksum"
+          printf '%s bytes\n' "$size"
+      - name: Upload the already checked object without changing any refs
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init -q "$RUNNER_TEMP/lfs"
+          git -C "$RUNNER_TEMP/lfs" remote add origin https://github.com/tahirmahm/neinOS.git
+          git -C "$RUNNER_TEMP/lfs" config credential.https://github.com.helper '!gh auth git-credential'
+          sha=$(cut -d' ' -f1 "$RUNNER_TEMP/checksum")
+          [[ $sha =~ ^[0-9a-f]{64}$ ]]
+          obj="$RUNNER_TEMP/lfs/.git/lfs/objects/${sha:0:2}/${sha:2:2}/$sha"
+          mkdir -p "$(dirname -- "$obj")"
+          ln "$RUNNER_TEMP/disk/$IMAGE" "$obj"
+          git -C "$RUNNER_TEMP/lfs" -c lfs.activitytimeout=240 lfs push --object-id origin "$sha"
+          printf 'Uploaded verified LFS object %s\n' "$sha"
