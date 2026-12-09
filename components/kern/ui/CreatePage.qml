@@ -23,17 +23,27 @@ ColumnLayout {
             Component.onCompleted: { cursorPosition = length; Qt.callLater(forceActiveFocus) }
         }
     }
-    KButton {
-        objectName: "generateButton"
-        Layout.alignment: Qt.AlignRight
-        text: "Generate workspace"
-        primary: true
-        enabled: !kern.working && !!request.text.trim()
-        onClicked: kern.generate(request.text)
+    RowLayout {
+        Layout.fillWidth: true
+        CheckBox {
+            id: collections
+            objectName: "listInputs"
+            text: "Use number lists"
+            enabled: !kern.working
+            palette.windowText: Optical.ink
+        }
+        Item { Layout.fillWidth: true }
+        KButton {
+            objectName: "generateButton"
+            text: "Generate workspace"
+            primary: true
+            enabled: !kern.working && !!request.text.trim()
+            onClicked: kern.generate(request.text, collections.checked)
+        }
     }
     Shortcut {
         sequence: "Ctrl+Return"
         enabled: !kern.working && !!request.text.trim()
-        onActivated: kern.generate(request.text)
+        onActivated: kern.generate(request.text, collections.checked)
     }
 }
