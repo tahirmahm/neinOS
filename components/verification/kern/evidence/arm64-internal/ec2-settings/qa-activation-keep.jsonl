@@ -1,0 +1,4 @@
+{"event": "launched", "at": 1796811601.0931268, "display": [0, 0, 1280, 800]}
+{"event": "notice", "at": 1796811668.4451041, "data": {"kind": "error", "text": "Settings could not finish resizing. Open Displays again to retry."}}
+{"event": "finished", "at": 1796811668.4781318, "kept": false}
+{"event": "notice", "at": 1796811674.4010766, "data": {}}
