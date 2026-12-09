@@ -1,0 +1,251 @@
+{
+  "translucent": {
+    "matches_17px_source_motion_center": 17.0,
+    "step_interior": 122.0,
+    "step_exterior": 171.0
+  },
+  "frost": {
+    "matches_17px_source_motion_center": 17.0,
+    "step_interior": 8.0,
+    "step_exterior": 171.0
+  },
+  "liquid": {
+    "matches_17px_source_motion_center": 17.0,
+    "step_interior": 8.0,
+    "step_exterior": 171.0
+  },
+  "liquid_shift_by_y": {
+    "307": 0.0,
+    "319": -2.0,
+    "321": -2.0,
+    "330": -0.375,
+    "397": 0.0,
+    "501": 2.0,
+    "512": 0.0
+  },
+  "frost_vs_liquid_delta": [
+    0,
+    0,
+    1440,
+    888
+  ],
+  "settled-control": [
+    {
+      "bounds": [
+        1049,
+        58,
+        1415,
+        392
+      ],
+      "nonzero": 0,
+      "at_least3": 0,
+      "pixels": 122244,
+      "mad": 0.0,
+      "max": 0
+    },
+    {
+      "bounds": [
+        1055,
+        81,
+        1410,
+        112
+      ],
+      "nonzero": 0,
+      "at_least3": 0,
+      "pixels": 11005,
+      "mad": 0.0,
+      "max": 0
+    },
+    {
+      "bounds": [
+        1040,
+        380,
+        1423,
+        399
+      ],
+      "nonzero": 0,
+      "at_least3": 0,
+      "pixels": 7277,
+      "mad": 0.0,
+      "max": 0
+    },
+    {
+      "bounds": [
+        1000,
+        76,
+        1031,
+        380
+      ],
+      "nonzero": 4694,
+      "at_least3": 4617,
+      "pixels": 9424,
+      "mad": 100.304,
+      "max": 251
+    }
+  ],
+  "real-dock": [
+    {
+      "bounds": [
+        425,
+        803,
+        1016,
+        870
+      ],
+      "nonzero": 7824,
+      "at_least3": 7300,
+      "pixels": 39597,
+      "mad": 3.759,
+      "max": 40
+    },
+    {
+      "bounds": [
+        430,
+        846,
+        1007,
+        853
+      ],
+      "nonzero": 663,
+      "at_least3": 619,
+      "pixels": 4039,
+      "mad": 3.007,
+      "max": 37
+    },
+    {
+      "bounds": [
+        434,
+        868,
+        1002,
+        877
+      ],
+      "nonzero": 3521,
+      "at_least3": 3364,
+      "pixels": 5112,
+      "mad": 15.677,
+      "max": 40
+    },
+    {
+      "bounds": [
+        423,
+        880,
+        985,
+        885
+      ],
+      "nonzero": 2775,
+      "at_least3": 2635,
+      "pixels": 2810,
+      "mad": 24.913,
+      "max": 250
+    },
+    {
+      "bounds": [
+        448,
+        765,
+        991,
+        782
+      ],
+      "nonzero": 4713,
+      "at_least3": 4657,
+      "pixels": 9231,
+      "mad": 104.539,
+      "max": 251
+    }
+  ],
+  "hashes": {
+    "translucent": "d0432e1f074fabd345b19397e212ae4794811294041956a36024a81f0c12a019",
+    "translucent-moved": "4e45da31dbf5e2d3476a8127237fc3e873ee58107d08c57e3f3fa58c22d76b6c",
+    "frost": "71c6d411a8f98e18e3cda85f96d3bce816503c89b28e1c358f0e2c2d66852b26",
+    "frost-moved": "ee28821aa24207a81a1b8dccec3e3f928f196992c85288b2026801b9a5416a4c",
+    "liquid": "b94602bd10a2073a46295d4ad348c3cbf116c90e58fe428c8d334b778a8c42c2",
+    "liquid-moved": "bc9c00193288d45f24bbc32375e16e69ab8c5cab249ff6cf1e7e008622ec92c0",
+    "settled-control": "20c03aa2faf8b52c09e175750ded381aec33eb5a13e84821928165b9500a0576",
+    "settled-control-moved": "682ad1da1ea62ae3908fe7cfb69df5c03d71121ef38dfa798f8ceee9754d2bf3",
+    "real-dock": "0593c3c5fae5db57bac3c3f93d2a97ff7a1127981ab4b2a8ef11c32fa3220216",
+    "real-dock-moved": "fe6f935da75927855d2adb7119112e6a9dd20ae71b059be0c71c2d5b5c887225",
+    "live-control": "56d487a092e428692d1e86510eb71ef1ee7b1d3bc90ec95457f7ecbd53272ea9",
+    "live-control-moved": "7d929ae3c92b7048f13b2cbd390bac7923956ffdd9fefffb9a7f7733a427719c"
+  },
+  "roi_convention": "physical framebuffer pixels; right/bottom endpoints excluded; grayscale using Pillow convert L",
+  "source_image": "neinos-0.4-kern-complete-arm64-ec1.qcow2",
+  "image_sha256": "f4e230d9105e2a14e74b5537d1bfbd41ed5142099230245e2e51dedbc8e5f221",
+  "frost_vs_liquid_delta_note": "The full frame includes unrelated shell differences. The rim displacement interpretation uses only stripe fits inside the known 440 \u00d7 190 calibration panel.",
+  "live-control": [
+    {
+      "bounds": [
+        1049,
+        58,
+        1415,
+        392
+      ],
+      "nonzero": 112835,
+      "at_least3": 104401,
+      "pixels": 122244,
+      "mad": 20.316,
+      "max": 63
+    },
+    {
+      "bounds": [
+        1055,
+        81,
+        1410,
+        112
+      ],
+      "nonzero": 10619,
+      "at_least3": 10027,
+      "pixels": 11005,
+      "mad": 27.337,
+      "max": 63
+    },
+    {
+      "bounds": [
+        1040,
+        380,
+        1423,
+        399
+      ],
+      "nonzero": 7228,
+      "at_least3": 6974,
+      "pixels": 7277,
+      "mad": 32.064,
+      "max": 68
+    },
+    {
+      "bounds": [
+        1000,
+        76,
+        1031,
+        380
+      ],
+      "nonzero": 4694,
+      "at_least3": 4617,
+      "pixels": 9424,
+      "mad": 100.304,
+      "max": 251
+    }
+  ],
+  "source_geometry_xywh": {
+    "calibration": [
+      500,
+      316,
+      440,
+      190
+    ],
+    "settled-control": [
+      1034,
+      41,
+      398,
+      372
+    ],
+    "real-dock": [
+      412,
+      790,
+      616,
+      98
+    ]
+  },
+  "interpretation": {
+    "calibration": "On guest virgl the probe surface transmits 17 px background motion. Frost blurs the edge and Liquid adds an opposing 2 px upper/lower rim shift.",
+    "cold_control": "122244 inner samples are unchanged although the external stripe moved. Initial Control Centre face was opaque.",
+    "warm_control": "Same 122244 inner samples include 112835 changed after opening the warm session with pin enabled. Diagnostic QML values report filteredChrome true and alpha 161.",
+    "real_dock": "7824 of 39597 tray-area samples changed. Solid portions of the app glyphs remain visible."
+  }
+}
