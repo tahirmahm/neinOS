@@ -190,7 +190,12 @@ class MaterialController:
             profile = self.updates.get()
             try:
                 set_material(profile)
-                result = subprocess.run(["neinos-materials"], capture_output=True, timeout=6, check=True)
+                try:
+                    result = subprocess.run(["neinos-materials"], capture_output=True, timeout=6, check=True)
+                except subprocess.TimeoutExpired:
+                    # Cold startup on a contended guest can delay the read-only
+                    # probe after the compositor has already applied the mode.
+                    result = subprocess.run(["neinos-materials"], capture_output=True, timeout=15, check=True)
                 self.report(profile, json.loads(result.stdout).get("active") in ("Frost", "Liquid"))
             except (OSError, EOFError, KeyError, ValueError, subprocess.SubprocessError) as error:
                 self.report(profile, False)
