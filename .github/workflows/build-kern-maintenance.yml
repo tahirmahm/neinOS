@@ -1,0 +1,99 @@
+name: Build the frozen Core and Complete maintenance candidates
+on:
+  push:
+    branches: [distribution/kern-maintenance]
+    paths: [packaging/maintenance/build-request.json]
+permissions:
+  contents: read
+jobs:
+  freeze:
+    if: github.repository == 'tahirmahm/neinOS' && github.ref == 'refs/heads/distribution/kern-maintenance' && github.event.created == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    outputs:
+      source: ${{ steps.freeze.outputs.source }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: packaging/maintenance
+          persist-credentials: false
+      - id: freeze
+        run: |
+          set -euo pipefail
+          frozen=$(python3 packaging/maintenance/freeze.py)
+          printf 'source=%s\n' "$frozen" >> "$GITHUB_OUTPUT"
+  build:
+    needs: freeze
+    runs-on: ubuntu-24.04
+    timeout-minutes: 70
+    strategy:
+      fail-fast: false
+      matrix:
+        edition: [core, complete]
+    env:
+      EDITION: ${{ matrix.edition }}
+      FROZEN_SOURCE: ${{ needs.freeze.outputs.source }}
+      GIT_LFS_SKIP_SMUDGE: '1'
+      GIT_TERMINAL_PROMPT: '0'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: builder
+          persist-credentials: false
+          sparse-checkout: |
+            packaging/core-ec2
+            packaging/maintenance
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.freeze.outputs.source }}
+          path: source
+          persist-credentials: false
+      - name: Install disk and emulator tools
+        run: |
+          sudo apt-get -q update
+          sudo apt-get install -qy --no-install-recommends git-lfs qemu-system-arm qemu-efi-aarch64 qemu-utils e2fsprogs xorriso python3-pil
+          test "$(git -C source rev-parse HEAD)" = "$FROZEN_SOURCE"
+          echo "CORE_IMAGE=neinos-0.4-kern-$EDITION-arm64-maint-${FROZEN_SOURCE:0:12}.qcow2" >> "$GITHUB_ENV"
+      - name: Resolve the pinned official donor and renderer packages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash builder/packaging/core-ec2/inputs.sh
+      - name: Recover the selected 2B weights from immutable public Complete EC2
+        if: matrix.edition == 'complete'
+        run: bash builder/packaging/maintenance/weights.sh
+      - name: Stage and seal the frozen product
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/core"
+          cp builder/packaging/maintenance/build-request.json "$work/evidence/"
+          cd source
+          export NEINOS_WAYFIRE_PRIVATE_BASE="$work/ec1-build-inputs/renderer/libwayfire-blur-base.so" NEINOS_WAYFIRE_DEBS="$work/ec1-build-inputs/archives"
+          export NEINOS_KERN_SYNTHESIS_PROFILE=adaptive NEINOS_KERN_COMPACT_BUILD=1
+          args=("$EDITION" "$work/stage")
+          if [[ $EDITION == complete ]]; then args+=(qwen3.5-2b "$work/Qwen3.5-2B-Q4_K_M.gguf"); fi
+          packaging/stage-kern-runtime.sh "${args[@]}"
+          if [[ $EDITION == complete ]]; then rm -- "$work/Qwen3.5-2B-Q4_K_M.gguf"; fi
+          components/foundation/build-kern-arm64.sh "$work/donor.qcow2" "$work/stage" "$work/$CORE_IMAGE" "$work/build" | tee "$work/evidence/installer.log"
+      - name: Independently read back the frozen source, Settings files, model matrix and receipt
+        run: sudo -E bash builder/packaging/maintenance/audit.sh
+      - name: Cold boot the new candidate by normal EFI without networking
+        run: python3 builder/packaging/core-ec2/boot.py
+      - name: Retain the immutable candidate for separate qualification
+        uses: actions/upload-artifact@v4
+        with:
+          name: kern-maint-${{ matrix.edition }}-${{ needs.freeze.outputs.source }}
+          path: ${{ runner.temp }}/core/${{ env.CORE_IMAGE }}
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 7
+      - name: Preserve installer and UEFI evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kern-maint-${{ matrix.edition }}-evidence-${{ needs.freeze.outputs.source }}
+          path: |
+            ${{ runner.temp }}/core/evidence/
+            ${{ runner.temp }}/core/build/guest/serial.log
+            ${{ runner.temp }}/core/normal/serial.log
+          if-no-files-found: warn
+          retention-days: 30
