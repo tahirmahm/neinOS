@@ -12,7 +12,7 @@ install -Dm644 "$source_dir/org.neinos.Palette.desktop" "$root/share/application
 install -Dm644 "$source_dir/assets/neinos.svg" "$root/share/icons/hicolor/scalable/apps/org.neinos.Palette.svg"
 install -Dm755 "$source_dir/neinos-shell" "$root/bin/neinos-shell"
 install -Dm644 "$source_dir/org.neinos.Controls.desktop" "$root/share/applications/org.neinos.Controls.desktop"
-find "$source_dir/shell" -type f ! -path '*/__pycache__/*' | while IFS= read -r asset; do
+find "$source_dir/shell" -type f ! -path '*/shell/tests/*' ! -path '*/__pycache__/*' | while IFS= read -r asset; do
     mode=644
     if [ -x "$asset" ]; then mode=755; fi
     install -Dm"$mode" "$asset" "$root/share/neinos-shell/${asset#"$source_dir/shell/"}"
@@ -42,7 +42,7 @@ install -Dm644 "$source_dir/runtime/fonts/IBMPlexMono-OFL.txt" \
 for app in design materials settings intelligence workflows plugins; do
     [ -d "$source_dir/$app" ] || continue
     find "$source_dir/$app" -type f \
-        ! -path '*/__pycache__/*' ! -path '*/tests/*' ! -name '*.pyc' ! -name 'test_*.py' | while IFS= read -r asset; do
+        ! -path '*/__pycache__/*' ! -path '*/materials/wayfire/*' ! -path '*/tests/*' ! -name '*.pyc' ! -name 'test_*.py' | while IFS= read -r asset; do
         install -Dm644 "$asset" "$experience/$app/${asset#"$source_dir/$app/"}"
     done
 done

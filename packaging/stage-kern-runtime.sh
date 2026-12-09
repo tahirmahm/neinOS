@@ -20,7 +20,7 @@ install -d "$stage"
 DESTDIR="$stage" PREFIX=/usr "$repo/components/liquid/install.sh"
 install -Dm644 "$repo/LICENSE" "$stage/usr/share/doc/neinos-kern/LICENSE"
 kern="$stage/usr/share/neinos-kern"
-for filename in engine.py store.py vektor.py sandbox.py _kern_worker.py synthesis.py models.py model_runner.py formula.py maintenance.py registry.py composition.py; do
+for filename in engine.py store.py vektor.py sandbox.py _kern_worker.py synthesis.py models.py model_runner.py remote_provider.py formula.py maintenance.py registry.py composition.py; do
     test -s "$source_dir/$filename"
 done
 test -s "$source_dir/ui/launch.py"
@@ -51,6 +51,11 @@ unit=neinos-kern-maintenance.service
 install -Dm644 "$repo/packaging/$unit" "$stage/usr/lib/systemd/user/$unit"
 install -d "$stage/usr/lib/systemd/user/neinos-delta-session.target.wants"
 ln -s "../$unit" "$stage/usr/lib/systemd/user/neinos-delta-session.target.wants/$unit"
+# Use stock compositor packages unless the caller supplies the calibrated private build.
+optics=()
+[[ -z ${NEINOS_WAYFIRE_DEBS:-} ]] || optics+=(--debs "$NEINOS_WAYFIRE_DEBS")
+[[ -z ${NEINOS_WAYFIRE_PRIVATE_BASE:-} ]] || optics+=(--private-base "$NEINOS_WAYFIRE_PRIVATE_BASE")
+python3 "$repo/components/liquid/materials/wayfire/stage.py" "$stage" "${optics[@]}"
 model_id=${3:-}
 if [[ "$edition" == complete ]]; then
     python3 - "$kern" "$model_id" "$4" <<'PY'

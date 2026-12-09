@@ -8,6 +8,8 @@ import re
 import shutil
 import subprocess
 
+import wayfire_profile
+
 
 _PROFILES = ("Auto", "Liquid", "Frost", "Translucent", "Solid")
 _BLUR_GLOBALS = {"ext_background_effect_manager_v1", "org_kde_kwin_blur_manager"}
@@ -64,10 +66,14 @@ def report(environ=None):
         "This desktop has no client adapter for its advertised backdrop blur."
         if advertised else "Compositor backdrop blur is unavailable on this desktop."
     )
-    alpha = session == "wayland" and compositor == "labwc"
-    active = "Translucent" if alpha and requested in {"Auto", "Translucent"} else "Solid"
-    # A registry global is protocol evidence. No installed Sprint III surface
-    # is wired to that protocol, and there is no verified distortion renderer.
+    opt = {}
+    if session == "wayland" and compositor == "wayfire":
+        opt = wayfire_profile.snapshot(environ.get("WAYFIRE_SOCKET"))
+    alpha = session == "wayland" and (compositor == "labwc" or opt.get("authenticated", False))
+    active = opt.get("active") or (
+        "Translucent" if alpha and requested != "Solid" else "Solid")
+    if opt.get("frost"):
+        frost_reason = "Compositor blur is available on the calibrated native shell surfaces."
     return {
         "schema": 1,
         "session": session,
@@ -78,12 +84,14 @@ def report(environ=None):
         "active": active,
         "profiles": {
             "Auto": {"available": True, "reason": f"{active} is active on this desktop."},
-            "Liquid": {"available": False, "reason": "Compositor refraction is unavailable on this desktop."},
-            "Frost": {"available": False, "reason": frost_reason},
+            "Liquid": {"available": bool(opt.get("liquid")), "reason":
+                       "Calibrated compositor edge displacement on native shell surfaces."
+                       if opt.get("liquid") else "Compositor refraction is unavailable on this desktop."},
+            "Frost": {"available": bool(opt.get("frost")), "reason": frost_reason},
             "Translucent": {
                 "available": alpha,
                 "reason": "Composited alpha on native shell surfaces." if alpha else
-                          "Requires the native labwc Wayland session.",
+                          "Requires a supported native Wayland session.",
             },
             "Solid": {"available": True, "reason": "Opaque surfaces with consistent contrast."},
         },

@@ -55,13 +55,19 @@ add_compat_package() {
 }
 add_compat_package wlrctl_0.2.2-2_arm64.deb 0e225506d855c1315e514dacd0d1a8550146fe4a3163976eba7aec4e54413075
 add_compat_package librsvg2-common_2.60.0+dfsg-1+deb13u1_arm64.deb c7a7da91316697e7f526a136d0a33ec9affdb648ebc8fa91d6f8d398f59a77dc
-if [[ ${NEINOS_SPRINT3_BUILD:-0} == 1 ]]; then
+package_index=
+if [[ ${NEINOS_KERN_BUILD:-0} == 1 ]]; then
+    package_index="$root/../liquid/materials/wayfire/arm64-packages.sha256"
+elif [[ ${NEINOS_SPRINT3_BUILD:-0} == 1 ]]; then
+    package_index="$root/sprint3-packages.sha256"
+fi
+if [[ -n "$package_index" ]]; then
     while read -r digest poolpath; do
         filename=${poolpath##*/}
         [[ "$filename" =~ ^[A-Za-z0-9+_.~-]+\.deb$ && "$digest" =~ ^[a-f0-9]{64}$ ]]
         [[ -f "$stage/packages/$filename" ]] || { printf 'Missing verified package %s\n' "$filename" >&2; exit 1; }
         add_compat_package "$filename" "$digest"
-    done < "$root/sprint3-packages.sha256"
+    done < "$package_index"
 fi
 cp -- "$root/refresh-delta-guest.sh" "$build/seed/install.sh"
 xorriso -as mkisofs -quiet -V NEINOSBUILD -J -R -o "$build/seed.iso" "$build/seed"
