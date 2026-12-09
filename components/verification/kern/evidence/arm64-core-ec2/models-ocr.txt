@@ -1,0 +1,49 @@
+9 neinos
+File
+Intelligence
+Window
+Q
+88
+3
+Wed 09 Dec 10:16
+Back
+9 Searchlight
+Synthesis models
+if
+Synthesis is disabled. Saved objectives run locally.
+Val
+Qwen3.5 2B
+Vin
+119 GiB
+Available
+Fi
+”y,
+Download
+Import...
+as
+Wp
+Qwen3.5 0.8B
+i]
+0.50 GiB
+Available
+Gy
+SE
+pp
+Download
+Import...
+EE,
+g
+Qwen3.5 4B (larger machines)
+iD
+2.55 GiB Available
+7h
+Download
+Import...
+yr
+FF
+Gy
+MOI
+Or
+atte
+v
+6
