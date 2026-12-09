@@ -1,0 +1,7 @@
+{
+  "image_bytes": 2239758336,
+  "qcow2_sha256": "aca19c8e9f292f942658536cfbf57bb3c433b8c8fe70417d503623bd217eea59",
+  "source_commit": "957a189f2b1e60f70b5fa90a8569c97f2322ec46",
+  "download_tag": "kern-ec2-download",
+  "download_script_sha256": "103d373c760a9dcb33c827f2295ca62f98d97d4c4411bfeeaf1baeea9e6f3916"
+}

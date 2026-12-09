@@ -1,4 +1,4 @@
-name: Qualify EC1 userspace on native ARM64
+name: Qualify EC2 userspace on native ARM64
 on:
   push:
     branches: [verification/kern-native-arm64]
@@ -8,62 +8,66 @@ permissions:
   contents: read
 
 concurrency:
-  group: kern-ec1-native-arm64
+  group: kern-ec2-native-arm64
   cancel-in-progress: false
 
 jobs:
   qualify:
     if: github.repository == 'tahirmahm/neinOS' && github.ref == 'refs/heads/verification/kern-native-arm64'
     runs-on: ubuntu-24.04-arm
-    timeout-minutes: 30
+    timeout-minutes: 100
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
           sparse-checkout: |
             components/verification/kern/native_arm64
-            evidence/sprint4/distribution/ec1
-      - name: Restore the byte-identical release objects through read-only Git LFS
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: Download the publicly tagged EC2 image
         run: |
           set -euo pipefail
-          mkdir "$RUNNER_TEMP/ec1"
-          cd "$RUNNER_TEMP/ec1"
-          evidence="$GITHUB_WORKSPACE/evidence/sprint4/distribution/ec1"
-          image=neinos-0.4-kern-complete-arm64-ec1.qcow2
-          export GIT_TERMINAL_PROMPT=0
-          git init -q "$RUNNER_TEMP/ec1-lfs"
-          git -C "$RUNNER_TEMP/ec1-lfs" remote add origin https://github.com/tahirmahm/neinOS.git
-          git -C "$RUNNER_TEMP/ec1-lfs" config credential.https://github.com.helper '!gh auth git-credential'
-          gh api -H 'Accept: application/vnd.github.raw+json' 'repos/tahirmahm/neinOS/contents/packaging/ec1/objects.tsv?ref=32062fb3e210679b9631e4f979673f4c46f4710a' > "$RUNNER_TEMP/ec1-objects.tsv"
-          while read -r hash size name; do
-            [[ "$hash" =~ ^[0-9a-f]{64}$ && "$size" =~ ^[0-9]+$ ]]
-            case "$name" in "$image".part-000[01]|KERN-EC1-build-inputs.tar.gz) ;; *) exit 1 ;; esac
-            printf 'version https://git-lfs.github.com/spec/v1\noid sha256:%s\nsize %s\n' "$hash" "$size" |
-              git -C "$RUNNER_TEMP/ec1-lfs" lfs smudge -- "$name" > "$name"
-            test "$(stat -c '%s' "$name")" = "$size"
-            printf '%s  %s\n' "$hash" "$name" | sha256sum --strict -c -
-          done < "$RUNNER_TEMP/ec1-objects.tsv"
-          sha256sum --strict -c "$evidence/PARTS.sha256"
-          cat "$image.part-0000" "$image.part-0001" > "$image"
-          sha256sum --strict -c "$evidence/$image.sha256"
-          rm -- "$image.part-0000" "$image.part-0001"
+          mkdir "$RUNNER_TEMP/ec2"
+          cd "$RUNNER_TEMP/ec2"
+          manifest="$GITHUB_WORKSPACE/components/verification/kern/native_arm64/ec2-image.json"
+          curl -fsSL --retry 3 'https://raw.githubusercontent.com/tahirmahm/neinOS/kern-ec2-download/downloads/EC2/download-ec2.sh' -o download-ec2.sh
+          printf '%s  %s\n' "$(jq -er .download_script_sha256 "$manifest")" download-ec2.sh | sha256sum --strict -c -
+          sh download-ec2.sh
+          printf '%s  %s\n' "$(jq -er .qcow2_sha256 "$manifest")" neinos-0.4-kern-complete-arm64-ec2.qcow2 | sha256sum --strict -c -
       - name: Install host read-only disk tools
+        id: prepared
         run: |
           sudo apt-get -q update
           sudo apt-get -qy install --no-install-recommends qemu-utils
-      - name: Run installed Searchlight in a limited offline ARM64 namespace
+      - name: Qualify the preinstalled 2B model offline
         run: |
           sudo env -i PATH=/usr/sbin:/usr/bin:/sbin:/bin \
-            bash components/verification/kern/native_arm64/qualify.sh "$RUNNER_TEMP/ec1"
+            bash components/verification/kern/native_arm64/qualify.sh "$RUNNER_TEMP/ec2" complete-2b
       - name: Preserve numerical evidence and native frames
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: ec1-native-arm64-userspace-${{ github.run_id }}-${{ github.run_attempt }}
-          path: |
-            ${{ runner.temp }}/ec1/evidence/*.json
-            ${{ runner.temp }}/ec1/evidence/*.png
+          name: ec2-native-arm64-userspace-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/ec2/complete-2b/evidence/
+          retention-days: 14
+          if-no-files-found: warn
+      - name: Obtain the pinned 0.8B candidate for the separate model-manager comparison
+        id: alternative
+        if: always() && steps.prepared.outcome == 'success'
+        working-directory: ${{ runner.temp }}/ec2
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 'https://huggingface.co/unsloth/Qwen3.5-0.8B-GGUF/resolve/6ab461498e2023f6e3c1baea90a8f0fe38ab64d0/Qwen3.5-0.8B-Q4_K_M.gguf' -o alternative.gguf
+          test "$(stat -c '%s' alternative.gguf)" = 532517120
+          printf '%s  %s\n' bd258782e35f7f458f8aced1adc053e6e92e89bc735ba3be89d38a06121dc517 alternative.gguf | sha256sum --strict -c -
+      - name: Compare the optional 0.8B model offline with identical prompts and limits
+        if: always() && steps.alternative.outcome == 'success'
+        run: |
+          sudo env -i PATH=/usr/sbin:/usr/bin:/sbin:/bin \
+            bash components/verification/kern/native_arm64/qualify.sh "$RUNNER_TEMP/ec2" optional-08
+      - name: Preserve the optional model evidence
+        if: always() && steps.alternative.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ec2-optional-08-arm64-userspace-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/ec2/optional-08/evidence/
           retention-days: 14
           if-no-files-found: warn

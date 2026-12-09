@@ -10,7 +10,7 @@ import socket
 import sys
 import time
 
-from PySide6.QtCore import QEvent, QPointF, Qt, qVersion
+from PySide6.QtCore import QEvent, QPointF, Qt, QUrl, qVersion
 from PySide6.QtGui import QGuiApplication, QInputMethodEvent, QKeyEvent, QMouseEvent
 from PySide6.QtQuick import QQuickWindow
 
@@ -21,8 +21,7 @@ from models import ModelManager
 from store import Store
 
 OUT = Path("/mnt")
-PROMPT = ("I run a seed library. Make me a worksheet that adds returned packets and donated packets so I can "
-          "see how many packets arrived. Start with 17 returned packets and 8 donated packets.")
+
 
 
 def write(name, data):
@@ -77,12 +76,14 @@ class Trial:
     def __init__(self, app, window, bridge):
         self.app, self.window, self.bridge = app, window, bridge
 
-    def wait(self, test, seconds=10):
+    def wait(self, test, seconds=10, sample=None):
         deadline = time.monotonic() + seconds
         while time.monotonic() < deadline:
             self.app.processEvents()
             if self.bridge.error:
                 raise RuntimeError(self.bridge.error[:240])
+            if sample is not None:
+                sample()
             if test():
                 return
             time.sleep(0.02)
@@ -135,20 +136,54 @@ class Trial:
         assert self.bridge.record["values"][field] == value
 
 
-def run(phase, report, manager, ui):
+def run(phase, report, manager, ui, case):
     b = ui.bridge
     db = Store()
     if phase == "generate":
         assert manager.selected() == "qwen3.5-2b" and not db.list()
+        if report["variant"] == "optional-08":
+            import_start = time.monotonic()
+            b.go("models")
+            ui.wait(lambda: not b.working)
+            # Submit the staged local URL to the same installed slot used by the file picker.
+            b.modelAction("install", "qwen3.5-0.8b", QUrl.fromLocalFile("/tmp/alternative.gguf"))
+            ui.wait(lambda: not b.working, 120)
+            ui.click("Use model", by_text=True)
+            ui.wait(lambda: not b.working)
+            assert b.models["selected"] == "qwen3.5-0.8b"
+            ui.frame("optional-model")
+            ui.click("Back", by_text=True)
+            assert b.page == "command"
+            report["model_import_and_selection_seconds"] = round(time.monotonic() - import_start, 3)
+        report["model_at_entry"] = manager.selected()
+        model = next(row for row in manager.status()["models"] if row["selected"])
+        report["model"] = {key: model[key] for key in ("id", "sha256", "bytes", "installed", "bundled")}
+        assert model["installed"] and model["bundled"] == (report["variant"] == "complete-2b")
         ui.click("createRoute")
-        ui.enter("workspaceRequest", PROMPT)
+        ui.enter("workspaceRequest", case["prompt"])
         ui.frame("request")
-        report["request_sha256"] = hashlib.sha256(PROMPT.encode()).hexdigest()
-        assert report["request_sha256"] == "bcdbc62b3465637c4f5a5ea7a07b53ec48b33fdc2b48a301b667dff0a9e842e5"
+        report["request_sha256"] = hashlib.sha256(case["prompt"].encode()).hexdigest()
+        assert report["request_sha256"] == case["prompt_sha256"]
+        report["memory_before_generation_bytes"] = int(Path("/sys/fs/cgroup/memory.current").read_text())
         began = time.monotonic()
         ui.click("generateButton")
+        observations = report["native_status"] = []
+        captured = False
+
+        def sample():
+            nonlocal captured
+            if b.working != "generate":
+                return
+            phase_text = ui.find("operationStage").property("text")
+            details = ui.find("synthesisDetails").property("text")
+            if len(observations) < 128 and (not observations or phase_text != observations[-1]["phase"]):
+                observations.append({"phase": phase_text, "details": details[:160]})
+            if "tokens emitted" in details and not captured:
+                ui.frame("streaming")
+                captured = True
+
         try:
-            ui.wait(lambda: not b.working, 390)
+            ui.wait(lambda: not b.working, 1220, sample)
         finally:
             report["generation_wall_seconds"] = round(time.monotonic() - began, 3)
         assert b.record.get("preview") == "new" and not db.list()
@@ -156,17 +191,17 @@ def run(phase, report, manager, ui):
         program = b.record["program"]
         # Identify editable ports by the two distinct registered defaults; the
         # result is the unique terminal output, independent of its observed value.
-        (returned,) = [row["id"] for row in program["fields"] if row["kind"] == "number" and row["default"] == 17]
-        (donated,) = [row["id"] for row in program["fields"] if row["kind"] == "number" and row["default"] == 8]
+        (first,) = [row["id"] for row in program["fields"] if row["kind"] == "number" and row["default"] == case["defaults"][0]]
+        (second,) = [row["id"] for row in program["fields"] if row["kind"] == "number" and row["default"] == case["defaults"][1]]
         used = {port for row in program["outputs"] for port in row["args"]}
         (result,) = [row["id"] for row in program["outputs"] if row["id"] not in used]
-        ui.verify_number(result, 25, report)
-        ui.edit(returned, 20)
-        ui.verify_number(result, 28, report)
+        ui.verify_number(result, case["expected"][0], report)
+        ui.edit(first, case["edits"][0])
+        ui.verify_number(result, case["expected"][1], report)
         ui.click("saveButton")
         ui.wait(lambda: not b.working)
-        report.update(objective=b.record["id"], revision=b.record["revision"], donated=donated, result=result)
-        assert len(db.list()) == 1 and db.get(report["objective"])["results"][result] == 28
+        report.update(objective=b.record["id"], revision=b.record["revision"], second_input=second, result=result)
+        assert len(db.list()) == 1 and db.get(report["objective"])["results"][result] == case["expected"][1]
         ui.frame("saved")
         b.go("models")
         ui.wait(lambda: not b.working)
@@ -182,20 +217,21 @@ def run(phase, report, manager, ui):
         ui.wait(lambda: not b.working)
         ui.click("objective_" + prior["objective"])
         ui.wait(lambda: not b.working)
-        ui.verify_number(prior["result"], 28, report)
-        ui.edit(prior["donated"], 3)
-        ui.verify_number(prior["result"], 23, report)
+        ui.verify_number(prior["result"], case["expected"][1], report)
+        ui.edit(prior["second_input"], case["edits"][1])
+        ui.verify_number(prior["result"], case["expected"][2], report)
         report.update(objective=b.record["id"], revision=b.record["revision"])
         assert b.record["revision"] == prior["revision"] + 1 and manager.selected() == "disabled"
-        assert db.get(prior["objective"])["results"][prior["result"]] == 23
+        assert db.get(prior["objective"])["results"][prior["result"]] == case["expected"][2]
         ui.frame("reopened-edit")
     report["model_at_exit"] = manager.selected()
 
 
 def main():
-    (phase,) = sys.argv[1:]
+    phase, name, variant = sys.argv[1:]
+    case = json.loads(Path("/tmp/ec2-cases.json").read_text())[name]
     assert phase in ("generate", "reopen")
-    report = {"phase": phase, "passed": False, "oracle": []}
+    report = {"variant": variant, "case": name, "phase": phase, "passed": False, "oracle": []}
     ui = None
     try:
         report.update(profile())
@@ -207,7 +243,7 @@ def main():
         assert isinstance(window, QQuickWindow)
         ui = Trial(app, window, bridge)
         ui.wait(window.isExposed)
-        run(phase, report, ModelManager(), ui)
+        run(phase, report, ModelManager(), ui, case)
         report["passed"] = True
     except Exception as exc:
         report["error"] = (type(exc).__name__ + ": " + str(exc))[:256]

@@ -1,4 +1,4 @@
-"""Export only known numerical compact counters; never attach raw provider output."""
+"""Export only known numerical adaptive counters; never attach raw provider output."""
 import json
 from pathlib import Path
 import sys
@@ -9,9 +9,9 @@ for line in Path(sys.argv[1]).open(errors="replace"):
                       "chroot: failed to run", "Permission denied", "Illegal instruction", "Out of memory"):
         if indicator in line:
             diagnostics.add(indicator)
-    if not line.startswith("KERN compact ") or len(line) > 4096:
+    if not line.startswith("KERN adaptive ") or len(line) > 4096:
         continue
-    body = line.removeprefix("KERN compact ").strip()
+    body = line.removeprefix("KERN adaptive ").strip()
     outcome = body.startswith("outcome ")
     try:
         row = json.loads(body.removeprefix("outcome "))
