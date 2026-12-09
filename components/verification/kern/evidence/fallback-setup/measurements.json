@@ -1,0 +1,73 @@
+{
+  "dimensions": [
+    1440,
+    900
+  ],
+  "observations": {
+    "before": {
+      "command_content": {
+        "crop_xyxy": [
+          365,
+          250,
+          1077,
+          600
+        ],
+        "changed_grayscale_pixels": 220551,
+        "rgb_difference_bounds_relative": [
+          0,
+          0,
+          712,
+          350
+        ]
+      },
+      "routes": {
+        "crop_xyxy": [
+          365,
+          338,
+          1077,
+          600
+        ],
+        "changed_grayscale_pixels": 164968,
+        "rgb_difference_bounds_relative": [
+          0,
+          0,
+          712,
+          262
+        ]
+      }
+    },
+    "after": {
+      "command_content": {
+        "crop_xyxy": [
+          365,
+          250,
+          1077,
+          600
+        ],
+        "changed_grayscale_pixels": 34,
+        "rgb_difference_bounds_relative": [
+          61,
+          38,
+          62,
+          72
+        ]
+      },
+      "routes": {
+        "crop_xyxy": [
+          365,
+          338,
+          1077,
+          600
+        ],
+        "changed_grayscale_pixels": 0,
+        "rgb_difference_bounds_relative": null
+      }
+    }
+  },
+  "source_sha256": {
+    "before-over-wallpaper.png": "d62317161f4259cdbdb5e4077e8e584d0537d07dca87588473d15ae1b7ca3c72",
+    "before-over-setup.png": "809ad754faf5ec22725f0ea5f84d8152681a8409073ca6b3e93935c24af9cc70",
+    "after-over-setup.png": "10e1a3b8f4d0afe29ce75df35a1d990e4535c3ed319dad4758ef8ec4302f990d",
+    "after-over-wallpaper.png": "fd9283e2b37b6fe3087c086c803e06454ff62c5f31ce003cee59a636541489e4"
+  }
+}
