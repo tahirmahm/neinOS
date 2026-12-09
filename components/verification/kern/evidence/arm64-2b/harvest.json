@@ -1,0 +1,63 @@
+{
+  "source": "ddd351fe2ff61c31ef0da0382cd7f2bb648bf42f",
+  "test": "honey harvest, graphical native Searchlight, cold",
+  "clicked_at": "2026-12-09T08:14:59.148000+00:00",
+  "last_pending_at": "2026-12-09T08:21:10.760000+00:00",
+  "first_visible_error_at": "2026-12-09T08:21:15.031000+00:00",
+  "elapsed_to_last_pending_seconds": 371.612,
+  "elapsed_to_error_upper_bound_seconds": 375.883,
+  "error": "The local model connection ended or timed out. Check memory or select a smaller model.",
+  "outcome": "failed",
+  "preview_generated": false,
+  "saved": false,
+  "host_qemu_sample_start": {
+    "utc": "2026-12-09T08:14:58.968262+00:00",
+    "boot": "first",
+    "qemu_pid": "24379",
+    "image": "/workspace/work/qa2b/persistent.qcow2",
+    "user_ticks": "28151",
+    "system_ticks": "1221",
+    "rss_pages": "438730",
+    "ticks_per_second": "100",
+    "host_cores_budget": "400000 100000"
+  },
+  "host_qemu_sample_end": {
+    "utc": "2026-12-09T08:21:15.013057+00:00",
+    "boot": "first",
+    "qemu_pid": "24379",
+    "image": "/workspace/work/qa2b/persistent.qcow2",
+    "user_ticks": "103952",
+    "system_ticks": "3040",
+    "rss_pages": "792802",
+    "ticks_per_second": "100",
+    "host_cores_budget": "400000 100000"
+  },
+  "host_qemu_cpu_seconds_in_sample_interval": 776.2,
+  "cpu_scope": "Entire QEMU process across all its threads, host jiffies sampled around the click and first error. Includes guest desktop and diagnostic activity.",
+  "observed_qemu_processes_within_run": {
+    "/workspace/work/qa2b/persistent.qcow2": {
+      "first_sample": "2026-12-09T08:14:58.968262+00:00",
+      "last_sample": "2026-12-09T08:21:15.013057+00:00",
+      "qemu_cpu_seconds_covered": 776.2
+    },
+    "work.qcow2": {
+      "first_sample": "2026-12-09T08:15:01.992230+00:00",
+      "last_sample": "2026-12-09T08:15:35.119652+00:00",
+      "qemu_cpu_seconds_covered": 27.8
+    },
+    "/workspace/work/imageqa/persistent.qcow2": {
+      "first_sample": "2026-12-09T08:15:01.993066+00:00",
+      "last_sample": "2026-12-09T08:21:15.012812+00:00",
+      "qemu_cpu_seconds_covered": 496.96
+    }
+  },
+  "host_cpu_model": "AMD EPYC 9V45 96-Core Processor",
+  "guest_mem_total_kib": 4004948,
+  "guest_mem_available_min_sampled_kib": 3244280,
+  "guest_peak_total_minus_available_kib": 760668,
+  "server_peak_vmhwm_sampled_kib": 1415444,
+  "guest_memory_samples_during_request": 87,
+  "first_boot_id": "980e53c4-6d77-45da-8c03-d9f468f5165f",
+  "stored_objective_count_after_clean_shutdown": 0,
+  "model_status_readback": "first-model-status.json"
+}
