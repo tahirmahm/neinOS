@@ -1,3 +1,15 @@
+# neinOS 0.3 Sprint III
+
+Sprint III closes at the engineering checkpoint on `sprint3/checkpoint`. It preserves the verified Delta ARM64 foundation, local Intelligence, Workflows, DELTA, persistence and delivery tooling. The founder rejected the visual implementation and PR #12 remains a draft.
+
+- [Engineering handover](docs/sprint3-handover.md)
+- [Start using Sprint III](docs/using-sprint3.md)
+- [ARM64 build and UTM setup](components/foundation/SPRINT_III.md)
+- [Design system](DESIGN_SYSTEM.md) and [reviewed native design skills](.agents/skills/SOURCE_AUDIT.md)
+- [Current status](BUILD_STATUS.md) and [acceptance gates](RELEASE_GATES.md)
+
+## Delta reference
+
 # neinOS 0.2 Delta
 
 Delta is an internal development build of a local-first Linux desktop. It combines

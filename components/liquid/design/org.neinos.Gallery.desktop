@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=nein Liquid Gallery
+Comment=Review native controls and materials
+Exec=neinos-gallery
+Icon=org.neinos.Palette
+Terminal=false
+Categories=Development;System;

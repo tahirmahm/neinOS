@@ -6,14 +6,28 @@ seed=/run/neinos-refresh
     cd "$seed"
     sha256sum --check SHA256SUMS
 )
-for package in "$seed"/*.deb; do
-    if [ -f "$package" ]; then
-        dpkg -i "$package"
-    fi
-done
+set -- "$seed"/*.deb
+if [ -f "$1" ]; then
+    dpkg -i "$@"
+fi
 tar --extract --file "$seed/runtime.tar" --directory / --no-same-owner
 test -x /usr/bin/neinosd
 test -x /usr/bin/neinos-shell
+if [ -f "$seed/sprint3" ]; then
+    test -x /usr/bin/neinos-system
+    test -x /usr/lib/neinos/llama/llama-server
+    # The initramfs usually grows the partition already. Verify the device
+    # size before and after the fallback and expand ext4 in the build guest.
+    minimum_size=16106127360
+    if [ "$(blockdev --getsize64 /dev/vda1)" -lt "$minimum_size" ]; then
+        growpart /dev/vda 1
+    fi
+    test "$(blockdev --getsize64 /dev/vda1)" -ge "$minimum_size"
+    resize2fs /dev/vda1
+    root_size=$(df -B1 --output=size / | tail -n 1)
+    test "$root_size" -ge "$minimum_size"
+    printf 'SPRINT3_ROOT_BYTES %s\n' "$root_size"
+fi
 # Keep inherited cloud-base services off, even when the owner later enables networking.
 systemctl --root=/ disable ssh.service ssh.socket unattended-upgrades.service 2>/dev/null || :
 systemctl --root=/ mask ssh.service ssh.socket unattended-upgrades.service

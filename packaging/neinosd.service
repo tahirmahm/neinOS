@@ -6,6 +6,7 @@ PartOf=graphical-session.target
 [Service]
 Type=simple
 EnvironmentFile=-%h/.config/neinos/service.env
+EnvironmentFile=-%h/.config/neinos/intelligence.env
 ExecStart=%h/.local/bin/neinosd
 Restart=on-failure
 UMask=0077

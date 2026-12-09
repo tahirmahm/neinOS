@@ -10,6 +10,8 @@ const LOCAL_ENDPOINT: &str = "http://127.0.0.1:11434/v1/chat/completions";
 const MAX_PROMPT_BYTES: usize = 16 * 1024;
 const MAX_OUTPUT_BYTES: usize = 8 * 1024;
 const MAX_RESPONSE_BYTES: usize = 128 * 1024;
+// Give the document runner's cancellable 120-second turn deadline priority.
+const STRUCTURED_REQUEST_TIMEOUT: Duration = Duration::from_secs(125);
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Error {
@@ -237,6 +239,9 @@ impl Router {
             .client
             .post(provider.endpoint.clone())
             .json(&request);
+        if request.response_format.is_some() {
+            outbound = outbound.timeout(STRUCTURED_REQUEST_TIMEOUT);
+        }
         if let Some(token) = &provider.token {
             outbound = outbound.bearer_auth(token);
         }

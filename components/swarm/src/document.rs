@@ -15,8 +15,10 @@ const MAX_DRAFT_BYTES: usize = 6000;
 const MAX_VERSION_BYTES: usize = 256;
 const MAX_MODEL_CALLS: usize = 7;
 const MAX_PROMPT_BYTES: usize = 15 * 1024;
-const RUN_TIMEOUT: Duration = Duration::from_secs(52);
-const TURN_TIMEOUT: Duration = Duration::from_secs(25);
+// CPU-only inference and software-emulated ARM64 guests may need longer turns.
+// The overall deadline, model call count and bounded document reads still apply.
+const RUN_TIMEOUT: Duration = Duration::from_secs(300);
+const TURN_TIMEOUT: Duration = Duration::from_secs(120);
 
 /// All access here is through a trusted, scope-aware runtime broker.
 pub trait DocumentTools {
@@ -69,7 +71,7 @@ pub enum DocumentError {
     InvalidObjective,
     #[error("document execution cancelled")]
     Cancelled,
-    #[error("document execution timed out")]
+    #[error("The local model took too long to prepare the report. Try a shorter request.")]
     Timeout,
     #[error("document execution scope denied")]
     Denied,

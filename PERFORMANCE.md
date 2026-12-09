@@ -1,3 +1,29 @@
+# Sprint III performance
+
+Actual results use the artifact and environment in the evidence record.
+
+| Observation | Result | Configuration |
+| --- | --- | --- |
+| Native dock restores | Median 25.6 ms over five pointer-to-visible Foot restores | x86-64 labwc 0.8.3, pixman, 1280×800. Includes framebuffer capture and decode. |
+| Native bar and dock process | 37,433 KiB PSS | Same host compositor after interactions |
+| Preflight cold boot | First setup frame captured within 90.823 s of launch | ARM64 QEMU 10.0.13 TCG, four vCPUs, 4 GiB, VirtIO GPU, virtual sound, read-only model media |
+| Preflight managed model | 688,168 KiB server RSS and 1,019 MiB total guest memory used | Model loaded and three GUI windows open. The model was installed through the real file picker. |
+| Preflight download | 973,078,528 bytes | 16 GiB virtual writable disk. No model weights bundled. |
+| Candidate 1 cold setup | First setup frame captured within 84.793 s | Normal ARM64 EFI boot, QEMU 10.0.13 TCG, four vCPUs, 4 GiB, 1280×800 |
+| Candidate 1 after clean restart | 354 MiB guest memory used, 5,448 KiB Core PSS | Settled at 125% with one diagnostic terminal and the model service inactive. Three one-second guest CPU idle samples were 99%, 93% and 99%. |
+| Candidate 1 with model resident | 1,270 MiB guest memory used, 716,936 KiB model-server RSS | Several native windows open at 125% and no guest swap |
+| Candidate 1 download | 972,292,096 bytes | Full authenticated GitHub download of the 16 GiB writable disk |
+| Revision 2 cold setup | First setup frame captured within 88.768 s | Same ARM64 TCG, normal EFI, four vCPUs and 4 GiB |
+| Revision 2 Command editor launch | First identifiable Mousepad frame within 20.480 s | QMP observation at 125% with the real model copying concurrently. Includes software emulation and a cold editor start. |
+| Revision 2 on default QEMU `max` CPU | 31.827 s for a 12-token local completion | llama.cpp ARMv8.6/SVE2 backend. Eight uncached prompt tokens at 0.666 tokens/s, 12 generated at 0.564 tokens/s, 24 cached prompt tokens. The full report timed out in this configuration. |
+| Revision 2 report on the NEON QEMU profile | Working at 204.364 s and ready for review by 271.921 s | Same sealed disk and writable child, no NIC or model media. `armv8.2_2` CPU backend, three model calls, two authorized reads and a verified 69-byte saved report. |
+| Revision 2 download | 972,488,704 bytes | Full authenticated GitHub readback of the 16 GiB writable disk |
+
+The dock time measures restoration of an existing window. The cold boot time is an observation bound. Final image steady-state and workload samples use separate records. Apple Silicon acceleration and input latency require a hardware run.
+[Host latency records](evidence/sprint3/native-host-dock-latency.json) · [ARM64 preflight](components/foundation/evidence/sprint3-preflight.md) · [Independent candidate 1](evidence/sprint3/candidate-1/)
+
+## Archived Delta results
+
 # Phase II performance
 
 Genesis baseline data is preserved under `evidence/` at `genesis-baseline`.

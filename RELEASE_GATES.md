@@ -1,3 +1,22 @@
+# Sprint III release gates
+
+These product gates replace the Delta judgments. The founder's rejection reopens visual coherence, usability, intelligence, workflows and distribution for 0.3.
+
+| Gate | Required Sprint III evidence | Status |
+| --- | --- | --- |
+| 1 Visual coherence | The founder rejected Sprint III’s appearance. Visual work closed and complete image packaging stopped at staging. The native trials remain archived for their technical evidence. [Engineering handover](docs/sprint3-handover.md#archived-visual-experiments) | Fail |
+| 2 Genuine materials | Solid is implemented in the installed labwc compositor. Frost and Liquid render their own image in the native gallery. Desktop backdrop blur and refraction are pending. [Renderer evidence](docs/adr/0003-upstream-shell-materials.md) | Fail |
+| 3 Everyday usability | Native setup, scale, Control Centre, Files, durable document save and Firefox local rendering passed. Revision 2 launched a persistent real editor from Command. Graphical password enrollment and public UTM browsing remain open. [Guest evidence](evidence/sprint3/) | Partial |
+| 4 Standalone intelligence | The exact revision 2 disk installed its model offline, cancelled one run without writing, and created an approved two-document report using three model calls under the NEON QEMU profile. The default SVE2 TCG profile timed out. [Independent runtime verification](components/verification/evidence/sprint3-candidate-2-guest-review.md) | Pass for the scoped NEON trial |
+| 5 Workflows | The packaged GUI saved, ran and replayed an offline search workflow, opened its real match and replayed it again after cold restart with the model inactive. Cancellation and report workflows require separate packaged verification. [Restart replay](evidence/sprint3/candidate-1/workflow-after-restart.png) | Partial |
+| 6 Delta | Independent revision 2 GUI verification changed a source, retained two results, recomputed four and approved a corrected artifact. The original and corrected files were both read back. [Packaged selective repair](evidence/sprint3/candidate-2/#live-projects) | Pass for the deterministic recipe |
+| 7 Security | Separate-process broker checks passed authorization, approval, cancellation, revocation and conflict handling. Same-UID callers share the local trust boundary. [Security](SECURITY.md) · [Revision 2 fixture](evidence/sprint3/guard-fixture-candidate-2.json) | Fail for isolation |
+| 8 Performance and persistence | Host pointer latency and emulated preflight rates are recorded. Representative hardware load and the complete persistence sweep remain pending. [Measurements](PERFORMANCE.md) | Partial |
+| 9 Distribution | The revision 2 GitHub draft contains the sealed engineering disk and checksum. Authenticated closeout readback matched every byte and the SHA-256. [Delivery verification](evidence/sprint3/delivery.md#revision-2) · [UTM setup](components/foundation/SPRINT_III.md) | Pass for the engineering draft |
+| 10 Founder acceptance | Actual M1 MacBook Air UTM trial by the founder. | Pending founder test |
+
+## Archived Delta results
+
 # Phase II release gates
 
 The v5 ARM64 disk is an internal development artifact. Each verdict below

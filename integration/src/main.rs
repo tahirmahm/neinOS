@@ -128,6 +128,7 @@ fn semantic_configuration() -> Option<(SocketAddr, String)> {
 async fn main() -> Result<(), Box<dyn std::error::Error>> {
     let data = private_data_dir()?;
     let roots: Vec<PathBuf> = env::var_os("NEINOS_INDEX_ROOTS")
+        .filter(|value| !value.is_empty())
         .map(|value| env::split_paths(&value).collect())
         .unwrap_or_default();
     let database = data.join("memory.db");
@@ -142,7 +143,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     if let Err(error) = plugins::register(&mut registry, &data) {
         eprintln!("plugin catalog unavailable: {error}");
     }
-    if let Some(root) = env::var_os("NEINOS_PROJECT_ROOT") {
+    if let Some(root) = env::var_os("NEINOS_PROJECT_ROOT").filter(|value| !value.is_empty()) {
         let root = PathBuf::from(root);
         match ProjectRoot::open(&root).map(Arc::new) {
             Ok(project) => {

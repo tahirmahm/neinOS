@@ -1,3 +1,53 @@
+# Sprint III build status
+
+Baseline `d9f7fc826f72dc718e68a090ceb28d305988fac8` on `sprint3/integration`. The founder's M1 UTM result confirms boot and ordinary browsing. Scope, visual quality, controls, agents and workflows remain product acceptance work. Refer to the [Sprint III brief](SPRINT_III.md) and [shared contracts](contracts/sprint3.md).
+
+## Sprint III closeout
+
+The founder rejected the latest appearance and closed further Sprint III visual work. The native experiments and their existing evidence are archived in separate branches. Complete image packaging stopped at staging. The stable engineering ref is `sprint3/checkpoint`. [Engineering handover](docs/sprint3-handover.md) · [Archived visual contract](contracts/sprint3-visual.md)
+
+The existing revision 2 disk and independent evidence are preserved. The same sealed disk, tested with the NEON QEMU CPU profile and no network, completed the authorized two-source report. Three real model calls produced the two facts, and the reviewed 69-byte file was saved with SHA-256 `bc6d7333ccc4a81d3182f2ba403274d734a1d338a1190379350f9b5bcd554b28`. [Independent runtime review](components/verification/evidence/sprint3-candidate-2-guest-review.md)
+
+Closeout passed 65 Rust tests, 27 Python tests, 13 independent broker checks and four Core and Delta IPC smoke runs over x86-64 and ARM64 user emulation. One optional embedding test was ignored. The authenticated GitHub payload was read back in full and matched the sealed bytes and sidecar. [Closeout result data](evidence/sprint3/handover-regressions.json)
+
+| Workstream | Assigned directory | Current status |
+| --- | --- | --- |
+| Design | `components/liquid/design/` | `507e1f5` implements shared controls and gallery. Verified 11 native states at each scale. Reviewed local Apple-reference skills installed. |
+| Materials | `components/liquid/materials/` | `5faea32` verifies Solid on native labwc and records all six pinned alternatives. Backdrop effects remain unavailable. |
+| Desktop | `components/liquid/shell/` | `c7c59c6` verified host-native dock reorder, restore, workspace and dark window decorations. |
+| Settings | `components/liquid/settings/` | `2958262` verifies persisted settings, scale acceptance and rollback on Wayland. Preflight exercised actual virtual audio and first run. |
+| Intelligence | `components/liquid/intelligence/`, `components/mind/` | `1f677e7` and `07bbe9c` verify host-native report approval/cancel and compact geometry. Preflight installed and started the ARM model graphically. |
+| Workflows | `components/liquid/workflows/` | `db91a6d` verifies native saved workflow selection, replay, local report and selective repair on the host. `d9bb248` starts the configured model before a saved report and verifies the readiness boundary. |
+| Fabric and Guard | `components/liquid/plugins/`, Fabric and Guard | `78a3fee` and `e0bddb2` implement reviewed data-only lifecycle. The independent broker suite passed 13 checks after the scope revocation fix in `6e1b7f5`. Same-user isolation remains open. |
+| Foundation | `components/foundation/` | `f99fb9d` boots the 16 GiB persistent preflight and records display, audio and guest-local model verification. |
+| Verification | `components/verification/` | `e655361` audits the packaged preflight using the reviewed native design skills. Independent verification cold-booted the sealed candidate and observed the SVG, dark title bar and 125% setup footer fixes. |
+
+## Exact preflight and integration checks
+
+- Delta V5 was cold-booted unchanged using a disposable child. The daemon was healthy. Agent methods were absent before scope setup. A deterministic workflow succeeded through IPC. [Baseline reproduction](evidence/sprint3/delta-postmortem.md)
+- The 973,078,528-byte preflight used source `909a7356220214a3873208244491fd9ea6870c94` with the signed Foundation layer. It booted graphical setup, rolled back and kept real 125% choices, adjusted the VirtIO sink and created an independent ARM64 model runtime on loopback. [Preflight evidence](components/foundation/evidence/sprint3-preflight.md)
+- The independent visual reviewers identified a missing Qt SVG image decoder, a static light title bar, a tooltip covering Control Centre and partial setup footer overlap. The signed decoder, dynamic compositor theme and scoped sizing changes are staged for exact-image verification.
+- The developer-side view and provider reports establish real execution behind the runtime boundaries. Physical M1 testing, compositor optics, and all unexecuted installed-image acceptance steps remain open.
+- Independent defensive review found that removing project access passed an empty path to the index and stopped Core. The daemon normalizes that setting as unconfigured. A separate-process smoke verifies that clearing scope removes prior hits while Core stays available.
+
+## Sealed ARM64 development candidate
+
+- The standalone 16 GiB QCOW2 built from `efd2b2a13476bf7b52194e33d78fa413c1290c67` is 972,292,096 bytes. `qemu-img check` found no errors. SHA-256 `6e2ac73643e9ae62994587e03db97fa918bcbb0774881532d3192878d723161c`.
+- The locked Rust rerun had 63 passing tests, zero failures and one optional embedding test ignored. The Python rerun passed 25 tests across model setup, Settings, report readiness, material probes and software inventory. [Exact-source checks](evidence/sprint3/exact-source-checks.md)
+- The official delivery workflow verified the complete LFS object and attached both draft assets. A fresh, authenticated full download matched the exact length and SHA-256 and passed `qemu-img check`. GitHub users with repository push access can retrieve the draft. [Delivery verification](evidence/sprint3/delivery.md)
+
+## Independent installed-image feedback and revision 2
+
+- The first candidate completed graphical setup at 125%, installed the verified model from read-only media offline, opened Control Centre and ran and replayed a saved file-search workflow. The reviewer also saved both source documents in Mousepad and retrieved one using Intelligence with inference disabled. [Candidate 1 evidence](evidence/sprint3/candidate-1/)
+- The original 25-second turn budget ended a real guest-local report before approval. The ARM64 screen and separate status query confirmed the timeout. The updated document runner and HTTP client preserve bounded execution, cancellation, scoped reads and review while accommodating slower CPU inference. `79bb6b6` adds slow-turn and aggregate-deadline tests. [Exact failed run](evidence/sprint3/candidate-1/agent-deadline.png) · [Independent security regression](evidence/sprint3/guard-fixture-candidate-2.json)
+- The first candidate also exposed low breadcrumb contrast at 125% dark and a command launcher that timed out a live GUI app. `5cd34cb`, `1d18b25` and `b3a2072` fix those defects. Native host trials kept a terminal window open beyond the former timeout and exercised both picker themes. `2b7e23c` preserves actionable timeout guidance for reports launched from Workflows.
+- The rebuilt static ARM64 daemon has SHA-256 `2ce14ca8419467b2af6a9349c6d3c092b5cf633fa6a7fb30f5c38be899bee725`. Revision 2 built from `2b7e23c31c6355dd1029aae001ed639847adc4d8`. Its 16 GiB QCOW2 is 972,488,704 bytes with SHA-256 `9eb294570c575ae66871d14a368c50917808766b00bacd2638025706323fb6b9`. The checksum and image structure checks passed. Independent normal EFI boot reached Setup from a fresh writable child. [Revision 2 source checks](evidence/sprint3/exact-source-checks.md#revision-2-rerun)
+- The revision 2 GitHub draft is ready for authenticated download. Readback retrieved all 972,488,704 bytes and matched both the sealed disk and attached sidecar. Actual ARM64 review confirmed the dark picker contrast fix and Command opened the real editor while the model copied. [Distribution](evidence/sprint3/delivery.md#revision-2)
+- Candidate 1 restarted with the model inactive, retained Dark appearance and 125% scale, replayed the saved workflow, and rendered its saved document in Firefox. The Cloud guest acquired a VirtIO DHCP address and default route. Direct public HTTPS failed in the guest and on the host. [Independent restart and browser review](components/verification/evidence/sprint3-candidate-1-guest-review.md#second-cold-boot)
+- Revision 2's first virtual CPU still timed out on the multi-turn report. GUI cancellation and provider-side cancellation both occurred, and the project contained only its original sources after the attempts. A short real loopback completion succeeded at 0.564 generated tokens per second under the emulated SVE2 backend. The independent reviewer is retesting the same disk with the NEON backend. [Candidate 2 evidence](evidence/sprint3/candidate-2/)
+- Two follow-up visual specialists reviewed the fractional panel repaint and 150% Settings geometry in isolated host Wayland sessions. The packaged repaint is visible in raw QMP and absent from the host focus sweeps. The 150% display watchdog restored the previous scale in the packaged guest. [Panel review](evidence/sprint3/panel-repaint.md)
+- Revision 2 Live Projects demonstrated the deterministic Delta path in the installed GUI. One edited source changed the total from 9 to 13, reused two results and recalculated four. The operator approved two separate artifacts and read back both files. [Installed Delta evidence](evidence/sprint3/candidate-2/#live-projects)
+
 # Phase II build status
 
 Starting commit `4cce98d9537f4f42e0090288a2a974ca618a8654` from official `main`.
