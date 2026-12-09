@@ -21,7 +21,19 @@ ApplicationWindow {
     readonly property string currentId: plugin.id || ""
     readonly property string state: plugin.state || ""
     readonly property bool canChange: view.online && !view.busy
-    onCurrentIdChanged: input.clear()
+    onCurrentIdChanged: {
+        input.clear()
+        if (detailScroll.contentItem) detailScroll.contentItem.contentY = 0
+    }
+
+    function reveal(item) {
+        const scroll = detailScroll.contentItem
+        if (!scroll || !item.visible) return
+        const top = item.mapToItem(scroll.contentItem, 0, 0).y
+        const bottom = top + item.height - scroll.height + 8
+        if (top < scroll.contentY || bottom > scroll.contentY)
+            scroll.contentY = Math.max(0, Math.min(top, bottom))
+    }
 
     Binding { target: Liquid.Tokens; property: "scheme"; value: plugins.appearance.scheme || "system" }
     Binding { target: Liquid.Tokens; property: "reducedMotion"; value: plugins.appearance.reducedMotion === true }
@@ -92,6 +104,7 @@ ApplicationWindow {
 
     FileDialog {
         id: fileChooser
+        objectName: "fileChooser"
         title: qsTr("Open a plugin manifest")
         fileMode: FileDialog.OpenFile
         nameFilters: [qsTr("JSON manifests (*.json)")]
@@ -241,6 +254,7 @@ ApplicationWindow {
 
             ScrollView {
                 id: detailScroll
+                objectName: "pluginDetailScroll"
                 Layout.fillWidth: true
                 Layout.fillHeight: true
                 Layout.topMargin: 16
@@ -307,7 +321,9 @@ ApplicationWindow {
                         Layout.preferredHeight: childrenRect.height
                         spacing: 8
                         Liquid.ActionButton {
+                            id: installAction
                             objectName: "installButton"
+                            onActiveFocusChanged: if (activeFocus) window.reveal(installAction)
                             visible: window.state === "preview"
                             text: qsTr("Install plugin")
                             primary: true
@@ -315,7 +331,9 @@ ApplicationWindow {
                             onClicked: plugins.install()
                         }
                         Liquid.ActionButton {
+                            id: activateAction
                             objectName: "activateButton"
+                            onActiveFocusChanged: if (activeFocus) window.reveal(activateAction)
                             visible: window.state === "inactive"
                             text: qsTr("Allow and activate")
                             approval: true
@@ -323,14 +341,18 @@ ApplicationWindow {
                             onClicked: plugins.lifecycle("activate")
                         }
                         Liquid.ActionButton {
+                            id: suspendAction
                             objectName: "suspendButton"
+                            onActiveFocusChanged: if (activeFocus) window.reveal(suspendAction)
                             visible: window.state === "active"
                             text: qsTr("Suspend")
                             available: window.canChange
                             onClicked: plugins.lifecycle("suspend")
                         }
                         Liquid.ActionButton {
+                            id: revokeAction
                             objectName: "revokeButton"
+                            onActiveFocusChanged: if (activeFocus) window.reveal(revokeAction)
                             visible: window.state === "active" || window.state === "inactive"
                             text: qsTr("Revoke permission")
                             available: window.canChange
@@ -340,7 +362,9 @@ ApplicationWindow {
                             }
                         }
                         Liquid.ActionButton {
+                            id: removeAction
                             objectName: "removeButton"
+                            onActiveFocusChanged: if (activeFocus) window.reveal(removeAction)
                             visible: window.state !== "" && window.state !== "preview"
                             text: qsTr("Remove")
                             available: window.canChange
@@ -367,6 +391,7 @@ ApplicationWindow {
                                 Accessible.name: qsTr("Text to process")
                                 selectByMouse: true
                                 activeFocusOnTab: true
+                                onActiveFocusChanged: if (activeFocus) window.reveal(input)
                                 wrapMode: TextEdit.Wrap
                                 textFormat: TextEdit.PlainText
                                 color: Liquid.Tokens.text
@@ -385,17 +410,33 @@ ApplicationWindow {
                             }
                         }
                         Liquid.ActionButton {
+                            id: runAction
                             objectName: "runButton"
+                            onActiveFocusChanged: if (activeFocus) window.reveal(runAction)
                             text: qsTr("Run")
                             primary: true
                             available: window.canChange && input.length > 0
                             onClicked: plugins.invoke(input.text)
                         }
-                        Copy {
-                            objectName: "runResult"
-                            visible: Boolean(window.view.output.text)
-                            text: window.view.output.text || ""
-                            Accessible.name: qsTr("Result · %1").arg(text)
+                        ColumnLayout {
+                            id: result
+                            visible: window.view.output.ready === true
+                            Layout.fillWidth: true
+                            spacing: 8
+                            onVisibleChanged: if (visible) Qt.callLater(function() { window.reveal(result) })
+                            Section { text: qsTr("Result") }
+                            Copy {
+                                objectName: "runResult"
+                                text: window.view.output.text || qsTr("Empty result")
+                            }
+                            Liquid.ActionButton {
+                                id: copyAction
+                                objectName: "copyButton"
+                                text: qsTr("Copy result")
+                                visible: Boolean(window.view.output.text)
+                                onActiveFocusChanged: if (activeFocus) window.reveal(copyAction)
+                                onClicked: plugins.copyOutput()
+                            }
                         }
                     }
                 }
