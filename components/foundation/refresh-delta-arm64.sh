@@ -19,6 +19,10 @@ fi
 mkdir -m 700 -- "$4"
 build=$(realpath -e -- "$4")
 umask 022
+compact_build=0
+if [[ ${NEINOS_KERN_BUILD:-0} == 1 && ${NEINOS_KERN_COMPACT_BUILD:-0} == 1 ]]; then
+    compact_build=1
+fi
 mkdir -p "$build/seed" "$build/layer"
 cp -a -- "$root/delta-root/." "$build/layer/"
 if [[ ${NEINOS_SPRINT3_BUILD:-0} == 1 ]]; then
@@ -31,12 +35,25 @@ if [[ ${NEINOS_KERN_BUILD:-0} == 1 ]]; then
 fi
 for layer in usr etc; do
     if [[ -d "$stage/$layer" ]]; then
-        cp -a -- "$stage/$layer" "$build/layer/"
+        if [[ $compact_build == 1 && $layer == usr ]]; then
+            # The checked GGUF is added from its staged path below. The entire model
+            # travels to the installer exactly once without an extra working copy.
+            tar --exclude='usr/share/neinos-kern/models/*.gguf' -C "$stage" -cf - usr |
+                tar -C "$build/layer" -xf -
+        else
+            cp -a -- "$stage/$layer" "$build/layer/"
+        fi
     fi
 done
 # Normalize read/search access for the installed system files even under a private host umask.
 find "$build/layer" \( -type d -o -type f \) -exec chmod a+rX -- {} +
 tar --sort=name --numeric-owner --owner=0 --group=0 -cf "$build/seed/runtime.tar" -C "$build/layer" .
+if [[ $compact_build == 1 ]]; then
+    for model in "$stage"/usr/share/neinos-kern/models/*.gguf; do
+        [[ -f "$model" ]] || continue
+        tar --numeric-owner --owner=0 --group=0 -rf "$build/seed/runtime.tar" -C "$stage" "${model#"$stage/"}"
+    done
+fi
 (
     cd -- "$build/seed"
     sha256sum runtime.tar > SHA256SUMS
@@ -71,6 +88,9 @@ if [[ -n "$package_index" ]]; then
 fi
 cp -- "$root/refresh-delta-guest.sh" "$build/seed/install.sh"
 xorriso -as mkisofs -quiet -V NEINOSBUILD -J -R -o "$build/seed.iso" "$build/seed"
+if [[ $compact_build == 1 ]]; then
+    rm -- "$build/seed/runtime.tar"
+fi
 
 # Read the kernel and initramfs from the sealed ext4 partition without mounting
 # it. This provider-only boot enters an explicit local recovery shell in a
@@ -113,6 +133,9 @@ python3 "$root/refresh-delta-console.py" "$build/guest/tty.sock"
 wait "$vm"
 grep -a -q '^DELTA_RUNTIME_STAGE_PASS' "$build/guest/serial.log"
 trap - EXIT
+if [[ $compact_build == 1 ]]; then
+    rm -- "$build/seed.iso"
+fi
 
 mkdir -p -- "$(dirname -- "$output")"
 temporary=$(mktemp --tmpdir="$(dirname -- "$output")" .neinos-delta-stage.XXXXXXXX)
