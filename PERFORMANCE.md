@@ -1,6 +1,6 @@
 # Sprint IV measurements
 
-Measured host accuracy, latency and resource consumption accompany the [compiler trials](components/kern/evidence/). The [initial ARM64 development trials](evidence/sprint4/arm64-initial/) record timeouts under software emulation.
+On the 14-task comparison using the installed EC2 userspace, four native ARM64 CPUs and 4 GiB, the 2B model took a median 17.22 s and peaked at 1,457,848 KiB RSS. The optional 0.8B took 8.41 s and peaked at 724,520 KiB. Exact-label semantic passes were 12 and 6 respectively. A separate complete ARM guest on x86 software emulation first displayed its finished seed worksheet after 901.190 s. A second EFI boot edited the persisted Objective with the model disabled. Physical M1 latency and frame pacing are awaiting founder testing. [Matched native observations](components/verification/kern/evidence/arm64-ec2-paired/) · [Complete guest measurements](components/verification/kern/evidence/arm64-ec2/) · [VEKTOR and stronger scheduler baselines](benchmarks/vektorbench/MANAGED_FANOUT.md)
 
 # Sprint III performance
 

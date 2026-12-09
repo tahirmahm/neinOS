@@ -17,7 +17,10 @@ mkdir -m 700 -- "$2"
 run=$(realpath -e -- "$2")
 graphics=(-device virtio-gpu-pci -display none)
 if [[ ${NEINOS_QA_VIRGL:-0} == 1 ]]; then
-    graphics=(-device virtio-gpu-gl-pci -display gtk,gl=on)
+    case ${NEINOS_QA_VIRGL_DISPLAY:-gtk} in
+        gtk|sdl) graphics=(-device virtio-gpu-gl-pci -display "${NEINOS_QA_VIRGL_DISPLAY:-gtk},gl=on") ;;
+        *) printf 'NEINOS_QA_VIRGL_DISPLAY must be gtk or sdl\n' >&2; exit 2 ;;
+    esac
 fi
 media=()
 boot=()
