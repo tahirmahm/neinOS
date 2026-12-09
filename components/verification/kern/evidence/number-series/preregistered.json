@@ -1,0 +1,10 @@
+{
+  "prompt": "Build a print registration worksheet. Give me an editable numeric list named Offsets starting at [-3, 4, -1, 2] and an editable number named Cutoff starting at -1. Show a result named Retained offsets containing only those offsets greater than or equal to Cutoff, in their original order.",
+  "inputs": {"Offsets": [-3, 4, -1, 2], "Cutoff": -1},
+  "expected": {"Retained offsets": [4, -1, 2]},
+  "edits": [
+    {"set_list_row": 0, "value": 6, "expected": [6, 4, -1, 2]},
+    {"set_cutoff": 3, "expected": [6, 4]}
+  ],
+  "required": ["original values and result", "unsaved draft", "native chart bars correspond to signed output", "explicit Save", "same ID in new process with synthesis disabled", "row edit", "threshold edit", "same program and new revisions"]
+}
