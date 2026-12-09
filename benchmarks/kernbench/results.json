@@ -1,0 +1,7423 @@
+{
+  "architecture": "x86_64",
+  "python": "3.13.5",
+  "cpu": "AMD EPYC 9V45 96-Core Processor",
+  "cpu_quota": "400000 100000",
+  "inputs_sha256": "790e52b1a4e01aeaee052d771b878c98c31bec66c9029e2092813dcbb73aaf2f",
+  "runtime_sha256": {
+    "engine.py": "63c10d8ebac4e95cd37b378e55ae463a2a8f793cd1cc216427190a42c899dca4",
+    "store.py": "f434a6e4e90c9a390d823746be4edf7a76a72b2eb7e419d648aafeeac6efbd54",
+    "registry.py": "bb5a143beba988afa748b1f0a9eec0ad8b41b0ce4574123418ca9d25d00b97ea",
+    "vektor.py": "6c555800e76033e71752a3a74584cd18fd7a39ca85f8e963362d4d872c4ff070",
+    "sandbox.py": "a1c3c8fccad40065944df6716547a7952a526280d28d7334d6b00a3fb780dfe7",
+    "_kern_worker.py": "cab96df4df8729dbf226be58a402ec1d942326e52996b5982d0c1bcce08eec0c",
+    "composition.py": "c8d368a4971590e9680f2427b108dbd7c1b494a04bdd268046f0713ba3b5dfa6"
+  },
+  "summary": {
+    "separate": {
+      "passed_edits": 90,
+      "edits": 90,
+      "worker_launches_during_edits": 104,
+      "setup_ms": {
+        "median": 195.456,
+        "p95_nearest_rank": 591.491
+      },
+      "process_cold_reopen_ms": {
+        "median": 49.817,
+        "p95_nearest_rank": 193.726
+      },
+      "edit_ms": {
+        "median": 62.048,
+        "p95_nearest_rank": 271.909
+      }
+    },
+    "workflow": {
+      "passed_edits": 90,
+      "edits": 90,
+      "worker_launches_during_edits": 104,
+      "setup_ms": {
+        "median": 490.911,
+        "p95_nearest_rank": 740.918
+      },
+      "process_cold_reopen_ms": {
+        "median": 63.881,
+        "p95_nearest_rank": 343.485
+      },
+      "edit_ms": {
+        "median": 42.897,
+        "p95_nearest_rank": 234.047
+      }
+    },
+    "fused_workflow": {
+      "passed_edits": 90,
+      "edits": 90,
+      "worker_launches_during_edits": 60,
+      "setup_ms": {
+        "median": 144.789,
+        "p95_nearest_rank": 288.729
+      },
+      "process_cold_reopen_ms": {
+        "median": 43.499,
+        "p95_nearest_rank": 263.927
+      },
+      "edit_ms": {
+        "median": 25.253,
+        "p95_nearest_rank": 165.928
+      }
+    },
+    "kern": {
+      "passed_edits": 90,
+      "edits": 90,
+      "worker_launches_during_edits": 60,
+      "setup_ms": {
+        "median": 433.506,
+        "p95_nearest_rank": 957.525
+      },
+      "process_cold_reopen_ms": {
+        "median": 50.708,
+        "p95_nearest_rank": 187.583
+      },
+      "edit_ms": {
+        "median": 31.069,
+        "p95_nearest_rank": 214.096
+      }
+    }
+  },
+  "runs": [
+    {
+      "strategy": "workflow",
+      "seed": 173204,
+      "setup_ms": 740.918,
+      "cold_reopen_ms": 138.505,
+      "prepare": {
+        "id": 1,
+        "actual": [
+          140,
+          980
+        ],
+        "calls": 2
+      },
+      "reopen": {
+        "actual": [
+          140,
+          980
+        ],
+        "calls": 0
+      },
+      "edits": [
+        {
+          "kind": "upstream",
+          "inputs": [
+            11,
+            28,
+            7
+          ],
+          "expected": [
+            308,
+            2156
+          ],
+          "actual": [
+            308,
+            2156
+          ],
+          "pass": true,
+          "ms": 121.9472,
+          "calls": 2
+        },
+        {
+          "kind": "downstream",
+          "inputs": [
+            11,
+            28,
+            23
+          ],
+          "expected": [
+            308,
+            7084
+          ],
+          "actual": [
+            308,
+            7084
+          ],
+          "pass": true,
+          "ms": 138.0784,
+          "calls": 1
+        },
+        {
+          "kind": "both",
+          "inputs": [
+            11,
+            5,
+            0
+          ],
+          "expected": [
+            55,
+            0
+          ],
+          "actual": [
+            55,
+            0
+          ],
+          "pass": true,
+          "ms": 154.0713,
+          "calls": 2
+        },
+        {
+          "kind": "unchanged",
+          "inputs": [
+            11,
+            5,
+            0
+          ],
+          "expected": [
+            55,
+            0
+          ],
+          "actual": [
+            55,
+            0
+          ],
+          "pass": true,
+          "ms": 0.0016,
+          "calls": 0
+        },
+        {
+          "kind": "new",
+          "inputs": [
+            2,
+            37,
+            5
+          ],
+          "expected": [
+            74,
+            370
+          ],
+          "actual": [
+            74,
+            370
+          ],
+          "pass": true,
+          "ms": 185.3278,
+          "calls": 2
+        },
+        {
+          "kind": "revisit",
+          "inputs": [
+            11,
+            28,
+            7
+          ],
+          "expected": [
+            308,
+            2156
+          ],
+          "actual": [
+            308,
+            2156
+          ],
+          "pass": true,
+          "ms": 0.0733,
+          "calls": 0
+        },
+        {
+          "kind": "upstream",
+          "inputs": [
+            0,
+            28,
+            7
+          ],
+          "expected": [
+            0,
+            0
+          ],
+          "actual": [
+            0,
+            0
+          ],
+          "pass": true,
+          "ms": 182.9783,
+          "calls": 2
+        },
+        {
+          "kind": "downstream",
+          "inputs": [
+            0,
+            28,
+            6
+          ],
+          "expected": [
+            0,
+            0
+          ],
+          "actual": [
+            0,
+            0
+          ],
+          "pass": true,
+          "ms": 92.2343,
+          "calls": 1
+        },
+        {
+          "kind": "both",
+          "inputs": [
+            0,
+            40,
+            1
+          ],
+          "expected": [
+            0,
+            0
+          ],
+          "actual": [
+            0,
+            0
+          ],
+          "pass": true,
+          "ms": 252.6222,
+          "calls": 2
+        },
+        {
+          "kind": "unchanged",
+          "inputs": [
+            0,
+            40,
+            1
+          ],
+          "expected": [
+            0,
+            0
+          ],
+          "actual": [
+            0,
+            0
+          ],
+          "pass": true,
+          "ms": 0.0018,
+          "calls": 0
+        },
+        {
+          "kind": "new",
+          "inputs": [
+            7,
+            69,
+            13
+          ],
+          "expected": [
+            483,
+            6279
+          ],
+          "actual": [
+            483,
+            6279
+          ],
+          "pass": true,
+          "ms": 160.3161,
+          "calls": 2
+        },
+        {
+          "kind": "revisit",
+          "inputs": [
+            0,
+            28,
+            6
+          ],
+          "expected": [
+            0,
+            0
+          ],
+          "actual": [
+            0,
+            0
+          ],
+          "pass": true,
+          "ms": 0.0573,
+          "calls": 0
+        },
+        {
+          "kind": "upstream",
+          "inputs": [
+            1,
+            28,
+            6
+          ],
+          "expected": [
+            28,
+            168
+          ],
+          "actual": [
+            28,
+            168
+          ],
+          "pass": true,
+          "ms": 191.0549,
+          "calls": 2
+        },
+        {
+          "kind": "downstream",
+          "inputs": [
+            1,
+            28,
+            2
+          ],
+          "expected": [
+            28,
+            56
+          ],
+          "actual": [
+            28,
+            56
+          ],
+          "pass": true,
+          "ms": 91.8845,
+          "calls": 1
+        },
+        {
+          "kind": "both",
+          "inputs": [
+            1,
+            50,
+            10
+          ],
+          "expected": [
+            50,
+            500
+          ],
+          "actual": [
+            50,
+            500
+          ],
+          "pass": true,
+          "ms": 245.4107,
+          "calls": 2
+        },
+        {
+          "kind": "unchanged",
+          "inputs": [
+            1,
+            50,
+            10
+          ],
+          "expected": [
+            50,
+            500
+          ],
+          "actual": [
+            50,
+            500
+          ],
+          "pass": true,
+          "ms": 0.0006,
+          "calls": 0
+        },
+        {
+          "kind": "new",
+          "inputs": [
+            6,
+            54,
+            33
+          ],
+          "expected": [
+            324,
+            10692
+          ],
+          "actual": [
+            324,
+            10692
+          ],
+          "pass": true,
+          "ms": 285.5711,
+          "calls": 2
+        },
+        {
+          "kind": "revisit",
+          "inputs": [
+            2,
+            37,
+            5
+          ],
+          "expected": [
+            74,
+            370
+          ],
+          "actual": [
+            74,
+            370
+          ],
+          "pass": true,
+          "ms": 0.0686,
+          "calls": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "strategy": "separate",
+      "seed": 173204,
+      "setup_ms": 591.491,
+      "cold_reopen_ms": 193.726,
+      "prepare": {
+        "id": [
+          "6daaf6dcdf514c8e8ad766f1347033d7",
+          "d68b792a124e45ec99711358c2f4b02b"
+        ],
+        "actual": [
+          140,
+          980
+        ],
+        "calls": 4
+      },
+      "reopen": {
+        "actual": [
+          140,
+          980
+        ],
+        "calls": 0
+      },
+      "edits": [
+        {
+          "kind": "upstream",
+          "inputs": [
+            11,
+            28,
+            7
+          ],
+          "expected": [
+            308,
+            2156
+          ],
+          "actual": [
+            308,
+            2156
+          ],
+          "pass": true,
+          "ms": 557.0842,
+          "calls": 2
+        },
+        {
+          "kind": "downstream",
+          "inputs": [
+            11,
+            28,
+            23
+          ],
+          "expected": [
+            308,
+            7084
+          ],
+          "actual": [
+            308,
+            7084
+          ],
+          "pass": true,
+          "ms": 101.3437,
+          "calls": 1
+        },
+        {
+          "kind": "both",
+          "inputs": [
+            11,
+            5,
+            0
+          ],
+          "expected": [
+            55,
+            0
+          ],
+          "actual": [
+            55,
+            0
+          ],
+          "pass": true,
+          "ms": 225.8631,
+          "calls": 2
+        },
+        {
+          "kind": "unchanged",
+          "inputs": [
+            11,
+            5,
+            0
+          ],
+          "expected": [
+            55,
+            0
+          ],
+          "actual": [
+            55,
+            0
+          ],
+          "pass": true,
+          "ms": 0.0095,
+          "calls": 0
+        },
+        {
+          "kind": "new",
+          "inputs": [
+            2,
+            37,
+            5
+          ],
+          "expected": [
+            74,
+            370
+          ],
+          "actual": [
+            74,
+            370
+          ],
+          "pass": true,
+          "ms": 114.1626,
+          "calls": 2
+        },
+        {
+          "kind": "revisit",
+          "inputs": [
+            11,
+            28,
+            7
+          ],
+          "expected": [
+            308,
+            2156
+          ],
+          "actual": [
+            308,
+            2156
+          ],
+          "pass": true,
+          "ms": 1.1372,
+          "calls": 0
+        },
+        {
+          "kind": "upstream",
+          "inputs": [
+            0,
+            28,
+            7
+          ],
+          "expected": [
+            0,
+            0
+          ],
+          "actual": [
+            0,
+            0
+          ],
+          "pass": true,
+          "ms": 68.4037,
+          "calls": 2
+        },
+        {
+          "kind": "downstream",
+          "inputs": [
+            0,
+            28,
+            6
+          ],
+          "expected": [
+            0,
+            0
+          ],
+          "actual": [
+            0,
+            0
+          ],
+          "pass": true,
+          "ms": 113.2116,
+          "calls": 1
+        },
+        {
+          "kind": "both",
+          "inputs": [
+            0,
+            40,
+            1
+          ],
+          "expected": [
+            0,
+            0
+          ],
+          "actual": [
+            0,
+            0
+          ],
+          "pass": true,
+          "ms": 269.2789,
+          "calls": 2
+        },
+        {
+          "kind": "unchanged",
+          "inputs": [
+            0,
+            40,
+            1
+          ],
+          "expected": [
+            0,
+            0
+          ],
+          "actual": [
+            0,
+            0
+          ],
+          "pass": true,
+          "ms": 0.0094,
+          "calls": 0
+        },
+        {
+          "kind": "new",
+          "inputs": [
+            7,
+            69,
+            13
+          ],
+          "expected": [
+            483,
+            6279
+          ],
+          "actual": [
+            483,
+            6279
+          ],
+          "pass": true,
+          "ms": 87.998,
+          "calls": 2
+        },
+        {
+          "kind": "revisit",
+          "inputs": [
+            0,
+            28,
+            6
+          ],
+          "expected": [
+            0,
+            0
+          ],
+          "actual": [
+            0,
+            0
+          ],
+          "pass": true,
+          "ms": 1.1677,
+          "calls": 0
+        },
+        {
+          "kind": "upstream",
+          "inputs": [
+            1,
+            28,
+            6
+          ],
+          "expected": [
+            28,
+            168
+          ],
+          "actual": [
+            28,
+            168
+          ],
+          "pass": true,
+          "ms": 65.4759,
+          "calls": 2
+        },
+        {
+          "kind": "downstream",
+          "inputs": [
+            1,
+            28,
+            2
+          ],
+          "expected": [
+            28,
+            56
+          ],
+          "actual": [
+            28,
+            56
+          ],
+          "pass": true,
+          "ms": 40.59,
+          "calls": 1
+        },
+        {
+          "kind": "both",
+          "inputs": [
+            1,
+            50,
+            10
+          ],
+          "expected": [
+            50,
+            500
+          ],
+          "actual": [
+            50,
+            500
+          ],
+          "pass": true,
+          "ms": 197.1678,
+          "calls": 2
+        },
+        {
+          "kind": "unchanged",
+          "inputs": [
+            1,
+            50,
+            10
+          ],
+          "expected": [
+            50,
+            500
+          ],
+          "actual": [
+            50,
+            500
+          ],
+          "pass": true,
+          "ms": 0.0301,
+          "calls": 0
+        },
+        {
+          "kind": "new",
+          "inputs": [
+            6,
+            54,
+            33
+          ],
+          "expected": [
+            324,
+            10692
+          ],
+          "actual": [
+            324,
+            10692
+          ],
+          "pass": true,
+          "ms": 48.4117,
+          "calls": 2
+        },
+        {
+          "kind": "revisit",
+          "inputs": [
+            2,
+            37,
+            5
+          ],
+          "expected": [
+            74,
+            370
+          ],
+          "actual": [
+            74,
+            370
+          ],
+          "pass": true,
+          "ms": 1.1321,
+          "calls": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "strategy": "kern",
+      "seed": 173204,
+      "setup_ms": 155.681,
+      "cold_reopen_ms": 30.804,
+      "prepare": {
+        "id": "957c52ac3a4a452f8052a94807b151c8",
+        "actual": [
+          140,
+          980
+        ],
+        "calls": 4
+      },
+      "reopen": {
+        "actual": [
+          140,
+          980
+        ],
+        "calls": 0
+      },
+      "edits": [
+        {
+          "kind": "upstream",
+          "inputs": [
+            11,
+            28,
+            7
+          ],
+          "expected": [
+            308,
+            2156
+          ],
+          "actual": [
+            308,
+            2156
+          ],
+          "pass": true,
+          "ms": 23.5254,
+          "calls": 1
+        },
+        {
+          "kind": "downstream",
+          "inputs": [
+            11,
+            28,
+            23
+          ],
+          "expected": [
+            308,
+            7084
+          ],
+          "actual": [
+            308,
+            7084
+          ],
+          "pass": true,
+          "ms": 41.441,
+          "calls": 1
+        },
+        {
+          "kind": "both",
+          "inputs": [
+            11,
+            5,
+            0
+          ],
+          "expected": [
+            55,
+            0
+          ],
+          "actual": [
+            55,
+            0
+          ],
+          "pass": true,
+          "ms": 19.6819,
+          "calls": 1
+        },
+        {
+          "kind": "unchanged",
+          "inputs": [
+            11,
+            5,
+            0
+          ],
+          "expected": [
+            55,
+            0
+          ],
+          "actual": [
+            55,
+            0
+          ],
+          "pass": true,
+          "ms": 0.006,
+          "calls": 0
+        },
+        {
+          "kind": "new",
+          "inputs": [
+            2,
+            37,
+            5
+          ],
+          "expected": [
+            74,
+            370
+          ],
+          "actual": [
+            74,
+            370
+          ],
+          "pass": true,
+          "ms": 18.897,
+          "calls": 1
+        },
+        {
+          "kind": "revisit",
+          "inputs": [
+            11,
+            28,
+            7
+          ],
+          "expected": [
+            308,
+            2156
+          ],
+          "actual": [
+            308,
+            2156
+          ],
+          "pass": true,
+          "ms": 0.7183,
+          "calls": 0
+        },
+        {
+          "kind": "upstream",
+          "inputs": [
+            0,
+            28,
+            7
+          ],
+          "expected": [
+            0,
+            0
+          ],
+          "actual": [
+            0,
+            0
+          ],
+          "pass": true,
+          "ms": 41.3775,
+          "calls": 1
+        },
+        {
+          "kind": "downstream",
+          "inputs": [
+            0,
+            28,
+            6
+          ],
+          "expected": [
+            0,
+            0
+          ],
+          "actual": [
+            0,
+            0
+          ],
+          "pass": true,
+          "ms": 23.8407,
+          "calls": 1
+        },
+        {
+          "kind": "both",
+          "inputs": [
+            0,
+            40,
+            1
+          ],
+          "expected": [
+            0,
+            0
+          ],
+          "actual": [
+            0,
+            0
+          ],
+          "pass": true,
+          "ms": 336.7252,
+          "calls": 1
+        },
+        {
+          "kind": "unchanged",
+          "inputs": [
+            0,
+            40,
+            1
+          ],
+          "expected": [
+            0,
+            0
+          ],
+          "actual": [
+            0,
+            0
+          ],
+          "pass": true,
+          "ms": 0.0078,
+          "calls": 0
+        },
+        {
+          "kind": "new",
+          "inputs": [
+            7,
+            69,
+            13
+          ],
+          "expected": [
+            483,
+            6279
+          ],
+          "actual": [
+            483,
+            6279
+          ],
+          "pass": true,
+          "ms": 130.2569,
+          "calls": 1
+        },
+        {
+          "kind": "revisit",
+          "inputs": [
+            0,
+            28,
+            6
+          ],
+          "expected": [
+            0,
+            0
+          ],
+          "actual": [
+            0,
+            0
+          ],
+          "pass": true,
+          "ms": 1.5347,
+          "calls": 0
+        },
+        {
+          "kind": "upstream",
+          "inputs": [
+            1,
+            28,
+            6
+          ],
+          "expected": [
+            28,
+            168
+          ],
+          "actual": [
+            28,
+            168
+          ],
+          "pass": true,
+          "ms": 56.373,
+          "calls": 1
+        },
+        {
+          "kind": "downstream",
+          "inputs": [
+            1,
+            28,
+            2
+          ],
+          "expected": [
+            28,
+            56
+          ],
+          "actual": [
+            28,
+            56
+          ],
+          "pass": true,
+          "ms": 34.8643,
+          "calls": 1
+        },
+        {
+          "kind": "both",
+          "inputs": [
+            1,
+            50,
+            10
+          ],
+          "expected": [
+            50,
+            500
+          ],
+          "actual": [
+            50,
+            500
+          ],
+          "pass": true,
+          "ms": 31.0532,
+          "calls": 1
+        },
+        {
+          "kind": "unchanged",
+          "inputs": [
+            1,
+            50,
+            10
+          ],
+          "expected": [
+            50,
+            500
+          ],
+          "actual": [
+            50,
+            500
+          ],
+          "pass": true,
+          "ms": 0.0088,
+          "calls": 0
+        },
+        {
+          "kind": "new",
+          "inputs": [
+            6,
+            54,
+            33
+          ],
+          "expected": [
+            324,
+            10692
+          ],
+          "actual": [
+            324,
+            10692
+          ],
+          "pass": true,
+          "ms": 50.5922,
+          "calls": 1
+        },
+        {
+          "kind": "revisit",
+          "inputs": [
+            2,
+            37,
+            5
+          ],
+          "expected": [
+            74,
+            370
+          ],
+          "actual": [
+            74,
+            370
+          ],
+          "pass": true,
+          "ms": 2.1096,
+          "calls": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "strategy": "fused_workflow",
+      "seed": 173204,
+      "setup_ms": 55.626,
+      "cold_reopen_ms": 28.313,
+      "prepare": {
+        "id": 1,
+        "actual": [
+          140,
+          980
+        ],
+        "calls": 1
+      },
+      "reopen": {
+        "actual": [
+          140,
+          980
+        ],
+        "calls": 0
+      },
+      "edits": [
+        {
+          "kind": "upstream",
+          "inputs": [
+            11,
+            28,
+            7
+          ],
+          "expected": [
+            308,
+            2156
+          ],
+          "actual": [
+            308,
+            2156
+          ],
+          "pass": true,
+          "ms": 39.201,
+          "calls": 1
+        },
+        {
+          "kind": "downstream",
+          "inputs": [
+            11,
+            28,
+            23
+          ],
+          "expected": [
+            308,
+            7084
+          ],
+          "actual": [
+            308,
+            7084
+          ],
+          "pass": true,
+          "ms": 22.2087,
+          "calls": 1
+        },
+        {
+          "kind": "both",
+          "inputs": [
+            11,
+            5,
+            0
+          ],
+          "expected": [
+            55,
+            0
+          ],
+          "actual": [
+            55,
+            0
+          ],
+          "pass": true,
+          "ms": 29.2593,
+          "calls": 1
+        },
+        {
+          "kind": "unchanged",
+          "inputs": [
+            11,
+            5,
+            0
+          ],
+          "expected": [
+            55,
+            0
+          ],
+          "actual": [
+            55,
+            0
+          ],
+          "pass": true,
+          "ms": 0.0047,
+          "calls": 0
+        },
+        {
+          "kind": "new",
+          "inputs": [
+            2,
+            37,
+            5
+          ],
+          "expected": [
+            74,
+            370
+          ],
+          "actual": [
+            74,
+            370
+          ],
+          "pass": true,
+          "ms": 101.9631,
+          "calls": 1
+        },
+        {
+          "kind": "revisit",
+          "inputs": [
+            11,
+            28,
+            7
+          ],
+          "expected": [
+            308,
+            2156
+          ],
+          "actual": [
+            308,
+            2156
+          ],
+          "pass": true,
+          "ms": 0.0509,
+          "calls": 0
+        },
+        {
+          "kind": "upstream",
+          "inputs": [
+            0,
+            28,
+            7
+          ],
+          "expected": [
+            0,
+            0
+          ],
+          "actual": [
+            0,
+            0
+          ],
+          "pass": true,
+          "ms": 131.6447,
+          "calls": 1
+        },
+        {
+          "kind": "downstream",
+          "inputs": [
+            0,
+            28,
+            6
+          ],
+          "expected": [
+            0,
+            0
+          ],
+          "actual": [
+            0,
+            0
+          ],
+          "pass": true,
+          "ms": 120.2333,
+          "calls": 1
+        },
+        {
+          "kind": "both",
+          "inputs": [
+            0,
+            40,
+            1
+          ],
+          "expected": [
+            0,
+            0
+          ],
+          "actual": [
+            0,
+            0
+          ],
+          "pass": true,
+          "ms": 189.6878,
+          "calls": 1
+        },
+        {
+          "kind": "unchanged",
+          "inputs": [
+            0,
+            40,
+            1
+          ],
+          "expected": [
+            0,
+            0
+          ],
+          "actual": [
+            0,
+            0
+          ],
+          "pass": true,
+          "ms": 0.0063,
+          "calls": 0
+        },
+        {
+          "kind": "new",
+          "inputs": [
+            7,
+            69,
+            13
+          ],
+          "expected": [
+            483,
+            6279
+          ],
+          "actual": [
+            483,
+            6279
+          ],
+          "pass": true,
+          "ms": 165.9279,
+          "calls": 1
+        },
+        {
+          "kind": "revisit",
+          "inputs": [
+            0,
+            28,
+            6
+          ],
+          "expected": [
+            0,
+            0
+          ],
+          "actual": [
+            0,
+            0
+          ],
+          "pass": true,
+          "ms": 0.0539,
+          "calls": 0
+        },
+        {
+          "kind": "upstream",
+          "inputs": [
+            1,
+            28,
+            6
+          ],
+          "expected": [
+            28,
+            168
+          ],
+          "actual": [
+            28,
+            168
+          ],
+          "pass": true,
+          "ms": 152.3363,
+          "calls": 1
+        },
+        {
+          "kind": "downstream",
+          "inputs": [
+            1,
+            28,
+            2
+          ],
+          "expected": [
+            28,
+            56
+          ],
+          "actual": [
+            28,
+            56
+          ],
+          "pass": true,
+          "ms": 212.1539,
+          "calls": 1
+        },
+        {
+          "kind": "both",
+          "inputs": [
+            1,
+            50,
+            10
+          ],
+          "expected": [
+            50,
+            500
+          ],
+          "actual": [
+            50,
+            500
+          ],
+          "pass": true,
+          "ms": 103.4431,
+          "calls": 1
+        },
+        {
+          "kind": "unchanged",
+          "inputs": [
+            1,
+            50,
+            10
+          ],
+          "expected": [
+            50,
+            500
+          ],
+          "actual": [
+            50,
+            500
+          ],
+          "pass": true,
+          "ms": 0.0045,
+          "calls": 0
+        },
+        {
+          "kind": "new",
+          "inputs": [
+            6,
+            54,
+            33
+          ],
+          "expected": [
+            324,
+            10692
+          ],
+          "actual": [
+            324,
+            10692
+          ],
+          "pass": true,
+          "ms": 123.8931,
+          "calls": 1
+        },
+        {
+          "kind": "revisit",
+          "inputs": [
+            2,
+            37,
+            5
+          ],
+          "expected": [
+            74,
+            370
+          ],
+          "actual": [
+            74,
+            370
+          ],
+          "pass": true,
+          "ms": 0.056,
+          "calls": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "strategy": "workflow",
+      "seed": 173205,
+      "setup_ms": 629.647,
+      "cold_reopen_ms": 63.881,
+      "prepare": {
+        "id": 1,
+        "actual": [
+          140,
+          980
+        ],
+        "calls": 2
+      },
+      "reopen": {
+        "actual": [
+          140,
+          980
+        ],
+        "calls": 0
+      },
+      "edits": [
+        {
+          "kind": "upstream",
+          "inputs": [
+            8,
+            28,
+            7
+          ],
+          "expected": [
+            224,
+            1568
+          ],
+          "actual": [
+            224,
+            1568
+          ],
+          "pass": true,
+          "ms": 37.0572,
+          "calls": 2
+        },
+        {
+          "kind": "downstream",
+          "inputs": [
+            8,
+            28,
+            4
+          ],
+          "expected": [
+            224,
+            896
+          ],
+          "actual": [
+            224,
+            896
+          ],
+          "pass": true,
+          "ms": 18.2881,
+          "calls": 1
+        },
+        {
+          "kind": "both",
+          "inputs": [
+            8,
+            14,
+            24
+          ],
+          "expected": [
+            112,
+            2688
+          ],
+          "actual": [
+            112,
+            2688
+          ],
+          "pass": true,
+          "ms": 58.7978,
+          "calls": 2
+        },
+        {
+          "kind": "unchanged",
+          "inputs": [
+            8,
+            14,
+            24
+          ],
+          "expected": [
+            112,
+            2688
+          ],
+          "actual": [
+            112,
+            2688
+          ],
+          "pass": true,
+          "ms": 0.0007,
+          "calls": 0
+        },
+        {
+          "kind": "new",
+          "inputs": [
+            6,
+            56,
+            37
+          ],
+          "expected": [
+            336,
+            12432
+          ],
+          "actual": [
+            336,
+            12432
+          ],
+          "pass": true,
+          "ms": 37.7976,
+          "calls": 2
+        },
+        {
+          "kind": "revisit",
+          "inputs": [
+            8,
+            28,
+            4
+          ],
+          "expected": [
+            224,
+            896
+          ],
+          "actual": [
+            224,
+            896
+          ],
+          "pass": true,
+          "ms": 0.0534,
+          "calls": 0
+        },
+        {
+          "kind": "upstream",
+          "inputs": [
+            3,
+            28,
+            4
+          ],
+          "expected": [
+            84,
+            336
+          ],
+          "actual": [
+            84,
+            336
+          ],
+          "pass": true,
+          "ms": 66.8651,
+          "calls": 2
+        },
+        {
+          "kind": "downstream",
+          "inputs": [
+            3,
+            28,
+            18
+          ],
+          "expected": [
+            84,
+            1512
+          ],
+          "actual": [
+            84,
+            1512
+          ],
+          "pass": true,
+          "ms": 18.9164,
+          "calls": 1
+        },
+        {
+          "kind": "both",
+          "inputs": [
+            3,
+            4,
+            4
+          ],
+          "expected": [
+            12,
+            48
+          ],
+          "actual": [
+            12,
+            48
+          ],
+          "pass": true,
+          "ms": 55.6805,
+          "calls": 2
+        },
+        {
+          "kind": "unchanged",
+          "inputs": [
+            3,
+            4,
+            4
+          ],
+          "expected": [
+            12,
+            48
+          ],
+          "actual": [
+            12,
+            48
+          ],
+          "pass": true,
+          "ms": 0.0015,
+          "calls": 0
+        },
+        {
+          "kind": "new",
+          "inputs": [
+            14,
+            65,
+            23
+          ],
+          "expected": [
+            910,
+            20930
+          ],
+          "actual": [
+            910,
+            20930
+          ],
+          "pass": true,
+          "ms": 37.9872,
+          "calls": 2
+        },
+        {
+          "kind": "revisit",
+          "inputs": [
+            8,
+            14,
+            24
+          ],
+          "expected": [
+            112,
+            2688
+          ],
+          "actual": [
+            112,
+            2688
+          ],
+          "pass": true,
+          "ms": 0.0476,
+          "calls": 0
+        },
+        {
+          "kind": "upstream",
+          "inputs": [
+            12,
+            14,
+            24
+          ],
+          "expected": [
+            168,
+            4032
+          ],
+          "actual": [
+            168,
+            4032
+          ],
+          "pass": true,
+          "ms": 61.8224,
+          "calls": 2
+        },
+        {
+          "kind": "downstream",
+          "inputs": [
+            12,
+            14,
+            4
+          ],
+          "expected": [
+            168,
+            672
+          ],
+          "actual": [
+            168,
+            672
+          ],
+          "pass": true,
+          "ms": 85.1087,
+          "calls": 1
+        },
+        {
+          "kind": "both",
+          "inputs": [
+            12,
+            45,
+            13
+          ],
+          "expected": [
+            540,
+            7020
+          ],
+          "actual": [
+            540,
+            7020
+          ],
+          "pass": true,
+          "ms": 115.5447,
+          "calls": 2
+        },
+        {
+          "kind": "unchanged",
+          "inputs": [
+            12,
+            45,
+            13
+          ],
+          "expected": [
+            540,
+            7020
+          ],
+          "actual": [
+            540,
+            7020
+          ],
+          "pass": true,
+          "ms": 0.0007,
+          "calls": 0
+        },
+        {
+          "kind": "new",
+          "inputs": [
+            0,
+            77,
+            4
+          ],
+          "expected": [
+            0,
+            0
+          ],
+          "actual": [
+            0,
+            0
+          ],
+          "pass": true,
+          "ms": 38.2595,
+          "calls": 2
+        },
+        {
+          "kind": "revisit",
+          "inputs": [
+            8,
+            28,
+            4
+          ],
+          "expected": [
+            224,
+            896
+          ],
+          "actual": [
+            224,
+            896
+          ],
+          "pass": true,
+          "ms": 0.0481,
+          "calls": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "strategy": "separate",
+      "seed": 173205,
+      "setup_ms": 116.456,
+      "cold_reopen_ms": 82.35,
+      "prepare": {
+        "id": [
+          "18b5973c8d0b46af9660b241892b33e8",
+          "f2c8f43917d4432e804bc4486936157c"
+        ],
+        "actual": [
+          140,
+          980
+        ],
+        "calls": 4
+      },
+      "reopen": {
+        "actual": [
+          140,
+          980
+        ],
+        "calls": 0
+      },
+      "edits": [
+        {
+          "kind": "upstream",
+          "inputs": [
+            8,
+            28,
+            7
+          ],
+          "expected": [
+            224,
+            1568
+          ],
+          "actual": [
+            224,
+            1568
+          ],
+          "pass": true,
+          "ms": 102.5382,
+          "calls": 2
+        },
+        {
+          "kind": "downstream",
+          "inputs": [
+            8,
+            28,
+            4
+          ],
+          "expected": [
+            224,
+            896
+          ],
+          "actual": [
+            224,
+            896
+          ],
+          "pass": true,
+          "ms": 153.5873,
+          "calls": 1
+        },
+        {
+          "kind": "both",
+          "inputs": [
+            8,
+            14,
+            24
+          ],
+          "expected": [
+            112,
+            2688
+          ],
+          "actual": [
+            112,
+            2688
+          ],
+          "pass": true,
+          "ms": 199.7288,
+          "calls": 2
+        },
+        {
+          "kind": "unchanged",
+          "inputs": [
+            8,
+            14,
+            24
+          ],
+          "expected": [
+            112,
+            2688
+          ],
+          "actual": [
+            112,
+            2688
+          ],
+          "pass": true,
+          "ms": 0.0094,
+          "calls": 0
+        },
+        {
+          "kind": "new",
+          "inputs": [
+            6,
+            56,
+            37
+          ],
+          "expected": [
+            336,
+            12432
+          ],
+          "actual": [
+            336,
+            12432
+          ],
+          "pass": true,
+          "ms": 340.1483,
+          "calls": 2
+        },
+        {
+          "kind": "revisit",
+          "inputs": [
+            8,
+            28,
+            4
+          ],
+          "expected": [
+            224,
+            896
+          ],
+          "actual": [
+            224,
+            896
+          ],
+          "pass": true,
+          "ms": 10.1035,
+          "calls": 0
+        },
+        {
+          "kind": "upstream",
+          "inputs": [
+            3,
+            28,
+            4
+          ],
+          "expected": [
+            84,
+            336
+          ],
+          "actual": [
+            84,
+            336
+          ],
+          "pass": true,
+          "ms": 259.1498,
+          "calls": 2
+        },
+        {
+          "kind": "downstream",
+          "inputs": [
+            3,
+            28,
+            18
+          ],
+          "expected": [
+            84,
+            1512
+          ],
+          "actual": [
+            84,
+            1512
+          ],
+          "pass": true,
+          "ms": 100.3002,
+          "calls": 1
+        },
+        {
+          "kind": "both",
+          "inputs": [
+            3,
+            4,
+            4
+          ],
+          "expected": [
+            12,
+            48
+          ],
+          "actual": [
+            12,
+            48
+          ],
+          "pass": true,
+          "ms": 250.444,
+          "calls": 2
+        },
+        {
+          "kind": "unchanged",
+          "inputs": [
+            3,
+            4,
+            4
+          ],
+          "expected": [
+            12,
+            48
+          ],
+          "actual": [
+            12,
+            48
+          ],
+          "pass": true,
+          "ms": 0.0101,
+          "calls": 0
+        },
+        {
+          "kind": "new",
+          "inputs": [
+            14,
+            65,
+            23
+          ],
+          "expected": [
+            910,
+            20930
+          ],
+          "actual": [
+            910,
+            20930
+          ],
+          "pass": true,
+          "ms": 274.4479,
+          "calls": 2
+        },
+        {
+          "kind": "revisit",
+          "inputs": [
+            8,
+            14,
+            24
+          ],
+          "expected": [
+            112,
+            2688
+          ],
+          "actual": [
+            112,
+            2688
+          ],
+          "pass": true,
+          "ms": 1.1367,
+          "calls": 0
+        },
+        {
+          "kind": "upstream",
+          "inputs": [
+            12,
+            14,
+            24
+          ],
+          "expected": [
+            168,
+            4032
+          ],
+          "actual": [
+            168,
+            4032
+          ],
+          "pass": true,
+          "ms": 271.9087,
+          "calls": 2
+        },
+        {
+          "kind": "downstream",
+          "inputs": [
+            12,
+            14,
+            4
+          ],
+          "expected": [
+            168,
+            672
+          ],
+          "actual": [
+            168,
+            672
+          ],
+          "pass": true,
+          "ms": 71.3273,
+          "calls": 1
+        },
+        {
+          "kind": "both",
+          "inputs": [
+            12,
+            45,
+            13
+          ],
+          "expected": [
+            540,
+            7020
+          ],
+          "actual": [
+            540,
+            7020
+          ],
+          "pass": true,
+          "ms": 176.8543,
+          "calls": 2
+        },
+        {
+          "kind": "unchanged",
+          "inputs": [
+            12,
+            45,
+            13
+          ],
+          "expected": [
+            540,
+            7020
+          ],
+          "actual": [
+            540,
+            7020
+          ],
+          "pass": true,
+          "ms": 0.0096,
+          "calls": 0
+        },
+        {
+          "kind": "new",
+          "inputs": [
+            0,
+            77,
+            4
+          ],
+          "expected": [
+            0,
+            0
+          ],
+          "actual": [
+            0,
+            0
+          ],
+          "pass": true,
+          "ms": 171.5895,
+          "calls": 2
+        },
+        {
+          "kind": "revisit",
+          "inputs": [
+            8,
+            28,
+            4
+          ],
+          "expected": [
+            224,
+            896
+          ],
+          "actual": [
+            224,
+            896
+          ],
+          "pass": true,
+          "ms": 1.1368,
+          "calls": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "strategy": "fused_workflow",
+      "seed": 173205,
+      "setup_ms": 288.729,
+      "cold_reopen_ms": 263.927,
+      "prepare": {
+        "id": 1,
+        "actual": [
+          140,
+          980
+        ],
+        "calls": 1
+      },
+      "reopen": {
+        "actual": [
+          140,
+          980
+        ],
+        "calls": 0
+      },
+      "edits": [
+        {
+          "kind": "upstream",
+          "inputs": [
+            8,
+            28,
+            7
+          ],
+          "expected": [
+            224,
+            1568
+          ],
+          "actual": [
+            224,
+            1568
+          ],
+          "pass": true,
+          "ms": 44.5636,
+          "calls": 1
+        },
+        {
+          "kind": "downstream",
+          "inputs": [
+            8,
+            28,
+            4
+          ],
+          "expected": [
+            224,
+            896
+          ],
+          "actual": [
+            224,
+            896
+          ],
+          "pass": true,
+          "ms": 77.7328,
+          "calls": 1
+        },
+        {
+          "kind": "both",
+          "inputs": [
+            8,
+            14,
+            24
+          ],
+          "expected": [
+            112,
+            2688
+          ],
+          "actual": [
+            112,
+            2688
+          ],
+          "pass": true,
+          "ms": 170.4038,
+          "calls": 1
+        },
+        {
+          "kind": "unchanged",
+          "inputs": [
+            8,
+            14,
+            24
+          ],
+          "expected": [
+            112,
+            2688
+          ],
+          "actual": [
+            112,
+            2688
+          ],
+          "pass": true,
+          "ms": 0.0048,
+          "calls": 0
+        },
+        {
+          "kind": "new",
+          "inputs": [
+            6,
+            56,
+            37
+          ],
+          "expected": [
+            336,
+            12432
+          ],
+          "actual": [
+            336,
+            12432
+          ],
+          "pass": true,
+          "ms": 60.0784,
+          "calls": 1
+        },
+        {
+          "kind": "revisit",
+          "inputs": [
+            8,
+            28,
+            4
+          ],
+          "expected": [
+            224,
+            896
+          ],
+          "actual": [
+            224,
+            896
+          ],
+          "pass": true,
+          "ms": 0.049,
+          "calls": 0
+        },
+        {
+          "kind": "upstream",
+          "inputs": [
+            3,
+            28,
+            4
+          ],
+          "expected": [
+            84,
+            336
+          ],
+          "actual": [
+            84,
+            336
+          ],
+          "pass": true,
+          "ms": 115.196,
+          "calls": 1
+        },
+        {
+          "kind": "downstream",
+          "inputs": [
+            3,
+            28,
+            18
+          ],
+          "expected": [
+            84,
+            1512
+          ],
+          "actual": [
+            84,
+            1512
+          ],
+          "pass": true,
+          "ms": 136.3296,
+          "calls": 1
+        },
+        {
+          "kind": "both",
+          "inputs": [
+            3,
+            4,
+            4
+          ],
+          "expected": [
+            12,
+            48
+          ],
+          "actual": [
+            12,
+            48
+          ],
+          "pass": true,
+          "ms": 109.6513,
+          "calls": 1
+        },
+        {
+          "kind": "unchanged",
+          "inputs": [
+            3,
+            4,
+            4
+          ],
+          "expected": [
+            12,
+            48
+          ],
+          "actual": [
+            12,
+            48
+          ],
+          "pass": true,
+          "ms": 0.0055,
+          "calls": 0
+        },
+        {
+          "kind": "new",
+          "inputs": [
+            14,
+            65,
+            23
+          ],
+          "expected": [
+            910,
+            20930
+          ],
+          "actual": [
+            910,
+            20930
+          ],
+          "pass": true,
+          "ms": 120.5229,
+          "calls": 1
+        },
+        {
+          "kind": "revisit",
+          "inputs": [
+            8,
+            14,
+            24
+          ],
+          "expected": [
+            112,
+            2688
+          ],
+          "actual": [
+            112,
+            2688
+          ],
+          "pass": true,
+          "ms": 0.0515,
+          "calls": 0
+        },
+        {
+          "kind": "upstream",
+          "inputs": [
+            12,
+            14,
+            24
+          ],
+          "expected": [
+            168,
+            4032
+          ],
+          "actual": [
+            168,
+            4032
+          ],
+          "pass": true,
+          "ms": 146.0366,
+          "calls": 1
+        },
+        {
+          "kind": "downstream",
+          "inputs": [
+            12,
+            14,
+            4
+          ],
+          "expected": [
+            168,
+            672
+          ],
+          "actual": [
+            168,
+            672
+          ],
+          "pass": true,
+          "ms": 145.8235,
+          "calls": 1
+        },
+        {
+          "kind": "both",
+          "inputs": [
+            12,
+            45,
+            13
+          ],
+          "expected": [
+            540,
+            7020
+          ],
+          "actual": [
+            540,
+            7020
+          ],
+          "pass": true,
+          "ms": 261.2346,
+          "calls": 1
+        },
+        {
+          "kind": "unchanged",
+          "inputs": [
+            12,
+            45,
+            13
+          ],
+          "expected": [
+            540,
+            7020
+          ],
+          "actual": [
+            540,
+            7020
+          ],
+          "pass": true,
+          "ms": 0.0049,
+          "calls": 0
+        },
+        {
+          "kind": "new",
+          "inputs": [
+            0,
+            77,
+            4
+          ],
+          "expected": [
+            0,
+            0
+          ],
+          "actual": [
+            0,
+            0
+          ],
+          "pass": true,
+          "ms": 136.2923,
+          "calls": 1
+        },
+        {
+          "kind": "revisit",
+          "inputs": [
+            8,
+            28,
+            4
+          ],
+          "expected": [
+            224,
+            896
+          ],
+          "actual": [
+            224,
+            896
+          ],
+          "pass": true,
+          "ms": 0.1459,
+          "calls": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "strategy": "kern",
+      "seed": 173205,
+      "setup_ms": 957.525,
+      "cold_reopen_ms": 187.583,
+      "prepare": {
+        "id": "8a75ee32d7574a7ca7950f6628dfaf40",
+        "actual": [
+          140,
+          980
+        ],
+        "calls": 4
+      },
+      "reopen": {
+        "actual": [
+          140,
+          980
+        ],
+        "calls": 0
+      },
+      "edits": [
+        {
+          "kind": "upstream",
+          "inputs": [
+            8,
+            28,
+            7
+          ],
+          "expected": [
+            224,
+            1568
+          ],
+          "actual": [
+            224,
+            1568
+          ],
+          "pass": true,
+          "ms": 154.2795,
+          "calls": 1
+        },
+        {
+          "kind": "downstream",
+          "inputs": [
+            8,
+            28,
+            4
+          ],
+          "expected": [
+            224,
+            896
+          ],
+          "actual": [
+            224,
+            896
+          ],
+          "pass": true,
+          "ms": 136.2409,
+          "calls": 1
+        },
+        {
+          "kind": "both",
+          "inputs": [
+            8,
+            14,
+            24
+          ],
+          "expected": [
+            112,
+            2688
+          ],
+          "actual": [
+            112,
+            2688
+          ],
+          "pass": true,
+          "ms": 36.7598,
+          "calls": 1
+        },
+        {
+          "kind": "unchanged",
+          "inputs": [
+            8,
+            14,
+            24
+          ],
+          "expected": [
+            112,
+            2688
+          ],
+          "actual": [
+            112,
+            2688
+          ],
+          "pass": true,
+          "ms": 0.0059,
+          "calls": 0
+        },
+        {
+          "kind": "new",
+          "inputs": [
+            6,
+            56,
+            37
+          ],
+          "expected": [
+            336,
+            12432
+          ],
+          "actual": [
+            336,
+            12432
+          ],
+          "pass": true,
+          "ms": 35.4068,
+          "calls": 1
+        },
+        {
+          "kind": "revisit",
+          "inputs": [
+            8,
+            28,
+            4
+          ],
+          "expected": [
+            224,
+            896
+          ],
+          "actual": [
+            224,
+            896
+          ],
+          "pass": true,
+          "ms": 1.1104,
+          "calls": 0
+        },
+        {
+          "kind": "upstream",
+          "inputs": [
+            3,
+            28,
+            4
+          ],
+          "expected": [
+            84,
+            336
+          ],
+          "actual": [
+            84,
+            336
+          ],
+          "pass": true,
+          "ms": 44.4533,
+          "calls": 1
+        },
+        {
+          "kind": "downstream",
+          "inputs": [
+            3,
+            28,
+            18
+          ],
+          "expected": [
+            84,
+            1512
+          ],
+          "actual": [
+            84,
+            1512
+          ],
+          "pass": true,
+          "ms": 31.507,
+          "calls": 1
+        },
+        {
+          "kind": "both",
+          "inputs": [
+            3,
+            4,
+            4
+          ],
+          "expected": [
+            12,
+            48
+          ],
+          "actual": [
+            12,
+            48
+          ],
+          "pass": true,
+          "ms": 115.4392,
+          "calls": 1
+        },
+        {
+          "kind": "unchanged",
+          "inputs": [
+            3,
+            4,
+            4
+          ],
+          "expected": [
+            12,
+            48
+          ],
+          "actual": [
+            12,
+            48
+          ],
+          "pass": true,
+          "ms": 0.0097,
+          "calls": 0
+        },
+        {
+          "kind": "new",
+          "inputs": [
+            14,
+            65,
+            23
+          ],
+          "expected": [
+            910,
+            20930
+          ],
+          "actual": [
+            910,
+            20930
+          ],
+          "pass": true,
+          "ms": 178.3951,
+          "calls": 1
+        },
+        {
+          "kind": "revisit",
+          "inputs": [
+            8,
+            14,
+            24
+          ],
+          "expected": [
+            112,
+            2688
+          ],
+          "actual": [
+            112,
+            2688
+          ],
+          "pass": true,
+          "ms": 1.0401,
+          "calls": 0
+        },
+        {
+          "kind": "upstream",
+          "inputs": [
+            12,
+            14,
+            24
+          ],
+          "expected": [
+            168,
+            4032
+          ],
+          "actual": [
+            168,
+            4032
+          ],
+          "pass": true,
+          "ms": 172.6326,
+          "calls": 1
+        },
+        {
+          "kind": "downstream",
+          "inputs": [
+            12,
+            14,
+            4
+          ],
+          "expected": [
+            168,
+            672
+          ],
+          "actual": [
+            168,
+            672
+          ],
+          "pass": true,
+          "ms": 99.1082,
+          "calls": 1
+        },
+        {
+          "kind": "both",
+          "inputs": [
+            12,
+            45,
+            13
+          ],
+          "expected": [
+            540,
+            7020
+          ],
+          "actual": [
+            540,
+            7020
+          ],
+          "pass": true,
+          "ms": 62.9363,
+          "calls": 1
+        },
+        {
+          "kind": "unchanged",
+          "inputs": [
+            12,
+            45,
+            13
+          ],
+          "expected": [
+            540,
+            7020
+          ],
+          "actual": [
+            540,
+            7020
+          ],
+          "pass": true,
+          "ms": 0.0076,
+          "calls": 0
+        },
+        {
+          "kind": "new",
+          "inputs": [
+            0,
+            77,
+            4
+          ],
+          "expected": [
+            0,
+            0
+          ],
+          "actual": [
+            0,
+            0
+          ],
+          "pass": true,
+          "ms": 153.3482,
+          "calls": 1
+        },
+        {
+          "kind": "revisit",
+          "inputs": [
+            8,
+            28,
+            4
+          ],
+          "expected": [
+            224,
+            896
+          ],
+          "actual": [
+            224,
+            896
+          ],
+          "pass": true,
+          "ms": 0.8385,
+          "calls": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "strategy": "kern",
+      "seed": 173206,
+      "setup_ms": 433.506,
+      "cold_reopen_ms": 50.708,
+      "prepare": {
+        "id": "a5b7e4b10e7542a48b3d10df25c66bf4",
+        "actual": [
+          140,
+          980
+        ],
+        "calls": 4
+      },
+      "reopen": {
+        "actual": [
+          140,
+          980
+        ],
+        "calls": 0
+      },
+      "edits": [
+        {
+          "kind": "upstream",
+          "inputs": [
+            3,
+            28,
+            7
+          ],
+          "expected": [
+            84,
+            588
+          ],
+          "actual": [
+            84,
+            588
+          ],
+          "pass": true,
+          "ms": 117.832,
+          "calls": 1
+        },
+        {
+          "kind": "downstream",
+          "inputs": [
+            3,
+            28,
+            11
+          ],
+          "expected": [
+            84,
+            924
+          ],
+          "actual": [
+            84,
+            924
+          ],
+          "pass": true,
+          "ms": 129.5455,
+          "calls": 1
+        },
+        {
+          "kind": "both",
+          "inputs": [
+            3,
+            26,
+            14
+          ],
+          "expected": [
+            78,
+            1092
+          ],
+          "actual": [
+            78,
+            1092
+          ],
+          "pass": true,
+          "ms": 61.4475,
+          "calls": 1
+        },
+        {
+          "kind": "unchanged",
+          "inputs": [
+            3,
+            26,
+            14
+          ],
+          "expected": [
+            78,
+            1092
+          ],
+          "actual": [
+            78,
+            1092
+          ],
+          "pass": true,
+          "ms": 0.0087,
+          "calls": 0
+        },
+        {
+          "kind": "new",
+          "inputs": [
+            10,
+            33,
+            15
+          ],
+          "expected": [
+            330,
+            4950
+          ],
+          "actual": [
+            330,
+            4950
+          ],
+          "pass": true,
+          "ms": 84.4738,
+          "calls": 1
+        },
+        {
+          "kind": "revisit",
+          "inputs": [
+            10,
+            33,
+            15
+          ],
+          "expected": [
+            330,
+            4950
+          ],
+          "actual": [
+            330,
+            4950
+          ],
+          "pass": true,
+          "ms": 0.0071,
+          "calls": 0
+        },
+        {
+          "kind": "upstream",
+          "inputs": [
+            4,
+            33,
+            15
+          ],
+          "expected": [
+            132,
+            1980
+          ],
+          "actual": [
+            132,
+            1980
+          ],
+          "pass": true,
+          "ms": 127.4821,
+          "calls": 1
+        },
+        {
+          "kind": "downstream",
+          "inputs": [
+            4,
+            33,
+            5
+          ],
+          "expected": [
+            132,
+            660
+          ],
+          "actual": [
+            132,
+            660
+          ],
+          "pass": true,
+          "ms": 60.6085,
+          "calls": 1
+        },
+        {
+          "kind": "both",
+          "inputs": [
+            4,
+            4,
+            14
+          ],
+          "expected": [
+            16,
+            224
+          ],
+          "actual": [
+            16,
+            224
+          ],
+          "pass": true,
+          "ms": 163.7349,
+          "calls": 1
+        },
+        {
+          "kind": "unchanged",
+          "inputs": [
+            4,
+            4,
+            14
+          ],
+          "expected": [
+            16,
+            224
+          ],
+          "actual": [
+            16,
+            224
+          ],
+          "pass": true,
+          "ms": 0.0065,
+          "calls": 0
+        },
+        {
+          "kind": "new",
+          "inputs": [
+            10,
+            31,
+            13
+          ],
+          "expected": [
+            310,
+            4030
+          ],
+          "actual": [
+            310,
+            4030
+          ],
+          "pass": true,
+          "ms": 66.5415,
+          "calls": 1
+        },
+        {
+          "kind": "revisit",
+          "inputs": [
+            4,
+            4,
+            14
+          ],
+          "expected": [
+            16,
+            224
+          ],
+          "actual": [
+            16,
+            224
+          ],
+          "pass": true,
+          "ms": 1.2512,
+          "calls": 0
+        },
+        {
+          "kind": "upstream",
+          "inputs": [
+            13,
+            4,
+            14
+          ],
+          "expected": [
+            52,
+            728
+          ],
+          "actual": [
+            52,
+            728
+          ],
+          "pass": true,
+          "ms": 140.8991,
+          "calls": 1
+        },
+        {
+          "kind": "downstream",
+          "inputs": [
+            13,
+            4,
+            21
+          ],
+          "expected": [
+            52,
+            1092
+          ],
+          "actual": [
+            52,
+            1092
+          ],
+          "pass": true,
+          "ms": 381.789,
+          "calls": 1
+        },
+        {
+          "kind": "both",
+          "inputs": [
+            13,
+            60,
+            19
+          ],
+          "expected": [
+            780,
+            14820
+          ],
+          "actual": [
+            780,
+            14820
+          ],
+          "pass": true,
+          "ms": 214.0963,
+          "calls": 1
+        },
+        {
+          "kind": "unchanged",
+          "inputs": [
+            13,
+            60,
+            19
+          ],
+          "expected": [
+            780,
+            14820
+          ],
+          "actual": [
+            780,
+            14820
+          ],
+          "pass": true,
+          "ms": 0.1995,
+          "calls": 0
+        },
+        {
+          "kind": "new",
+          "inputs": [
+            7,
+            74,
+            12
+          ],
+          "expected": [
+            518,
+            6216
+          ],
+          "actual": [
+            518,
+            6216
+          ],
+          "pass": true,
+          "ms": 254.8457,
+          "calls": 1
+        },
+        {
+          "kind": "revisit",
+          "inputs": [
+            3,
+            28,
+            7
+          ],
+          "expected": [
+            84,
+            588
+          ],
+          "actual": [
+            84,
+            588
+          ],
+          "pass": true,
+          "ms": 8.7041,
+          "calls": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "strategy": "fused_workflow",
+      "seed": 173206,
+      "setup_ms": 142.092,
+      "cold_reopen_ms": 41.666,
+      "prepare": {
+        "id": 1,
+        "actual": [
+          140,
+          980
+        ],
+        "calls": 1
+      },
+      "reopen": {
+        "actual": [
+          140,
+          980
+        ],
+        "calls": 0
+      },
+      "edits": [
+        {
+          "kind": "upstream",
+          "inputs": [
+            3,
+            28,
+            7
+          ],
+          "expected": [
+            84,
+            588
+          ],
+          "actual": [
+            84,
+            588
+          ],
+          "pass": true,
+          "ms": 63.8654,
+          "calls": 1
+        },
+        {
+          "kind": "downstream",
+          "inputs": [
+            3,
+            28,
+            11
+          ],
+          "expected": [
+            84,
+            924
+          ],
+          "actual": [
+            84,
+            924
+          ],
+          "pass": true,
+          "ms": 38.635,
+          "calls": 1
+        },
+        {
+          "kind": "both",
+          "inputs": [
+            3,
+            26,
+            14
+          ],
+          "expected": [
+            78,
+            1092
+          ],
+          "actual": [
+            78,
+            1092
+          ],
+          "pass": true,
+          "ms": 49.5043,
+          "calls": 1
+        },
+        {
+          "kind": "unchanged",
+          "inputs": [
+            3,
+            26,
+            14
+          ],
+          "expected": [
+            78,
+            1092
+          ],
+          "actual": [
+            78,
+            1092
+          ],
+          "pass": true,
+          "ms": 0.0041,
+          "calls": 0
+        },
+        {
+          "kind": "new",
+          "inputs": [
+            10,
+            33,
+            15
+          ],
+          "expected": [
+            330,
+            4950
+          ],
+          "actual": [
+            330,
+            4950
+          ],
+          "pass": true,
+          "ms": 30.8683,
+          "calls": 1
+        },
+        {
+          "kind": "revisit",
+          "inputs": [
+            10,
+            33,
+            15
+          ],
+          "expected": [
+            330,
+            4950
+          ],
+          "actual": [
+            330,
+            4950
+          ],
+          "pass": true,
+          "ms": 0.0047,
+          "calls": 0
+        },
+        {
+          "kind": "upstream",
+          "inputs": [
+            4,
+            33,
+            15
+          ],
+          "expected": [
+            132,
+            1980
+          ],
+          "actual": [
+            132,
+            1980
+          ],
+          "pass": true,
+          "ms": 27.4445,
+          "calls": 1
+        },
+        {
+          "kind": "downstream",
+          "inputs": [
+            4,
+            33,
+            5
+          ],
+          "expected": [
+            132,
+            660
+          ],
+          "actual": [
+            132,
+            660
+          ],
+          "pass": true,
+          "ms": 45.9604,
+          "calls": 1
+        },
+        {
+          "kind": "both",
+          "inputs": [
+            4,
+            4,
+            14
+          ],
+          "expected": [
+            16,
+            224
+          ],
+          "actual": [
+            16,
+            224
+          ],
+          "pass": true,
+          "ms": 31.6761,
+          "calls": 1
+        },
+        {
+          "kind": "unchanged",
+          "inputs": [
+            4,
+            4,
+            14
+          ],
+          "expected": [
+            16,
+            224
+          ],
+          "actual": [
+            16,
+            224
+          ],
+          "pass": true,
+          "ms": 0.0039,
+          "calls": 0
+        },
+        {
+          "kind": "new",
+          "inputs": [
+            10,
+            31,
+            13
+          ],
+          "expected": [
+            310,
+            4030
+          ],
+          "actual": [
+            310,
+            4030
+          ],
+          "pass": true,
+          "ms": 24.5086,
+          "calls": 1
+        },
+        {
+          "kind": "revisit",
+          "inputs": [
+            4,
+            4,
+            14
+          ],
+          "expected": [
+            16,
+            224
+          ],
+          "actual": [
+            16,
+            224
+          ],
+          "pass": true,
+          "ms": 0.0483,
+          "calls": 0
+        },
+        {
+          "kind": "upstream",
+          "inputs": [
+            13,
+            4,
+            14
+          ],
+          "expected": [
+            52,
+            728
+          ],
+          "actual": [
+            52,
+            728
+          ],
+          "pass": true,
+          "ms": 52.0824,
+          "calls": 1
+        },
+        {
+          "kind": "downstream",
+          "inputs": [
+            13,
+            4,
+            21
+          ],
+          "expected": [
+            52,
+            1092
+          ],
+          "actual": [
+            52,
+            1092
+          ],
+          "pass": true,
+          "ms": 23.9022,
+          "calls": 1
+        },
+        {
+          "kind": "both",
+          "inputs": [
+            13,
+            60,
+            19
+          ],
+          "expected": [
+            780,
+            14820
+          ],
+          "actual": [
+            780,
+            14820
+          ],
+          "pass": true,
+          "ms": 51.5904,
+          "calls": 1
+        },
+        {
+          "kind": "unchanged",
+          "inputs": [
+            13,
+            60,
+            19
+          ],
+          "expected": [
+            780,
+            14820
+          ],
+          "actual": [
+            780,
+            14820
+          ],
+          "pass": true,
+          "ms": 0.0038,
+          "calls": 0
+        },
+        {
+          "kind": "new",
+          "inputs": [
+            7,
+            74,
+            12
+          ],
+          "expected": [
+            518,
+            6216
+          ],
+          "actual": [
+            518,
+            6216
+          ],
+          "pass": true,
+          "ms": 19.781,
+          "calls": 1
+        },
+        {
+          "kind": "revisit",
+          "inputs": [
+            3,
+            28,
+            7
+          ],
+          "expected": [
+            84,
+            588
+          ],
+          "actual": [
+            84,
+            588
+          ],
+          "pass": true,
+          "ms": 0.0476,
+          "calls": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "strategy": "separate",
+      "seed": 173206,
+      "setup_ms": 195.456,
+      "cold_reopen_ms": 34.079,
+      "prepare": {
+        "id": [
+          "9000458f493d44debc245bf0fe476003",
+          "354c69b64e1845ffbb6084a59cc89a7d"
+        ],
+        "actual": [
+          140,
+          980
+        ],
+        "calls": 4
+      },
+      "reopen": {
+        "actual": [
+          140,
+          980
+        ],
+        "calls": 0
+      },
+      "edits": [
+        {
+          "kind": "upstream",
+          "inputs": [
+            3,
+            28,
+            7
+          ],
+          "expected": [
+            84,
+            588
+          ],
+          "actual": [
+            84,
+            588
+          ],
+          "pass": true,
+          "ms": 62.6333,
+          "calls": 2
+        },
+        {
+          "kind": "downstream",
+          "inputs": [
+            3,
+            28,
+            11
+          ],
+          "expected": [
+            84,
+            924
+          ],
+          "actual": [
+            84,
+            924
+          ],
+          "pass": true,
+          "ms": 20.6916,
+          "calls": 1
+        },
+        {
+          "kind": "both",
+          "inputs": [
+            3,
+            26,
+            14
+          ],
+          "expected": [
+            78,
+            1092
+          ],
+          "actual": [
+            78,
+            1092
+          ],
+          "pass": true,
+          "ms": 65.1237,
+          "calls": 2
+        },
+        {
+          "kind": "unchanged",
+          "inputs": [
+            3,
+            26,
+            14
+          ],
+          "expected": [
+            78,
+            1092
+          ],
+          "actual": [
+            78,
+            1092
+          ],
+          "pass": true,
+          "ms": 0.0096,
+          "calls": 0
+        },
+        {
+          "kind": "new",
+          "inputs": [
+            10,
+            33,
+            15
+          ],
+          "expected": [
+            330,
+            4950
+          ],
+          "actual": [
+            330,
+            4950
+          ],
+          "pass": true,
+          "ms": 89.0046,
+          "calls": 2
+        },
+        {
+          "kind": "revisit",
+          "inputs": [
+            10,
+            33,
+            15
+          ],
+          "expected": [
+            330,
+            4950
+          ],
+          "actual": [
+            330,
+            4950
+          ],
+          "pass": true,
+          "ms": 0.0325,
+          "calls": 0
+        },
+        {
+          "kind": "upstream",
+          "inputs": [
+            4,
+            33,
+            15
+          ],
+          "expected": [
+            132,
+            1980
+          ],
+          "actual": [
+            132,
+            1980
+          ],
+          "pass": true,
+          "ms": 61.0041,
+          "calls": 2
+        },
+        {
+          "kind": "downstream",
+          "inputs": [
+            4,
+            33,
+            5
+          ],
+          "expected": [
+            132,
+            660
+          ],
+          "actual": [
+            132,
+            660
+          ],
+          "pass": true,
+          "ms": 111.6599,
+          "calls": 1
+        },
+        {
+          "kind": "both",
+          "inputs": [
+            4,
+            4,
+            14
+          ],
+          "expected": [
+            16,
+            224
+          ],
+          "actual": [
+            16,
+            224
+          ],
+          "pass": true,
+          "ms": 90.2829,
+          "calls": 2
+        },
+        {
+          "kind": "unchanged",
+          "inputs": [
+            4,
+            4,
+            14
+          ],
+          "expected": [
+            16,
+            224
+          ],
+          "actual": [
+            16,
+            224
+          ],
+          "pass": true,
+          "ms": 0.0079,
+          "calls": 0
+        },
+        {
+          "kind": "new",
+          "inputs": [
+            10,
+            31,
+            13
+          ],
+          "expected": [
+            310,
+            4030
+          ],
+          "actual": [
+            310,
+            4030
+          ],
+          "pass": true,
+          "ms": 187.549,
+          "calls": 2
+        },
+        {
+          "kind": "revisit",
+          "inputs": [
+            4,
+            4,
+            14
+          ],
+          "expected": [
+            16,
+            224
+          ],
+          "actual": [
+            16,
+            224
+          ],
+          "pass": true,
+          "ms": 1.6452,
+          "calls": 0
+        },
+        {
+          "kind": "upstream",
+          "inputs": [
+            13,
+            4,
+            14
+          ],
+          "expected": [
+            52,
+            728
+          ],
+          "actual": [
+            52,
+            728
+          ],
+          "pass": true,
+          "ms": 68.7321,
+          "calls": 2
+        },
+        {
+          "kind": "downstream",
+          "inputs": [
+            13,
+            4,
+            21
+          ],
+          "expected": [
+            52,
+            1092
+          ],
+          "actual": [
+            52,
+            1092
+          ],
+          "pass": true,
+          "ms": 23.3853,
+          "calls": 1
+        },
+        {
+          "kind": "both",
+          "inputs": [
+            13,
+            60,
+            19
+          ],
+          "expected": [
+            780,
+            14820
+          ],
+          "actual": [
+            780,
+            14820
+          ],
+          "pass": true,
+          "ms": 46.5725,
+          "calls": 2
+        },
+        {
+          "kind": "unchanged",
+          "inputs": [
+            13,
+            60,
+            19
+          ],
+          "expected": [
+            780,
+            14820
+          ],
+          "actual": [
+            780,
+            14820
+          ],
+          "pass": true,
+          "ms": 0.0134,
+          "calls": 0
+        },
+        {
+          "kind": "new",
+          "inputs": [
+            7,
+            74,
+            12
+          ],
+          "expected": [
+            518,
+            6216
+          ],
+          "actual": [
+            518,
+            6216
+          ],
+          "pass": true,
+          "ms": 57.2969,
+          "calls": 2
+        },
+        {
+          "kind": "revisit",
+          "inputs": [
+            3,
+            28,
+            7
+          ],
+          "expected": [
+            84,
+            588
+          ],
+          "actual": [
+            84,
+            588
+          ],
+          "pass": true,
+          "ms": 1.6385,
+          "calls": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "strategy": "workflow",
+      "seed": 173206,
+      "setup_ms": 96.003,
+      "cold_reopen_ms": 343.485,
+      "prepare": {
+        "id": 1,
+        "actual": [
+          140,
+          980
+        ],
+        "calls": 2
+      },
+      "reopen": {
+        "actual": [
+          140,
+          980
+        ],
+        "calls": 0
+      },
+      "edits": [
+        {
+          "kind": "upstream",
+          "inputs": [
+            3,
+            28,
+            7
+          ],
+          "expected": [
+            84,
+            588
+          ],
+          "actual": [
+            84,
+            588
+          ],
+          "pass": true,
+          "ms": 140.0767,
+          "calls": 2
+        },
+        {
+          "kind": "downstream",
+          "inputs": [
+            3,
+            28,
+            11
+          ],
+          "expected": [
+            84,
+            924
+          ],
+          "actual": [
+            84,
+            924
+          ],
+          "pass": true,
+          "ms": 82.933,
+          "calls": 1
+        },
+        {
+          "kind": "both",
+          "inputs": [
+            3,
+            26,
+            14
+          ],
+          "expected": [
+            78,
+            1092
+          ],
+          "actual": [
+            78,
+            1092
+          ],
+          "pass": true,
+          "ms": 43.354,
+          "calls": 2
+        },
+        {
+          "kind": "unchanged",
+          "inputs": [
+            3,
+            26,
+            14
+          ],
+          "expected": [
+            78,
+            1092
+          ],
+          "actual": [
+            78,
+            1092
+          ],
+          "pass": true,
+          "ms": 0.0016,
+          "calls": 0
+        },
+        {
+          "kind": "new",
+          "inputs": [
+            10,
+            33,
+            15
+          ],
+          "expected": [
+            330,
+            4950
+          ],
+          "actual": [
+            330,
+            4950
+          ],
+          "pass": true,
+          "ms": 49.1073,
+          "calls": 2
+        },
+        {
+          "kind": "revisit",
+          "inputs": [
+            10,
+            33,
+            15
+          ],
+          "expected": [
+            330,
+            4950
+          ],
+          "actual": [
+            330,
+            4950
+          ],
+          "pass": true,
+          "ms": 0.0018,
+          "calls": 0
+        },
+        {
+          "kind": "upstream",
+          "inputs": [
+            4,
+            33,
+            15
+          ],
+          "expected": [
+            132,
+            1980
+          ],
+          "actual": [
+            132,
+            1980
+          ],
+          "pass": true,
+          "ms": 47.6003,
+          "calls": 2
+        },
+        {
+          "kind": "downstream",
+          "inputs": [
+            4,
+            33,
+            5
+          ],
+          "expected": [
+            132,
+            660
+          ],
+          "actual": [
+            132,
+            660
+          ],
+          "pass": true,
+          "ms": 17.5277,
+          "calls": 1
+        },
+        {
+          "kind": "both",
+          "inputs": [
+            4,
+            4,
+            14
+          ],
+          "expected": [
+            16,
+            224
+          ],
+          "actual": [
+            16,
+            224
+          ],
+          "pass": true,
+          "ms": 74.0489,
+          "calls": 2
+        },
+        {
+          "kind": "unchanged",
+          "inputs": [
+            4,
+            4,
+            14
+          ],
+          "expected": [
+            16,
+            224
+          ],
+          "actual": [
+            16,
+            224
+          ],
+          "pass": true,
+          "ms": 0.0007,
+          "calls": 0
+        },
+        {
+          "kind": "new",
+          "inputs": [
+            10,
+            31,
+            13
+          ],
+          "expected": [
+            310,
+            4030
+          ],
+          "actual": [
+            310,
+            4030
+          ],
+          "pass": true,
+          "ms": 98.0798,
+          "calls": 2
+        },
+        {
+          "kind": "revisit",
+          "inputs": [
+            4,
+            4,
+            14
+          ],
+          "expected": [
+            16,
+            224
+          ],
+          "actual": [
+            16,
+            224
+          ],
+          "pass": true,
+          "ms": 0.072,
+          "calls": 0
+        },
+        {
+          "kind": "upstream",
+          "inputs": [
+            13,
+            4,
+            14
+          ],
+          "expected": [
+            52,
+            728
+          ],
+          "actual": [
+            52,
+            728
+          ],
+          "pass": true,
+          "ms": 128.6903,
+          "calls": 2
+        },
+        {
+          "kind": "downstream",
+          "inputs": [
+            13,
+            4,
+            21
+          ],
+          "expected": [
+            52,
+            1092
+          ],
+          "actual": [
+            52,
+            1092
+          ],
+          "pass": true,
+          "ms": 67.721,
+          "calls": 1
+        },
+        {
+          "kind": "both",
+          "inputs": [
+            13,
+            60,
+            19
+          ],
+          "expected": [
+            780,
+            14820
+          ],
+          "actual": [
+            780,
+            14820
+          ],
+          "pass": true,
+          "ms": 51.9924,
+          "calls": 2
+        },
+        {
+          "kind": "unchanged",
+          "inputs": [
+            13,
+            60,
+            19
+          ],
+          "expected": [
+            780,
+            14820
+          ],
+          "actual": [
+            780,
+            14820
+          ],
+          "pass": true,
+          "ms": 0.0007,
+          "calls": 0
+        },
+        {
+          "kind": "new",
+          "inputs": [
+            7,
+            74,
+            12
+          ],
+          "expected": [
+            518,
+            6216
+          ],
+          "actual": [
+            518,
+            6216
+          ],
+          "pass": true,
+          "ms": 71.9237,
+          "calls": 2
+        },
+        {
+          "kind": "revisit",
+          "inputs": [
+            3,
+            28,
+            7
+          ],
+          "expected": [
+            84,
+            588
+          ],
+          "actual": [
+            84,
+            588
+          ],
+          "pass": true,
+          "ms": 0.0564,
+          "calls": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "strategy": "kern",
+      "seed": 173207,
+      "setup_ms": 160.721,
+      "cold_reopen_ms": 41.45,
+      "prepare": {
+        "id": "7a1cd4596b7641eabd146a0ead7ac6b9",
+        "actual": [
+          140,
+          980
+        ],
+        "calls": 4
+      },
+      "reopen": {
+        "actual": [
+          140,
+          980
+        ],
+        "calls": 0
+      },
+      "edits": [
+        {
+          "kind": "upstream",
+          "inputs": [
+            6,
+            28,
+            7
+          ],
+          "expected": [
+            168,
+            1176
+          ],
+          "actual": [
+            168,
+            1176
+          ],
+          "pass": true,
+          "ms": 124.5737,
+          "calls": 1
+        },
+        {
+          "kind": "downstream",
+          "inputs": [
+            6,
+            28,
+            5
+          ],
+          "expected": [
+            168,
+            840
+          ],
+          "actual": [
+            168,
+            840
+          ],
+          "pass": true,
+          "ms": 136.5283,
+          "calls": 1
+        },
+        {
+          "kind": "both",
+          "inputs": [
+            6,
+            74,
+            17
+          ],
+          "expected": [
+            444,
+            7548
+          ],
+          "actual": [
+            444,
+            7548
+          ],
+          "pass": true,
+          "ms": 147.1194,
+          "calls": 1
+        },
+        {
+          "kind": "unchanged",
+          "inputs": [
+            6,
+            74,
+            17
+          ],
+          "expected": [
+            444,
+            7548
+          ],
+          "actual": [
+            444,
+            7548
+          ],
+          "pass": true,
+          "ms": 0.0068,
+          "calls": 0
+        },
+        {
+          "kind": "new",
+          "inputs": [
+            3,
+            54,
+            29
+          ],
+          "expected": [
+            162,
+            4698
+          ],
+          "actual": [
+            162,
+            4698
+          ],
+          "pass": true,
+          "ms": 24.0772,
+          "calls": 1
+        },
+        {
+          "kind": "revisit",
+          "inputs": [
+            3,
+            54,
+            29
+          ],
+          "expected": [
+            162,
+            4698
+          ],
+          "actual": [
+            162,
+            4698
+          ],
+          "pass": true,
+          "ms": 0.0057,
+          "calls": 0
+        },
+        {
+          "kind": "upstream",
+          "inputs": [
+            4,
+            54,
+            29
+          ],
+          "expected": [
+            216,
+            6264
+          ],
+          "actual": [
+            216,
+            6264
+          ],
+          "pass": true,
+          "ms": 22.2615,
+          "calls": 1
+        },
+        {
+          "kind": "downstream",
+          "inputs": [
+            4,
+            54,
+            17
+          ],
+          "expected": [
+            216,
+            3672
+          ],
+          "actual": [
+            216,
+            3672
+          ],
+          "pass": true,
+          "ms": 39.2105,
+          "calls": 1
+        },
+        {
+          "kind": "both",
+          "inputs": [
+            4,
+            43,
+            12
+          ],
+          "expected": [
+            172,
+            2064
+          ],
+          "actual": [
+            172,
+            2064
+          ],
+          "pass": true,
+          "ms": 19.9769,
+          "calls": 1
+        },
+        {
+          "kind": "unchanged",
+          "inputs": [
+            4,
+            43,
+            12
+          ],
+          "expected": [
+            172,
+            2064
+          ],
+          "actual": [
+            172,
+            2064
+          ],
+          "pass": true,
+          "ms": 0.0057,
+          "calls": 0
+        },
+        {
+          "kind": "new",
+          "inputs": [
+            3,
+            47,
+            1
+          ],
+          "expected": [
+            141,
+            141
+          ],
+          "actual": [
+            141,
+            141
+          ],
+          "pass": true,
+          "ms": 19.5203,
+          "calls": 1
+        },
+        {
+          "kind": "revisit",
+          "inputs": [
+            4,
+            43,
+            12
+          ],
+          "expected": [
+            172,
+            2064
+          ],
+          "actual": [
+            172,
+            2064
+          ],
+          "pass": true,
+          "ms": 0.6504,
+          "calls": 0
+        },
+        {
+          "kind": "upstream",
+          "inputs": [
+            9,
+            43,
+            12
+          ],
+          "expected": [
+            387,
+            4644
+          ],
+          "actual": [
+            387,
+            4644
+          ],
+          "pass": true,
+          "ms": 18.7609,
+          "calls": 1
+        },
+        {
+          "kind": "downstream",
+          "inputs": [
+            9,
+            43,
+            29
+          ],
+          "expected": [
+            387,
+            11223
+          ],
+          "actual": [
+            387,
+            11223
+          ],
+          "pass": true,
+          "ms": 23.0843,
+          "calls": 1
+        },
+        {
+          "kind": "both",
+          "inputs": [
+            9,
+            64,
+            20
+          ],
+          "expected": [
+            576,
+            11520
+          ],
+          "actual": [
+            576,
+            11520
+          ],
+          "pass": true,
+          "ms": 34.4114,
+          "calls": 1
+        },
+        {
+          "kind": "unchanged",
+          "inputs": [
+            9,
+            64,
+            20
+          ],
+          "expected": [
+            576,
+            11520
+          ],
+          "actual": [
+            576,
+            11520
+          ],
+          "pass": true,
+          "ms": 0.0055,
+          "calls": 0
+        },
+        {
+          "kind": "new",
+          "inputs": [
+            7,
+            32,
+            32
+          ],
+          "expected": [
+            224,
+            7168
+          ],
+          "actual": [
+            224,
+            7168
+          ],
+          "pass": true,
+          "ms": 32.2507,
+          "calls": 1
+        },
+        {
+          "kind": "revisit",
+          "inputs": [
+            4,
+            54,
+            29
+          ],
+          "expected": [
+            216,
+            6264
+          ],
+          "actual": [
+            216,
+            6264
+          ],
+          "pass": true,
+          "ms": 1.6832,
+          "calls": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "strategy": "workflow",
+      "seed": 173207,
+      "setup_ms": 490.911,
+      "cold_reopen_ms": 51.841,
+      "prepare": {
+        "id": 1,
+        "actual": [
+          140,
+          980
+        ],
+        "calls": 2
+      },
+      "reopen": {
+        "actual": [
+          140,
+          980
+        ],
+        "calls": 0
+      },
+      "edits": [
+        {
+          "kind": "upstream",
+          "inputs": [
+            6,
+            28,
+            7
+          ],
+          "expected": [
+            168,
+            1176
+          ],
+          "actual": [
+            168,
+            1176
+          ],
+          "pass": true,
+          "ms": 75.4659,
+          "calls": 2
+        },
+        {
+          "kind": "downstream",
+          "inputs": [
+            6,
+            28,
+            5
+          ],
+          "expected": [
+            168,
+            840
+          ],
+          "actual": [
+            168,
+            840
+          ],
+          "pass": true,
+          "ms": 31.2261,
+          "calls": 1
+        },
+        {
+          "kind": "both",
+          "inputs": [
+            6,
+            74,
+            17
+          ],
+          "expected": [
+            444,
+            7548
+          ],
+          "actual": [
+            444,
+            7548
+          ],
+          "pass": true,
+          "ms": 129.5113,
+          "calls": 2
+        },
+        {
+          "kind": "unchanged",
+          "inputs": [
+            6,
+            74,
+            17
+          ],
+          "expected": [
+            444,
+            7548
+          ],
+          "actual": [
+            444,
+            7548
+          ],
+          "pass": true,
+          "ms": 0.0016,
+          "calls": 0
+        },
+        {
+          "kind": "new",
+          "inputs": [
+            3,
+            54,
+            29
+          ],
+          "expected": [
+            162,
+            4698
+          ],
+          "actual": [
+            162,
+            4698
+          ],
+          "pass": true,
+          "ms": 93.6483,
+          "calls": 2
+        },
+        {
+          "kind": "revisit",
+          "inputs": [
+            3,
+            54,
+            29
+          ],
+          "expected": [
+            162,
+            4698
+          ],
+          "actual": [
+            162,
+            4698
+          ],
+          "pass": true,
+          "ms": 0.0012,
+          "calls": 0
+        },
+        {
+          "kind": "upstream",
+          "inputs": [
+            4,
+            54,
+            29
+          ],
+          "expected": [
+            216,
+            6264
+          ],
+          "actual": [
+            216,
+            6264
+          ],
+          "pass": true,
+          "ms": 76.7793,
+          "calls": 2
+        },
+        {
+          "kind": "downstream",
+          "inputs": [
+            4,
+            54,
+            17
+          ],
+          "expected": [
+            216,
+            3672
+          ],
+          "actual": [
+            216,
+            3672
+          ],
+          "pass": true,
+          "ms": 30.7475,
+          "calls": 1
+        },
+        {
+          "kind": "both",
+          "inputs": [
+            4,
+            43,
+            12
+          ],
+          "expected": [
+            172,
+            2064
+          ],
+          "actual": [
+            172,
+            2064
+          ],
+          "pass": true,
+          "ms": 86.5316,
+          "calls": 2
+        },
+        {
+          "kind": "unchanged",
+          "inputs": [
+            4,
+            43,
+            12
+          ],
+          "expected": [
+            172,
+            2064
+          ],
+          "actual": [
+            172,
+            2064
+          ],
+          "pass": true,
+          "ms": 0.0008,
+          "calls": 0
+        },
+        {
+          "kind": "new",
+          "inputs": [
+            3,
+            47,
+            1
+          ],
+          "expected": [
+            141,
+            141
+          ],
+          "actual": [
+            141,
+            141
+          ],
+          "pass": true,
+          "ms": 199.5052,
+          "calls": 2
+        },
+        {
+          "kind": "revisit",
+          "inputs": [
+            4,
+            43,
+            12
+          ],
+          "expected": [
+            172,
+            2064
+          ],
+          "actual": [
+            172,
+            2064
+          ],
+          "pass": true,
+          "ms": 0.1174,
+          "calls": 0
+        },
+        {
+          "kind": "upstream",
+          "inputs": [
+            9,
+            43,
+            12
+          ],
+          "expected": [
+            387,
+            4644
+          ],
+          "actual": [
+            387,
+            4644
+          ],
+          "pass": true,
+          "ms": 234.0474,
+          "calls": 2
+        },
+        {
+          "kind": "downstream",
+          "inputs": [
+            9,
+            43,
+            29
+          ],
+          "expected": [
+            387,
+            11223
+          ],
+          "actual": [
+            387,
+            11223
+          ],
+          "pass": true,
+          "ms": 77.3031,
+          "calls": 1
+        },
+        {
+          "kind": "both",
+          "inputs": [
+            9,
+            64,
+            20
+          ],
+          "expected": [
+            576,
+            11520
+          ],
+          "actual": [
+            576,
+            11520
+          ],
+          "pass": true,
+          "ms": 92.3895,
+          "calls": 2
+        },
+        {
+          "kind": "unchanged",
+          "inputs": [
+            9,
+            64,
+            20
+          ],
+          "expected": [
+            576,
+            11520
+          ],
+          "actual": [
+            576,
+            11520
+          ],
+          "pass": true,
+          "ms": 0.0009,
+          "calls": 0
+        },
+        {
+          "kind": "new",
+          "inputs": [
+            7,
+            32,
+            32
+          ],
+          "expected": [
+            224,
+            7168
+          ],
+          "actual": [
+            224,
+            7168
+          ],
+          "pass": true,
+          "ms": 148.9424,
+          "calls": 2
+        },
+        {
+          "kind": "revisit",
+          "inputs": [
+            4,
+            54,
+            29
+          ],
+          "expected": [
+            216,
+            6264
+          ],
+          "actual": [
+            216,
+            6264
+          ],
+          "pass": true,
+          "ms": 0.0655,
+          "calls": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "strategy": "separate",
+      "seed": 173207,
+      "setup_ms": 192.348,
+      "cold_reopen_ms": 34.738,
+      "prepare": {
+        "id": [
+          "de0e67c49e4d4c6da8019ba5368a32b7",
+          "1ba0a4cb337f48e590ca58310b540f07"
+        ],
+        "actual": [
+          140,
+          980
+        ],
+        "calls": 4
+      },
+      "reopen": {
+        "actual": [
+          140,
+          980
+        ],
+        "calls": 0
+      },
+      "edits": [
+        {
+          "kind": "upstream",
+          "inputs": [
+            6,
+            28,
+            7
+          ],
+          "expected": [
+            168,
+            1176
+          ],
+          "actual": [
+            168,
+            1176
+          ],
+          "pass": true,
+          "ms": 41.6721,
+          "calls": 2
+        },
+        {
+          "kind": "downstream",
+          "inputs": [
+            6,
+            28,
+            5
+          ],
+          "expected": [
+            168,
+            840
+          ],
+          "actual": [
+            168,
+            840
+          ],
+          "pass": true,
+          "ms": 20.1035,
+          "calls": 1
+        },
+        {
+          "kind": "both",
+          "inputs": [
+            6,
+            74,
+            17
+          ],
+          "expected": [
+            444,
+            7548
+          ],
+          "actual": [
+            444,
+            7548
+          ],
+          "pass": true,
+          "ms": 189.3257,
+          "calls": 2
+        },
+        {
+          "kind": "unchanged",
+          "inputs": [
+            6,
+            74,
+            17
+          ],
+          "expected": [
+            444,
+            7548
+          ],
+          "actual": [
+            444,
+            7548
+          ],
+          "pass": true,
+          "ms": 0.0468,
+          "calls": 0
+        },
+        {
+          "kind": "new",
+          "inputs": [
+            3,
+            54,
+            29
+          ],
+          "expected": [
+            162,
+            4698
+          ],
+          "actual": [
+            162,
+            4698
+          ],
+          "pass": true,
+          "ms": 248.9095,
+          "calls": 2
+        },
+        {
+          "kind": "revisit",
+          "inputs": [
+            3,
+            54,
+            29
+          ],
+          "expected": [
+            162,
+            4698
+          ],
+          "actual": [
+            162,
+            4698
+          ],
+          "pass": true,
+          "ms": 0.0109,
+          "calls": 0
+        },
+        {
+          "kind": "upstream",
+          "inputs": [
+            4,
+            54,
+            29
+          ],
+          "expected": [
+            216,
+            6264
+          ],
+          "actual": [
+            216,
+            6264
+          ],
+          "pass": true,
+          "ms": 96.0255,
+          "calls": 2
+        },
+        {
+          "kind": "downstream",
+          "inputs": [
+            4,
+            54,
+            17
+          ],
+          "expected": [
+            216,
+            3672
+          ],
+          "actual": [
+            216,
+            3672
+          ],
+          "pass": true,
+          "ms": 54.8233,
+          "calls": 1
+        },
+        {
+          "kind": "both",
+          "inputs": [
+            4,
+            43,
+            12
+          ],
+          "expected": [
+            172,
+            2064
+          ],
+          "actual": [
+            172,
+            2064
+          ],
+          "pass": true,
+          "ms": 94.8259,
+          "calls": 2
+        },
+        {
+          "kind": "unchanged",
+          "inputs": [
+            4,
+            43,
+            12
+          ],
+          "expected": [
+            172,
+            2064
+          ],
+          "actual": [
+            172,
+            2064
+          ],
+          "pass": true,
+          "ms": 0.0105,
+          "calls": 0
+        },
+        {
+          "kind": "new",
+          "inputs": [
+            3,
+            47,
+            1
+          ],
+          "expected": [
+            141,
+            141
+          ],
+          "actual": [
+            141,
+            141
+          ],
+          "pass": true,
+          "ms": 217.0523,
+          "calls": 2
+        },
+        {
+          "kind": "revisit",
+          "inputs": [
+            4,
+            43,
+            12
+          ],
+          "expected": [
+            172,
+            2064
+          ],
+          "actual": [
+            172,
+            2064
+          ],
+          "pass": true,
+          "ms": 1.0941,
+          "calls": 0
+        },
+        {
+          "kind": "upstream",
+          "inputs": [
+            9,
+            43,
+            12
+          ],
+          "expected": [
+            387,
+            4644
+          ],
+          "actual": [
+            387,
+            4644
+          ],
+          "pass": true,
+          "ms": 167.4012,
+          "calls": 2
+        },
+        {
+          "kind": "downstream",
+          "inputs": [
+            9,
+            43,
+            29
+          ],
+          "expected": [
+            387,
+            11223
+          ],
+          "actual": [
+            387,
+            11223
+          ],
+          "pass": true,
+          "ms": 135.5795,
+          "calls": 1
+        },
+        {
+          "kind": "both",
+          "inputs": [
+            9,
+            64,
+            20
+          ],
+          "expected": [
+            576,
+            11520
+          ],
+          "actual": [
+            576,
+            11520
+          ],
+          "pass": true,
+          "ms": 214.2431,
+          "calls": 2
+        },
+        {
+          "kind": "unchanged",
+          "inputs": [
+            9,
+            64,
+            20
+          ],
+          "expected": [
+            576,
+            11520
+          ],
+          "actual": [
+            576,
+            11520
+          ],
+          "pass": true,
+          "ms": 0.0112,
+          "calls": 0
+        },
+        {
+          "kind": "new",
+          "inputs": [
+            7,
+            32,
+            32
+          ],
+          "expected": [
+            224,
+            7168
+          ],
+          "actual": [
+            224,
+            7168
+          ],
+          "pass": true,
+          "ms": 155.8972,
+          "calls": 2
+        },
+        {
+          "kind": "revisit",
+          "inputs": [
+            4,
+            54,
+            29
+          ],
+          "expected": [
+            216,
+            6264
+          ],
+          "actual": [
+            216,
+            6264
+          ],
+          "pass": true,
+          "ms": 1.1988,
+          "calls": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "strategy": "fused_workflow",
+      "seed": 173207,
+      "setup_ms": 154.814,
+      "cold_reopen_ms": 171.317,
+      "prepare": {
+        "id": 1,
+        "actual": [
+          140,
+          980
+        ],
+        "calls": 1
+      },
+      "reopen": {
+        "actual": [
+          140,
+          980
+        ],
+        "calls": 0
+      },
+      "edits": [
+        {
+          "kind": "upstream",
+          "inputs": [
+            6,
+            28,
+            7
+          ],
+          "expected": [
+            168,
+            1176
+          ],
+          "actual": [
+            168,
+            1176
+          ],
+          "pass": true,
+          "ms": 116.7723,
+          "calls": 1
+        },
+        {
+          "kind": "downstream",
+          "inputs": [
+            6,
+            28,
+            5
+          ],
+          "expected": [
+            168,
+            840
+          ],
+          "actual": [
+            168,
+            840
+          ],
+          "pass": true,
+          "ms": 61.8777,
+          "calls": 1
+        },
+        {
+          "kind": "both",
+          "inputs": [
+            6,
+            74,
+            17
+          ],
+          "expected": [
+            444,
+            7548
+          ],
+          "actual": [
+            444,
+            7548
+          ],
+          "pass": true,
+          "ms": 98.9643,
+          "calls": 1
+        },
+        {
+          "kind": "unchanged",
+          "inputs": [
+            6,
+            74,
+            17
+          ],
+          "expected": [
+            444,
+            7548
+          ],
+          "actual": [
+            444,
+            7548
+          ],
+          "pass": true,
+          "ms": 0.0045,
+          "calls": 0
+        },
+        {
+          "kind": "new",
+          "inputs": [
+            3,
+            54,
+            29
+          ],
+          "expected": [
+            162,
+            4698
+          ],
+          "actual": [
+            162,
+            4698
+          ],
+          "pass": true,
+          "ms": 23.7076,
+          "calls": 1
+        },
+        {
+          "kind": "revisit",
+          "inputs": [
+            3,
+            54,
+            29
+          ],
+          "expected": [
+            162,
+            4698
+          ],
+          "actual": [
+            162,
+            4698
+          ],
+          "pass": true,
+          "ms": 0.0071,
+          "calls": 0
+        },
+        {
+          "kind": "upstream",
+          "inputs": [
+            4,
+            54,
+            29
+          ],
+          "expected": [
+            216,
+            6264
+          ],
+          "actual": [
+            216,
+            6264
+          ],
+          "pass": true,
+          "ms": 121.5997,
+          "calls": 1
+        },
+        {
+          "kind": "downstream",
+          "inputs": [
+            4,
+            54,
+            17
+          ],
+          "expected": [
+            216,
+            3672
+          ],
+          "actual": [
+            216,
+            3672
+          ],
+          "pass": true,
+          "ms": 48.7132,
+          "calls": 1
+        },
+        {
+          "kind": "both",
+          "inputs": [
+            4,
+            43,
+            12
+          ],
+          "expected": [
+            172,
+            2064
+          ],
+          "actual": [
+            172,
+            2064
+          ],
+          "pass": true,
+          "ms": 23.3289,
+          "calls": 1
+        },
+        {
+          "kind": "unchanged",
+          "inputs": [
+            4,
+            43,
+            12
+          ],
+          "expected": [
+            172,
+            2064
+          ],
+          "actual": [
+            172,
+            2064
+          ],
+          "pass": true,
+          "ms": 0.0035,
+          "calls": 0
+        },
+        {
+          "kind": "new",
+          "inputs": [
+            3,
+            47,
+            1
+          ],
+          "expected": [
+            141,
+            141
+          ],
+          "actual": [
+            141,
+            141
+          ],
+          "pass": true,
+          "ms": 23.7816,
+          "calls": 1
+        },
+        {
+          "kind": "revisit",
+          "inputs": [
+            4,
+            43,
+            12
+          ],
+          "expected": [
+            172,
+            2064
+          ],
+          "actual": [
+            172,
+            2064
+          ],
+          "pass": true,
+          "ms": 0.0431,
+          "calls": 0
+        },
+        {
+          "kind": "upstream",
+          "inputs": [
+            9,
+            43,
+            12
+          ],
+          "expected": [
+            387,
+            4644
+          ],
+          "actual": [
+            387,
+            4644
+          ],
+          "pass": true,
+          "ms": 23.9001,
+          "calls": 1
+        },
+        {
+          "kind": "downstream",
+          "inputs": [
+            9,
+            43,
+            29
+          ],
+          "expected": [
+            387,
+            11223
+          ],
+          "actual": [
+            387,
+            11223
+          ],
+          "pass": true,
+          "ms": 42.964,
+          "calls": 1
+        },
+        {
+          "kind": "both",
+          "inputs": [
+            9,
+            64,
+            20
+          ],
+          "expected": [
+            576,
+            11520
+          ],
+          "actual": [
+            576,
+            11520
+          ],
+          "pass": true,
+          "ms": 23.5735,
+          "calls": 1
+        },
+        {
+          "kind": "unchanged",
+          "inputs": [
+            9,
+            64,
+            20
+          ],
+          "expected": [
+            576,
+            11520
+          ],
+          "actual": [
+            576,
+            11520
+          ],
+          "pass": true,
+          "ms": 0.0034,
+          "calls": 0
+        },
+        {
+          "kind": "new",
+          "inputs": [
+            7,
+            32,
+            32
+          ],
+          "expected": [
+            224,
+            7168
+          ],
+          "actual": [
+            224,
+            7168
+          ],
+          "pass": true,
+          "ms": 23.4262,
+          "calls": 1
+        },
+        {
+          "kind": "revisit",
+          "inputs": [
+            4,
+            54,
+            29
+          ],
+          "expected": [
+            216,
+            6264
+          ],
+          "actual": [
+            216,
+            6264
+          ],
+          "pass": true,
+          "ms": 0.0485,
+          "calls": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "strategy": "workflow",
+      "seed": 173208,
+      "setup_ms": 122.484,
+      "cold_reopen_ms": 37.288,
+      "prepare": {
+        "id": 1,
+        "actual": [
+          140,
+          980
+        ],
+        "calls": 2
+      },
+      "reopen": {
+        "actual": [
+          140,
+          980
+        ],
+        "calls": 0
+      },
+      "edits": [
+        {
+          "kind": "upstream",
+          "inputs": [
+            8,
+            28,
+            7
+          ],
+          "expected": [
+            224,
+            1568
+          ],
+          "actual": [
+            224,
+            1568
+          ],
+          "pass": true,
+          "ms": 68.5442,
+          "calls": 2
+        },
+        {
+          "kind": "downstream",
+          "inputs": [
+            8,
+            28,
+            1
+          ],
+          "expected": [
+            224,
+            224
+          ],
+          "actual": [
+            224,
+            224
+          ],
+          "pass": true,
+          "ms": 25.1409,
+          "calls": 1
+        },
+        {
+          "kind": "both",
+          "inputs": [
+            8,
+            4,
+            9
+          ],
+          "expected": [
+            32,
+            288
+          ],
+          "actual": [
+            32,
+            288
+          ],
+          "pass": true,
+          "ms": 112.8016,
+          "calls": 2
+        },
+        {
+          "kind": "unchanged",
+          "inputs": [
+            8,
+            4,
+            9
+          ],
+          "expected": [
+            32,
+            288
+          ],
+          "actual": [
+            32,
+            288
+          ],
+          "pass": true,
+          "ms": 0.0015,
+          "calls": 0
+        },
+        {
+          "kind": "new",
+          "inputs": [
+            4,
+            36,
+            14
+          ],
+          "expected": [
+            144,
+            2016
+          ],
+          "actual": [
+            144,
+            2016
+          ],
+          "pass": true,
+          "ms": 249.4073,
+          "calls": 2
+        },
+        {
+          "kind": "revisit",
+          "inputs": [
+            8,
+            28,
+            7
+          ],
+          "expected": [
+            224,
+            1568
+          ],
+          "actual": [
+            224,
+            1568
+          ],
+          "pass": true,
+          "ms": 0.2645,
+          "calls": 0
+        },
+        {
+          "kind": "upstream",
+          "inputs": [
+            9,
+            28,
+            7
+          ],
+          "expected": [
+            252,
+            1764
+          ],
+          "actual": [
+            252,
+            1764
+          ],
+          "pass": true,
+          "ms": 148.921,
+          "calls": 2
+        },
+        {
+          "kind": "downstream",
+          "inputs": [
+            9,
+            28,
+            12
+          ],
+          "expected": [
+            252,
+            3024
+          ],
+          "actual": [
+            252,
+            3024
+          ],
+          "pass": true,
+          "ms": 18.3166,
+          "calls": 1
+        },
+        {
+          "kind": "both",
+          "inputs": [
+            9,
+            55,
+            34
+          ],
+          "expected": [
+            495,
+            16830
+          ],
+          "actual": [
+            495,
+            16830
+          ],
+          "pass": true,
+          "ms": 37.8216,
+          "calls": 2
+        },
+        {
+          "kind": "unchanged",
+          "inputs": [
+            9,
+            55,
+            34
+          ],
+          "expected": [
+            495,
+            16830
+          ],
+          "actual": [
+            495,
+            16830
+          ],
+          "pass": true,
+          "ms": 0.0016,
+          "calls": 0
+        },
+        {
+          "kind": "new",
+          "inputs": [
+            0,
+            48,
+            35
+          ],
+          "expected": [
+            0,
+            0
+          ],
+          "actual": [
+            0,
+            0
+          ],
+          "pass": true,
+          "ms": 39.1511,
+          "calls": 2
+        },
+        {
+          "kind": "revisit",
+          "inputs": [
+            4,
+            36,
+            14
+          ],
+          "expected": [
+            144,
+            2016
+          ],
+          "actual": [
+            144,
+            2016
+          ],
+          "pass": true,
+          "ms": 0.0623,
+          "calls": 0
+        },
+        {
+          "kind": "upstream",
+          "inputs": [
+            14,
+            36,
+            14
+          ],
+          "expected": [
+            504,
+            7056
+          ],
+          "actual": [
+            504,
+            7056
+          ],
+          "pass": true,
+          "ms": 42.4401,
+          "calls": 2
+        },
+        {
+          "kind": "downstream",
+          "inputs": [
+            14,
+            36,
+            15
+          ],
+          "expected": [
+            504,
+            7560
+          ],
+          "actual": [
+            504,
+            7560
+          ],
+          "pass": true,
+          "ms": 22.1937,
+          "calls": 1
+        },
+        {
+          "kind": "both",
+          "inputs": [
+            14,
+            78,
+            31
+          ],
+          "expected": [
+            1092,
+            33852
+          ],
+          "actual": [
+            1092,
+            33852
+          ],
+          "pass": true,
+          "ms": 56.1284,
+          "calls": 2
+        },
+        {
+          "kind": "unchanged",
+          "inputs": [
+            14,
+            78,
+            31
+          ],
+          "expected": [
+            1092,
+            33852
+          ],
+          "actual": [
+            1092,
+            33852
+          ],
+          "pass": true,
+          "ms": 0.0011,
+          "calls": 0
+        },
+        {
+          "kind": "new",
+          "inputs": [
+            9,
+            28,
+            22
+          ],
+          "expected": [
+            252,
+            5544
+          ],
+          "actual": [
+            252,
+            5544
+          ],
+          "pass": true,
+          "ms": 59.8362,
+          "calls": 1
+        },
+        {
+          "kind": "revisit",
+          "inputs": [
+            4,
+            36,
+            14
+          ],
+          "expected": [
+            144,
+            2016
+          ],
+          "actual": [
+            144,
+            2016
+          ],
+          "pass": true,
+          "ms": 0.0515,
+          "calls": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "strategy": "fused_workflow",
+      "seed": 173208,
+      "setup_ms": 144.789,
+      "cold_reopen_ms": 43.499,
+      "prepare": {
+        "id": 1,
+        "actual": [
+          140,
+          980
+        ],
+        "calls": 1
+      },
+      "reopen": {
+        "actual": [
+          140,
+          980
+        ],
+        "calls": 0
+      },
+      "edits": [
+        {
+          "kind": "upstream",
+          "inputs": [
+            8,
+            28,
+            7
+          ],
+          "expected": [
+            224,
+            1568
+          ],
+          "actual": [
+            224,
+            1568
+          ],
+          "pass": true,
+          "ms": 49.8052,
+          "calls": 1
+        },
+        {
+          "kind": "downstream",
+          "inputs": [
+            8,
+            28,
+            1
+          ],
+          "expected": [
+            224,
+            224
+          ],
+          "actual": [
+            224,
+            224
+          ],
+          "pass": true,
+          "ms": 19.9597,
+          "calls": 1
+        },
+        {
+          "kind": "both",
+          "inputs": [
+            8,
+            4,
+            9
+          ],
+          "expected": [
+            32,
+            288
+          ],
+          "actual": [
+            32,
+            288
+          ],
+          "pass": true,
+          "ms": 18.7626,
+          "calls": 1
+        },
+        {
+          "kind": "unchanged",
+          "inputs": [
+            8,
+            4,
+            9
+          ],
+          "expected": [
+            32,
+            288
+          ],
+          "actual": [
+            32,
+            288
+          ],
+          "pass": true,
+          "ms": 0.0026,
+          "calls": 0
+        },
+        {
+          "kind": "new",
+          "inputs": [
+            4,
+            36,
+            14
+          ],
+          "expected": [
+            144,
+            2016
+          ],
+          "actual": [
+            144,
+            2016
+          ],
+          "pass": true,
+          "ms": 17.4345,
+          "calls": 1
+        },
+        {
+          "kind": "revisit",
+          "inputs": [
+            8,
+            28,
+            7
+          ],
+          "expected": [
+            224,
+            1568
+          ],
+          "actual": [
+            224,
+            1568
+          ],
+          "pass": true,
+          "ms": 0.0424,
+          "calls": 0
+        },
+        {
+          "kind": "upstream",
+          "inputs": [
+            9,
+            28,
+            7
+          ],
+          "expected": [
+            252,
+            1764
+          ],
+          "actual": [
+            252,
+            1764
+          ],
+          "pass": true,
+          "ms": 18.2537,
+          "calls": 1
+        },
+        {
+          "kind": "downstream",
+          "inputs": [
+            9,
+            28,
+            12
+          ],
+          "expected": [
+            252,
+            3024
+          ],
+          "actual": [
+            252,
+            3024
+          ],
+          "pass": true,
+          "ms": 31.7912,
+          "calls": 1
+        },
+        {
+          "kind": "both",
+          "inputs": [
+            9,
+            55,
+            34
+          ],
+          "expected": [
+            495,
+            16830
+          ],
+          "actual": [
+            495,
+            16830
+          ],
+          "pass": true,
+          "ms": 21.6219,
+          "calls": 1
+        },
+        {
+          "kind": "unchanged",
+          "inputs": [
+            9,
+            55,
+            34
+          ],
+          "expected": [
+            495,
+            16830
+          ],
+          "actual": [
+            495,
+            16830
+          ],
+          "pass": true,
+          "ms": 0.0053,
+          "calls": 0
+        },
+        {
+          "kind": "new",
+          "inputs": [
+            0,
+            48,
+            35
+          ],
+          "expected": [
+            0,
+            0
+          ],
+          "actual": [
+            0,
+            0
+          ],
+          "pass": true,
+          "ms": 25.9967,
+          "calls": 1
+        },
+        {
+          "kind": "revisit",
+          "inputs": [
+            4,
+            36,
+            14
+          ],
+          "expected": [
+            144,
+            2016
+          ],
+          "actual": [
+            144,
+            2016
+          ],
+          "pass": true,
+          "ms": 0.0646,
+          "calls": 0
+        },
+        {
+          "kind": "upstream",
+          "inputs": [
+            14,
+            36,
+            14
+          ],
+          "expected": [
+            504,
+            7056
+          ],
+          "actual": [
+            504,
+            7056
+          ],
+          "pass": true,
+          "ms": 65.6134,
+          "calls": 1
+        },
+        {
+          "kind": "downstream",
+          "inputs": [
+            14,
+            36,
+            15
+          ],
+          "expected": [
+            504,
+            7560
+          ],
+          "actual": [
+            504,
+            7560
+          ],
+          "pass": true,
+          "ms": 26.3412,
+          "calls": 1
+        },
+        {
+          "kind": "both",
+          "inputs": [
+            14,
+            78,
+            31
+          ],
+          "expected": [
+            1092,
+            33852
+          ],
+          "actual": [
+            1092,
+            33852
+          ],
+          "pass": true,
+          "ms": 31.1779,
+          "calls": 1
+        },
+        {
+          "kind": "unchanged",
+          "inputs": [
+            14,
+            78,
+            31
+          ],
+          "expected": [
+            1092,
+            33852
+          ],
+          "actual": [
+            1092,
+            33852
+          ],
+          "pass": true,
+          "ms": 0.0045,
+          "calls": 0
+        },
+        {
+          "kind": "new",
+          "inputs": [
+            9,
+            28,
+            22
+          ],
+          "expected": [
+            252,
+            5544
+          ],
+          "actual": [
+            252,
+            5544
+          ],
+          "pass": true,
+          "ms": 60.7387,
+          "calls": 1
+        },
+        {
+          "kind": "revisit",
+          "inputs": [
+            4,
+            36,
+            14
+          ],
+          "expected": [
+            144,
+            2016
+          ],
+          "actual": [
+            144,
+            2016
+          ],
+          "pass": true,
+          "ms": 0.0597,
+          "calls": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "strategy": "separate",
+      "seed": 173208,
+      "setup_ms": 404.96,
+      "cold_reopen_ms": 49.817,
+      "prepare": {
+        "id": [
+          "70dff044a7be4382aae509e6dbab5951",
+          "8f28014bbfaf475a8480e95fb6df4bc7"
+        ],
+        "actual": [
+          140,
+          980
+        ],
+        "calls": 4
+      },
+      "reopen": {
+        "actual": [
+          140,
+          980
+        ],
+        "calls": 0
+      },
+      "edits": [
+        {
+          "kind": "upstream",
+          "inputs": [
+            8,
+            28,
+            7
+          ],
+          "expected": [
+            224,
+            1568
+          ],
+          "actual": [
+            224,
+            1568
+          ],
+          "pass": true,
+          "ms": 46.3148,
+          "calls": 2
+        },
+        {
+          "kind": "downstream",
+          "inputs": [
+            8,
+            28,
+            1
+          ],
+          "expected": [
+            224,
+            224
+          ],
+          "actual": [
+            224,
+            224
+          ],
+          "pass": true,
+          "ms": 29.1442,
+          "calls": 1
+        },
+        {
+          "kind": "both",
+          "inputs": [
+            8,
+            4,
+            9
+          ],
+          "expected": [
+            32,
+            288
+          ],
+          "actual": [
+            32,
+            288
+          ],
+          "pass": true,
+          "ms": 84.2217,
+          "calls": 2
+        },
+        {
+          "kind": "unchanged",
+          "inputs": [
+            8,
+            4,
+            9
+          ],
+          "expected": [
+            32,
+            288
+          ],
+          "actual": [
+            32,
+            288
+          ],
+          "pass": true,
+          "ms": 0.0097,
+          "calls": 0
+        },
+        {
+          "kind": "new",
+          "inputs": [
+            4,
+            36,
+            14
+          ],
+          "expected": [
+            144,
+            2016
+          ],
+          "actual": [
+            144,
+            2016
+          ],
+          "pass": true,
+          "ms": 208.6181,
+          "calls": 2
+        },
+        {
+          "kind": "revisit",
+          "inputs": [
+            8,
+            28,
+            7
+          ],
+          "expected": [
+            224,
+            1568
+          ],
+          "actual": [
+            224,
+            1568
+          ],
+          "pass": true,
+          "ms": 3.7136,
+          "calls": 0
+        },
+        {
+          "kind": "upstream",
+          "inputs": [
+            9,
+            28,
+            7
+          ],
+          "expected": [
+            252,
+            1764
+          ],
+          "actual": [
+            252,
+            1764
+          ],
+          "pass": true,
+          "ms": 312.2327,
+          "calls": 2
+        },
+        {
+          "kind": "downstream",
+          "inputs": [
+            9,
+            28,
+            12
+          ],
+          "expected": [
+            252,
+            3024
+          ],
+          "actual": [
+            252,
+            3024
+          ],
+          "pass": true,
+          "ms": 40.7575,
+          "calls": 1
+        },
+        {
+          "kind": "both",
+          "inputs": [
+            9,
+            55,
+            34
+          ],
+          "expected": [
+            495,
+            16830
+          ],
+          "actual": [
+            495,
+            16830
+          ],
+          "pass": true,
+          "ms": 61.4618,
+          "calls": 2
+        },
+        {
+          "kind": "unchanged",
+          "inputs": [
+            9,
+            55,
+            34
+          ],
+          "expected": [
+            495,
+            16830
+          ],
+          "actual": [
+            495,
+            16830
+          ],
+          "pass": true,
+          "ms": 0.0098,
+          "calls": 0
+        },
+        {
+          "kind": "new",
+          "inputs": [
+            0,
+            48,
+            35
+          ],
+          "expected": [
+            0,
+            0
+          ],
+          "actual": [
+            0,
+            0
+          ],
+          "pass": true,
+          "ms": 60.3832,
+          "calls": 2
+        },
+        {
+          "kind": "revisit",
+          "inputs": [
+            4,
+            36,
+            14
+          ],
+          "expected": [
+            144,
+            2016
+          ],
+          "actual": [
+            144,
+            2016
+          ],
+          "pass": true,
+          "ms": 1.7683,
+          "calls": 0
+        },
+        {
+          "kind": "upstream",
+          "inputs": [
+            14,
+            36,
+            14
+          ],
+          "expected": [
+            504,
+            7056
+          ],
+          "actual": [
+            504,
+            7056
+          ],
+          "pass": true,
+          "ms": 80.6608,
+          "calls": 2
+        },
+        {
+          "kind": "downstream",
+          "inputs": [
+            14,
+            36,
+            15
+          ],
+          "expected": [
+            504,
+            7560
+          ],
+          "actual": [
+            504,
+            7560
+          ],
+          "pass": true,
+          "ms": 99.7498,
+          "calls": 1
+        },
+        {
+          "kind": "both",
+          "inputs": [
+            14,
+            78,
+            31
+          ],
+          "expected": [
+            1092,
+            33852
+          ],
+          "actual": [
+            1092,
+            33852
+          ],
+          "pass": true,
+          "ms": 91.579,
+          "calls": 2
+        },
+        {
+          "kind": "unchanged",
+          "inputs": [
+            14,
+            78,
+            31
+          ],
+          "expected": [
+            1092,
+            33852
+          ],
+          "actual": [
+            1092,
+            33852
+          ],
+          "pass": true,
+          "ms": 0.0098,
+          "calls": 0
+        },
+        {
+          "kind": "new",
+          "inputs": [
+            9,
+            28,
+            22
+          ],
+          "expected": [
+            252,
+            5544
+          ],
+          "actual": [
+            252,
+            5544
+          ],
+          "pass": true,
+          "ms": 84.8326,
+          "calls": 1
+        },
+        {
+          "kind": "revisit",
+          "inputs": [
+            4,
+            36,
+            14
+          ],
+          "expected": [
+            144,
+            2016
+          ],
+          "actual": [
+            144,
+            2016
+          ],
+          "pass": true,
+          "ms": 1.2188,
+          "calls": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "strategy": "kern",
+      "seed": 173208,
+      "setup_ms": 446.269,
+      "cold_reopen_ms": 59.969,
+      "prepare": {
+        "id": "aa874fd235d145c588271cccc9348ccf",
+        "actual": [
+          140,
+          980
+        ],
+        "calls": 4
+      },
+      "reopen": {
+        "actual": [
+          140,
+          980
+        ],
+        "calls": 0
+      },
+      "edits": [
+        {
+          "kind": "upstream",
+          "inputs": [
+            8,
+            28,
+            7
+          ],
+          "expected": [
+            224,
+            1568
+          ],
+          "actual": [
+            224,
+            1568
+          ],
+          "pass": true,
+          "ms": 31.0852,
+          "calls": 1
+        },
+        {
+          "kind": "downstream",
+          "inputs": [
+            8,
+            28,
+            1
+          ],
+          "expected": [
+            224,
+            224
+          ],
+          "actual": [
+            224,
+            224
+          ],
+          "pass": true,
+          "ms": 60.4178,
+          "calls": 1
+        },
+        {
+          "kind": "both",
+          "inputs": [
+            8,
+            4,
+            9
+          ],
+          "expected": [
+            32,
+            288
+          ],
+          "actual": [
+            32,
+            288
+          ],
+          "pass": true,
+          "ms": 224.839,
+          "calls": 1
+        },
+        {
+          "kind": "unchanged",
+          "inputs": [
+            8,
+            4,
+            9
+          ],
+          "expected": [
+            32,
+            288
+          ],
+          "actual": [
+            32,
+            288
+          ],
+          "pass": true,
+          "ms": 0.0439,
+          "calls": 0
+        },
+        {
+          "kind": "new",
+          "inputs": [
+            4,
+            36,
+            14
+          ],
+          "expected": [
+            144,
+            2016
+          ],
+          "actual": [
+            144,
+            2016
+          ],
+          "pass": true,
+          "ms": 129.8748,
+          "calls": 1
+        },
+        {
+          "kind": "revisit",
+          "inputs": [
+            8,
+            28,
+            7
+          ],
+          "expected": [
+            224,
+            1568
+          ],
+          "actual": [
+            224,
+            1568
+          ],
+          "pass": true,
+          "ms": 1.4256,
+          "calls": 0
+        },
+        {
+          "kind": "upstream",
+          "inputs": [
+            9,
+            28,
+            7
+          ],
+          "expected": [
+            252,
+            1764
+          ],
+          "actual": [
+            252,
+            1764
+          ],
+          "pass": true,
+          "ms": 97.5596,
+          "calls": 1
+        },
+        {
+          "kind": "downstream",
+          "inputs": [
+            9,
+            28,
+            12
+          ],
+          "expected": [
+            252,
+            3024
+          ],
+          "actual": [
+            252,
+            3024
+          ],
+          "pass": true,
+          "ms": 69.0422,
+          "calls": 1
+        },
+        {
+          "kind": "both",
+          "inputs": [
+            9,
+            55,
+            34
+          ],
+          "expected": [
+            495,
+            16830
+          ],
+          "actual": [
+            495,
+            16830
+          ],
+          "pass": true,
+          "ms": 27.3447,
+          "calls": 1
+        },
+        {
+          "kind": "unchanged",
+          "inputs": [
+            9,
+            55,
+            34
+          ],
+          "expected": [
+            495,
+            16830
+          ],
+          "actual": [
+            495,
+            16830
+          ],
+          "pass": true,
+          "ms": 0.006,
+          "calls": 0
+        },
+        {
+          "kind": "new",
+          "inputs": [
+            0,
+            48,
+            35
+          ],
+          "expected": [
+            0,
+            0
+          ],
+          "actual": [
+            0,
+            0
+          ],
+          "pass": true,
+          "ms": 22.7831,
+          "calls": 1
+        },
+        {
+          "kind": "revisit",
+          "inputs": [
+            4,
+            36,
+            14
+          ],
+          "expected": [
+            144,
+            2016
+          ],
+          "actual": [
+            144,
+            2016
+          ],
+          "pass": true,
+          "ms": 10.1605,
+          "calls": 0
+        },
+        {
+          "kind": "upstream",
+          "inputs": [
+            14,
+            36,
+            14
+          ],
+          "expected": [
+            504,
+            7056
+          ],
+          "actual": [
+            504,
+            7056
+          ],
+          "pass": true,
+          "ms": 146.9348,
+          "calls": 1
+        },
+        {
+          "kind": "downstream",
+          "inputs": [
+            14,
+            36,
+            15
+          ],
+          "expected": [
+            504,
+            7560
+          ],
+          "actual": [
+            504,
+            7560
+          ],
+          "pass": true,
+          "ms": 86.6803,
+          "calls": 1
+        },
+        {
+          "kind": "both",
+          "inputs": [
+            14,
+            78,
+            31
+          ],
+          "expected": [
+            1092,
+            33852
+          ],
+          "actual": [
+            1092,
+            33852
+          ],
+          "pass": true,
+          "ms": 19.5854,
+          "calls": 1
+        },
+        {
+          "kind": "unchanged",
+          "inputs": [
+            14,
+            78,
+            31
+          ],
+          "expected": [
+            1092,
+            33852
+          ],
+          "actual": [
+            1092,
+            33852
+          ],
+          "pass": true,
+          "ms": 0.007,
+          "calls": 0
+        },
+        {
+          "kind": "new",
+          "inputs": [
+            9,
+            28,
+            22
+          ],
+          "expected": [
+            252,
+            5544
+          ],
+          "actual": [
+            252,
+            5544
+          ],
+          "pass": true,
+          "ms": 27.1761,
+          "calls": 1
+        },
+        {
+          "kind": "revisit",
+          "inputs": [
+            4,
+            36,
+            14
+          ],
+          "expected": [
+            144,
+            2016
+          ],
+          "actual": [
+            144,
+            2016
+          ],
+          "pass": true,
+          "ms": 0.8703,
+          "calls": 0
+        }
+      ],
+      "passed": true
+    }
+  ]
+}
