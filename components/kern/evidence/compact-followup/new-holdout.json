@@ -1,0 +1,275 @@
+{
+  "cases": [
+    {
+      "id": "casting",
+      "prompt": "I cast medallions. Given \"Charge mass\" starting at 156 and \"Mould count\" starting at 12, calculate \"Mass per mould\" by dividing the charge evenly among the moulds. Both inputs are editable.",
+      "fields": [
+        "Charge mass",
+        "Mould count"
+      ],
+      "outputs": [
+        "Mass per mould"
+      ],
+      "points": [
+        {
+          "inputs": [
+            156,
+            12
+          ],
+          "expected": [
+            13.0
+          ]
+        },
+        {
+          "inputs": [
+            90,
+            4
+          ],
+          "expected": [
+            22.5
+          ]
+        },
+        {
+          "inputs": [
+            77,
+            7
+          ],
+          "expected": [
+            11.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reeds",
+      "prompt": "For reed bundles, start \"Stems cut\" at 73 and \"Stems rejected\" at 8. Display \"Usable stems\" by subtracting rejected stems from cut stems. \"Spare stems\" is usable stems minus \"Stems ordered\", which begins at 46. Let me revise any of the three inputs.",
+      "fields": [
+        "Stems cut",
+        "Stems rejected",
+        "Stems ordered"
+      ],
+      "outputs": [
+        "Usable stems",
+        "Spare stems"
+      ],
+      "points": [
+        {
+          "inputs": [
+            73,
+            8,
+            46
+          ],
+          "expected": [
+            65,
+            19
+          ]
+        },
+        {
+          "inputs": [
+            29,
+            4,
+            35
+          ],
+          "expected": [
+            25,
+            -10
+          ]
+        },
+        {
+          "inputs": [
+            54,
+            0,
+            54
+          ],
+          "expected": [
+            54,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pottery",
+      "prompt": "I am comparing two pottery-firing quotes. The variable amounts are \"Studio offer\" (138) and \"Guild offer\" (162). \"Lower quote\" should report the lower of the two prices.",
+      "fields": [
+        "Studio offer",
+        "Guild offer"
+      ],
+      "outputs": [
+        "Lower quote"
+      ],
+      "points": [
+        {
+          "inputs": [
+            138,
+            162
+          ],
+          "expected": [
+            138
+          ]
+        },
+        {
+          "inputs": [
+            190,
+            83
+          ],
+          "expected": [
+            83
+          ]
+        },
+        {
+          "inputs": [
+            91,
+            91
+          ],
+          "expected": [
+            91
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lightbox",
+      "prompt": "Create a lightbox area worksheet with two measurements: \"Width\" initially 24 and \"Height\" initially 17. Multiply the dimensions for \"Panel area\". Also add the dimensions together and double that sum for \"Frame perimeter\".",
+      "fields": [
+        "Width",
+        "Height"
+      ],
+      "outputs": [
+        "Panel area",
+        "Frame perimeter"
+      ],
+      "points": [
+        {
+          "inputs": [
+            24,
+            17
+          ],
+          "expected": [
+            408,
+            82
+          ]
+        },
+        {
+          "inputs": [
+            5,
+            32
+          ],
+          "expected": [
+            160,
+            74
+          ]
+        },
+        {
+          "inputs": [
+            12.5,
+            4
+          ],
+          "expected": [
+            50.0,
+            33.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "samples",
+      "prompt": "In a counting worksheet I will replace \"Sample codes\", a numeric list starting at [81, 46, 81, 20]. Show the number of entries as \"Sample count\". Count repeated values separately.",
+      "fields": [
+        "Sample codes"
+      ],
+      "outputs": [
+        "Sample count"
+      ],
+      "points": [
+        {
+          "inputs": [
+            [
+              81,
+              46,
+              81,
+              20
+            ]
+          ],
+          "expected": [
+            4
+          ]
+        },
+        {
+          "inputs": [
+            [
+              15,
+              15
+            ]
+          ],
+          "expected": [
+            2
+          ]
+        },
+        {
+          "inputs": [
+            [
+              9,
+              7,
+              5,
+              3,
+              1
+            ]
+          ],
+          "expected": [
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "balance",
+      "prompt": "I type signed measurements into the editable list \"Adjustments\", which begins at [14, -3, 21, -8]. Show their sum as \"Net adjustment\".",
+      "fields": [
+        "Adjustments"
+      ],
+      "outputs": [
+        "Net adjustment"
+      ],
+      "points": [
+        {
+          "inputs": [
+            [
+              14,
+              -3,
+              21,
+              -8
+            ]
+          ],
+          "expected": [
+            24
+          ]
+        },
+        {
+          "inputs": [
+            [
+              -7,
+              -9,
+              4
+            ]
+          ],
+          "expected": [
+            -12
+          ]
+        },
+        {
+          "inputs": [
+            [
+              3.5,
+              -1.25,
+              4
+            ]
+          ],
+          "expected": [
+            6.25
+          ]
+        }
+      ]
+    }
+  ]
+}

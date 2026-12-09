@@ -1,0 +1,66 @@
+{
+  "before_commit": "cfef760",
+  "after_commit": "d220013",
+  "route_by_case": {
+    "emulsion": [
+      false,
+      false
+    ],
+    "plinth": [
+      false,
+      false
+    ],
+    "drying": [
+      false,
+      false
+    ],
+    "kiln": [
+      false,
+      false
+    ],
+    "custody": [
+      false,
+      false
+    ],
+    "seedling": [
+      false,
+      false
+    ],
+    "weighing": [
+      true,
+      true
+    ],
+    "soundings": [
+      true,
+      true
+    ],
+    "boothnoise": [
+      true,
+      true
+    ],
+    "casting": [
+      false,
+      false
+    ],
+    "reeds": [
+      false,
+      false
+    ],
+    "pottery": [
+      false,
+      false
+    ],
+    "lightbox": [
+      false,
+      false
+    ],
+    "samples": [
+      true,
+      true
+    ],
+    "balance": [
+      false,
+      true
+    ]
+  }
+}

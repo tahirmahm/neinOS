@@ -1,0 +1,214 @@
+{
+  "protocol": "Same anonymous scorer and grading criteria as compact-pair/score.py.",
+  "group": "route-change-exploratory",
+  "masked_score_sha256": "32bf297ca63f84edec58a2f06f5b6260acc7e9a07268c99bf97c1d32fabd6d00",
+  "host": "AMD EPYC 9V45 x86_64, single allowed CPU per worker, nice 19, loopback-only netns, b13077.",
+  "models": {
+    "qwen3.5-0.8b": {
+      "sha256": "bd258782e35f7f458f8aced1adc053e6e92e89bc735ba3be89d38a06121dc517",
+      "n": 1,
+      "schema_valid": 1,
+      "semantic_3_point_pass": 1,
+      "strict_label_and_semantic_pass": 1,
+      "verified_points": 3,
+      "tested_points": 3,
+      "retries": 0,
+      "median_seconds": 12.909,
+      "range_seconds": [
+        12.909,
+        12.909
+      ],
+      "max_peak_worker_kib": 716272,
+      "median_prompt_tokens_per_response": 336,
+      "median_completion_tokens_per_response": 94,
+      "cases": [
+        {
+          "case": "balance",
+          "program_returned": true,
+          "semantic_pass": true,
+          "exact_labels_pass": true,
+          "scenarios": [
+            {
+              "actual": [
+                24
+              ],
+              "expected": [
+                24
+              ],
+              "pass": true
+            },
+            {
+              "actual": [
+                -12
+              ],
+              "expected": [
+                -12
+              ],
+              "pass": true
+            },
+            {
+              "actual": [
+                6.25
+              ],
+              "expected": [
+                6.25
+              ],
+              "pass": true
+            }
+          ],
+          "defaults_ok": true,
+          "labels_ok": true,
+          "data": {
+            "verify_seconds": 0.65,
+            "start_seconds": 2.252,
+            "total_seconds": 12.909,
+            "peak_model_rss_kib": 716272,
+            "attempts": 1,
+            "child_reaped": true
+          },
+          "calls": [
+            {
+              "candidate": {
+                "version": 1,
+                "title": "Adjustments",
+                "fields": [
+                  {
+                    "id": "in_adjustments",
+                    "label": "Adjustments",
+                    "kind": "number_list",
+                    "default": [
+                      14,
+                      -3,
+                      21,
+                      -8
+                    ]
+                  }
+                ],
+                "outputs": [
+                  {
+                    "id": "out_sum",
+                    "label": "Net adjustment",
+                    "formula": "sum(in_adjustments)"
+                  }
+                ]
+              },
+              "validation_error": null,
+              "seconds": 9.734,
+              "usage": {
+                "completion_tokens": 94,
+                "prompt_tokens": 336,
+                "total_tokens": 430,
+                "prompt_tokens_details": {
+                  "cached_tokens": 0
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "qwen3.5-2b": {
+      "sha256": "aaf42c8b7c3cab2bf3d69c355048d4a0ee9973d48f16c731c0520ee914699223",
+      "n": 1,
+      "schema_valid": 1,
+      "semantic_3_point_pass": 1,
+      "strict_label_and_semantic_pass": 1,
+      "verified_points": 3,
+      "tested_points": 3,
+      "retries": 0,
+      "median_seconds": 24.65,
+      "range_seconds": [
+        24.65,
+        24.65
+      ],
+      "max_peak_worker_kib": 1448520,
+      "median_prompt_tokens_per_response": 336,
+      "median_completion_tokens_per_response": 95,
+      "cases": [
+        {
+          "case": "balance",
+          "program_returned": true,
+          "semantic_pass": true,
+          "exact_labels_pass": true,
+          "scenarios": [
+            {
+              "actual": [
+                24
+              ],
+              "expected": [
+                24
+              ],
+              "pass": true
+            },
+            {
+              "actual": [
+                -12
+              ],
+              "expected": [
+                -12
+              ],
+              "pass": true
+            },
+            {
+              "actual": [
+                6.25
+              ],
+              "expected": [
+                6.25
+              ],
+              "pass": true
+            }
+          ],
+          "defaults_ok": true,
+          "labels_ok": true,
+          "data": {
+            "verify_seconds": 1.579,
+            "start_seconds": 2.571,
+            "total_seconds": 24.65,
+            "peak_model_rss_kib": 1448520,
+            "attempts": 1,
+            "child_reaped": true
+          },
+          "calls": [
+            {
+              "candidate": {
+                "version": 1,
+                "title": "Net adjustment",
+                "fields": [
+                  {
+                    "id": "in_adjustments",
+                    "label": "Adjustments",
+                    "kind": "number_list",
+                    "default": [
+                      14,
+                      -3,
+                      21,
+                      -8
+                    ]
+                  }
+                ],
+                "outputs": [
+                  {
+                    "id": "out_net_adjustment",
+                    "label": "Net adjustment",
+                    "formula": "sum(in_adjustments)"
+                  }
+                ]
+              },
+              "validation_error": null,
+              "seconds": 20.105,
+              "usage": {
+                "completion_tokens": 95,
+                "prompt_tokens": 336,
+                "total_tokens": 431,
+                "prompt_tokens_details": {
+                  "cached_tokens": 0
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
