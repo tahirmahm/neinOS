@@ -65,7 +65,7 @@ class SynthesisTests(unittest.TestCase):
             lower({"fields": [], "outputs": [{"id": "p", "label": "Changed", "formula": "twice + 1"}]}, OK)
 
     def test_patch_grammar_preserves_existing_ports_and_reserves_fresh_declarations(self):
-        def generate(prompt, system, grammar, check, manager, metrics, cancelled):
+        def generate(prompt, system, grammar, check, manager, metrics, cancelled, progress=None):
             self.assertIn("root ::= patch", grammar)
             self.assertIn('ref ::= "p" | "twice"', grammar)
             self.assertIn("in_ext1_", grammar)

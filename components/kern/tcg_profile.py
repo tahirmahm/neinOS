@@ -100,13 +100,28 @@ def compile_sheet(data, *, collections=False):
 
 class Progress:
     """Only increased server counts or newly emitted content extend the idle watchdog."""
-    def __init__(self, stats):
+    def __init__(self, stats, report=None):
         self.started = self.last = self.reported = time.monotonic()
+        self.report = report
+        self.last_update = self.started
+        self.last_phase = ""
         self.moved = False
         self.prompt = self.predicted = self.chunks = 0
         self.stats = stats
         self.stats.setdefault("tcg_progress", [])
         self.record("submitted")
+
+    def publish(self, phase, now, force=False):
+        if self.report and (force or phase != self.last_phase or now - self.last_update >= 0.25):
+            counts = {}
+            if self.prompt:
+                counts["prompt_processed"] = self.prompt
+            if self.predicted:
+                counts["predicted_tokens"] = self.predicted
+            if self.chunks:
+                counts["content_chunks"] = self.chunks
+            self.report(phase, **counts)
+            self.last_update, self.last_phase = now, phase
 
     def record(self, phase):
         now = time.monotonic()
@@ -115,6 +130,8 @@ class Progress:
         self.stats["tcg_progress"].append(row)
         print("KERN " + self.stats.get("profile", "tcg-evaluation") + " " + json.dumps(row, separators=(",", ":")), file=sys.stderr, flush=True)
         self.reported = now
+        if phase == "stream-ended":
+            self.publish("checking", now, force=True)
 
     def observe(self, packet, content):
         progress = packet.get("prompt_progress") or {}
@@ -137,6 +154,8 @@ class Progress:
             self.predicted = predicted
         if content:
             self.chunks += 1
+        phase = "generating" if self.predicted or self.chunks else "prefill"
+        self.publish(phase, now)
         if first or (content and self.chunks == 1) or now - self.reported >= 15:
             self.record("generating" if content or gen else "prefill")
 

@@ -131,7 +131,7 @@ class ListTests(unittest.TestCase):
     def test_opt_in_profile_and_closed_compact_syntax(self):
         seen = []
 
-        def inspect(prompt, system, grammar, check, manager, metrics, cancelled):
+        def inspect(prompt, system, grammar, check, manager, metrics, cancelled, progress=None):
             seen.append((system, grammar))
             return check(source())
 
@@ -155,7 +155,7 @@ class ListTests(unittest.TestCase):
     def test_list_patch_selects_grammar_with_original_ports(self):
         p = lower(source())
 
-        def inspect(prompt, system, grammar, check, manager, metrics, cancelled):
+        def inspect(prompt, system, grammar, check, manager, metrics, cancelled, progress=None):
             self.assertIn("root ::= patch", grammar)
             self.assertIn("number-list ::=", grammar)
             self.assertIn('"in_readings"', grammar)

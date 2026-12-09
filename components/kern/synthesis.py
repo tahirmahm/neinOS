@@ -238,7 +238,7 @@ def completion(path, messages, deadline, attempt, grammar, check, measurement=No
 
 
 @contextmanager
-def _target(manager, stats, start, deadline, cancelled, diagnostics):
+def _target(manager, stats, start, deadline, cancelled, diagnostics, report):
     if manager.selected() == remote_provider.REMOTE:
         profile = manager.remote_profile()
         if profile is None:
@@ -260,6 +260,7 @@ def _target(manager, stats, start, deadline, cancelled, diagnostics):
     stats["profile"] = profile
     streaming = profile == "compact" or profile in tcg_profile.EVALUATION_PROFILES
     # Reading weights retains the interactive limit; only productive generation gets a longer budget.
+    report("verifying")
     with manager.verified(deadline=deadline, cancelled=cancelled) as (model, stream):
         stats.update(provider="local", model_id=model["id"], model_sha256=model["sha256"],
                      verify_seconds=round(time.monotonic() - start, 3))
@@ -269,16 +270,17 @@ def _target(manager, stats, start, deadline, cancelled, diagnostics):
         experiment = {} if streaming else None
         if profile in tcg_profile.EVALUATION_PROFILES:
             deadline = start + tcg_profile.TOTAL_SECONDS
+        report("loading")
         with session(manager, stream.fileno(), stats, deadline, cancelled, diagnostics or streaming, experiment) as path:
             def stream_reply(body):
-                progress = experiment["progress"] = tcg_profile.Progress(stats)
+                progress = experiment["progress"] = tcg_profile.Progress(stats, report)
                 settings = {**body, "stream": True, "return_progress": True, "timings_per_token": True,
                             "stream_options": {"include_usage": True}}
                 return request(path, "/v1/chat/completions", max(0.01, deadline - time.monotonic()), settings, progress)
             yield path, stream_reply if streaming else None, deadline
 
 
-def _generate(prompt, system, grammar, check, manager, metrics, cancelled):
+def _generate(prompt, system, grammar, check, manager, metrics, cancelled, progress=None):
     if (type(prompt) is not str or not prompt.strip() or len(prompt) > MAX_PROMPT_BYTES
             or len(prompt.encode("utf-8", "surrogatepass")) > MAX_PROMPT_BYTES
             or any(0xd800 <= ord(char) <= 0xdfff for char in prompt)):
@@ -287,9 +289,15 @@ def _generate(prompt, system, grammar, check, manager, metrics, cancelled):
     stats = {} if metrics is None else metrics
     start = time.monotonic()
     deadline = start + TOTAL_SECONDS
+    attempt = 0
+
+    def report(phase, **counters):
+        if progress is not None:
+            progress({"phase": phase, "attempt": attempt, **counters})
+
     try:
         with lock(manager.config / "synthesis.lock", "Another Objective is being generated. Wait for it to finish."):
-            with _target(manager, stats, start, deadline, cancelled, metrics is not None) as (path, send, deadline):
+            with _target(manager, stats, start, deadline, cancelled, metrics is not None, report) as (path, send, deadline):
                 if stats.get("profile") in ("compact", "tcg-evaluation") and check in (lower, _lower_scalar):
                     lists = check is lower
                     system = tcg_profile.SYSTEM + (tcg_profile.LIST_INSTRUCTIONS if lists else "")
@@ -299,7 +307,10 @@ def _generate(prompt, system, grammar, check, manager, metrics, cancelled):
                 is_remote = stats.get("provider") == "remote"
                 calls = stats["calls"] = []
                 for attempt in (1, 2):
+                    if cancelled and cancelled():
+                        raise SynthesisError("Model synthesis cancelled.")
                     stats["attempts"] = attempt
+                    report("remote" if is_remote else "submitted")
                     measurement = {"attempt": attempt}
                     calls.append(measurement)
                     began = time.monotonic()
@@ -329,14 +340,14 @@ def _generate(prompt, system, grammar, check, manager, metrics, cancelled):
         stats["total_seconds"] = round(time.monotonic() - start, 3)
 
 
-def synthesize(prompt, *, manager=None, metrics=None, cancelled=None, collections=None):
+def synthesize(prompt, *, manager=None, metrics=None, cancelled=None, collections=None, progress=None):
     """Return a validated SIS candidate. No persisted state is modified by generation."""
     if _want_lists(prompt, collections):
-        return _generate(prompt, SYSTEM + LIST_INSTRUCTIONS, LIST_GRAMMAR, lower, manager, metrics, cancelled)
-    return _generate(prompt, SYSTEM, GRAMMAR, _lower_scalar, manager, metrics, cancelled)
+        return _generate(prompt, SYSTEM + LIST_INSTRUCTIONS, LIST_GRAMMAR, lower, manager, metrics, cancelled, progress)
+    return _generate(prompt, SYSTEM, GRAMMAR, _lower_scalar, manager, metrics, cancelled, progress)
 
 
-def synthesize_patch(prompt, base_program, *, manager=None, metrics=None, cancelled=None, collections=None):
+def synthesize_patch(prompt, base_program, *, manager=None, metrics=None, cancelled=None, collections=None, progress=None):
     """Propose only new fields and outputs, preserving all bindings in the validated base."""
     graph = Graph(base_program)
     # Share interface names and types only. Existing definitions and values are not part of the task.
@@ -366,4 +377,4 @@ Existing read-only variables: """ + context
     def check(patch):
         return lower(patch, base_program, collections=lists)
 
-    return _generate(prompt, system, grammar, check, manager, metrics, cancelled)
+    return _generate(prompt, system, grammar, check, manager, metrics, cancelled, progress)

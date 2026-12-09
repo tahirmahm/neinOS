@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 import sys
 import threading
+import time
 
 from local_search import LocalSearch
 from mission_monitor import MissionMonitor
@@ -55,6 +56,8 @@ class Searchlight(QObject):
     modelsChanged = Signal()
     finished = Signal(str, object, str)
     downloadProgress = Signal(int)
+    synthesisUpdate = Signal(object)
+    synthesisChanged = Signal()
 
     def __init__(self):
         super().__init__()
@@ -69,6 +72,12 @@ class Searchlight(QObject):
         self._request = ""
         self._busy = ""
         self._progress = 0
+        self._synthesis = {}
+        self._started = 0.0
+        self._clock = QTimer(self)
+        self._clock.setInterval(1000)
+        self._clock.timeout.connect(self.synthesisChanged)
+        self.synthesisUpdate.connect(self._receive_synthesis)
         self._error = ""
         self._record = {}
         self._before_patch = {}
@@ -110,6 +119,42 @@ class Searchlight(QObject):
     @Property(int, notify=changed)
     def progress(self):
         return self._progress
+
+    @Slot(object)
+    def _receive_synthesis(self, update):
+        if self._busy in {"generate", "patch"} and not self._cancel.is_set():
+            self._synthesis = update
+            self.synthesisChanged.emit()
+
+    @Property(str, notify=synthesisChanged)
+    def synthesisStage(self):
+        if self._cancel.is_set():
+            return "Cancelling synthesis…"
+        phases = {"verifying": "Verifying model integrity…", "loading": "Loading the local model…",
+                  "submitted": "Waiting for the local model…", "remote": "Waiting for the remote provider…",
+                  "prefill": "Processing the prompt…", "generating": "Generating the response…",
+                  "checking": "Checking the response…"}
+        return phases.get(self._synthesis.get("phase"), "Preparing synthesis…")
+
+    @Property(str, notify=synthesisChanged)
+    def synthesisDetails(self):
+        if self._busy not in {"generate", "patch"}:
+            return ""
+        elapsed = int(time.monotonic() - self._started)
+        parts = [f"{elapsed // 60}:{elapsed % 60:02d} elapsed"]
+        if self._synthesis.get("attempt"):
+            parts.append(f"Attempt {self._synthesis['attempt']} of 2")
+        if "prompt_processed" in self._synthesis:
+            parts.append(f"{self._synthesis['prompt_processed']} prefill tokens")
+        if "predicted_tokens" in self._synthesis:
+            parts.append(f"{self._synthesis['predicted_tokens']} tokens emitted")
+        elif "content_chunks" in self._synthesis:
+            parts.append(f"{self._synthesis['content_chunks']} text chunks")
+        return "  ·  ".join(parts)
+
+    @Property(bool, notify=synthesisChanged)
+    def cancelling(self):
+        return self._cancel.is_set()
 
     @Property(str, notify=changed)
     def error(self):
@@ -159,6 +204,11 @@ class Searchlight(QObject):
             return
         self._cancel.clear()
         self._busy = action
+        self._synthesis = {}
+        self._started = time.monotonic()
+        if action in {"generate", "patch"}:
+            self._clock.start()
+        self.synthesisChanged.emit()
         self._progress = 0
         self._error = ""
         self.changed.emit()
@@ -167,7 +217,8 @@ class Searchlight(QObject):
             try:
                 result = fn()
             except Exception as exc:
-                logging.exception("Searchlight %s failed", action)
+                if action not in {"generate", "patch"}:
+                    logging.exception("Searchlight %s failed", action)
                 self.finished.emit(action, None, str(exc)[:800] or "The operation failed. Try again.")
                 return
             self.finished.emit(action, result, "")
@@ -176,7 +227,12 @@ class Searchlight(QObject):
 
     @Slot(str, object, str)
     def _finish(self, action, result, error):
+        if action in {"generate", "patch"} and self._cancel.is_set():
+            error = "Model synthesis cancelled."
+        self._clock.stop()
+        self._synthesis = {}
         self._busy = ""
+        self.synthesisChanged.emit()
         if error:
             self._error = error
         elif action in {"generate", "open", "update", "compose", "save", "patch", "rollback", "applyPatch"}:
@@ -235,7 +291,8 @@ class Searchlight(QObject):
 
         def generate_objective():
             from synthesis import synthesize
-            program = synthesize(prompt, cancelled=self._cancel.is_set, collections=collections or None)
+            program = synthesize(prompt, cancelled=self._cancel.is_set, collections=collections or None,
+                                 progress=self.synthesisUpdate.emit)
             return preview(prompt, program)
 
         self._work("generate", generate_objective)
@@ -277,7 +334,8 @@ class Searchlight(QObject):
         def generate_patch():
             from synthesis import synthesize_patch
             from engine import additions
-            patch = synthesize_patch(prompt, record["program"], cancelled=self._cancel.is_set)
+            patch = synthesize_patch(prompt, record["program"], cancelled=self._cancel.is_set,
+                                     progress=self.synthesisUpdate.emit)
             program = additions(record["program"], patch)
             trial = preview(record["prompt"], program, record["values"])
             return {**trial, "preview": "extension", "patch": patch, "revision": record["revision"]}
@@ -398,6 +456,7 @@ class Searchlight(QObject):
     @Slot()
     def cancelOperation(self):
         self._cancel.set()
+        self.synthesisChanged.emit()
 
 
 def load(app, initial="command"):
