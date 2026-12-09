@@ -4,7 +4,7 @@ Stock Wayfire 0.9.0 gives matched shell surfaces an actual blurred backdrop. An 
 
 ## Package the tested stack
 
-The reference disk supplies wlroots 0.18.2, Mesa and the remaining system libraries. `arm64-packages.sha256` pins the three additional archives from the Debian Trixie ARM64 Packages index, under the archive-keyring-verified `InRelease` dated 21 November 2026. Together they occupy 1,897,296 compressed bytes. Keep the vendor package notices installed by dpkg. The recovery experiment also used `seatd`, `grim` and `mesa-utils` for setup and diagnostics.
+The reference disk supplies wlroots 0.18.2, Mesa and the remaining system libraries. `arm64-packages.sha256` pins the three Wayfire archives and the desktop packages from the Debian Trixie ARM64 Packages index, under the archive-keyring-verified `InRelease` dated 21 November 2026. The list also pins the swaylock screen locker and the native Tumbler thumbnail service with its dependencies. Keep the vendor package notices installed by dpkg. The recovery experiment also used `seatd`, `grim` and `mesa-utils` for setup and diagnostics.
 
 ```sh
 python3 stage.py "$stage" --debs "$archive_cache"

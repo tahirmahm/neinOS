@@ -15,6 +15,8 @@ test -x /usr/bin/neinosd
 test -x /usr/bin/neinos-shell
 if [ -f "$seed/kern" ]; then
     printf '%s  %s\n' 2ce14ca8419467b2af6a9349c6d3c092b5cf633fa6a7fb30f5c38be899bee725 /usr/bin/neinosd | sha256sum --check
+    test -x /usr/lib/aarch64-linux-gnu/tumbler-1/tumblerd
+    test -r /usr/share/dbus-1/services/org.xfce.Tumbler.Thumbnailer1.service
     test -x /usr/bin/neinos-searchlight
     test -x /usr/lib/neinos/llama/llama-server
     test -r /usr/share/neinos-kern/release.json
