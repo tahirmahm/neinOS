@@ -23,7 +23,7 @@ jobs:
           sparse-checkout: |
             components/verification/kern/native_arm64
             evidence/sprint4/distribution/ec1
-      - name: Download the two authenticated draft assets
+      - name: Restore the byte-identical release objects through read-only Git LFS
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -32,8 +32,19 @@ jobs:
           cd "$RUNNER_TEMP/ec1"
           evidence="$GITHUB_WORKSPACE/evidence/sprint4/distribution/ec1"
           image=neinos-0.4-kern-complete-arm64-ec1.qcow2
-          gh api -H 'Accept: application/octet-stream' repos/tahirmahm/neinOS/releases/assets/854579742 > "$image.part-0000"
-          gh api -H 'Accept: application/octet-stream' repos/tahirmahm/neinOS/releases/assets/854583840 > "$image.part-0001"
+          export GIT_TERMINAL_PROMPT=0
+          git init -q "$RUNNER_TEMP/ec1-lfs"
+          git -C "$RUNNER_TEMP/ec1-lfs" remote add origin https://github.com/tahirmahm/neinOS.git
+          git -C "$RUNNER_TEMP/ec1-lfs" config credential.https://github.com.helper '!gh auth git-credential'
+          gh api -H 'Accept: application/vnd.github.raw+json' 'repos/tahirmahm/neinOS/contents/packaging/ec1/objects.tsv?ref=32062fb3e210679b9631e4f979673f4c46f4710a' > "$RUNNER_TEMP/ec1-objects.tsv"
+          while read -r hash size name; do
+            [[ "$hash" =~ ^[0-9a-f]{64}$ && "$size" =~ ^[0-9]+$ ]]
+            case "$name" in "$image".part-000[01]|KERN-EC1-build-inputs.tar.gz) ;; *) exit 1 ;; esac
+            printf 'version https://git-lfs.github.com/spec/v1\noid sha256:%s\nsize %s\n' "$hash" "$size" |
+              git -C "$RUNNER_TEMP/ec1-lfs" lfs smudge -- "$name" > "$name"
+            test "$(stat -c '%s' "$name")" = "$size"
+            printf '%s  %s\n' "$hash" "$name" | sha256sum --strict -c -
+          done < "$RUNNER_TEMP/ec1-objects.tsv"
           sha256sum --strict -c "$evidence/PARTS.sha256"
           cat "$image.part-0000" "$image.part-0001" > "$image"
           sha256sum --strict -c "$evidence/$image.sha256"
