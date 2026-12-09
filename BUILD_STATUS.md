@@ -1,3 +1,19 @@
+# Sprint III build status
+
+Baseline `d9f7fc826f72dc718e68a090ceb28d305988fac8` on `sprint3/integration`. The founder's M1 UTM result confirms boot and ordinary browsing. Scope, visual quality, controls, agents and workflows remain product acceptance work. Refer to the [Sprint III brief](SPRINT_III.md) and [shared contracts](contracts/sprint3.md).
+
+| Workstream | Assigned directory | Current status |
+| --- | --- | --- |
+| Design | `components/liquid/design/` | Queued for native gallery and visual tokens |
+| Materials | `components/liquid/materials/` | Queued for capability evidence and compositor evaluation |
+| Desktop | `components/liquid/shell/` | Queued for native dock, menu and windows |
+| Settings | `components/liquid/settings/` | Queued for real system controls and setup |
+| Intelligence | `components/liquid/intelligence/`, `components/mind/` | Queued for agents and standalone models |
+| Workflows | `components/liquid/workflows/` | Queued for saved flows and Live Projects |
+| Fabric and Guard | `components/liquid/plugins/`, Fabric and Guard | Queued behind the primary desktop |
+| Foundation | `components/foundation/` | Queued for packaging and comparative measurements |
+| Verification | `components/verification/` | Queued for independent acceptance |
+
 # Phase II build status
 
 Starting commit `4cce98d9537f4f42e0090288a2a974ca618a8654` from official `main`.

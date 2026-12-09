@@ -1,3 +1,22 @@
+# Sprint III release gates
+
+These product gates replace the Delta judgments. The founder's rejection reopens visual coherence, usability, intelligence, workflows and distribution for 0.3.
+
+| Gate | Required Sprint III evidence | Status |
+| --- | --- | --- |
+| 1 Visual coherence | Native desktop, dock, Control Centre, Settings and Intelligence share the design system. Founder visual review is recorded separately. | Open |
+| 2 Genuine materials | Actual implemented modes and honest capability disclosure on the packaged compositor. | Open |
+| 3 Everyday usability | Native GUI controls and ordinary applications through the scoped user journeys. | Open |
+| 4 Standalone intelligence | Graphical model configuration and real authorized agent execution on the image. | Open |
+| 5 Workflows | GUI create, run, cancel, save and replay with actual state. | Open |
+| 6 Delta | Verified selective repair through a useful persistent Intent. | Open |
+| 7 Security | Authorization, approval, cancellation, revocation and conflict tests, with trust limitations documented. | Open |
+| 8 Performance and persistence | Representative workload response, idle resource use and restart evidence. | Open |
+| 9 Distribution | Verified GitHub download, exact checksum and usable UTM guide. | Open |
+| 10 Founder acceptance | Actual M1 MacBook Air UTM trial by the founder. | Pending founder test |
+
+## Archived Delta results
+
 # Phase II release gates
 
 The v5 ARM64 disk is an internal development artifact. Each verdict below
