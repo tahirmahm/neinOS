@@ -1,0 +1,25 @@
+#!/usr/bin/env python3
+"""Report material availability from the compositor used for native review."""
+
+import json
+
+from PySide6.QtCore import QEventLoop, QTimer
+from PySide6.QtGui import QGuiApplication
+
+from visual_effects import available_profile, effective_profile
+
+
+app = QGuiApplication([])
+wait = QEventLoop()
+QTimer.singleShot(60, wait.quit)
+wait.exec()
+profile = available_profile()
+print(json.dumps({
+    "selected": effective_profile().title(),
+    "profiles": {
+        "Auto": {"available": True, "reason": "Use the measured compositor effect."},
+        "Solid": {"available": True, "reason": "Opaque materials with stable contrast."},
+        "Frost": {"available": profile == "frost", "reason": "Native compositor backdrop blur."},
+        "Liquid": {"available": profile == "liquid", "reason": "Native compositor blur and optical displacement."},
+    },
+}))
