@@ -21,7 +21,7 @@ components/foundation/build-kern-arm64.sh build/sprint3.qcow2 \
   build/kern-complete-stage build/neinos-0.4-kern-complete-arm64.qcow2 build/complete-refresh
 ```
 
-The example chooses the 2B **trial candidate**. To evaluate the smaller candidate, use catalog ID `qwen3.5-0.8b` and its matching Q4_K_M file. Staging verifies model bytes against the pinned catalog and license. Complete stages exactly one automatically selected local model. Core stages the same runtime and native manager without model weights. Use the existing [ARM64 UEFI and QA runner](components/foundation/SPRINT_III.md) to boot a disposable writable child. The default QA command attaches no NIC. The source-built Sprint III path remains available separately.
+The Complete build uses the selected 2B model with the adaptive deadline and standard typed compiler. On the fixed 14-task native ARM64 comparison its exact-label score was 12/14. [Matched ARM64 scores](components/verification/kern/evidence/arm64-ec2-paired/) To evaluate the smaller candidate, use catalog ID `qwen3.5-0.8b` and its matching Q4_K_M file. Staging verifies model bytes against the pinned catalog and license. Complete stages exactly one automatically selected local model. Core stages the same runtime and native manager without model weights. Use the existing [ARM64 UEFI and QA runner](components/foundation/SPRINT_III.md) to boot a disposable writable child. The default QA command attaches no NIC. The source-built Sprint III path remains available separately.
 
 ## Research and review status
 

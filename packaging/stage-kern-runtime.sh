@@ -8,7 +8,7 @@ usage() {
 }
 [[ $# -ge 2 ]] || usage
 edition=$1
-profile=${NEINOS_KERN_SYNTHESIS_PROFILE:-standard}
+profile=${NEINOS_KERN_SYNTHESIS_PROFILE:-adaptive}
 case "$profile" in standard|compact|adaptive|tcg-evaluation|tcg-standard-evaluation) ;; *) echo 'Unknown synthesis profile.' >&2; exit 2 ;; esac
 case "$edition:$#" in core:2|complete:4) ;; *) usage ;; esac
 repo=$(cd -- "$(dirname -- "$0")/.." && pwd)
