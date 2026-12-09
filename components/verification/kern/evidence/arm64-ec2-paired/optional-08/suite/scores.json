@@ -1,0 +1,488 @@
+[
+  {
+    "case": "emulsion",
+    "alias": "candidate",
+    "program_returned": false,
+    "semantic_pass": false,
+    "exact_labels_pass": false,
+    "scenarios": [],
+    "error": "The selected model produced two invalid candidates. Simplify the calculation or choose another model."
+  },
+  {
+    "case": "plinth",
+    "alias": "candidate",
+    "program_returned": true,
+    "semantic_pass": false,
+    "exact_labels_pass": false,
+    "scenarios": [
+      {
+        "actual": [
+          175
+        ],
+        "expected": [
+          66
+        ],
+        "pass": false
+      },
+      {
+        "actual": [
+          39
+        ],
+        "expected": [
+          -9
+        ],
+        "pass": false
+      },
+      {
+        "actual": [
+          61
+        ],
+        "expected": [
+          0
+        ],
+        "pass": false
+      }
+    ],
+    "defaults_ok": true,
+    "labels_ok": true
+  },
+  {
+    "case": "drying",
+    "alias": "candidate",
+    "program_returned": true,
+    "semantic_pass": false,
+    "exact_labels_pass": false,
+    "scenarios": [
+      {
+        "actual": [
+          -8
+        ],
+        "expected": [
+          135
+        ],
+        "pass": false
+      },
+      {
+        "actual": [
+          -2
+        ],
+        "expected": [
+          38
+        ],
+        "pass": false
+      },
+      {
+        "actual": [
+          -15
+        ],
+        "expected": [
+          1
+        ],
+        "pass": false
+      }
+    ],
+    "defaults_ok": true,
+    "labels_ok": true
+  },
+  {
+    "case": "kiln",
+    "alias": "candidate",
+    "program_returned": true,
+    "semantic_pass": false,
+    "exact_labels_pass": false,
+    "scenarios": [
+      {
+        "actual": [
+          322,
+          338
+        ],
+        "expected": [
+          161,
+          177
+        ],
+        "pass": false
+      },
+      {
+        "actual": [
+          232,
+          238
+        ],
+        "expected": [
+          116,
+          122
+        ],
+        "pass": false
+      },
+      {
+        "actual": [
+          72,
+          103
+        ],
+        "expected": [
+          36,
+          67
+        ],
+        "pass": false
+      }
+    ],
+    "defaults_ok": true,
+    "labels_ok": true
+  },
+  {
+    "case": "custody",
+    "alias": "candidate",
+    "program_returned": true,
+    "semantic_pass": true,
+    "exact_labels_pass": true,
+    "scenarios": [
+      {
+        "actual": [
+          45
+        ],
+        "expected": [
+          45
+        ],
+        "pass": true
+      },
+      {
+        "actual": [
+          0
+        ],
+        "expected": [
+          0
+        ],
+        "pass": true
+      },
+      {
+        "actual": [
+          7
+        ],
+        "expected": [
+          7
+        ],
+        "pass": true
+      }
+    ],
+    "defaults_ok": true,
+    "labels_ok": true
+  },
+  {
+    "case": "seedling",
+    "alias": "candidate",
+    "program_returned": true,
+    "semantic_pass": true,
+    "exact_labels_pass": false,
+    "scenarios": [
+      {
+        "actual": [
+          24
+        ],
+        "expected": [
+          24
+        ],
+        "pass": true
+      },
+      {
+        "actual": [
+          12
+        ],
+        "expected": [
+          12
+        ],
+        "pass": true
+      },
+      {
+        "actual": [
+          27
+        ],
+        "expected": [
+          27
+        ],
+        "pass": true
+      }
+    ],
+    "defaults_ok": true,
+    "labels_ok": false
+  },
+  {
+    "case": "weighing",
+    "alias": "candidate",
+    "program_returned": true,
+    "semantic_pass": true,
+    "exact_labels_pass": false,
+    "scenarios": [
+      {
+        "actual": [
+          67
+        ],
+        "expected": [
+          67
+        ],
+        "pass": true
+      },
+      {
+        "actual": [
+          17
+        ],
+        "expected": [
+          17
+        ],
+        "pass": true
+      },
+      {
+        "actual": [
+          26
+        ],
+        "expected": [
+          26
+        ],
+        "pass": true
+      }
+    ],
+    "defaults_ok": true,
+    "labels_ok": false
+  },
+  {
+    "case": "boothnoise",
+    "alias": "candidate",
+    "program_returned": true,
+    "semantic_pass": true,
+    "exact_labels_pass": true,
+    "scenarios": [
+      {
+        "actual": [
+          41.0
+        ],
+        "expected": [
+          41.0
+        ],
+        "pass": true
+      },
+      {
+        "actual": [
+          17.0
+        ],
+        "expected": [
+          17.0
+        ],
+        "pass": true
+      },
+      {
+        "actual": [
+          6.5
+        ],
+        "expected": [
+          6.5
+        ],
+        "pass": true
+      }
+    ],
+    "defaults_ok": true,
+    "labels_ok": true
+  },
+  {
+    "case": "casting",
+    "alias": "candidate",
+    "program_returned": true,
+    "semantic_pass": true,
+    "exact_labels_pass": true,
+    "scenarios": [
+      {
+        "actual": [
+          13.0
+        ],
+        "expected": [
+          13.0
+        ],
+        "pass": true
+      },
+      {
+        "actual": [
+          22.5
+        ],
+        "expected": [
+          22.5
+        ],
+        "pass": true
+      },
+      {
+        "actual": [
+          11.0
+        ],
+        "expected": [
+          11.0
+        ],
+        "pass": true
+      }
+    ],
+    "defaults_ok": true,
+    "labels_ok": true
+  },
+  {
+    "case": "reeds",
+    "alias": "candidate",
+    "program_returned": true,
+    "semantic_pass": false,
+    "exact_labels_pass": false,
+    "scenarios": [],
+    "error": "expected 3 ports, got 4"
+  },
+  {
+    "case": "pottery",
+    "alias": "candidate",
+    "program_returned": true,
+    "semantic_pass": true,
+    "exact_labels_pass": true,
+    "scenarios": [
+      {
+        "actual": [
+          138
+        ],
+        "expected": [
+          138
+        ],
+        "pass": true
+      },
+      {
+        "actual": [
+          83
+        ],
+        "expected": [
+          83
+        ],
+        "pass": true
+      },
+      {
+        "actual": [
+          91
+        ],
+        "expected": [
+          91
+        ],
+        "pass": true
+      }
+    ],
+    "defaults_ok": true,
+    "labels_ok": true
+  },
+  {
+    "case": "lightbox",
+    "alias": "candidate",
+    "program_returned": true,
+    "semantic_pass": false,
+    "exact_labels_pass": false,
+    "scenarios": [
+      {
+        "actual": [
+          816,
+          41
+        ],
+        "expected": [
+          408,
+          82
+        ],
+        "pass": false
+      },
+      {
+        "actual": [
+          320,
+          37
+        ],
+        "expected": [
+          160,
+          74
+        ],
+        "pass": false
+      },
+      {
+        "actual": [
+          100.0,
+          16.5
+        ],
+        "expected": [
+          50.0,
+          33.0
+        ],
+        "pass": false
+      }
+    ],
+    "defaults_ok": true,
+    "labels_ok": false
+  },
+  {
+    "case": "samples",
+    "alias": "candidate",
+    "program_returned": true,
+    "semantic_pass": true,
+    "exact_labels_pass": true,
+    "scenarios": [
+      {
+        "actual": [
+          4
+        ],
+        "expected": [
+          4
+        ],
+        "pass": true
+      },
+      {
+        "actual": [
+          2
+        ],
+        "expected": [
+          2
+        ],
+        "pass": true
+      },
+      {
+        "actual": [
+          5
+        ],
+        "expected": [
+          5
+        ],
+        "pass": true
+      }
+    ],
+    "defaults_ok": true,
+    "labels_ok": true
+  },
+  {
+    "case": "balance",
+    "alias": "candidate",
+    "program_returned": true,
+    "semantic_pass": true,
+    "exact_labels_pass": true,
+    "scenarios": [
+      {
+        "actual": [
+          24
+        ],
+        "expected": [
+          24
+        ],
+        "pass": true
+      },
+      {
+        "actual": [
+          -12
+        ],
+        "expected": [
+          -12
+        ],
+        "pass": true
+      },
+      {
+        "actual": [
+          6.25
+        ],
+        "expected": [
+          6.25
+        ],
+        "pass": true
+      }
+    ],
+    "defaults_ok": true,
+    "labels_ok": true
+  }
+]
