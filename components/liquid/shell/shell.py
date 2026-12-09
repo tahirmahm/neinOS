@@ -94,7 +94,8 @@ def command_for(app):
     if app == "files" and shutil.which("thunar"):
         variant = "KernFiles:dark" if load_settings().get("scheme") == "dark" else "KernFiles"
         directories = os.getenv("XDG_DATA_DIRS") or "/usr/local/share:/usr/share"
-        return ("env", f"GTK_THEME={variant}",
+        server = ("GTK_CSD=0",) if os.getenv("NEINOS_SERVER_CONTROLS") == "1" else ()
+        return ("env", *server, f"GTK_THEME={variant}",
                 f"XDG_DATA_DIRS={DATA / 'file-data'}:{DATA}:{directories}", sys.executable, str(DATA / "thunar_defaults.py"))
     if app == "palette" and not shutil.which("neinos-intelligence"):
         return ("neinos-liquid",)
@@ -167,6 +168,9 @@ def update_decorations(dark):
 
 
 def autostart():
+    if os.getenv("NEINOS_SERVER_CONTROLS") == "1":
+        subprocess.Popen([sys.executable, str(DATA / "thunar_defaults.py"), "--prepare-decoration"],
+                         stdin=subprocess.DEVNULL)
     settings = load_settings()
     output_preferences(settings)
     if os.getenv("DBUS_SESSION_BUS_ADDRESS") and shutil.which("dbus-update-activation-environment"):

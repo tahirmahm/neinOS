@@ -56,6 +56,13 @@ def run(settings, config):
         env = dict(os.environ, NEINOS_COMPOSITOR="wayfire", NEINOS_WAYFIRE_READY=str(ready),
                    _WAYFIRE_SOCKET=str(Path(private) / "ipc.sock"))
         env.pop("NEINOS_MANAGED_LABWC", None)
+        decoration = Path("/usr/lib/neinos/wayfire/decoration/libdecoration.so")
+        if decoration.is_file():
+            paths = [str(decoration.parent)]
+            if env.get("WAYFIRE_PLUGIN_PATH"):
+                paths.append(env["WAYFIRE_PLUGIN_PATH"])
+            env["WAYFIRE_PLUGIN_PATH"] = ":".join(paths)
+            env["NEINOS_SERVER_CONTROLS"] = "1"
         if verified_refraction():
             prior = env.get("LD_LIBRARY_PATH")
             env["LD_LIBRARY_PATH"] = str(PRIVATE.parent) + (":" + prior if prior else "")

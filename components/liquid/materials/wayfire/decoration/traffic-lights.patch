@@ -1,0 +1,429 @@
+--- a/deco-button.cpp
++++ b/deco-button.cpp
+@@ -64,8 +64,13 @@
+ }
+ 
+ void button_t::render(const wf::render_target_t& fb, wf::geometry_t geometry,
+-    wf::geometry_t scissor)
++    wf::geometry_t scissor, bool activated)
+ {
++    if (active != activated)
++    {
++        active = activated;
++        update_texture();
++    }
+     OpenGL::render_begin(fb);
+     fb.logic_scissor(scissor);
+     OpenGL::render_texture(button_texture.tex, fb, geometry, {1, 1, 1, 1},
+@@ -91,6 +96,7 @@
+         .height = 1.0 * theme.get_title_height(),
+         .border = 1.0,
+         .hover_progress = hover,
++        .active = active,
+     };
+ 
+     auto surface = theme.get_button_surface(type, state);
+--- a/deco-button.hpp
++++ b/deco-button.hpp
+@@ -72,7 +72,7 @@
+      * @param scissor The scissor rectangle to render.
+      */
+     void render(const wf::render_target_t& buffer, wf::geometry_t geometry,
+-        wf::geometry_t scissor);
++        wf::geometry_t scissor, bool active);
+ 
+   private:
+     const decoration_theme_t& theme;
+@@ -82,6 +82,7 @@
+     wf::simple_texture_t button_texture;
+ 
+     /* Whether the button is currently being hovered */
++    bool active = true;
+     bool is_hovered = false;
+     /* Whether the button is currently being held */
+     bool is_pressed = false;
+--- a/deco-layout.cpp
++++ b/deco-layout.cpp
+@@ -59,13 +59,8 @@
+ 
+     titlebar_size(th.get_title_height()),
+     border_size(th.get_border_size()),
+-    /**
+-     * This is necessary. Otherwise, we will draw an
+-     * overly huge button. 70% of the titlebar height
+-     * is a decent size. (Equals 21 px by default)
+-     */
+-    button_width(titlebar_size * BUTTON_HEIGHT_PC),
+-    button_height(titlebar_size * BUTTON_HEIGHT_PC),
++    button_width(20),
++    button_height(20),
+     button_padding((titlebar_size - button_height) / 2),
+     theme(th),
+     damage_callback(callback)
+@@ -94,28 +89,16 @@
+         }
+     }
+ 
+-    int per_button = 2 * button_padding + button_width;
+-    wf::geometry_t button_geometry = {
+-        width - border_size + button_padding, /* 1 more padding initially */
+-        button_padding + border_size,
+-        button_width,
+-        button_height,
+-    };
+-
+-    for (auto type : wf::reverse(buttons))
+-    {
+-        button_geometry.x -= per_button;
+-        this->layout_areas.push_back(std::make_unique<decoration_area_t>(
+-            button_geometry, damage_callback, theme));
++    // A continuous 20 px hit target surrounds each 12 px visible circle.
++    wf::geometry_t cell = {border_size + 5, border_size + button_padding, button_width, button_height};
++    for (auto type : buttons)
++    {
++        this->layout_areas.push_back(std::make_unique<decoration_area_t>(cell, damage_callback, theme));
+         this->layout_areas.back()->as_button().set_button_type(type);
+-    }
+-
+-    int total_width = -button_padding + buttons.size() * per_button;
+-
+-    return {
+-        button_geometry.x, border_size,
+-        total_width, titlebar_size
+-    };
++        cell.x += button_width;
++    }
++
++    return {border_size, border_size, cell.x + 5 - border_size, titlebar_size};
+ }
+ 
+ /** Regenerate layout using the new size */
+@@ -132,11 +115,9 @@
+ 
+         /* Titlebar dragging area (for move) */
+         wf::geometry_t title_geometry = {
++            button_geometry_expanded.x + button_geometry_expanded.width,
+             border_size,
+-            border_size,
+-            /* Up to the button, but subtract the padding to the left of the
+-             * title and the padding between title and button */
+-            button_geometry_expanded.x - border_size,
++            std::max(0, width - button_geometry_expanded.width - 2 * border_size),
+             titlebar_size,
+         };
+         this->layout_areas.push_back(std::make_unique<decoration_area_t>(
+@@ -295,7 +276,7 @@
+                     return {DECORATION_ACTION_CLOSE, 0};
+ 
+                   case BUTTON_TOGGLE_MAXIMIZE:
+-                    return {DECORATION_ACTION_TOGGLE_MAXIMIZE, 0};
++                    return {DECORATION_ACTION_FULLSCREEN, 0};
+ 
+                   case BUTTON_MINIMIZE:
+                     return {DECORATION_ACTION_MINIMIZE, 0};
+@@ -364,6 +345,13 @@
+     wf::get_core().set_cursor(cursor_name);
+ }
+ 
++bool decoration_layout_t::over_green()
++{
++    auto area = find_area_at(current_input);
++    return area && area->get_type() == DECORATION_AREA_BUTTON &&
++        area->as_button().get_button_type() == BUTTON_TOGGLE_MAXIMIZE;
++}
++
+ void decoration_layout_t::handle_focus_lost()
+ {
+     if (is_grabbed)
+--- a/deco-layout.hpp
++++ b/deco-layout.hpp
+@@ -79,6 +79,7 @@
+     DECORATION_ACTION_CLOSE           = 3,
+     DECORATION_ACTION_TOGGLE_MAXIMIZE = 4,
+     DECORATION_ACTION_MINIMIZE        = 5,
++    DECORATION_ACTION_FULLSCREEN,
+ };
+ 
+ class decoration_theme_t;
+@@ -136,6 +137,7 @@
+      * Handle focus lost event.
+      */
+     void handle_focus_lost();
++    bool over_green();
+ 
+   private:
+     const int titlebar_size;
+--- a/deco-subsurface.cpp
++++ b/deco-subsurface.cpp
+@@ -70,6 +70,7 @@
+ 
+     wf::dimensions_t size;
+ 
++    bool fullscreen_controls_visible = false;
+     int current_thickness;
+     int current_titlebar;
+ 
+@@ -110,6 +111,12 @@
+     void render_scissor_box(const wf::render_target_t& fb, wf::point_t origin,
+         const wlr_box& scissor)
+     {
++        auto view = _view.lock();
++        if (view && view->toplevel()->current().fullscreen && !fullscreen_controls_visible)
++        {
++            return;
++        }
++
+         /* Clear background */
+         wlr_box geometry{origin.x, origin.y, size.width, size.height};
+ 
+@@ -134,7 +141,7 @@
+             } else // button
+             {
+                 item->as_button().render(fb,
+-                    item->get_geometry() + origin, scissor);
++                    item->get_geometry() + origin, scissor, activated);
+             }
+         }
+     }
+@@ -224,6 +231,7 @@
+     /* wf::compositor_surface_t implementation */
+     void handle_pointer_enter(wf::pointf_t point) override
+     {
++        reveal_fullscreen_controls(true);
+         point -= wf::pointf_t{get_offset()};
+         layout.handle_motion(point.x, point.y);
+     }
+@@ -231,6 +239,7 @@
+     void handle_pointer_leave() override
+     {
+         layout.handle_focus_lost();
++        reveal_fullscreen_controls(false);
+     }
+ 
+     void handle_pointer_motion(wf::pointf_t to, uint32_t) override
+@@ -241,6 +250,15 @@
+ 
+     void handle_pointer_button(const wlr_pointer_button_event& ev) override
+     {
++        if (ev.button == BTN_RIGHT && ev.state == WLR_BUTTON_PRESSED && layout.over_green())
++        {
++            if (auto view = _view.lock())
++            {
++                wf::get_core().run("/usr/bin/python3 /usr/share/neinos-shell/window_menu.py " +
++                    std::to_string(view->get_id()));
++            }
++            return;
++        }
+         if (ev.button != BTN_LEFT)
+         {
+             return;
+@@ -260,6 +278,10 @@
+ 
+               case wf::decor::DECORATION_ACTION_RESIZE:
+                 return wf::get_core().default_wm->resize_request(view, action.edges);
++
++              case wf::decor::DECORATION_ACTION_FULLSCREEN:
++                return wf::get_core().default_wm->fullscreen_request(view, view->get_output(),
++                    !view->toplevel()->pending().fullscreen);
+ 
+               case wf::decor::DECORATION_ACTION_CLOSE:
+                 return view->close();
+@@ -319,6 +341,19 @@
+         }
+     }
+ 
++    // A two-pixel upper-left hotspot reveals the controls over the client.
++    // The full output remains available to the actual fullscreen toplevel.
++    void reveal_fullscreen_controls(bool reveal)
++    {
++        auto view = _view.lock();
++        if (view && view->toplevel()->current().fullscreen)
++        {
++            fullscreen_controls_visible = reveal;
++            cached_region = wf::region_t{wf::geometry_t{0, 0, 72, reveal ? 30 : 2}};
++            view->damage();
++        }
++    }
++
+     void update_decoration_size()
+     {
+         bool fullscreen = _view.lock()->toplevel()->current().fullscreen;
+@@ -326,7 +361,8 @@
+         {
+             current_thickness = 0;
+             current_titlebar  = 0;
+-            this->cached_region.clear();
++            wf::scene::raise_to_front(shared_from_this());
++            reveal_fullscreen_controls(false);
+         } else
+         {
+             current_thickness = theme.get_border_size();
+@@ -342,7 +378,7 @@
+     this->view = view;
+     deco = std::make_shared<simple_decoration_node_t>(view);
+     deco->resize(wf::dimensions(view->get_pending_geometry()));
+-    wf::scene::add_back(view->get_surface_root_node(), deco);
++    wf::scene::add_front(view->get_surface_root_node(), deco);
+ 
+     view->connect(&on_view_activated);
+     view->connect(&on_view_geometry_changed);
+--- a/deco-theme.cpp
++++ b/deco-theme.cpp
+@@ -65,7 +65,7 @@
+ 
+     auto cr = cairo_create(surface);
+ 
+-    const float font_scale = 0.8;
++    const float font_scale = 0.46;
+     const float font_size  = height * font_scale;
+ 
+     PangoFontDescription *font_desc;
+@@ -78,7 +78,10 @@
+     layout = pango_cairo_create_layout(cr);
+     pango_layout_set_font_description(layout, font_desc);
+     pango_layout_set_text(layout, text.c_str(), text.size());
+-    cairo_set_source_rgba(cr, 1, 1, 1, 1);
++    cairo_set_source_rgba(cr, 0.07, 0.07, 0.08, 1);
++    cairo_move_to(cr, 3 * height / 30.0, height * 0.20);
++    pango_layout_set_width(layout, std::max(0, width - height / 3) * PANGO_SCALE);
++    pango_layout_set_ellipsize(layout, PANGO_ELLIPSIZE_END);
+     pango_cairo_show_layout(cr, layout);
+     pango_font_description_free(font_desc);
+     g_object_unref(layout);
+@@ -104,101 +107,49 @@
+ 
+     cairo_set_operator(cr, CAIRO_OPERATOR_OVER);
+ 
+-    /** A gray that looks good on light and dark themes */
+-    color_t base = {0.60, 0.60, 0.63, 0.36};
+-
+-    /**
+-     * We just need the alpha component.
+-     * r == g == b == 0.0 will be directly set
+-     */
+-    double line  = 0.27;
+-    double hover = 0.27;
+-
+-    /** Coloured base on hover/press. Don't compare float to 0 */
+-    if (fabs(state.hover_progress) > 1e-3)
++    // Draw in logical hit-target coordinates. Cairo supersamples the small glyphs.
++    cairo_scale(cr, state.width / 20.0, state.height / 20.0);
++    color_t base = {0.72, 0.72, 0.73, 1};
++    if (state.active)
+     {
+         switch (button)
+         {
+-          case BUTTON_CLOSE:
+-            base = {242.0 / 255.0, 80.0 / 255.0, 86.0 / 255.0, 0.63};
+-            break;
+-
+-          case BUTTON_TOGGLE_MAXIMIZE:
+-            base = {57.0 / 255.0, 234.0 / 255.0, 73.0 / 255.0, 0.63};
+-            break;
+-
+-          case BUTTON_MINIMIZE:
+-            base = {250.0 / 255.0, 198.0 / 255.0, 54.0 / 255.0, 0.63};
+-            break;
+-
+-          default:
+-            assert(false);
++          case BUTTON_CLOSE:           base = {1.0, 0.373, 0.341, 1}; break;
++          case BUTTON_MINIMIZE:        base = {1.0, 0.741, 0.180, 1}; break;
++          case BUTTON_TOGGLE_MAXIMIZE: base = {0.157, 0.784, 0.251, 1}; break;
+         }
+-
+-        line *= 2.0;
+     }
+ 
+-    /** Draw the base */
+-    cairo_set_source_rgba(cr,
+-        base.r + 0.0 * state.hover_progress,
+-        base.g + 0.0 * state.hover_progress,
+-        base.b + 0.0 * state.hover_progress,
+-        base.a + hover * state.hover_progress);
+-    cairo_arc(cr, state.width / 2, state.height / 2,
+-        state.width / 2, 0, 2 * M_PI);
++    const double shade = state.hover_progress < 0 ? 0.83 : 1.0;
++    cairo_set_source_rgb(cr, base.r * shade, base.g * shade, base.b * shade);
++    cairo_arc(cr, 10, 10, 6, 0, 2 * M_PI);
+     cairo_fill(cr);
+-
+-    /** Draw the border */
+-    cairo_set_line_width(cr, state.border);
+-    cairo_set_source_rgba(cr, 0.00, 0.00, 0.00, line);
+-    // This renders great on my screen (110 dpi 1376x768 lcd screen)
+-    // How this would appear on a Hi-DPI screen is questionable
+-    double r = state.width / 2 - 0.5 * state.border;
+-    cairo_arc(cr, state.width / 2, state.height / 2, r, 0, 2 * M_PI);
++    cairo_set_source_rgba(cr, 0.12, 0.10, 0.08, 0.20);
++    cairo_set_line_width(cr, 0.55);
++    cairo_arc(cr, 10, 10, 5.725, 0, 2 * M_PI);
+     cairo_stroke(cr);
+ 
+-    /** Draw the icon  */
+-    cairo_set_source_rgba(cr, 0.00, 0.00, 0.00, line / 2);
+-    cairo_set_antialias(cr, CAIRO_ANTIALIAS_NONE);
++    cairo_set_source_rgba(cr, 0.08, 0.08, 0.09, std::min(1.0, std::abs(state.hover_progress)));
++    cairo_set_line_width(cr, 1.15);
++    cairo_set_line_cap(cr, CAIRO_LINE_CAP_ROUND);
+     switch (button)
+     {
+       case BUTTON_CLOSE:
+-        cairo_set_line_width(cr, 1.5 * state.border);
+-        cairo_move_to(cr, 1.0 * state.width / 4.0,
+-            1.0 * state.height / 4.0);
+-        cairo_line_to(cr, 3.0 * state.width / 4.0,
+-            3.0 * state.height / 4.0); // '\' part of x
+-        cairo_move_to(cr, 3.0 * state.width / 4.0,
+-            1.0 * state.height / 4.0);
+-        cairo_line_to(cr, 1.0 * state.width / 4.0,
+-            3.0 * state.height / 4.0); // '/' part of x
++        cairo_move_to(cr, 7.7, 7.7); cairo_line_to(cr, 12.3, 12.3);
++        cairo_move_to(cr, 12.3, 7.7); cairo_line_to(cr, 7.7, 12.3);
+         cairo_stroke(cr);
+         break;
+-
+-      case BUTTON_TOGGLE_MAXIMIZE:
+-        cairo_set_line_width(cr, 1.5 * state.border);
+-        cairo_rectangle(
+-            cr, // Context
+-            state.width / 4.0, state.height / 4.0, // (x, y)
+-            state.width / 2.0, state.height / 2.0 // w x h
+-        );
++      case BUTTON_MINIMIZE:
++        cairo_move_to(cr, 7.2, 10); cairo_line_to(cr, 12.8, 10);
+         cairo_stroke(cr);
+         break;
+-
+-      case BUTTON_MINIMIZE:
+-        cairo_set_line_width(cr, 1.75 * state.border);
+-        cairo_move_to(cr, 1.0 * state.width / 4.0,
+-            state.height / 2.0);
+-        cairo_line_to(cr, 3.0 * state.width / 4.0,
+-            state.height / 2.0);
+-        cairo_stroke(cr);
++      case BUTTON_TOGGLE_MAXIMIZE:
++        cairo_move_to(cr, 7.2, 7.2); cairo_line_to(cr, 11, 7.2); cairo_line_to(cr, 7.2, 11);
++        cairo_close_path(cr);
++        cairo_move_to(cr, 12.8, 12.8); cairo_line_to(cr, 9, 12.8); cairo_line_to(cr, 12.8, 9);
++        cairo_close_path(cr); cairo_fill(cr);
+         break;
+-
+-      default:
+-        assert(false);
+     }
+-
+-    cairo_fill(cr);
+     cairo_destroy(cr);
+ 
+     return button_surface;
+--- a/deco-theme.hpp
++++ b/deco-theme.hpp
+@@ -52,6 +52,7 @@
+         /** Progress of button hover, in range [-1, 1].
+          * Negative numbers are usually used for pressed state. */
+         double hover_progress;
++        bool active;
+     };
+ 
+     /**
