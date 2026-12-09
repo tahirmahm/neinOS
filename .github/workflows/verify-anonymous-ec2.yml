@@ -1,0 +1,27 @@
+name: Verify anonymous EC2 engineering download
+on:
+  push:
+    branches: [downloads/kern-ec2]
+  workflow_dispatch:
+permissions: {}
+jobs:
+  anonymous-download:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Fetch and verify the assembled QCOW2 without credentials
+        shell: bash
+        run: |
+          set -euo pipefail
+          run_dir=$(mktemp -d "$RUNNER_TEMP/anonymous-ec2.XXXXXXXX")
+          cd "$run_dir"
+          mkdir empty-home
+          env -i HOME="$PWD/empty-home" PATH=/usr/bin:/bin /bin/bash -eu -o pipefail <<'ANONYMOUS'
+          curl -q --proto '=https' --proto-redir '=https' --fail --location --retry 6 --retry-all-errors --output download-ec2.sh https://raw.githubusercontent.com/tahirmahm/neinOS/kern-ec2-download/downloads/EC2/download-ec2.sh
+          printf '%s  %s\n' 103d373c760a9dcb33c827f2295ca62f98d97d4c4411bfeeaf1baeea9e6f3916 download-ec2.sh | sha256sum --check
+          sh download-ec2.sh
+          test "$(stat -c '%s' neinos-0.4-kern-complete-arm64-ec2.qcow2)" = '2239758336'
+          printf '%s  %s\n' aca19c8e9f292f942658536cfbf57bb3c433b8c8fe70417d503623bd217eea59 neinos-0.4-kern-complete-arm64-ec2.qcow2 | sha256sum --check
+          sha256sum neinos-0.4-kern-complete-arm64-ec2.qcow2
+          stat -c '%s bytes' neinos-0.4-kern-complete-arm64-ec2.qcow2
+          ANONYMOUS
