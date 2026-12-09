@@ -16,10 +16,10 @@ class ThunarDefaults(unittest.TestCase):
             thunar_defaults.initialize()
             writes = [call.args[0] for call in run.call_args_list[1:]]
             self.assertEqual({args[args.index("-p") + 1] for args in writes},
-                             {"/misc-use-csd", "/last-menubar-visible", "/last-location-bar"})
+                             {"/misc-use-csd", "/last-menubar-visible", "/last-location-bar", "/misc-image-preview-mode"})
 
     def test_explicit_native_chrome_and_geometry_are_preserved(self):
-        keys = "/last-window-maximized\n/misc-use-csd\n/last-menubar-visible\n/last-location-bar\n"
+        keys = "/last-window-maximized\n/misc-use-csd\n/last-menubar-visible\n/last-location-bar\n/misc-image-preview-mode\n"
         existing = subprocess.CompletedProcess([], 0, stdout=keys)
         with patch.object(thunar_defaults.shutil, "which", return_value="/usr/bin/test"), \
              patch.object(subprocess, "run", return_value=existing) as run:

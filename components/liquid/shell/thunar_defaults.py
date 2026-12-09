@@ -35,6 +35,7 @@ def initialize():
             "/misc-use-csd": ("bool", "true"),
             "/last-menubar-visible": ("bool", "false"),
             "/last-location-bar": ("string", "ThunarLocationButtons"),
+            "/misc-image-preview-mode": ("string", "THUNAR_IMAGE_PREVIEW_MODE_STANDALONE"),
         }
         if not keys.intersection({"/last-window-width", "/last-window-height", "/last-window-maximized"}) and shutil.which("wlr-randr"):
             outputs = run(["wlr-randr", "--json"])
